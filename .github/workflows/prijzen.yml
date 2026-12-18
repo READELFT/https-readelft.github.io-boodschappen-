@@ -2,8 +2,13 @@ name: Prijzen en aanbiedingen bijwerken
 
 on:
   schedule:
-    - cron: "17 5 * * *"
-  workflow_dispatch:
+    - cron: "17 5 * * *"   # elke dag rond 06:17 (Nederlandse wintertijd)
+  workflow_dispatch:        # of met de hand via de knop "Run workflow"
+    inputs:
+      ah_nu:
+        description: "AH-bonus nu ophalen via Apify (kost tegoed)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -23,19 +28,30 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - name: Programma's installeren
         run: |
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
+
       - name: Testen
         run: python -m pytest -q tests
+
       - name: Prijzen en aanbiedingen ophalen
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          APIFY_MAX_ITEMS: "1200"
+          AH_FORCE: ${{ inputs.ah_nu && '1' || '0' }}
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python -m scraper.run
+
       - name: Resultaat
         run: cat site/status.json
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
