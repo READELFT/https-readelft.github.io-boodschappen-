@@ -1,0 +1,135 @@
+"""Alles in één keer: basisprijzen ophalen, aanbiedingen scrapen, samenvoegen tot site/prices.json.
+
+Gebruik:  python -m scraper.run            (alle winkels)
+          python -m scraper.run ah jumbo   (alleen deze winkels voor aanbiedingen)
+"""
+import json
+import os
+import re
+import sys
+from datetime import date
+
+import requests
+
+from . import stores as S
+from .common import Blocked, log, unit_price
+
+BASE_URL = "https://raw.githubusercontent.com/supermarkt/checkjebon/main/data/supermarkets.json"
+NAMES = {"ah": "Albert Heijn", "jumbo": "Jumbo", "lidl": "Lidl", "plus": "Plus", "dirk": "Dirk", "hoogvliet": "Hoogvliet",
+         "dekamarkt": "DekaMarkt", "spar": "Spar", "vomar": "Vomar", "poiesz": "Poiesz", "aldi": "Aldi"}
+OUT = os.path.join(os.path.dirname(__file__), "..", "site")
+
+
+def key_of(store, link):
+    """Maak van een productlink een sleutel die we ook uit de aanbiedingen kunnen halen."""
+    if store == "ah":
+        m = re.match(r"(wi\d+)", link)
+        return m.group(1) if m else ""
+    if store == "jumbo":
+        return link.rstrip("/").rsplit("-", 1)[-1]
+    if store == "plus":
+        m = re.search(r"-(\d+)$", link)
+        return m.group(1) if m else ""
+    if store in ("dirk", "hoogvliet"):
+        return link.strip("/").split("/")[-1]
+    return ""
+
+
+def base_rows():
+    log("Basisprijzen ophalen (open data van Checkjebon.nl)…")
+    data = requests.get(BASE_URL, timeout=120).json()
+    stores, rows = [], []
+    for s in data:
+        if not s.get("d"):
+            continue
+        si = len(stores)
+        stores.append({"id": s["n"], "n": NAMES.get(s["n"], s.get("c", s["n"])), "u": s["u"]})
+        for p in s["d"]:
+            pr = p.get("p")
+            if not isinstance(pr, (int, float)) or pr <= 0:
+                continue
+            if s["n"] == "lidl" and re.search(r"-\d{6,}\s*$", p["n"]):  # non-food uit de Lidl-webshop
+                continue
+            up, unit = unit_price(pr, p.get("s") or "")
+            # [winkel, naam, prijs, verpakking, link, was, prijs/eenheid, eenheid, actiecode, actietekst, geldig t/m]
+            rows.append([si, p["n"], pr, p.get("s") or "", p["l"], 0, up, unit, "", "", ""])
+    return stores, rows
+
+
+def scrape(selected):
+    found, status = {}, {}
+    plain = {"jumbo": S.jumbo, "ah": S.ah, "dirk": S.dirk}
+    for s, fn in plain.items():
+        if s not in selected:
+            continue
+        try:
+            found[s] = fn()
+            status[s] = f"{len(found[s])} aanbiedingen"
+        except Blocked as e:
+            status[s] = f"overgeslagen: {e}"
+        except Exception as e:
+            status[s] = f"fout: {type(e).__name__}: {e}"
+        log(f"{s}: {status[s]}")
+    cards = [s for s in S.CARD_STORES if s in selected]
+    if cards:
+        try:
+            res = S.card_stores(cards)
+        except Exception as e:
+            res = {}
+            log(f"browser-winkels: fout {e}")
+        for s in cards:
+            if s in res:
+                found[s] = res[s]
+                status[s] = f"{len(res[s])} aanbiedingen"
+            else:
+                status[s] = "overgeslagen"
+    for s in ("lidl", "spar", "vomar", "poiesz"):
+        status.setdefault(s, "geen aanbiedingen online beschikbaar (alleen in folder of per winkel)")
+    return found, status
+
+
+def merge(stores, rows, found):
+    sidx = {s["id"]: i for i, s in enumerate(stores)}
+    for s in found:
+        if s not in sidx:
+            sidx[s] = len(stores)
+            stores.append({"id": s, "n": NAMES.get(s, s), "u": ""})
+    lookup = {}
+    for i, r in enumerate(rows):
+        k = key_of(stores[r[0]]["id"], r[4])
+        if k:
+            lookup[(r[0], k)] = i
+    linked = extra = 0
+    for s, promos in found.items():
+        si = sidx[s]
+        for p in promos:
+            i = lookup.get((si, p["key"])) if p["key"] else None
+            if i is not None:
+                rows[i][8], rows[i][9], rows[i][10] = p["code"], p["text"], p["until"]
+                linked += 1
+                continue
+            normal = p["was"] or p["now"]
+            if not normal or not p["title"]:
+                continue
+            up, unit = unit_price(normal, p["size"])
+            rows.append([si, p["title"], normal, p["size"], p["url"], 0, up, unit, p["code"], p["text"], p["until"]])
+            extra += 1
+    log(f"Aanbiedingen gekoppeld aan producten: {linked}, los toegevoegd: {extra}")
+
+
+def main(argv):
+    selected = set(argv) if argv else {"jumbo", "ah", "dirk", *S.CARD_STORES}
+    stores, rows = base_rows()
+    found, status = scrape(selected)
+    merge(stores, rows, found)
+    os.makedirs(OUT, exist_ok=True)
+    today = date.today().isoformat()
+    with open(os.path.join(OUT, "prices.json"), "w", encoding="utf-8") as f:
+        json.dump({"date": today, "stores": stores, "rows": rows}, f, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(OUT, "status.json"), "w", encoding="utf-8") as f:
+        json.dump({"date": today, "stores": status}, f, ensure_ascii=False, indent=1)
+    log(f"Klaar: {len(rows)} producten, {sum(1 for r in rows if r[8] or r[9])} met aanbieding.")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
