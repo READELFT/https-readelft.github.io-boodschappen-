@@ -12,6 +12,7 @@ from datetime import date
 import requests
 
 from . import stores as S
+from .apify_ah import ah_bonus
 from .common import Blocked, log, unit_price
 
 BASE_URL = "https://raw.githubusercontent.com/supermarkt/checkjebon/main/data/supermarkets.json"
@@ -59,6 +60,16 @@ def base_rows():
 def scrape(selected):
     found, status = {}, {}
     plain = {"jumbo": S.jumbo, "ah": S.ah, "dirk": S.dirk}
+    if "ah" in selected and os.environ.get("APIFY_TOKEN"):
+        # AH weigert verzoeken vanaf GitHub; met een Apify-sleutel halen we de bonus daar op.
+        del plain["ah"]
+        try:
+            promos, status["ah"] = ah_bonus(OUT)
+            if promos is not None:
+                found["ah"] = promos
+        except Exception as e:
+            status["ah"] = f"fout: {type(e).__name__}: {e}"
+        log(f"ah: {status['ah']}")
     for s, fn in plain.items():
         if s not in selected:
             continue
@@ -119,10 +130,10 @@ def merge(stores, rows, found):
 
 def main(argv):
     selected = set(argv) if argv else {"jumbo", "ah", "dirk", *S.CARD_STORES}
+    os.makedirs(OUT, exist_ok=True)
     stores, rows = base_rows()
     found, status = scrape(selected)
     merge(stores, rows, found)
-    os.makedirs(OUT, exist_ok=True)
     today = date.today().isoformat()
     with open(os.path.join(OUT, "prices.json"), "w", encoding="utf-8") as f:
         json.dump({"date": today, "stores": stores, "rows": rows}, f, ensure_ascii=False, separators=(",", ":"))
