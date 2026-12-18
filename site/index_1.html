@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boodschappenvergelijker</title>
+<meta name="claude:search" content="Een eenvoudige boodschappen-app met echte supermarktprijzen: typ wat je wilt kopen en zie in grote kaarten welke supermarkt het goedkoopst is. Zet artikelen op je lijstje, zie per winkel het totaal en de goedkoopste winkel, vul zelf Aldi-prijzen en aanbiedingen in en bekijk prijsdalers. Grote letters en knoppen, geschikt voor jong en oud, zoals een prijsvergelijker of boodschappenlijst-app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1624);--ink:light-dark(#16243a,#eef3fa);--mut:light-dark(#4f5d72,#a9b6c8);--card:light-dark(#f1f5fb,#172236);--line:light-dark(#d5deeb,#2a3a55);--pri:light-dark(#1f5fbf,#5b9bf0);--onpri:light-dark(#fff,#0e1624);--acc:light-dark(#c2410c,#ff9a5c);--good:light-dark(#127a3f,#4fd18b);--goodbg:light-dark(#e8f6ee,#10301f);--onacc:light-dark(#fff,#0e1624);--ongood:light-dark(#fff,#0e1624);--hero:#1f5fbf;font-size:18px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--hero:#16447f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--hero:#16447f}}
+:root.big{font-size:22px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.45 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:6.2rem}
+h1,h2{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(1.7rem,5vw,2.2rem);margin:0 0 .6rem}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(14px,3vw,28px)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
+.eur{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{display:inline-block;width:.75rem;height:.75rem;border-radius:50%;margin-right:.45rem;flex:none}
+.tag{display:inline-block;border-radius:6px;padding:.1rem .5rem;font-size:.8rem;font-weight:700;white-space:nowrap}
+.t-deal{background:var(--acc);color:var(--onacc)}.t-good{background:var(--good);color:var(--ongood)}.t-own{background:var(--pri);color:var(--onpri)}
+.mut{color:var(--mut)}
+.btn{min-height:3.2rem;padding:0 1.2rem;border-radius:14px;border:0;background:var(--pri);color:var(--onpri);font-weight:700;font-size:1.05rem;display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
+.btn.line{background:none;color:var(--pri);border:2px solid var(--pri)}
+.btn.acc{background:var(--good);color:var(--ongood)}
+.link{background:none;border:0;padding:.3rem 0;color:var(--acc);text-decoration:underline;font-size:.9rem;min-height:2.4rem;font-weight:600}
+.view{display:none;padding:1.4rem 0 1rem;animation:fade .18s ease-out}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--hero);color:#fff;padding:1rem 0 1.1rem}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:.8rem}
+header h1{font-size:clamp(1.6rem,5vw,2.2rem)}
+#size{flex:none;background:rgba(255,255,255,.2);border:2px solid #fff;color:#fff;border-radius:12px;min-height:2.8rem;padding:0 .8rem;font-weight:700}
+#load{font-size:.85rem;margin-top:.35rem}
+#load .t{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:4px;max-width:320px;overflow:hidden}
+#load i{display:block;height:100%;width:0;background:#fff;transition:width .2s}
+</style>
+<header>
+ <div class="wrap">
+  <div><h1>Waar is het goedkoopst?</h1><div id="load">Prijzen laden… <span id="lt"></span><div class="t"><i id="lb"></i></div></div></div>
+  <button id="size" type="button" aria-pressed="false" aria-label="Grotere letters">A<span style="font-size:1.3em">A</span></button>
+ </div>
+</header>
+
+<style>
+.sbox{position:relative}
+#q{width:100%;min-height:4rem;padding:0 3.6rem 0 1.1rem;border:3px solid var(--pri);border-radius:16px;background:var(--bg);font-size:1.3rem}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+#qx{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);width:3rem;height:3rem;border:0;background:none;font-size:1.6rem;color:var(--mut)}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0 0}
+.chips button{min-height:2.8rem;padding:0 1rem;border-radius:99px;border:2px solid var(--line);background:var(--card);font-size:.95rem;font-weight:600}
+.steps{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:.8rem}
+.steps li{display:flex;gap:1rem;align-items:center;background:var(--card);border-radius:16px;padding:1rem 1.1rem;font-size:1.1rem}
+.steps b{flex:none;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--pri);color:var(--onpri);display:grid;place-items:center;font-size:1.2rem}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;margin:1.4rem 0 .8rem}
+.rh h2{margin:0}
+.cards{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}
+.card{border:2px solid var(--line);border-radius:16px;padding:.8rem 1rem .6rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .8rem;background:var(--bg)}
+.card.best{border:3px solid var(--good);background:var(--goodbg)}
+.card .s{display:flex;align-items:center;font-weight:700;font-size:1.05rem}
+.card .p{font-size:1.6rem;font-weight:800;text-align:right;line-height:1.1}
+.card .n{grid-column:1/-1;font-size:.95rem;line-height:1.3}
+.card .x{grid-column:1/-1;display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.card .a{grid-column:1/-1;display:flex;gap:0 1.2rem;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:.35rem}
+.card .a a{color:var(--mut);font-size:.9rem;min-height:2.4rem;display:inline-flex;align-items:center}
+.card.none .p{font-size:1rem;color:var(--mut);font-weight:600}
+.onlist{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+</style>
+<main class="wrap">
+<section class="view on" id="v-zoek" aria-labelledby="hz">
+ <h2 id="hz">Wat wil je kopen?</h2>
+ <form class="sbox" id="f" autocomplete="off"><input id="q" type="search" enterkeyhint="search" placeholder="Bijv. turks brood" aria-label="Wat wil je kopen?"><button id="qx" type="button" aria-label="Wissen" hidden>×</button></form>
+ <div class="chips" id="sugg"></div>
+ <div id="res" aria-live="polite"></div>
+</section>
+
+<style>
+.list{list-style:none;margin:0;padding:0}
+.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.3rem .8rem;align-items:center;padding:.8rem 0;border-bottom:2px solid var(--line)}
+.ck{width:2.2rem;height:2.2rem;accent-color:var(--good)}
+.it.done .nm b{text-decoration:line-through;color:var(--mut)}
+.nm{background:none;border:0;text-align:left;padding:.2rem 0;min-height:3rem}
+.nm b{display:block;font-size:1.15rem;line-height:1.25}
+.nm small{display:block;color:var(--mut);font-size:.88rem}
+.lp{text-align:right;font-weight:800;font-size:1.2rem}
+.lp small{display:block;font-weight:500;font-size:.82rem;color:var(--mut)}
+.qr{grid-column:2/4;display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.qty{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px}
+.qty button{width:3rem;height:3rem;border:0;background:none;font-size:1.5rem;font-weight:700}
+.qty span{min-width:1.6rem;text-align:center;font-weight:800;font-size:1.15rem}
+.del{background:none;border:0;color:var(--mut);min-height:3rem;padding:0 .5rem;font-size:.9rem;text-decoration:underline}
+.empty{background:var(--card);border-radius:16px;padding:1.2rem;font-size:1.1rem}
+.bar2{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+</style>
+<section class="view" id="v-lijst" aria-labelledby="hl">
+ <h2 id="hl">Mijn lijstje</h2>
+ <ul class="list" id="list"></ul>
+ <div id="lgo"></div>
+ <div class="bar2"><button class="btn line" type="button" id="pt">Lijstje plakken</button><button class="btn line" type="button" id="cp">Kopiëren</button><button class="btn line" type="button" id="clr">Alles wissen</button></div>
+ <div id="paste" hidden style="margin-top:1rem"><textarea id="ta" rows="6" style="width:100%;padding:.9rem;border-radius:14px;border:2px solid var(--ink);background:var(--bg);font-size:1.05rem" placeholder="Eén ding per regel, bijv.&#10;2 halfvolle melk&#10;eieren&#10;turks brood" aria-label="Plak je lijstje"></textarea><button class="btn" type="button" id="pa" style="margin-top:.5rem">Zet op mijn lijstje</button></div>
+</section>
+
+<style>
+.ans{background:var(--card);border-radius:20px;padding:1.3rem}
+.big{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;font-size:clamp(2.1rem,7vw,3.2rem);line-height:1.02}
+.big em{font-style:normal;color:var(--good)}
+.sub{margin:.5rem 0 1.1rem;font-size:1.05rem}
+.bars{display:grid;gap:.6rem}
+.bar{display:grid;grid-template-columns:6.6em minmax(0,1fr) 5.2em;gap:.6rem;align-items:center}
+.bar .t{height:1.7rem;background:var(--line);border-radius:8px;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:8px;transition:width .3s}
+.bar b{text-align:right}
+.bar .s{display:flex;align-items:center;font-size:.95rem}
+.bar.w .s{font-weight:800}
+.bar small{display:block;font-size:.75rem;color:var(--acc);font-weight:700;line-height:1.15}
+.box{margin-top:1rem;border-radius:16px;border:2px solid var(--line);padding:1rem 1.1rem}
+.box p{margin:.2rem 0 .7rem}
+.sc{display:flex;gap:.5rem;flex-wrap:wrap}
+.sc button{min-height:2.8rem;padding:0 .9rem;border-radius:99px;border:2px solid var(--line);background:none;font-size:.95rem;display:flex;align-items:center;font-weight:600}
+.sc button[aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+</style>
+<section class="view" id="v-winkel" aria-labelledby="hw">
+ <h2 id="hw">Goedkoopste winkel</h2>
+ <div id="win"></div>
+ <div class="box"><p><b>Mijn supermarkten</b><br><span class="mut">Tik om een winkel aan of uit te zetten.</span></p><div class="sc" id="sc"></div></div>
+</section>
+
+<style>
+#dq{width:100%;min-height:3.4rem;padding:0 1rem;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:1.05rem;margin-bottom:.8rem}
+.deal .p s{font-size:.9rem;font-weight:500;color:var(--mut);margin-left:.4rem}
+</style>
+<section class="view" id="v-acties" aria-labelledby="ha">
+ <h2 id="ha">Aanbiedingen</h2>
+ <p class="mut" style="margin-top:-.2rem">De aanbiedingen van deze week, van de sites van de supermarkten. Plus wat je zelf hebt ingevuld.</p>
+ <input id="dq" type="search" placeholder="Zoek in aanbiedingen…" aria-label="Zoek in aanbiedingen">
+ <div class="cards" id="dg"></div>
+ <button class="btn line" type="button" id="dm" hidden style="margin-top:1rem">Meer laten zien</button>
+ <p class="mut" style="font-size:.85rem;margin-top:2rem">Prijzen: open data van <a href="https://www.checkjebon.nl/" style="color:inherit">Checkjebon.nl</a>, uit de webshops van de supermarkten. In de winkel kan het anders zijn. Aanbiedingen worden elke dag opgehaald van de aanbiedingenpagina's van Albert Heijn, Jumbo, Dirk, Plus, Hoogvliet, DekaMarkt en Aldi. Lidl en Spar zetten hun acties alleen in de folder of per winkel online: die kun je zelf invullen. <span id="stat"></span></p>
+</section>
+</main>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);z-index:9;padding-bottom:env(safe-area-inset-bottom)}
+nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;padding-top:.35rem;padding-bottom:.35rem}
+nav button{background:none;border:0;border-radius:14px;min-height:4.6rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;font-size:.82rem;font-weight:700;color:var(--mut);position:relative;line-height:1.1}
+nav button svg{width:1.7rem;height:1.7rem}
+nav button[aria-current=page]{background:var(--pri);color:var(--onpri)}
+nav .cnt{position:absolute;top:.3rem;right:calc(50% - 1.9rem);background:var(--acc);color:var(--onacc);border-radius:99px;min-width:1.4rem;height:1.4rem;font-size:.75rem;display:grid;place-items:center;padding:0 .3rem}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:none;align-items:flex-end;justify-content:center}
+#ov.on{display:flex}
+#sh{background:var(--bg);width:min(100%,560px);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:1.3rem 1.2rem 1.6rem;animation:fade .2s}
+@media(min-width:600px){#ov{align-items:center}#sh{border-radius:22px}}
+#sh h3{margin:0 0 .3rem;font-size:1.35rem}
+#sh label{display:block;font-weight:700;margin:1rem 0 .35rem}
+#sh input[type=text]{width:100%;min-height:3.6rem;border-radius:14px;border:3px solid var(--pri);padding:0 1rem;font-size:1.4rem;background:var(--bg)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.opts button{min-height:3.2rem;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:.95rem}
+.opts button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+.shb{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem}
+.shb .btn{flex:1 1 9rem}
+.cand{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:.8rem .2rem;min-height:3.4rem;font-size:1rem}
+.cand[aria-pressed=true]{font-weight:800;background:var(--goodbg)}
+</style>
+<nav aria-label="Menu"><div class="wrap">
+ <button type="button" data-v="zoek" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Zoeken</button>
+ <button type="button" data-v="lijst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>Mijn lijstje<span class="cnt" id="cnt" hidden></span></button>
+ <button type="button" data-v="winkel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 9h18l-1.5 11h-15z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg><span id="nw">Goedkoopste</span></button>
+ <button type="button" data-v="acties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4" fill="currentColor"/></svg>Aanbiedingen</button>
+</div></nav>
+<div id="ov" role="dialog" aria-modal="true" aria-labelledby="sht"><div id="sh"></div></div>
+
+<script>
+{
+const COL={ah:"#00a0e2",aldi:"#00968f",dekamarkt:"#f39200",dirk:"#d6001c",hoogvliet:"#7a3db8",jumbo:"#e6b400",lidl:"#0050aa",plus:"#5a9e3a",poiesz:"#b5651d",spar:"#00843d",vomar:"#e5007d"};
+const STOP=new Set("ah jumbo plus spar dirk lidl aldi deka dekamarkt hoogvliet vomar poiesz huismerk gwoon g woon beste de het een en per pak fles zak doos los losse tros vers verse houdbaar houdbare fairtrade vrije uitloop scharrel gezouten ongezouten biologisch bio wit witte bruin stuk stuks st g gr gram kg kilo ml cl l liter lt x ca circa".split(" "));
+const $=i=>document.getElementById(i);
+const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fm=v=>"€ "+v.toFixed(2).replace(".",",");
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const qwords=s=>norm(s).split(" ").filter(w=>w&&!STOP.has(w)&&!/^\d/.test(w));
+const num=s=>{const v=parseFloat(String(s).replace(",",".").replace(/[^0-9.]/g,""));return isFinite(v)&&v>0?Math.round(v*100)/100:0};
+const lab=d=>!d?"":/^\d+\+\d+$/.test(d)?d+" gratis":d=="2e"?"2e halve prijs":d[0]=="p"?d.slice(1)+"% korting":d[0]=="v"?"2 voor "+fm(+d.slice(1)):d[0]=="n"?d.slice(1).split(":")[0]+" voor "+fm(+d.split(":")[1]):d[0]=="f"?"Nu "+fm(+d.slice(1)):"";
+function cost(p,d,q){if(!d)return p*q;let m=d.match(/^(\d+)\+(\d+)$/);if(m){const a=+m[1],g=a+ +m[2];return(Math.floor(q/g)*a+Math.min(q%g,a))*p}
+ if(d=="2e")return Math.floor(q/2)*p*1.5+(q%2)*p;if(d[0]=="p")return q*p*(1-d.slice(1)/100);if(d[0]=="f")return q*Math.min(p,+d.slice(1)||p);
+ if(d[0]=="v")return Math.floor(q/2)*+d.slice(1)+(q%2)*p;if(d[0]=="n"){const[n,P]=d.slice(1).split(":").map(Number);if(n>0&&P>0)return Math.floor(q/n)*P+(q%n)*p}return p*q}
+const grp=d=>{if(!d)return 1;const m=d.match(/^(\d+)\+(\d+)$/);if(m)return +m[1]+ +m[2];if(d=="2e"||d[0]=="v")return 2;if(d[0]=="n")return +d.slice(1).split(":")[0]||1;return 1};
+
+let D=null,T=[],stores=[],ALDI=-1;
+let st={items:[],off:["vomar","poiesz"],own:{},big:false},view="zoek",dealN=20,cur="",sheet=null,clrArm=false;
+const R=i=>D.rows[i];
+function parse(line){const m=line.trim().match(/^(\d+)\s*(?:x|×|st(?:uks?)?\.?)?\s+(.+)$/i);return m?{q:Math.min(99,+m[1]||1),t:m[2].trim()}:{q:1,t:line.trim()}}
+const on=s=>!st.off.includes(stores[s].id);
+const sel=()=>stores.map((_,s)=>s).filter(on);
+const cache=new Map();
+function search(q){if(cache.has(q))return cache.get(q);
+ const w=qwords(q);const res=stores.map(()=>[]);if(!w.length||!D)return res;
+ const by=stores.map(()=>[[],[],[]]);
+ for(let i=0;i<T.length;i++){const t=T[i];let m=0;
+  for(const v of w){if(t.includes(" "+v+" "))continue;if(t.includes(" "+v)){m=Math.max(m,1);continue}if(t.includes(v)){m=2;continue}m=9;break}
+  if(m<9)by[D.rows[i][0]][m].push(i)}
+ by.forEach((b,s)=>{res[s]=b[0].length?b[0]:b[1].length?b[1]:b[2]});
+ const ws=new Set(w),ex=new Map();
+ for(const a of res)for(const i of a)ex.set(i,T[i].trim().split(" ").filter(x=>x.length>1&&!ws.has(x)&&!STOP.has(x)&&!/^\d/.test(x)).length);
+ const qs=[];for(const a of res){if(!a.length)continue;const mn=Math.min(...a.map(i=>ex.get(i)));for(const i of a)if(ex.get(i)==mn&&R(i)[6])qs.push(R(i)[2]/R(i)[6])}
+ qs.sort((a,b)=>a-b);const M=qs.length?qs[qs.length>>1]:0;
+ const bk=i=>{const r=R(i);if(!M||!r[6])return 1;return Math.round(Math.abs(Math.log(r[2]/r[6]/M))/.5)};
+ for(const a of res){a.sort((x,y)=>{const d=ex.get(x)-ex.get(y)||bk(x)-bk(y);if(d)return d;const X=R(x),Y=R(y);return X[6]&&Y[6]&&X[7]==Y[7]?X[6]-Y[6]:X[2]-Y[2]});a.length=Math.min(a.length,40)}
+ cache.set(q,res);if(cache.size>200)cache.delete(cache.keys().next().value);return res}
+
+const itemOf=t=>st.items.find(i=>norm(i.t)==norm(t));
+// Wat kost dit artikel bij winkel s? Houdt rekening met eigen prijzen en aanbiedingen.
+function offer(t,s){const sid=stores[s].id,it=itemOf(t);
+ if(s==ALDI){const o=st.own["aldi|"+norm(t)];if(o)return{p:o.p,d:o.d||"",n:o.n||t,z:"",own:true,key:"aldi|"+norm(t)}}
+ let i;const pk=it?.pick?.[sid];if(pk!==undefined){const j=D.byLink.get(s+"|"+pk);if(j!==undefined)i=j}
+ if(i===undefined)i=search(t)[s][0];if(i===undefined)return null;
+ const r=R(i),key=sid+"|"+r[4],o=st.own[key];
+ const dd=o?(o.d||""):(r[8]||"");return{i,p:o?o.p:r[2],d:dd,txt:o?"":(r[9]||""),until:o?"":(r[10]||""),n:r[1],z:r[3],was:o?0:r[5],own:!!o,key,url:/^https?:/.test(r[4])?r[4]:(stores[s].u?stores[s].u+r[4]:""),up:r[6]&&!o&&!dd?`${fm(r[6])} per ${r[7]}`:""}}
+
+function save(){try{localStorage.setItem("bv3",JSON.stringify(st))}catch(e){}}
+function go(v){view=v;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id=="v-"+v));document.querySelectorAll("nav button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.v==v));document.querySelector(`nav [data-v="${v}"]`).setAttribute("aria-current","page");window.scrollTo({top:0});renderAll()}
+
+function cardHTML(t,s,q,best){const o=offer(t,s),sid=stores[s].id,nm=E(stores[s].n),dot=`<span class="dot" style="background:${COL[sid]||"#888"}"></span>`;
+ if(!o)return s==ALDI?`<div class="card none"><span class="s">${dot}${nm}</span><span class="p">Prijs onbekend</span><span class="n mut">Aldi zet geen prijzen online. Weet jij de prijs?</span><div class="a"><button class="link" type="button" data-edit="${s}" data-t="${E(t)}">Aldi-prijs invullen</button></div></div>`:"";
+ const c=cost(o.p,o.d,q),tags=[];
+ if(best)tags.push('<span class="tag t-good">Goedkoopst</span>');
+ if(o.d||o.txt)tags.push(`<span class="tag t-deal">${E(o.txt||lab(o.d))}${o.until?" · "+E(o.until):""}</span>`);
+ if(o.was)tags.push(`<span class="tag t-deal">Prijs gezakt, was ${fm(o.was)}</span>`);
+ if(o.own)tags.push('<span class="tag t-own">Door jou ingevuld</span>');
+ const g=grp(o.d);if(g>1&&q%g)tags.push(`<span class="mut" style="font-size:.9rem;font-weight:700;color:var(--acc)">Tip: neem er ${q+g-q%g}, dan betaal je ${fm(cost(o.p,o.d,q+g-q%g))}</span>`);
+ const it=itemOf(t);
+ return `<div class="card${best?" best":""}"><span class="s">${dot}${nm}</span><span class="p eur">${fm(c)}</span><span class="n">${E(o.n)} <span class="mut">${E(o.z)}</span>${q>1?`<br><span class="mut">${q} stuks${o.d?"":`, ${fm(o.p)} per stuk`}</span>`:""}${o.up?`<br><span class="mut" style="font-size:.85rem">${o.up}</span>`:""}</span>${tags.length?`<div class="x">${tags.join("")}</div>`:""}
+ <div class="a"><button class="link" type="button" data-edit="${s}" data-t="${E(t)}">${s==ALDI?"Prijs aanpassen":"Andere prijs of aanbieding?"}</button>${it&&s!=ALDI?`<button class="link" type="button" data-pick="${s}" data-t="${E(t)}">Ander product</button>`:""}${o.url?`<a href="${E(o.url)}" target="_blank" rel="noopener">Bekijk</a>`:""}</div></div>`}
+
+function renderZoek(){const v=$("q").value.trim();$("qx").hidden=!v;const RS=$("res");
+ if(v.length<2){RS.innerHTML=`<ol class="steps"><li><b>1</b>Typ wat je wilt kopen</li><li><b>2</b>Tik op <strong>Op mijn lijstje</strong></li><li><b>3</b>Tik onderaan op <strong>Goedkoopste</strong></li></ol>`;cur="";return}
+ if(!D){RS.innerHTML='<p class="empty">Even geduld, de prijzen worden geladen…</p>';return}
+ const p=parse(v);cur=p.t;const it=itemOf(p.t),q=it?it.q:p.q;
+ const ss=sel().filter(s=>s!=ALDI||true);const os=ss.map(s=>({s,o:offer(p.t,s)})).filter(x=>x.o);
+ if(!os.length&&!ss.includes(ALDI)){RS.innerHTML=`<p class="empty">Niets gevonden voor “${E(p.t)}”. Probeer het anders te schrijven, bijvoorbeeld <b>brood</b> in plaats van <b>broodje</b>.</p>`;return}
+ os.sort((a,b)=>cost(a.o.p,a.o.d,q)-cost(b.o.p,b.o.d,q));const m=os.length?cost(os[0].o.p,os[0].o.d,q):0;
+ const aldi=ss.includes(ALDI)&&!os.some(x=>x.s==ALDI)?cardHTML(p.t,ALDI,q,false):"";
+ RS.innerHTML=`<div class="rh"><h2>${E(p.t)}</h2>${it?`<div class="onlist"><span class="tag t-good" style="font-size:.95rem">✓ Op je lijstje</span><div class="qty"><button type="button" data-qa="-" aria-label="Minder">−</button><span>${it.q}</span><button type="button" data-qa="+" aria-label="Meer">+</button></div></div>`:`<button class="btn acc" type="button" id="addq">+ Op mijn lijstje</button>`}</div>
+ <div class="cards">${os.map(x=>cardHTML(p.t,x.s,q,cost(x.o.p,x.o.d,q)==m)).join("")}${aldi}</div>`}
+
+function itemBest(it){let best=null;for(const s of sel()){const o=offer(it.t,s);if(!o)continue;const c=cost(o.p,o.d,it.q);if(!best||c<best.c)best={c,s,o}}return best}
+function renderLijst(){const L=$("list"),its=st.items;
+ $("cnt").hidden=!its.length;$("cnt").textContent=its.length;
+ if(!its.length){L.innerHTML='<li class="empty">Je lijstje is nog leeg. Tik onderaan op <b>Zoeken</b> om iets toe te voegen.</li>';$("lgo").innerHTML="";return}
+ L.innerHTML=its.map((it,k)=>{const b=D?itemBest(it):null;
+  return `<li class="it${it.done?" done":""}"><input class="ck" type="checkbox" data-done="${k}" ${it.done?"checked":""} aria-label="${E(it.t)} afvinken"><button class="nm" type="button" data-show="${k}"><b>${E(it.t)}</b><small>${!D?"Prijzen laden…":b?`Goedkoopst bij ${E(stores[b.s].n)}${b.o.d?" · "+E(lab(b.o.d)):""}`:"Niet gevonden"} · tik voor alle winkels</small></button><div class="lp eur">${b?fm(b.c):"—"}</div>
+  <div class="qr"><div class="qty"><button type="button" data-a="-" data-k="${k}" aria-label="Minder ${E(it.t)}">−</button><span>${it.q}</span><button type="button" data-a="+" data-k="${k}" aria-label="Meer ${E(it.t)}">+</button></div><button class="del" type="button" data-a="x" data-k="${k}">Weghalen</button></div></li>`}).join("");
+ $("lgo").innerHTML=`<button class="btn acc" type="button" data-go="winkel" style="width:100%;margin-top:1rem;min-height:3.8rem;font-size:1.15rem">Waar is mijn lijstje het goedkoopst? →</button>`}
+
+function totals(){return sel().map(s=>{let t=0,miss=0,deal=0;for(const it of st.items){const o=offer(it.t,s);if(!o){miss++;continue}const c=cost(o.p,o.d,it.q);t+=c;if(o.d)deal+=o.p*it.q-c;if(o.was)deal+=(o.was-o.p)*it.q}return{s,t,miss,deal}}).sort((a,b)=>a.miss-b.miss||a.t-b.t)}
+function renderWinkel(){const W=$("win");
+ $("sc").innerHTML=stores.map((s,i)=>`<button type="button" data-st="${s.id}" aria-pressed="${on(i)}"><span class="dot" style="background:${COL[s.id]||"#888"}"></span>${E(s.n)}</button>`).join("");
+ if(!D){W.innerHTML='<p class="empty">Even geduld, de prijzen worden geladen…</p>';$("nw").textContent="Goedkoopste";return}
+ if(!st.items.length){W.innerHTML='<p class="empty">Zet eerst iets op je lijstje. Dan zie je hier waar je het goedkoopst uit bent.</p>';$("nw").textContent="Goedkoopste";return}
+ const tt=totals();if(!tt.length){W.innerHTML='<p class="empty">Zet hieronder minstens één supermarkt aan.</p>';return}
+ const b=tt[0],mx=Math.max(...tt.map(x=>x.t)),comp=tt.filter(x=>!x.miss),worst=comp.length?Math.max(...comp.map(x=>x.t)):b.t;
+ $("nw").textContent=fm(b.t);
+ const per=st.items.map(itemBest).filter(Boolean),mix=per.reduce((a,v)=>a+v.c,0),ns=[...new Set(per.map(v=>v.s))];
+ const al=tt.find(x=>x.s==ALDI);
+ W.innerHTML=`<div class="ans"><div class="mut" style="font-weight:700">Ga naar</div><div class="big">${E(stores[b.s].n)} <em class="eur">${fm(b.t)}</em></div>
+ <p class="sub">${b.miss?`Let op: ${b.miss} ding${b.miss>1?"en":""} van je lijstje ${b.miss>1?"hebben":"heeft"} ze niet. `:"Dat is het goedkoopst voor je hele lijstje. "}${worst-b.t>.005?`Je bespaart <b>${fm(worst-b.t)}</b> vergeleken met de duurste winkel.`:""}${b.deal>.005?` Daarvan ${fm(b.deal)} door aanbiedingen.`:""}</p>
+ <div class="bars">${tt.map(x=>`<div class="bar${x===b?" w":""}"><span class="s"><span class="dot" style="background:${COL[stores[x.s].id]||"#888"}"></span>${E(stores[x.s].n)}</span><div class="t"><i style="width:${mx?(x.t/mx*100).toFixed(1):0}%;background:${COL[stores[x.s].id]||"#888"}"></i></div><b class="eur">${fm(x.t)}${x.miss?`<small>mist ${x.miss}</small>`:""}</b></div>`).join("")}</div></div>
+ ${ns.length>1?`<div class="box"><p><b>Wil je naar meer winkels?</b><br>Als je alles koopt waar het het goedkoopst is (${ns.map(s=>E(stores[s].n)).join(", ")}), betaal je <b class="eur">${fm(mix)}</b>.</p></div>`:""}
+ ${al&&al.miss?`<div class="box"><p><b>Aldi doen?</b><br>Van ${al.miss} ding${al.miss>1?"en":""} weten we de Aldi-prijs nog niet. Vul ze in, dan rekent de app Aldi ook mee.</p><button class="btn line" type="button" id="aldiall">Aldi-prijzen invullen</button></div>`:""}`}
+
+function renderActies(){const DG=$("dg");if(!D){DG.innerHTML='<p class="empty">Even geduld…</p>';return}
+ const q=qwords($("dq").value);
+ const own=Object.entries(st.own).filter(([k,o])=>o.d||k.startsWith("aldi|")).map(([k,o])=>{const[sid]=k.split("|");return{s:stores.findIndex(x=>x.id==sid),o,k}}).filter(x=>x.s>=0&&on(x.s)&&(!q.length||q.every(w=>norm(x.o.n||"").includes(w))));
+ const a=D.deals.filter(i=>on(R(i)[0])&&(!q.length||q.every(w=>T[i].includes(" "+w))));
+ const dc=(s,name,price,extra,btn)=>`<div class="card deal"><span class="s"><span class="dot" style="background:${COL[stores[s].id]||"#888"}"></span>${E(stores[s].n)}</span><span class="p eur">${price}</span><span class="n">${E(name)}</span><div class="x">${extra}</div><div class="a">${btn}</div></div>`;
+ DG.innerHTML=[...own.filter(x=>x.o.d).map(x=>dc(x.s,x.o.n||"",fm(x.o.p),`<span class="tag t-deal">${E(lab(x.o.d))}</span><span class="tag t-own">Door jou ingevuld</span>`,`<button class="link" type="button" data-addn="${E(x.o.n||"")}">+ Op mijn lijstje</button>`)),
+  ...a.slice(0,dealN).map(i=>{const r=R(i);let price,tag;if(r[5]){price=`${fm(r[2])}<s>${fm(r[5])}</s>`;tag=`<span class="tag t-deal">−${Math.round((1-r[2]/r[5])*100)}%</span>`}else{const g=grp(r[8]),u=r[8]?cost(r[2],r[8],g)/g:r[2];price=g>1?`${fm(u)}<s>${fm(r[2])}</s><br><span class="mut" style="font-size:.8rem;font-weight:600">per stuk als je er ${g} koopt</span>`:u<r[2]-.004?`${fm(u)}<s>${fm(r[2])}</s>`:fm(r[2]);tag=`<span class="tag t-deal">${E(r[9]||lab(r[8]))}</span>${r[10]?`<span class="mut" style="font-size:.85rem">${E(r[10])}</span>`:""}`}return dc(r[0],r[1]+" "+r[3],price,tag,`<button class="link" type="button" data-deal="${i}">+ Op mijn lijstje</button>`)})].join("")||'<p class="empty">Geen aanbiedingen gevonden.</p>';
+ $("dm").hidden=a.length<=dealN}
+
+function renderAll(){if(view=="zoek")renderZoek();if(view=="lijst")renderLijst();if(view=="winkel")renderWinkel();if(view=="acties")renderActies();
+ $("cnt").hidden=!st.items.length;$("cnt").textContent=st.items.length;
+ if(D&&st.items.length&&view!="winkel"){const tt=totals();$("nw").textContent=tt.length?fm(tt[0].t):"Goedkoopste"}else if(!st.items.length)$("nw").textContent="Goedkoopste"}
+
+function add(q,t,pk){t=t.trim();if(!t)return;const ex=itemOf(t);
+ if(ex){ex.q=Math.min(99,ex.q+q);if(pk)ex.pick={...ex.pick,...pk}}else st.items.push({q,t,pick:pk||{},done:false});save();renderAll()}
+
+// Venster voor eigen prijs / aanbieding
+function openEdit(s,t){const o=offer(t,s),key=o?o.key:"aldi|"+norm(t),cur0=st.own[key];
+ sheet={type:"edit",s,t,key,d:cur0?.d||""};
+ $("sh").innerHTML=`<h3 id="sht">${E(stores[s].n)}: ${E(t)}</h3><p class="mut" style="margin:0">${o&&!o.own?`Volgens de webshop: ${fm(R(o.i)[2])}. Zie je in de winkel of folder iets anders? Vul het hier in.`:s==ALDI?"Vul de prijs in die je in de winkel, op je bon of in de folder ziet.":"Je eigen prijs wordt gebruikt in plaats van de webshopprijs."}</p>
+ <label for="ep">Prijs voor 1 stuk</label><input id="ep" type="text" inputmode="decimal" placeholder="Bijv. 1,29" value="${cur0?String(cur0.p.toFixed(2)).replace(".",","):o?String(o.p.toFixed(2)).replace(".",","):""}">
+ <label>Is er een aanbieding?</label><div class="opts" id="eo">${[["","Nee"],["1+1","1+1 gratis"],["2e","2e halve prijs"],["v","2 voor …"],["p","… % korting"]].map(([k,n])=>`<button type="button" data-o="${k}" aria-pressed="${k==""?!sheet.d:k.length>1?sheet.d==k:sheet.d[0]==k}">${n}</button>`).join("")}</div>
+ <div id="ex" hidden><label for="ev" id="evl"></label><input id="ev" type="text" inputmode="decimal"></div>
+ <div class="shb"><button class="btn" type="button" id="esave">Opslaan</button><button class="btn line" type="button" id="ecan">Annuleren</button></div>${cur0?'<button class="link" type="button" id="edel" style="margin-top:.6rem">Mijn prijs weghalen</button>':""}`;
+ exField();$("ov").classList.add("on");setTimeout(()=>$("ep").focus(),50)}
+function exField(){const d=sheet.d,X=$("ex");if(!X)return;
+ if(d&&(d[0]=="v"||d[0]=="p")){X.hidden=false;$("evl").textContent=d[0]=="v"?"Hoeveel kosten er 2 samen? (in euro)":"Hoeveel procent korting?";if(d.length>1)$("ev").value=d.slice(1).replace(".",",");$("ev").placeholder=d[0]=="v"?"Bijv. 2,00":"Bijv. 25"}else X.hidden=true}
+function openPick(s,t){const it=itemOf(t);if(!it)return;const o=offer(t,s);sheet={type:"pick",s,t};
+ $("sh").innerHTML=`<h3 id="sht">Kies een product bij ${E(stores[s].n)}</h3><p class="mut" style="margin:0 0 .6rem">Voor “${E(t)}”</p>${search(t)[s].map(i=>`<button class="cand" type="button" data-cand="${i}" aria-pressed="${o&&o.i==i}"><span>${E(R(i)[1])}<br><span class="mut" style="font-size:.88rem">${E(R(i)[3])}</span></span><span class="eur">${fm(R(i)[2])}</span></button>`).join("")}<div class="shb"><button class="btn line" type="button" id="ecan">Sluiten</button></div>`;
+ $("ov").classList.add("on")}
+function openAldiAll(){const miss=st.items.filter(it=>!st.own["aldi|"+norm(it.t)]);sheet={type:"aldi"};
+ $("sh").innerHTML=`<h3 id="sht">Aldi-prijzen invullen</h3><p class="mut" style="margin:0">Laat leeg wat je niet weet.</p>${miss.map((it,k)=>`<label for="al${k}">${E(it.t)}</label><input id="al${k}" type="text" inputmode="decimal" placeholder="Prijs voor 1 stuk" data-al="${E(it.t)}">`).join("")}<div class="shb"><button class="btn" type="button" id="asave">Opslaan</button><button class="btn line" type="button" id="ecan">Annuleren</button></div>`;
+ $("ov").classList.add("on")}
+function closeSheet(){$("ov").classList.remove("on");sheet=null}
+
+$("sh").addEventListener("click",e=>{const t=e.target;
+ if(t.closest("#ecan")){closeSheet();return}
+ const ob=t.closest("[data-o]");if(ob){const k=ob.dataset.o;sheet.d=k=="v"||k=="p"?k+(sheet.d[0]==k?sheet.d.slice(1):""):k;document.querySelectorAll("#eo button").forEach(b=>b.setAttribute("aria-pressed",b===ob));exField();return}
+ if(t.closest("#esave")){const p=num($("ep").value);if(!p){$("ep").focus();$("ep").style.borderColor="var(--acc)";return}
+  let d=sheet.d;if(d&&(d[0]=="v"||d[0]=="p")){const v=num($("ev").value);if(!v){$("ev").focus();return}d=d[0]+(d[0]=="v"?v.toFixed(2):Math.min(99,Math.round(v)))}
+  const o=offer(sheet.t,sheet.s);st.own[sheet.key]={p,d,n:o?o.n:sheet.t};save();closeSheet();renderAll();return}
+ if(t.closest("#edel")){delete st.own[sheet.key];save();closeSheet();renderAll();return}
+ const c=t.closest("[data-cand]");if(c){const it=itemOf(sheet.t),r=R(+c.dataset.cand);it.pick={...it.pick,[stores[r[0]].id]:r[4]};save();closeSheet();renderAll();return}
+ if(t.closest("#asave")){document.querySelectorAll("[data-al]").forEach(i=>{const p=num(i.value);if(p)st.own["aldi|"+norm(i.dataset.al)]={p,d:"",n:i.dataset.al}});save();closeSheet();renderAll()}});
+$("ov").addEventListener("click",e=>{if(e.target.id=="ov")closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&sheet)closeSheet()});
+
+$("f").addEventListener("submit",e=>{e.preventDefault();renderZoek();$("q").blur()});
+let tm;$("q").addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(renderZoek,150)});
+$("qx").onclick=()=>{$("q").value="";renderZoek();$("q").focus()};
+$("sugg").innerHTML=["turks brood","halfvolle melk","bananen","eieren","kaas","kipfilet","pindakaas","koffie"].map(s=>`<button type="button" data-s="${s}">${s}</button>`).join("");
+$("sugg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("q").value=b.dataset.s;renderZoek()});
+$("res").addEventListener("click",e=>{const t=e.target;
+ if(t.closest("#addq")){add(parse($("q").value).q,cur);return}
+ const qa=t.closest("[data-qa]");if(qa){const it=itemOf(cur);if(!it)return;if(qa.dataset.qa=="+")it.q=Math.min(99,it.q+1);else if(--it.q<1)st.items=st.items.filter(x=>x!==it);save();renderAll();return}
+ const ed=t.closest("[data-edit]");if(ed){openEdit(+ed.dataset.edit,ed.dataset.t);return}
+ const pk=t.closest("[data-pick]");if(pk)openPick(+pk.dataset.pick,pk.dataset.t)});
+$("list").addEventListener("click",e=>{const t=e.target;
+ const sh=t.closest("[data-show]");if(sh){$("q").value=st.items[+sh.dataset.show].t;go("zoek");return}
+ const a=t.closest("button[data-a]");if(a){const k=+a.dataset.k,it=st.items[k];if(a.dataset.a=="+")it.q=Math.min(99,it.q+1);else if(a.dataset.a=="-"){if(--it.q<1)st.items.splice(k,1)}else st.items.splice(k,1);save();renderAll()}});
+$("list").addEventListener("change",e=>{const c=e.target.closest("[data-done]");if(c){st.items[+c.dataset.done].done=c.checked;save();renderAll()}});
+$("lgo").addEventListener("click",e=>{if(e.target.closest("[data-go]"))go("winkel")});
+$("pt").onclick=()=>{$("paste").hidden=!$("paste").hidden;if(!$("paste").hidden)$("ta").focus()};
+$("pa").onclick=()=>{$("ta").value.split(/\n|,/).forEach(l=>{l=l.replace(/^[-*•\s]+/,"");if(l.trim()){const p=parse(l);add(p.q,p.t)}});$("ta").value="";$("paste").hidden=true};
+$("cp").onclick=async()=>{const txt=st.items.map(i=>`${i.q>1?i.q+" ":""}${i.t}`).join("\n");try{await navigator.clipboard.writeText(txt);$("cp").textContent="Gekopieerd ✓"}catch(e){$("cp").textContent="Lukt hier niet"}setTimeout(()=>$("cp").textContent="Kopiëren",1800)};
+$("clr").onclick=()=>{if(!clrArm){clrArm=true;$("clr").textContent="Zeker weten? Tik nog eens";setTimeout(()=>{clrArm=false;$("clr").textContent="Alles wissen"},3500);return}clrArm=false;$("clr").textContent="Alles wissen";st.items=[];save();renderAll()};
+$("win").addEventListener("click",e=>{if(e.target.closest("#aldiall"))openAldiAll()});
+$("sc").addEventListener("click",e=>{const b=e.target.closest("[data-st]");if(!b)return;const id=b.dataset.st;st.off=st.off.includes(id)?st.off.filter(x=>x!=id):[...st.off,id];save();renderAll()});
+$("dq").addEventListener("input",()=>{dealN=20;renderActies()});
+$("dm").onclick=()=>{dealN+=20;renderActies()};
+$("dg").addEventListener("click",e=>{const b=e.target.closest("[data-deal]");if(b){const r=R(+b.dataset.deal);add(1,r[1],{[stores[r[0]].id]:r[4]});b.textContent="✓ Op je lijstje";return}
+ const n=e.target.closest("[data-addn]");if(n){add(1,n.dataset.addn);n.textContent="✓ Op je lijstje"}});
+document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)go(b.dataset.v)});
+$("size").onclick=()=>{st.big=!st.big;document.documentElement.classList.toggle("big",st.big);$("size").setAttribute("aria-pressed",st.big);save()};
+
+async function load(){
+ try{const res=await fetch("prices.json");const tot=+res.headers.get("content-length")||0;const rd=res.body.getReader();const ch=[];let got=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$("lt").textContent=Math.round(got/1048576*10)/10+" MB";$("lb").style.width=tot?(got/tot*100)+"%":Math.min(95,got/92000)+"%"}
+  const buf=new Uint8Array(got);let o=0;for(const c of ch){buf.set(c,o);o+=c.length}
+  D=JSON.parse(new TextDecoder().decode(buf))}
+ catch(e){$("load").textContent="De prijzen konden niet laden. Herlaad de pagina.";return}
+ stores=D.stores.map(s=>({id:s.id,n:s.n,u:s.u}));if(!stores.some(s=>s.id=="aldi"))stores.push({id:"aldi",n:"Aldi",u:""});
+ stores.sort((a,b)=>a.n.localeCompare(b.n));ALDI=stores.findIndex(s=>s.id=="aldi");
+ const remap=new Map(D.stores.map((s,i)=>[i,stores.findIndex(x=>x.id==s.id)]));for(const r of D.rows)r[0]=remap.get(r[0]);
+ T=D.rows.map(r=>" "+norm(r[1])+" ");D.byLink=new Map(D.rows.map((r,i)=>[r[0]+"|"+r[4],i]));
+ const sv=i=>{const r=R(i);if(r[5])return 1-r[2]/r[5];const g=grp(r[8]);return r[8]?1-cost(r[2],r[8],g)/(r[2]*g):0};D.deals=D.rows.map((r,i)=>i).filter(i=>R(i)[5]||R(i)[8]||R(i)[9]).sort((a,b)=>sv(b)-sv(a));
+ const dt=new Date(D.date+"T12:00:00").toLocaleDateString("nl-NL",{day:"numeric",month:"long"});
+ $("load").textContent=`Echte prijzen van ${dt} · ${stores.length} supermarkten`;
+ try{const st2=await (await fetch("status.json")).json();$("stat").textContent="Laatst bijgewerkt: "+Object.entries(st2.stores).map(([k,v])=>`${(stores.find(x=>x.id==k)||{n:k}).n}: ${v}`).join(" · ")}catch(e){}
+ renderAll()}
+
+function start(d){let s=d&&d.st;
+ if(!s){try{s=JSON.parse(localStorage.getItem("bv3")||"null")}catch(e){}}
+ if(!s){let old=null;try{old=JSON.parse(localStorage.getItem("bv2")||"null")}catch(e){}
+  s=old&&Array.isArray(old.items)?{items:old.items,off:old.off||["vomar","poiesz"],own:{},big:false}:{items:[[2,"halfvolle melk"],[1,"turks brood"],[1,"eieren"],[1,"bananen"],[2,"spaghetti"],[1,"kipfilet"]].map(([q,t])=>({q,t,pick:{},done:false})),off:["vomar","poiesz"],own:{},big:false}}
+ st={items:Array.isArray(s.items)?s.items:[],off:Array.isArray(s.off)?s.off:[],own:s.own&&typeof s.own=="object"?s.own:{},big:!!s.big};
+ document.documentElement.classList.toggle("big",st.big);$("size").setAttribute("aria-pressed",st.big);
+ window.claude?.hot?.snapshot?.(()=>({st,q:$("q").value,view}));
+ if(d&&d.q)$("q").value=d.q;
+ renderAll();if(d&&d.view&&d.view!="zoek")go(d.view);load()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
