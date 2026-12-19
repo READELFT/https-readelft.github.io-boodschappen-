@@ -14,10 +14,11 @@ import requests
 from . import stores as S
 from .apify_ah import ah_bonus
 from . import locations
+from .kruidvat import kruidvat
 from .common import Blocked, log, unit_price
 
 BASE_URL = "https://raw.githubusercontent.com/supermarkt/checkjebon/main/data/supermarkets.json"
-NAMES = {"ah": "Albert Heijn", "jumbo": "Jumbo", "lidl": "Lidl", "plus": "Plus", "dirk": "Dirk", "hoogvliet": "Hoogvliet",
+NAMES = {"kruidvat": "Kruidvat", "trekpleister": "Trekpleister", "action": "Action", "ekoplaza": "Ekoplaza", "gall": "Gall & Gall", "amazing": "Amazing Oriental", "ah": "Albert Heijn", "jumbo": "Jumbo", "lidl": "Lidl", "plus": "Plus", "dirk": "Dirk", "hoogvliet": "Hoogvliet",
          "dekamarkt": "DekaMarkt", "spar": "Spar", "vomar": "Vomar", "poiesz": "Poiesz", "aldi": "Aldi"}
 OUT = os.path.join(os.path.dirname(__file__), "..", "site")
 
@@ -53,8 +54,8 @@ def base_rows():
             if s["n"] == "lidl" and re.search(r"-\d{6,}\s*$", p["n"]):  # non-food uit de Lidl-webshop
                 continue
             up, unit = unit_price(pr, p.get("s") or "")
-            # [winkel, naam, prijs, verpakking, link, was, prijs/eenheid, eenheid, actiecode, actietekst, geldig t/m, foto]
-            rows.append([si, p["n"], pr, p.get("s") or "", p["l"], 0, up, unit, "", "", "", ""])
+            # [winkel, naam, prijs, verpakking, link, was, prijs/eenheid, eenheid, actiecode, actietekst, geldig t/m, foto, barcode]
+            rows.append([si, p["n"], pr, p.get("s") or "", p["l"], 0, up, unit, "", "", "", "", ""])
     return stores, rows
 
 
@@ -98,6 +99,8 @@ def scrape(selected):
                 status[s] = "overgeslagen"
     for s in ("lidl", "spar", "vomar", "poiesz"):
         status.setdefault(s, "geen aanbiedingen online beschikbaar (alleen in folder of per winkel)")
+    for s in ("nettorama", "boni", "boons", "da", "etos"):
+        status.setdefault(s, "alleen folder (geen prijzen online, of de winkel weert automatische bezoekers)")
     return found, status
 
 
@@ -127,17 +130,32 @@ def merge(stores, rows, found):
             if not normal or not p["title"]:
                 continue
             up, unit = unit_price(normal, p["size"])
-            rows.append([si, p["title"], normal, p["size"], p["url"], 0, up, unit, p["code"], p["text"], p["until"], p["img"]])
+            rows.append([si, p["title"], normal, p["size"], p["url"], 0, up, unit, p["code"], p["text"], p["until"], p["img"], ""])
             extra += 1
     log(f"Aanbiedingen gekoppeld aan producten: {linked}, los toegevoegd: {extra}")
 
 
 def main(argv):
-    selected = set(argv) if argv else {"jumbo", "ah", "dirk", *S.CARD_STORES}
+    selected = set(argv) if argv else {"jumbo", "ah", "dirk", "kruidvat", "trekpleister", *S.CARD_STORES}
     os.makedirs(OUT, exist_ok=True)
     stores, rows = base_rows()
     found, status = scrape(selected)
     merge(stores, rows, found)
+    for shop in ("kruidvat", "trekpleister"):
+        if shop not in selected:
+            continue
+        try:
+            items, status[shop] = kruidvat(OUT, shop)
+            if items:
+                stores.append({"id": shop, "n": NAMES[shop], "u": ""})
+                si = len(stores) - 1
+                for it in items:
+                    up, unit = unit_price(it["price"], it["size"])
+                    rows.append([si, it["name"], it["price"], it["size"], it["url"], 0, up, unit,
+                                 it["code"], it["text"], "", it["img"], it["ean"]])
+        except Exception as e:
+            status[shop] = f"fout: {type(e).__name__}: {e}"
+        log(f"{shop}: {status[shop]}")
     try:
         status["winkels"] = locations.update(OUT)
     except Exception as e:

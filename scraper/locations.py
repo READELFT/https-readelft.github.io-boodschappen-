@@ -17,14 +17,16 @@ OVERPASS = [u for u in os.environ.get("OVERPASS_URL", "").split(",") if u] or [
     "https://overpass.private.coffee/api/interpreter",
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
 ]
-QUERY = '[out:json][timeout:180];area["ISO3166-1"="NL"][admin_level=2]->.nl;nwr["shop"="supermarket"](area.nl);out center tags;'
+QUERY = '[out:json][timeout:180];area["ISO3166-1"="NL"][admin_level=2]->.nl;nwr["shop"~"^(supermarket|chemist|variety_store|alcohol)$"](area.nl);out center tags;'
 NAME = "winkels.json"
 
 # merknaam in OpenStreetMap -> winkelcode in de app (op volgorde: langste eerst)
 BRANDS = [
     ("albert heijn", "ah"), ("ah ", "ah"), ("jumbo", "jumbo"), ("aldi", "aldi"), ("lidl", "lidl"), ("plus", "plus"),
     ("spar", "spar"), ("dirk", "dirk"), ("vomar", "vomar"), ("dekamarkt", "dekamarkt"), ("deka", "dekamarkt"),
-    ("poiesz", "poiesz"), ("hoogvliet", "hoogvliet"),
+    ("poiesz", "poiesz"), ("hoogvliet", "hoogvliet"), ("kruidvat", "kruidvat"), ("etos", "etos"),
+    ("trekpleister", "trekpleister"), ("action", "action"), ("ekoplaza", "ekoplaza"), ("gall", "gall"),
+    ("amazing oriental", "amazing"), ("nettorama", "nettorama"), ("boni", "boni"), ("boon", "boons"), ("da ", "da"),
 ]
 
 
@@ -76,7 +78,7 @@ def update(out_dir):
         except (requests.RequestException, ValueError):
             prev = None
     data, err = prev, ""
-    if date.today().weekday() == 0 or not prev:
+    if not prev or (date.today().weekday() == 0 and prev.get("date") != date.today().isoformat()):
         try:
             data = {"date": date.today().isoformat(), "bron": "© OpenStreetMap-bijdragers (ODbL)", "w": fetch()}
             log(f"winkels: {len(data['w'])} filialen opgehaald")

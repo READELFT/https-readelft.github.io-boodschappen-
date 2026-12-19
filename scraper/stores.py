@@ -182,9 +182,15 @@ def dirk():
 
 # ---------------- Winkels waar we de zichtbare kaarten lezen (met een echte browser) ----------------
 CARD_JS = r"""
-() => {
+(anchor) => {
   const root = document.querySelector('main') || document.body;
-  const isPrice = e => /^\s*\d{1,3}[.,]\s*\d{2}\s*$/.test(e.innerText || '');
+  if (anchor) {  // winkels waar elke productkaart een link is (zoals Action)
+    return [...document.querySelectorAll(anchor)].filter(a => /\d/.test(a.innerText)).map(a => {
+      const im = [...a.querySelectorAll('img')].map(i => i.currentSrc || i.src || i.dataset.src || '').find(u => u.startsWith('https://'));
+      return { text: a.innerText.replace(/\s*\n\s*/g, ' | '), href: a.href, img: im || '' };
+    });
+  }
+  const isPrice = e => /^\s*€?\s*\d{1,3}[.,]\s*\d{2}\s*$/.test(e.innerText || '');
   const els = [...root.querySelectorAll('*')].filter(e => e.children.length <= 3 && isPrice(e) && !(e.parentElement && isPrice(e.parentElement)));
   const set = new Set(els), seen = new Set(), out = [];
   const n = x => { let k = 0; for (const e of x.querySelectorAll('*')) if (set.has(e)) k++; return k; };
@@ -216,25 +222,36 @@ SCROLL_JS = r"""
 }
 """
 
+# Per winkel: welke pagina's, of de kaarten links zijn (anchor), en of het om gewone prijzen gaat (regular)
+ACTION = "https://www.action.com/nl-nl/c/"
 CARD_STORES = {
-    "dekamarkt": "https://www.dekamarkt.nl/aanbiedingen",
-    "hoogvliet": "https://www.hoogvliet.com/aanbiedingen",
-    "plus": "https://www.plus.nl/aanbiedingen",
-    "aldi": "https://www.aldi.nl/aanbiedingen.html",
+    "dekamarkt": {"urls": ["https://www.dekamarkt.nl/aanbiedingen"]},
+    "hoogvliet": {"urls": ["https://www.hoogvliet.com/aanbiedingen"]},
+    "plus": {"urls": ["https://www.plus.nl/aanbiedingen"]},
+    "aldi": {"urls": ["https://www.aldi.nl/aanbiedingen.html"]},
+    "ekoplaza": {"urls": ["https://www.ekoplaza.nl/nl/aanbiedingen"]},
+    "amazing": {"urls": ["https://amazingoriental.com/aanbiedingen/"]},
+    "gall": {"urls": ["https://www.gall.nl/acties/"]},
+    "action": {"anchor": "a[href*='/p/']", "regular": True, "pages": 30,
+               "urls": ["https://www.action.com/nl-nl/weekactie/"] + [ACTION + c for c in (
+                   "eten--drinken/", "persoonlijke-verzorging/", "huishouden/schoonmaakmiddelen/",
+                   "huishouden/afwas---wasmiddelen/", "huishouden/toilet---keukenpapier/", "huisdieren/")]},
 }
 
 DEAL_RE = re.compile(r"(\d+\s*\+\s*\d+\s*gratis|2e\s*(voor\s*de\s*)?halve\s*prijs|2e\s*gratis|\d+\s*voor\s*€?\s*\d+([.,]\d{1,2})?|\d{1,2}\s*%\s*korting|-\s*\d{1,2}\s*%|-\s*\d{1,3}\s*cent|^voor\s*€?\s*\d)", re.I)
-PRICE_RE = re.compile(r"^\d{1,3}[.,]\d{2}(\s*-\s*\d{1,3}[.,]\d{2})?$")
+PRICE_RE = re.compile(r"^(?:normaal\s*)?€?\s*\d{1,3}[.,]\d{2}(\s*-\s*€?\s*\d{1,3}[.,]\d{2})?$", re.I)
 SIZE_RE = re.compile(r"^(per\s|ca\.?\s)?[\d.,]+\s*(x\s*[\d.,]+\s*)?(g|gr|gram|kg|kilo|ml|cl|l|liter|stuks?|st)\b", re.I)
 
 
 def parse_card(text):
     t = re.sub(r"(\d{1,3})\.\s*\|\s*(\d{2})(?!\d)", r"\1.\2", text)  # "2. | 09" -> "2.09"
+    t = re.sub(r"(?:(?<=\|)|^)\s*(\d{1,3})\s*\|\s*(\d{2})\s*(?=\||$)", r" \1.\2 ", t)  # "1 | 33" -> "1.33"
+    t = re.sub(r"(?:(?<=\|)|^)\s*(\d{1,3})\.\s*(?=\|)", r" \1.00 ", t)  # "59. |" -> "59.00"
     segs = [s.strip() for s in t.split("|") if s.strip()]
     prices, label, size, title = [], "", "", ""
     for s in segs:
         if PRICE_RE.match(s):
-            prices.append(money(s.split("-")[0].strip()))
+            prices.append(money(re.sub(r"[^\d.,]", "", s.split("-")[0])))
         elif DEAL_RE.search(s) and not label:
             label = s
         elif SIZE_RE.match(s) and not size:
@@ -242,26 +259,29 @@ def parse_card(text):
     for s in segs:
         if PRICE_RE.match(s) or s == label or s == size or len(s) < 3:
             continue
-        if s.isupper() or s.lower().startswith(("per ", "kg =", "l =", "van €", "bijv", "op=op", "t/m", "vanaf")):
+        if s.isupper() or s.lower().startswith(("per ", "kg =", "l =", "van €", "bijv", "op=op", "t/m", "vanaf", "€", "normaal", "weekactie", "aanbieding")):
             continue
-        if not re.search(r"[a-zA-Z]{3}", s):
+        if not re.search(r"[a-zA-Z]{3}", s) or re.match(r"^[\d.,]+ van 5$", s) or re.match(r"^\(\d+\)$", s):
             continue
         title = s
         break
     if not title or not prices:
         return None
-    now = prices[0]
-    was = prices[1] if len(prices) > 1 and prices[1] > now else 0.0
+    # meestal eerst de actieprijs en dan de oude prijs, soms andersom (bijv. bij webwinkels): de laagste is 'nu'
+    two = prices[:2]
+    now = min(two)
+    was = max(two) if len(two) > 1 and max(two) > now else 0.0
     return title, label, size, now, was
 
 
-def card_store(page, store):
-    url = CARD_STORES[store]
+def _load(page, url, anchor):
     from .common import allowed
     if not allowed(url):
         raise Blocked(f"robots.txt staat {url} niet toe")
-    page.goto(url, wait_until="domcontentloaded", timeout=60000)
-    page.wait_for_timeout(4000)
+    resp = page.goto(url, wait_until="domcontentloaded", timeout=60000)
+    if resp is not None and resp.status in (401, 403, 429):
+        raise Blocked(f"{url} gaf status {resp.status}")
+    page.wait_for_timeout(3500)
     last, same = None, 0
     for _ in range(120):  # rustig naar beneden scrollen zodat alles laadt (ook in een binnenvak, zoals bij Plus)
         h = page.evaluate(SCROLL_JS)
@@ -270,8 +290,25 @@ def card_store(page, store):
         if same >= 3:
             break
         last = h
+    return page.evaluate(CARD_JS, anchor)
+
+
+def card_store(page, store):
+    cfg = CARD_STORES[store]
+    anchor, regular = cfg.get("anchor"), cfg.get("regular", False)
+    cards, hrefs = [], set()
+    for url in cfg["urls"]:
+        for n in range(1, cfg.get("pages", 1) + 1):
+            got = _load(page, url if n == 1 else f"{url}?page={n}", anchor)
+            new = [c for c in got if (c.get("href") or c["text"]) not in hrefs]
+            for c in new:
+                hrefs.add(c.get("href") or c["text"])
+            cards.extend(new)
+            if not new or "weekactie" in url:
+                break
+            page.wait_for_timeout(1500)
     out, seen = [], set()
-    for c in page.evaluate(CARD_JS):
+    for c in cards:
         r = parse_card(c["text"])
         if not r:
             continue
@@ -294,7 +331,8 @@ def card_store(page, store):
         elif store == "hoogvliet":
             m2 = re.search(r"/product/([^/?#]+)", href)
             key = m2.group(1) if m2 else ""
-        text = label or (f"Nu {now:.2f}".replace(".", ",") if was else "Aanbieding")
+        weekactie = regular and "weekactie" in (c.get("text") or "").lower()
+        text = label or (f"Nu {now:.2f}".replace(".", ",") if was else ("Weekactie" if weekactie else ("" if regular else "Aanbieding")))
         out.append(promo(store, title, code, text, "", key=key, now=now, was=was, size=size, url=href, img=c.get("img") or ""))
     return out
 

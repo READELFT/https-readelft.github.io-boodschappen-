@@ -90,7 +90,9 @@ def ah_bonus(out_dir):
         return None, "geen Apify-sleutel ingesteld"
     max_items = int(os.environ.get("APIFY_MAX_ITEMS", "1200"))
     cache = _from_previous_site(os.environ.get("SITE_URL", ""))
-    fresh_needed = (date.today().weekday() == 0 or not cache or os.environ.get("AH_FORCE") == "1")
+    today = date.today().isoformat()
+    # maandag één keer ophalen (ook als de scraper die dag twee keer draait), of als er nog niets is
+    fresh_needed = (not cache or (date.today().weekday() == 0 and cache.get("fetched") != today) or os.environ.get("AH_FORCE") == "1")
     note = ""
     if fresh_needed:
         try:
