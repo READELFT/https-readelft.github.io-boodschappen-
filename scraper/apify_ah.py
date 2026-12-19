@@ -64,9 +64,13 @@ def _to_promos(items):
             # Is de bonusprijs bekend, dan is die exacter dan zelf narekenen
             code = f"f{price:.2f}" if was and price < was else parse_deal(label, 0, 0)
         pid = str(it.get("productId") or "")
+        img = it.get("image") or it.get("imageUrl") or ""
+        if not img and it.get("images"):
+            first = it["images"][0]
+            img = first.get("url", "") if isinstance(first, dict) else str(first)
         out.append(promo("ah", it.get("name"), code, label or "Bonus", tm(end) if end else "",
                          key=f"wi{pid}" if pid else "", now=price if was else 0, was=was or price,
-                         size=it.get("packSize") or "", url=it.get("url") or ""))
+                         size=it.get("packSize") or "", url=it.get("url") or "", img=img))
     return out
 
 

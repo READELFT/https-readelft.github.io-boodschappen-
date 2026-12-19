@@ -192,10 +192,11 @@ def unit_price(price, size):
     return round(price / q, 2), u
 
 
-def promo(store, title, code, text, until="", key="", now=0.0, was=0.0, size="", url=""):
+def promo(store, title, code, text, until="", key="", now=0.0, was=0.0, size="", url="", img=""):
     """Eén aanbieding in een vaste vorm."""
     return {
         "store": store, "key": str(key or ""), "title": (title or "").strip(), "size": (size or "").strip(),
         "code": code or "", "text": (text or "").strip(), "until": (until or "").strip(),
         "now": round(now or 0, 2), "was": round(was or 0, 2), "url": url or "",
+        "img": img if isinstance(img, str) and img.startswith("https://") else "",
     }

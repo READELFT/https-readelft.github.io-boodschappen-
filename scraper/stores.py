@@ -2,6 +2,7 @@
 import json
 import re
 from datetime import date
+from urllib.parse import quote
 
 from .common import Blocked, get, log, money, nuxt_data, parse_deal, promo, walk
 
@@ -54,7 +55,8 @@ def jumbo(max_pages=300):
             # Jumbo geeft zelf de actieprijs per stuk: die is exacter dan zelf narekenen
             code = f"f{now:.2f}" if now and now < was else parse_deal(text, now, was)
             out.append(promo("jumbo", p["title"], code, text or "Aanbieding", until, key=p["sku"], now=now, was=was,
-                             size=p.get("subtitle") or "", url="https://www.jumbo.com" + (p.get("link") or "")))
+                             size=p.get("subtitle") or "", url="https://www.jumbo.com" + (p.get("link") or ""),
+                             img=p.get("image") or ""))
         log(f"jumbo: pagina {page + 1}, {len(seen)} van {total or '?'} producten")
         # De volgorde kan tussen pagina's verschuiven, dus een pagina zonder nieuwe producten is geen reden om te stoppen.
         empty = empty + 1 if not new else 0
@@ -125,10 +127,11 @@ def ah(max_groups=400):
             text = f"Bonus: nu {now:.2f}".replace(".", ",")
         until = tm(p.get("periodEnd"))
         prod = p.get("product")
+        pimg = next((i.get("url") for i in (p.get("images") or []) if i.get("url")), "")
         if prod and prod.get("webPath"):
             m = re.search(r"/(wi\d+)/", prod["webPath"])
             out.append(promo("ah", prod.get("title") or p.get("title"), code, text, until, key=m.group(1) if m else "",
-                             now=now, was=was, size=p.get("salesUnitSize") or "", url="https://www.ah.nl" + prod["webPath"]))
+                             now=now, was=was, size=p.get("salesUnitSize") or "", url="https://www.ah.nl" + prod["webPath"], img=pimg))
             continue
         if not p.get("webPath") or groups >= max_groups:
             continue
@@ -162,8 +165,9 @@ def dirk():
                 now, was = money(p.get("offerPrice")), money(p.get("normalPrice"))
                 code = parse_deal(text, now, was) or (f"f{now:.2f}" if now and was and now < was else "")
                 label = text or (f"Nu {now:.2f}".replace(".", ",") if now else "Aanbieding")
+                img = "https://web-fileserver.dirk.nl/" + quote(info["image"], safe="") + "?width=190" if info.get("image") else ""
                 out.append(promo("dirk", info.get("headerText") or o.get("description"), code, label, until,
-                                 key=p.get("productId"), now=now, was=was, size=info.get("packaging") or ""))
+                                 key=p.get("productId"), now=now, was=was, size=info.get("packaging") or "", img=img))
     return out
 
 
@@ -186,7 +190,8 @@ CARD_JS = r"""
     if (seen.has(c)) continue;
     seen.add(c);
     const a = c.matches('a[href]') ? c : (c.querySelector('a[href]') || c.closest('a[href]'));
-    out.push({ text: c.innerText.replace(/\s*\n\s*/g, ' | '), href: a ? a.href : '' });
+    const im = [...c.querySelectorAll('img')].map(i => i.currentSrc || i.src || i.dataset.src || '').find(u => u.startsWith('https://'));
+    out.push({ text: c.innerText.replace(/\s*\n\s*/g, ' | '), href: a ? a.href : '', img: im || '' });
   }
   return out;
 }
@@ -281,7 +286,7 @@ def card_store(page, store):
             m2 = re.search(r"/product/([^/?#]+)", href)
             key = m2.group(1) if m2 else ""
         text = label or (f"Nu {now:.2f}".replace(".", ",") if was else "Aanbieding")
-        out.append(promo(store, title, code, text, "", key=key, now=now, was=was, size=size, url=href))
+        out.append(promo(store, title, code, text, "", key=key, now=now, was=was, size=size, url=href, img=c.get("img") or ""))
     return out
 
 

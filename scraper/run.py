@@ -13,6 +13,7 @@ import requests
 
 from . import stores as S
 from .apify_ah import ah_bonus
+from . import locations
 from .common import Blocked, log, unit_price
 
 BASE_URL = "https://raw.githubusercontent.com/supermarkt/checkjebon/main/data/supermarkets.json"
@@ -52,8 +53,8 @@ def base_rows():
             if s["n"] == "lidl" and re.search(r"-\d{6,}\s*$", p["n"]):  # non-food uit de Lidl-webshop
                 continue
             up, unit = unit_price(pr, p.get("s") or "")
-            # [winkel, naam, prijs, verpakking, link, was, prijs/eenheid, eenheid, actiecode, actietekst, geldig t/m]
-            rows.append([si, p["n"], pr, p.get("s") or "", p["l"], 0, up, unit, "", "", ""])
+            # [winkel, naam, prijs, verpakking, link, was, prijs/eenheid, eenheid, actiecode, actietekst, geldig t/m, foto]
+            rows.append([si, p["n"], pr, p.get("s") or "", p["l"], 0, up, unit, "", "", "", ""])
     return stores, rows
 
 
@@ -117,13 +118,15 @@ def merge(stores, rows, found):
             i = lookup.get((si, p["key"])) if p["key"] else None
             if i is not None:
                 rows[i][8], rows[i][9], rows[i][10] = p["code"], p["text"], p["until"]
+                if p["img"]:
+                    rows[i][11] = p["img"]
                 linked += 1
                 continue
             normal = p["was"] or p["now"]
             if not normal or not p["title"]:
                 continue
             up, unit = unit_price(normal, p["size"])
-            rows.append([si, p["title"], normal, p["size"], p["url"], 0, up, unit, p["code"], p["text"], p["until"]])
+            rows.append([si, p["title"], normal, p["size"], p["url"], 0, up, unit, p["code"], p["text"], p["until"], p["img"]])
             extra += 1
     log(f"Aanbiedingen gekoppeld aan producten: {linked}, los toegevoegd: {extra}")
 
@@ -134,6 +137,10 @@ def main(argv):
     stores, rows = base_rows()
     found, status = scrape(selected)
     merge(stores, rows, found)
+    try:
+        status["winkels"] = locations.update(OUT)
+    except Exception as e:
+        status["winkels"] = f"fout: {e}"
     today = date.today().isoformat()
     with open(os.path.join(OUT, "prices.json"), "w", encoding="utf-8") as f:
         json.dump({"date": today, "stores": stores, "rows": rows}, f, ensure_ascii=False, separators=(",", ":"))
