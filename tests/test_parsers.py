@@ -94,3 +94,8 @@ def test_kruidvat_product():
     assert p["img"] == "https://www.kruidvat.nl/medias/x.jpg" and p["text"] == "25% korting"
     from scraper.locations import brand_of
     assert brand_of({"brand": "Kruidvat"}) == "kruidvat"
+
+
+def test_ekoplaza_card():
+    from scraper.stores import parse_card
+    assert parse_card("+ | 2 | AANBIEDING | Mortadella | Fumagalli - 70 Gram | 2 | 87 | 3,19 | Mortadella") == ("Mortadella", "", "70 Gram", 2.87, 3.19)
