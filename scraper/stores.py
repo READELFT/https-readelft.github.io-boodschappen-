@@ -299,10 +299,14 @@ def _load(page, url, anchor):
 def card_store(page, store):
     cfg = CARD_STORES[store]
     anchor, regular = cfg.get("anchor"), cfg.get("regular", False)
-    cards, hrefs = [], set()
+    cards, hrefs, diag = [], set(), []
     for url in cfg["urls"]:
         for n in range(1, cfg.get("pages", 1) + 1):
             got = _load(page, url if n == 1 else f"{url}?page={n}", anchor)
+            if n == 1 and not diag:  # wat de pagina liet zien, voor als er niets uitkomt
+                diag.append(f"{len(got)} kaarten op {page.url[:70]}, titel '{page.title()[:50]}'")
+                if got:
+                    diag.append("voorbeeld: " + got[0]["text"][:120])
             new = [c for c in got if (c.get("href") or c["text"]) not in hrefs]
             for c in new:
                 hrefs.add(c.get("href") or c["text"])
@@ -331,13 +335,20 @@ def card_store(page, store):
         if store == "plus":
             m2 = re.search(r"/product/.*?-(\d+)$", href)
             key = m2.group(1) if m2 else ""
+        elif store == "aldi":
+            m2 = re.search(r"-(\d{5,})\.html", href)
+            key = m2.group(1) if m2 else ""
         elif store == "hoogvliet":
             m2 = re.search(r"/product/([^/?#]+)", href)
             key = m2.group(1) if m2 else ""
         weekactie = regular and "weekactie" in (c.get("text") or "").lower()
         text = label or (f"Nu {now:.2f}".replace(".", ",") if was else ("Weekactie" if weekactie else ("" if regular else "Aanbieding")))
         out.append(promo(store, title, code, text, "", key=key, now=now, was=was, size=size, url=href, img=c.get("img") or ""))
+    card_store.notes[store] = "" if out else "; ".join(diag)
     return out
+
+
+card_store.notes = {}
 
 
 def card_stores(stores):

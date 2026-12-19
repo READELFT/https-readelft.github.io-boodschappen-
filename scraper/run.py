@@ -15,6 +15,7 @@ from . import stores as S
 from .apify_ah import ah_bonus
 from . import locations
 from .kruidvat import kruidvat
+from .catalog import aldi_catalog
 from .common import Blocked, log, unit_price
 
 BASE_URL = "https://raw.githubusercontent.com/supermarkt/checkjebon/main/data/supermarkets.json"
@@ -32,6 +33,9 @@ def key_of(store, link):
         return link.rstrip("/").rsplit("-", 1)[-1]
     if store == "plus":
         m = re.search(r"-(\d+)$", link)
+        return m.group(1) if m else ""
+    if store == "aldi":
+        m = re.search(r"-(\d{5,})\.html", link)
         return m.group(1) if m else ""
     if store in ("dirk", "hoogvliet"):
         return link.strip("/").split("/")[-1]
@@ -94,7 +98,8 @@ def scrape(selected):
         for s in cards:
             if s in res:
                 found[s] = res[s]
-                status[s] = f"{len(res[s])} aanbiedingen"
+                note = S.card_store.notes.get(s, "")
+                status[s] = f"{len(res[s])} aanbiedingen" + (f" ({note})" if note else "")
             else:
                 status[s] = "overgeslagen"
     for s in ("lidl", "spar", "vomar", "poiesz"):
@@ -139,7 +144,27 @@ def main(argv):
     selected = set(argv) if argv else {"jumbo", "ah", "dirk", "kruidvat", "trekpleister", *S.CARD_STORES}
     os.makedirs(OUT, exist_ok=True)
     stores, rows = base_rows()
+    status_cat = {}
+    if "aldi" in selected and not any(s["id"] == "aldi" for s in stores):
+        try:
+            items, status_cat["aldi"] = aldi_catalog()
+            if items:
+                stores.append({"id": "aldi", "n": NAMES["aldi"], "u": ""})
+                si = len(stores) - 1
+                for it in items:
+                    up, unit = unit_price(it["price"], it["size"])
+                    code = text = ""
+                    if it["was"]:
+                        code = f"f{it['now']:.2f}"  # exacte actieprijs
+                        m = re.match(r"-\s*(\d+)\s*%", it["promo"] or "")
+                        text = f"{m.group(1)}% korting" if m else f"Nu € {it['now']:.2f}".replace(".", ",")
+                    rows.append([si, it["name"], it["price"], it["size"], it["url"], 0, up, unit, code, text, "", it["img"], ""])
+        except Exception as e:
+            status_cat["aldi"] = f"assortiment: fout {type(e).__name__}: {e}"
+        log(f"aldi assortiment: {status_cat.get('aldi')}")
     found, status = scrape(selected)
+    for s, note in status_cat.items():
+        status[s] = f"{status.get(s, '')} · {note}".strip(" ·")
     merge(stores, rows, found)
     for shop in ("kruidvat", "trekpleister"):
         if shop not in selected:
