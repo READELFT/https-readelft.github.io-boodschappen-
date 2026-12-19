@@ -3,7 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boodschappenvergelijker</title>
+<title>Spaarmand – waar zijn je boodschappen het goedkoopst?</title>
+<meta name="description" content="Spaarmand vergelijkt supermarktprijzen en aanbiedingen. Typ je boodschappen en zie meteen waar je het goedkoopst uit bent.">
+<meta name="theme-color" content="#1f5fbf">
+<meta name="apple-mobile-web-app-title" content="Spaarmand">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:title" content="Spaarmand">
+<meta property="og:description" content="Zie meteen in welke supermarkt je boodschappen het goedkoopst zijn.">
+<meta property="og:image" content="https://spaarmand.nl/icons/icon-512.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="claude:search" content="Een eenvoudige boodschappen-app met echte supermarktprijzen: typ wat je wilt kopen en zie in grote kaarten welke supermarkt het goedkoopst is. Zet artikelen op je lijstje, zie per winkel het totaal en de goedkoopste winkel, vul zelf Aldi-prijzen en aanbiedingen in en bekijk prijsdalers. Grote letters en knoppen, geschikt voor jong en oud, zoals een prijsvergelijker of boodschappenlijst-app.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,8 +33,13 @@ button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:4px solid var(--acc);outline-offset:2px}
 .eur{font-variant-numeric:tabular-nums;white-space:nowrap}
-.dot{display:inline-block;width:.75rem;height:.75rem;border-radius:50%;margin-right:.45rem;flex:none}
+.dot{display:inline-block;width:.75rem;height:.75rem;border-radius:50%;margin-inline-end:.45rem;flex:none}
 .tag{display:inline-block;border-radius:6px;padding:.1rem .5rem;font-size:.8rem;font-weight:700;white-space:nowrap}
+.t-huis{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}.t-merk{background:#16243a;color:#fff}:root[data-theme=dark] .t-merk{background:#eef3fa;color:#16243a}
+.mf{display:flex;gap:.4rem;flex-wrap:wrap;margin:.9rem 0 0;align-items:center}
+.mf span{font-weight:700;font-size:.95rem;margin-inline-end:.2rem}
+.mf button{min-height:2.6rem;padding:0 .9rem;border-radius:99px;border:2px solid var(--line);background:none;font-weight:600;font-size:.92rem}
+.mf button[aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
 .t-deal{background:var(--acc);color:var(--onacc)}.t-good{background:var(--good);color:var(--ongood)}.t-own{background:var(--pri);color:var(--onpri)}
 .mut{color:var(--mut)}
 .btn{min-height:3.2rem;padding:0 1.2rem;border-radius:14px;border:0;background:var(--pri);color:var(--onpri);font-weight:700;font-size:1.05rem;display:inline-flex;align-items:center;justify-content:center;gap:.5rem}
@@ -41,23 +58,25 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 header{background:var(--hero);color:#fff;padding:1rem 0 1.1rem}
 header .wrap{display:flex;justify-content:space-between;align-items:center;gap:.8rem}
 header h1{font-size:clamp(1.6rem,5vw,2.2rem)}
-#size{flex:none;background:rgba(255,255,255,.2);border:2px solid #fff;color:#fff;border-radius:12px;min-height:2.8rem;padding:0 .8rem;font-weight:700}
+.brand{display:flex;align-items:center;gap:.45rem;font:800 1.15rem/1 "Sofia Sans Condensed",sans-serif;letter-spacing:.02em;margin-bottom:.35rem;opacity:.95}
+.brand img{border-radius:8px;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.hb{flex:none;background:rgba(255,255,255,.2);border:2px solid #fff;color:#fff;border-radius:12px;min-height:2.8rem;min-width:2.8rem;padding:0 .7rem;font-weight:700}
 #load{font-size:.85rem;margin-top:.35rem}
 #load .t{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:4px;max-width:320px;overflow:hidden}
 #load i{display:block;height:100%;width:0;background:#fff;transition:width .2s}
 </style>
 <header>
  <div class="wrap">
-  <div><h1>Waar is het goedkoopst?</h1><div id="load">Prijzen laden… <span id="lt"></span><div class="t"><i id="lb"></i></div></div><button id="where" type="button">Stel je buurt in</button></div>
-  <button id="size" type="button" aria-pressed="false" aria-label="Grotere letters">A<span style="font-size:1.3em">A</span></button>
+  <div><div class="brand"><img src="icons/icon.svg" alt="" width="30" height="30"><span>Spaarmand</span></div><h1>Waar is het goedkoopst?</h1><div id="load">Prijzen laden… <span id="lt"></span><div class="t"><i id="lb"></i></div></div><button id="where" type="button">Stel je buurt in</button></div>
+  <div style="display:flex;gap:.4rem;flex:none"><button id="lng" class="hb" type="button" aria-label="Taal">NL</button><button id="size" class="hb" type="button" aria-pressed="false" aria-label="Grotere letters">A<span style="font-size:1.3em">A</span></button></div>
  </div>
 </header>
 
 <style>
 .sbox{position:relative}
-#q{width:100%;min-height:4rem;padding:0 3.6rem 0 1.1rem;border:3px solid var(--pri);border-radius:16px;background:var(--bg);font-size:1.3rem}
+#q{width:100%;min-height:4rem;padding-block:0;padding-inline:1.1rem 3.6rem;border:3px solid var(--pri);border-radius:16px;background:var(--bg);font-size:1.3rem}
 input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
-#qx{position:absolute;right:.4rem;top:50%;transform:translateY(-50%);width:3rem;height:3rem;border:0;background:none;font-size:1.6rem;color:var(--mut)}
+#qx{position:absolute;inset-inline-end:.4rem;top:50%;transform:translateY(-50%);width:3rem;height:3rem;border:0;background:none;font-size:1.6rem;color:var(--mut)}
 .chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0 0}
 .chips button{min-height:2.8rem;padding:0 1rem;border-radius:99px;border:2px solid var(--line);background:var(--card);font-size:.95rem;font-weight:600}
 .steps{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:.8rem}
@@ -73,7 +92,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .ipic img{width:100%;height:100%;object-fit:contain;background:#fff}
 .card.best{border:3px solid var(--good);background:var(--goodbg)}
 .card .s{display:flex;align-items:center;font-weight:700;font-size:1.05rem;flex-wrap:wrap}
-.card .p{font-size:1.6rem;font-weight:800;text-align:right;line-height:1.1}
+.card .p{font-size:1.6rem;font-weight:800;text-align:end;line-height:1.1}
 .card .n{grid-column:2/-1;font-size:.95rem;line-height:1.3}
 .card .x{grid-column:1/-1;display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
 .card .a{grid-column:1/-1;display:flex;gap:0 1.2rem;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:.35rem}
@@ -88,6 +107,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
  <button class="btn line" type="button" id="bcb" style="margin-top:.7rem;width:100%"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>Barcode scannen of intypen</button>
  <div id="bcinfo"></div>
  <div class="chips" id="sugg"></div>
+ <div class="mf" id="mf" role="group" aria-label="Welk merk wil je vergelijken?"><span>Merk:</span><button type="button" data-m="">Alles</button><button type="button" data-m="h">Alleen huismerk</button><button type="button" data-m="a">Alleen A-merk</button></div>
  <div id="res" aria-live="polite"></div>
 </section>
 
@@ -96,10 +116,10 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.3rem .8rem;align-items:center;padding:.8rem 0;border-bottom:2px solid var(--line)}
 .ck{width:2.2rem;height:2.2rem;accent-color:var(--good)}
 .it.done .nm b{text-decoration:line-through;color:var(--mut)}
-.nm{background:none;border:0;text-align:left;padding:.2rem 0;min-height:3rem}
+.nm{background:none;border:0;text-align:start;padding:.2rem 0;min-height:3rem}
 .nm b{display:block;font-size:1.15rem;line-height:1.25}
 .nm small{display:block;color:var(--mut);font-size:.88rem}
-.lp{text-align:right;font-weight:800;font-size:1.2rem}
+.lp{text-align:end;font-weight:800;font-size:1.2rem}
 .lp small{display:block;font-weight:500;font-size:.82rem;color:var(--mut)}
 .qr{grid-column:2/4;display:flex;justify-content:space-between;align-items:center;gap:.6rem}
 .qty{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px}
@@ -126,7 +146,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .bar{display:grid;grid-template-columns:6.6em minmax(0,1fr) 5.2em;gap:.6rem;align-items:center}
 .bar .t{height:1.7rem;background:var(--line);border-radius:8px;overflow:hidden}
 .bar .t i{display:block;height:100%;border-radius:8px;transition:width .3s}
-.bar b{text-align:right}
+.bar b{text-align:end}
 .bar .s{display:flex;align-items:center;font-size:.95rem}
 .bar.w .s{font-weight:800}
 .bar small{display:block;font-size:.75rem;color:var(--acc);font-weight:700;line-height:1.15}
@@ -143,7 +163,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .nl .s{display:flex;align-items:center;font-weight:700}
 .nl small{grid-column:1/-1;color:var(--mut);font-size:.85rem}
 .nl a{color:var(--pri);font-size:.9rem;font-weight:600}
-.km{color:var(--mut);font-weight:500;font-size:.85rem;margin-left:.4rem}
+.km{color:var(--mut);font-weight:500;font-size:.85rem;margin-inline-start:.4rem}
 #where{display:inline-block;margin-top:.3rem;background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:99px;padding:.15rem .7rem;font-size:.85rem;min-height:2rem}
 .sc button{min-height:2.8rem;padding:0 .9rem;border-radius:99px;border:2px solid var(--line);background:none;font-size:.95rem;display:flex;align-items:center;font-weight:600}
 .sc button[aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
@@ -161,7 +181,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 
 <style>
 #dq{width:100%;min-height:3.4rem;padding:0 1rem;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:1.05rem;margin-bottom:.8rem}
-.deal .p s{font-size:.9rem;font-weight:500;color:var(--mut);margin-left:.4rem}
+.deal .p s{font-size:.9rem;font-weight:500;color:var(--mut);margin-inline-start:.4rem}
 </style>
 <style>
 .fl{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}
@@ -177,7 +197,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
  <h2 id="hf">Folders</h2>
  <p class="mut" style="margin-top:-.2rem">Blader door de folder van deze week, rechtstreeks op de site van de supermarkt.</p>
  <div id="fl"></div>
- <p class="mut" style="font-size:.9rem;margin-top:1.4rem">Zie je in een folder een aanbieding die nog niet in de app staat? Zoek het product op en tik op <b>Andere prijs of aanbieding?</b>. Dan rekent de app er meteen mee.</p>
+ <p class="mut" style="font-size:.9rem;margin-top:1.4rem">Zie je in een folder een aanbieding die nog niet in de app staat? Zoek het product op en tik op “Andere prijs of aanbieding?”. Dan rekent de app er meteen mee.</p>
 </section>
 <section class="view" id="v-acties" aria-labelledby="ha">
  <h2 id="ha">Aanbiedingen</h2>
@@ -185,7 +205,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
  <input id="dq" type="search" placeholder="Zoek in aanbiedingen…" aria-label="Zoek in aanbiedingen">
  <div class="cards" id="dg"></div>
  <button class="btn line" type="button" id="dm" hidden style="margin-top:1rem">Meer laten zien</button>
- <p class="mut" style="font-size:.85rem;margin-top:2rem">Prijzen: open data van <a href="https://www.checkjebon.nl/" style="color:inherit">Checkjebon.nl</a>, uit de webshops van de supermarkten. In de winkel kan het anders zijn. Aanbiedingen worden elke dag opgehaald van de aanbiedingenpagina's van Albert Heijn, Jumbo, Dirk, Plus, Hoogvliet, DekaMarkt en Aldi. Lidl en Spar zetten hun acties alleen in de folder of per winkel online: die kun je zelf invullen. <span id="stat"></span></p>
+ <p class="mut" style="font-size:.85rem;margin-top:2rem"><span>Prijzen komen uit de webshops en aanbiedingenpagina's van de supermarkten. In de winkel kan het anders zijn.</span> <span>Bron van de gewone prijzen:</span> <a href="https://www.checkjebon.nl/" style="color:inherit">Checkjebon.nl</a>. <span id="stat"></span></p>
 </section>
 </main>
 
@@ -195,7 +215,7 @@ nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.2rem;p
 nav button{background:none;border:0;border-radius:14px;min-height:4.6rem;padding:0 .1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;font-size:.82rem;font-weight:700;color:var(--mut);position:relative;line-height:1.1}
 nav button svg{width:1.7rem;height:1.7rem}
 nav button[aria-current=page]{background:var(--pri);color:var(--onpri)}
-nav .cnt{position:absolute;top:.3rem;right:calc(50% - 1.9rem);background:var(--acc);color:var(--onacc);border-radius:99px;min-width:1.4rem;height:1.4rem;font-size:.75rem;display:grid;place-items:center;padding:0 .3rem}
+nav .cnt{position:absolute;top:.3rem;inset-inline-end:calc(50% - 1.9rem);background:var(--acc);color:var(--onacc);border-radius:99px;min-width:1.4rem;height:1.4rem;font-size:.75rem;display:grid;place-items:center;padding:0 .3rem}
 #ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:none;align-items:flex-end;justify-content:center}
 #ov.on{display:flex}
 #sh{background:var(--bg);width:min(100%,560px);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:1.3rem 1.2rem 1.6rem;animation:fade .2s}
@@ -208,7 +228,7 @@ nav .cnt{position:absolute;top:.3rem;right:calc(50% - 1.9rem);background:var(--a
 .opts button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
 .shb{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem}
 .shb .btn{flex:1 1 9rem}
-.cand{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:.8rem .2rem;min-height:3.4rem;font-size:1rem}
+.cand{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:.8rem .2rem;min-height:3.4rem;font-size:1rem}
 .cand[aria-pressed=true]{font-weight:800;background:var(--goodbg)}
 </style>
 <nav aria-label="Menu"><div class="wrap">
@@ -260,10 +280,22 @@ function search(q){if(cache.has(q))return cache.get(q);
 
 const itemOf=t=>st.items.find(i=>norm(i.t)==norm(t));
 // Wat kost dit artikel bij winkel s? Houdt rekening met eigen prijzen en aanbiedingen.
+// ---- Huismerk of A-merk ----
+const HOUSE={ah:["ah","albert heijn"],jumbo:["jumbo"],plus:["plus"],dirk:["1 de beste","dirk"],dekamarkt:["1 de beste","deka","dekamarkt"],hoogvliet:["hoogvliet","g woon"],spar:["spar","g woon"],vomar:["vomar","g woon"],poiesz:["poiesz","g woon"],kruidvat:["kruidvat"],trekpleister:["trekpleister"],ekoplaza:["ekoplaza"],gall:["gall gall","gall"],
+ lidl:["milbona","pilos","cien","w5","solevita","combino","chef select","deluxe","snack day","freeway","crownfield","fin carre","dulano","favorina","kania","vitasia","alesto","lupilu","toujours","floralys","silvan","oaklands","bellarom","perlenbacher","mcennedy","nixe","sondey","harvest basket","baresa","italiamo","alpenfest","rivercote","eridanous","envia","lidl","meine kuchen","maribel","pikok","vemondo","sun snacks","newgate","formil","cool fresh","tower"],
+ aldi:["milsani","lacura","tandil","moser roth","river","golden seafood","daylicious","aldi","choceur","westminster","sun snacks","cucina nobile","lyttos","dulano","gourmet","cachet","bio","ombra","una","meadow fresh","snackfun","yum","good choice","enerbio","garden time","asia green garden","brooklea","mamia","acorsa","landbeste","nature active"]};
+const BRANDS=["coca cola","pepsi","fanta","sprite","lipton","pickwick","douwe egberts","nescafe","senseo","calve","unox","knorr","conimex","honig","heinz","hak","bonduelle","campina","optimel","chocomel","fristi","becel","blue band","zeeuws meisje","remia","duyvis","lays","pringles","doritos","croky","lu","verkade","milka","tony chocolonely","nutella","kinder","haribo","red band","venco","katja","mars","snickers","twix","bounty","lotus","peijnenburg","bolletje","wasa","grand italia","bertolli","de cecco","barilla","mutti","jumbo","ola","magnum","ben jerry s","alpro","oatly","danone","activia","arla","melkunie","mona","yakult","vifit","robijn","ariel","dreft","dash","persil","omo","sunil","witte reus","glorix","andrelon","dove","nivea","axe","rexona","sanex","zwitsal","pampers","page","edet","colgate","prodent","oral b","sensodyne","gillette","always","libresse","red bull","monster","heineken","amstel","grolsch","hertog jan","bavaria","brand","jupiler","bacardi","bols","maggi","calve","sun","finish","ajax","cif","harpic","brabantia","kellogg s","quaker","brinta","de ruijter","hollandia","duo penotti","nutricia","olvarit","hipp","whiskas","felix","pedigree","sheba","gourmet","friskies","red bull","tuc","mentos","stimorol","sportlife","smiths","jean wouters","van dijk","mora","iglo","dr oetker","old amsterdam","beemster","leerdammer","milner","boursin","president","kraft","hellmann s","devos lemmens","maaslander"];
+const COMMON_HOUSE=["g woon","1 de beste","perfekt"];
+const SHOW={"coca cola":"Coca-Cola","lays":"Lay's","ben jerry s":"Ben & Jerry's","kellogg s":"Kellogg's","hellmann s":"Hellmann's","calve":"Calvé","oral b":"Oral-B","dr oetker":"Dr. Oetker","nescafe":"Nescafé","andrelon":"Andrélon","lu":"LU","tuc":"TUC","ola":"Ola","hak":"Hak","hipp":"HiPP"};
+function brandOf(name,sid){const t=norm(name)+" ";for(const h of [...(HOUSE[sid]||[]),...COMMON_HOUSE])if(t.startsWith(h+" "))return{k:"h"};
+ for(const b of BRANDS)if(t.startsWith(b+" ")||t.includes(" "+b+" "))return{k:"a",b};
+ return sid=="lidl"||sid=="aldi"?{k:"h"}:{k:"a"}}
+const cap=b=>SHOW[b]||b.split(" ").map(w=>w.length<3&&w!="lu"?w:w[0].toUpperCase()+w.slice(1)).join(" ").replace(/ S$/,"'s");
+function brandTag(name,sid,sname){const b=brandOf(name,sid);return b.k=="h"?`<span class="tag t-huis">Huismerk ${E(sname)}</span>`:`<span class="tag t-merk">${b.b?"Merk: "+E(cap(b.b)):"A-merk"}</span>`}
 function offer(t,s){const sid=stores[s].id,it=itemOf(t);
  if(s==ALDI){const o=st.own["aldi|"+norm(t)];if(o)return{p:o.p,d:o.d||"",n:o.n||t,z:"",own:true,key:"aldi|"+norm(t)}}
  let i;const pk=it?.pick?.[sid];if(pk!==undefined){const j=D.byLink.get(s+"|"+pk);if(j!==undefined)i=j}
- if(i===undefined)i=search(t)[s][0];if(i===undefined)return null;
+ if(i===undefined){const c=search(t)[s];i=st.merk?c.find(j=>brandOf(R(j)[1],sid).k==st.merk):c[0]}if(i===undefined)return null;
  const r=R(i),key=sid+"|"+r[4],o=st.own[key];
  const dd=o?(o.d||""):(r[8]||"");return{i,img:r[11]||"",p:o?o.p:r[2],d:dd,txt:o?"":(r[9]||""),until:o?"":(r[10]||""),n:r[1],z:r[3],was:o?0:r[5],own:!!o,key,url:/^https?:/.test(r[4])?r[4]:(stores[s].u?stores[s].u+r[4]:""),up:r[6]&&!o&&!dd?`${fm(r[6])} per ${r[7]}`:""}}
 
@@ -303,6 +335,7 @@ function cardHTML(t,s,q,best){const o=offer(t,s),sid=stores[s].id,nm=E(stores[s]
  if(best)tags.push('<span class="tag t-good">Goedkoopst</span>');
  if(o.d||o.txt)tags.push(`<span class="tag t-deal">${E(o.txt||lab(o.d))}${o.until?" · "+E(o.until):""}</span>`);
  if(o.was)tags.push(`<span class="tag t-deal">Prijs gezakt, was ${fm(o.was)}</span>`);
+ if(o.i!==undefined)tags.unshift(brandTag(o.n,sid,stores[s].n));
  if(o.own)tags.push('<span class="tag t-own">Door jou ingevuld</span>');
  const g=grp(o.d);if(g>1&&q%g)tags.push(`<span class="mut" style="font-size:.9rem;font-weight:700;color:var(--acc)">Tip: neem er ${q+g-q%g}, dan betaal je ${fm(cost(o.p,o.d,q+g-q%g))}</span>`);
  const it=itemOf(t);
@@ -310,13 +343,14 @@ function cardHTML(t,s,q,best){const o=offer(t,s),sid=stores[s].id,nm=E(stores[s]
  <div class="a"><button class="link" type="button" data-edit="${s}" data-t="${E(t)}">${s==ALDI?"Prijs aanpassen":"Andere prijs of aanbieding?"}</button>${it&&s!=ALDI?`<button class="link" type="button" data-pick="${s}" data-t="${E(t)}">Ander product</button>`:""}${o.url?`<a href="${E(o.url)}" target="_blank" rel="noopener">Bekijk</a>`:""}</div></div>`}
 
 function renderZoek(){const v=$("q").value.trim();$("qx").hidden=!v;const RS=$("res");
+ document.querySelectorAll("#mf [data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==(st.merk||"")));
  if(bc&&norm(v)!=norm(bc.name)&&!norm(bc.name).includes(norm(v)))bc=null;
  if(bc)$("bcinfo").innerHTML=`<div class="card" style="margin-top:.8rem;grid-template-columns:3.6rem minmax(0,1fr)">${picHTML(bc.img,bc.name)}<span class="s">Gevonden via barcode</span><span class="n"><b>${E(bc.name)}</b> <span class="mut">${E(bc.qty)}</span><br><span class="mut" style="font-size:.8rem">${bc.src?"Barcode gevonden bij "+E(bc.src):"Productinfo: Open Food Facts"} · ${E(bc.code)}</span></span></div>`;else if(!/opzoeken|kennen we|lukt nu niet/.test($("bcinfo").textContent))$("bcinfo").innerHTML="";
- if(v.length<2){RS.innerHTML=`<ol class="steps"><li><b>1</b>Typ wat je wilt kopen</li><li><b>2</b>Tik op <strong>Op mijn lijstje</strong></li><li><b>3</b>Tik onderaan op <strong>Goedkoopst</strong></li></ol>`;cur="";return}
+ if(v.length<2){RS.innerHTML=`<ol class="steps"><li><b>1</b>Typ wat je wilt kopen</li><li><b>2</b>Tik op “Op mijn lijstje”</li><li><b>3</b>Tik onderaan op “Goedkoopst”</li></ol>`;cur="";return}
  if(!D){RS.innerHTML='<p class="empty">Even geduld, de prijzen worden geladen…</p>';return}
- const p=parse(v);cur=p.t;const it=itemOf(p.t),q=it?it.q:p.q;
+ const p=parse(v);p.t=toDutch(p.t);cur=p.t;const it=itemOf(p.t),q=it?it.q:p.q;
  const ss=sel().filter(s=>s!=ALDI||true);const os=ss.map(s=>({s,o:offer(p.t,s)})).filter(x=>x.o);
- if(!os.length&&!ss.includes(ALDI)){RS.innerHTML=`<p class="empty">Niets gevonden voor “${E(p.t)}”. Probeer het anders te schrijven, bijvoorbeeld <b>brood</b> in plaats van <b>broodje</b>.</p>`;return}
+ if(!os.length&&!ss.includes(ALDI)){RS.innerHTML=`<p class="empty">Niets gevonden voor “${E(p.t)}”. Probeer het anders te schrijven, bijvoorbeeld “brood” in plaats van “broodje”.</p>`;return}
  os.sort((a,b)=>cost(a.o.p,a.o.d,q)-cost(b.o.p,b.o.d,q));const m=os.length?cost(os[0].o.p,os[0].o.d,q):0;
  const aldi=ss.includes(ALDI)&&!os.some(x=>x.s==ALDI)?cardHTML(p.t,ALDI,q,false):"";
  RS.innerHTML=`<div class="rh"><h2>${E(p.t)}</h2>${it?`<div class="onlist"><span class="tag t-good" style="font-size:.95rem">✓ Op je lijstje</span><div class="qty"><button type="button" data-qa="-" aria-label="Minder">−</button><span>${it.q}</span><button type="button" data-qa="+" aria-label="Meer">+</button></div></div>`:`<button class="btn acc" type="button" id="addq">+ Op mijn lijstje</button>`}</div>
@@ -325,7 +359,7 @@ function renderZoek(){const v=$("q").value.trim();$("qx").hidden=!v;const RS=$("
 function itemBest(it){let best=null;for(const s of sel()){const o=offer(it.t,s);if(!o)continue;const c=cost(o.p,o.d,it.q);if(!best||c<best.c)best={c,s,o}}return best}
 function renderLijst(){const L=$("list"),its=st.items;
  $("cnt").hidden=!its.length;$("cnt").textContent=its.length;
- if(!its.length){L.innerHTML='<li class="empty">Je lijstje is nog leeg. Tik onderaan op <b>Zoeken</b> om iets toe te voegen.</li>';$("lgo").innerHTML="";return}
+ if(!its.length){L.innerHTML='<li class="empty">Je lijstje is nog leeg. Tik onderaan op “Zoeken” om iets toe te voegen.</li>';$("lgo").innerHTML="";return}
  L.innerHTML=its.map((it,k)=>{const b=D?itemBest(it):null;
   return `<li class="it${it.done?" done":""}"><input class="ck" type="checkbox" data-done="${k}" ${it.done?"checked":""} aria-label="${E(it.t)} afvinken"><button class="nm" type="button" data-show="${k}" style="display:flex;gap:.7rem;align-items:center">${picHTML(b&&b.o.img||"",it.t,"ipic")}<span style="min-width:0"><b>${E(it.t)}</b><small>${!D?"Prijzen laden…":b?`Goedkoopst bij ${E(stores[b.s].n)}${b.o.d?" · "+E(lab(b.o.d)):""}`:"Niet gevonden"} · tik voor alle winkels</small></span></button><div class="lp eur">${b?fm(b.c):"—"}</div>
   <div class="qr"><div class="qty"><button type="button" data-a="-" data-k="${k}" aria-label="Minder ${E(it.t)}">−</button><span>${it.q}</span><button type="button" data-a="+" data-k="${k}" aria-label="Meer ${E(it.t)}">+</button></div><button class="del" type="button" data-a="x" data-k="${k}">Weghalen</button></div></li>`}).join("");
@@ -342,9 +376,9 @@ function renderWinkel(){const W=$("win");renderNear();
  const per=st.items.map(itemBest).filter(Boolean),mix=per.reduce((a,v)=>a+v.c,0),ns=[...new Set(per.map(v=>v.s))];
  const al=tt.find(x=>x.s==ALDI);
  W.innerHTML=`<div class="ans"><div class="mut" style="font-weight:700">Ga naar</div><div class="big">${E(stores[b.s].n)} <em class="eur">${fm(b.t)}</em></div>
- <p class="sub">${b.miss?`Let op: ${b.miss} ding${b.miss>1?"en":""} van je lijstje ${b.miss>1?"hebben":"heeft"} ze niet. `:"Dat is het goedkoopst voor je hele lijstje. "}${worst-b.t>.005?`Je bespaart <b>${fm(worst-b.t)}</b> vergeleken met de duurste winkel.`:""}${b.deal>.005?` Daarvan ${fm(b.deal)} door aanbiedingen.`:""}</p>
+ ${st.merk?`<p class="mut" style="margin:.4rem 0 0;font-weight:600">Je vergelijkt nu ${st.merk=="h"?"alleen huismerken":"alleen A-merken"}. Dit verander je bij Zoeken.</p>`:""}<p class="sub">${b.miss?`<span>Let op: ${b.miss} ding${b.miss>1?"en":""} van je lijstje ${b.miss>1?"hebben":"heeft"} ze niet.</span> `:"<span>Dat is het goedkoopst voor je hele lijstje.</span> "}${worst-b.t>.005?`<span>Je bespaart ${fm(worst-b.t)} vergeleken met de duurste winkel.</span>`:""}${b.deal>.005?` <span>Daarvan ${fm(b.deal)} door aanbiedingen.</span>`:""}</p>
  <div class="bars">${tt.map(x=>`<div class="bar${x===b?" w":""}"><span class="s"><span class="dot" style="background:${COL[stores[x.s].id]||"#888"}"></span>${E(stores[x.s].n)}</span><div class="t"><i style="width:${mx?(x.t/mx*100).toFixed(1):0}%;background:${COL[stores[x.s].id]||"#888"}"></i></div><b class="eur">${fm(x.t)}${x.miss?`<small>mist ${x.miss}</small>`:""}</b></div>`).join("")}</div></div>
- ${ns.length>1?`<div class="box"><p><b>Wil je naar meer winkels?</b><br>Als je alles koopt waar het het goedkoopst is (${ns.map(s=>E(stores[s].n)).join(", ")}), betaal je <b class="eur">${fm(mix)}</b>.</p></div>`:""}
+ ${ns.length>1?`<div class="box"><p><b>Wil je naar meer winkels?</b><br>Als je alles koopt waar het het goedkoopst is (${ns.map(s=>E(stores[s].n)).join(", ")}), betaal je ${fm(mix)}.</p></div>`:""}
  ${al&&al.miss?`<div class="box"><p><b>Aldi doen?</b><br>Van ${al.miss} ding${al.miss>1?"en":""} weten we de Aldi-prijs nog niet. Vul ze in, dan rekent de app Aldi ook mee.</p><button class="btn line" type="button" id="aldiall">Aldi-prijzen invullen</button></div>`:""}`}
 
 function renderActies(){const DG=$("dg");if(!D){DG.innerHTML='<p class="empty">Even geduld…</p>';return}
@@ -383,7 +417,7 @@ function openEdit(s,t){const o=offer(t,s),key=o?o.key:"aldi|"+norm(t),cur0=st.ow
 function exField(){const d=sheet.d,X=$("ex");if(!X)return;
  if(d&&(d[0]=="v"||d[0]=="p")){X.hidden=false;$("evl").textContent=d[0]=="v"?"Hoeveel kosten er 2 samen? (in euro)":"Hoeveel procent korting?";if(d.length>1)$("ev").value=d.slice(1).replace(".",",");$("ev").placeholder=d[0]=="v"?"Bijv. 2,00":"Bijv. 25"}else X.hidden=true}
 function openPick(s,t){const it=itemOf(t);if(!it)return;const o=offer(t,s);sheet={type:"pick",s,t};
- $("sh").innerHTML=`<h3 id="sht">Kies een product bij ${E(stores[s].n)}</h3><p class="mut" style="margin:0 0 .6rem">Voor “${E(t)}”</p>${search(t)[s].map(i=>`<button class="cand" type="button" data-cand="${i}" aria-pressed="${o&&o.i==i}"><span>${E(R(i)[1])}<br><span class="mut" style="font-size:.88rem">${E(R(i)[3])}</span></span><span class="eur">${fm(R(i)[2])}</span></button>`).join("")}<div class="shb"><button class="btn line" type="button" id="ecan">Sluiten</button></div>`;
+ $("sh").innerHTML=`<h3 id="sht">Kies een product bij ${E(stores[s].n)}</h3><p class="mut" style="margin:0 0 .6rem">Voor “${E(t)}”</p>${search(t)[s].map(i=>`<button class="cand" type="button" data-brand="${brandOf(R(i)[1],stores[s].id).k}" data-cand="${i}" aria-pressed="${o&&o.i==i}"><span>${E(R(i)[1])}<br><span class="mut" style="font-size:.88rem">${E(R(i)[3])}</span> ${brandTag(R(i)[1],stores[s].id,stores[s].n)}</span><span class="eur">${fm(R(i)[2])}</span></button>`).join("")}<div class="shb"><button class="btn line" type="button" id="ecan">Sluiten</button></div>`;
  $("ov").classList.add("on")}
 function openAldiAll(){const miss=st.items.filter(it=>!st.own["aldi|"+norm(it.t)]);sheet={type:"aldi"};
  $("sh").innerHTML=`<h3 id="sht">Aldi-prijzen invullen</h3><p class="mut" style="margin:0">Laat leeg wat je niet weet.</p>${miss.map((it,k)=>`<label for="al${k}">${E(it.t)}</label><input id="al${k}" type="text" inputmode="decimal" placeholder="Prijs voor 1 stuk" data-al="${E(it.t)}">`).join("")}<div class="shb"><button class="btn" type="button" id="asave">Opslaan</button><button class="btn line" type="button" id="ecan">Annuleren</button></div>`;
@@ -443,6 +477,7 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape"&&sheet)closeSheet();i
 $("f").addEventListener("submit",e=>{e.preventDefault();renderZoek();$("q").blur()});
 let tm;$("q").addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(renderZoek,150)});
 $("bcb").onclick=openBarcode;
+$("mf").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;st.merk=b.dataset.m;save();renderAll()});
 $("qx").onclick=()=>{bc=null;$("bcinfo").innerHTML="";$("q").value="";renderZoek();$("q").focus()};
 $("sugg").innerHTML=["turks brood","halfvolle melk","bananen","eieren","kaas","kipfilet","pindakaas","koffie"].map(s=>`<button type="button" data-s="${s}">${s}</button>`).join("");
 $("sugg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("q").value=b.dataset.s;renderZoek()});
@@ -475,6 +510,248 @@ $("geo").onclick=()=>{if(!navigator.geolocation){$("near").innerHTML='<p class="
  navigator.geolocation.getCurrentPosition(p=>setLoc({lat:p.coords.latitude,lon:p.coords.longitude,label:"Mijn locatie"}),()=>{$("near").innerHTML='<p class="mut">Je locatie kon niet worden opgehaald (of je gaf geen toestemming). Vul je postcode in.</p>'},{timeout:15000,maximumAge:600000})};
 $("rad").addEventListener("input",()=>{st.rad=+$("rad").value;applyNear();renderAll()});
 $("where").onclick=()=>{go("winkel");setTimeout(()=>$("buurt").scrollIntoView({behavior:"smooth"}),50)};
+// ---- Talen ----
+// Teksten worden in het Nederlands gemaakt en daarna op het scherm vertaald. Productnamen blijven zoals de winkel ze noemt.
+const LANGS=[["nl","Nederlands"],["en","English"],["tr","Türkçe"],["ar","العربية"],["pl","Polski"],["uk","Українська"]];
+const LI={en:0,tr:1,ar:2,pl:3,uk:4};
+// [Nederlands, English, Türkçe, العربية, Polski, Українська]
+const TX=[
+["Waar is het goedkoopst?","Where is it cheapest?","En ucuz nerede?","أين الأرخص؟","Gdzie najtaniej?","Де найдешевше?"],
+["Stel je buurt in","Set your area","Bölgeni seç","حدّد منطقتك","Ustaw okolicę","Вкажіть свій район"],
+["Prijzen laden…","Loading prices…","Fiyatlar yükleniyor…","جارٍ تحميل الأسعار…","Ładowanie cen…","Завантаження цін…"],
+["Grotere letters","Bigger text","Daha büyük yazı","خط أكبر","Większy tekst","Більший шрифт"],
+["Taal","Language","Dil","اللغة","Język","Мова"],
+["Kies je taal","Choose your language","Dilini seç","اختر لغتك","Wybierz język","Оберіть мову"],
+["Productnamen blijven in het Nederlands, zoals de winkel ze noemt.","Product names stay in Dutch, as the shop calls them.","Ürün adları mağazadaki gibi Felemenkçe kalır.","تبقى أسماء المنتجات باللغة الهولندية كما يسميها المتجر.","Nazwy produktów pozostają po niderlandzku, tak jak w sklepie.","Назви товарів залишаються нідерландською, як у магазині."],
+["Wat wil je kopen?","What do you want to buy?","Ne almak istiyorsun?","ماذا تريد أن تشتري؟","Co chcesz kupić?","Що ви хочете купити?"],
+["Bijv. turks brood","E.g. bread","Örn. ekmek","مثلاً: خبز","Np. chleb","Напр. хліб"],
+["Wissen","Clear","Temizle","مسح","Wyczyść","Очистити"],
+["Barcode scannen of intypen","Scan or type a barcode","Barkod tara veya yaz","امسح الباركود أو اكتبه","Zeskanuj lub wpisz kod kreskowy","Скануйте або введіть штрихкод"],
+["Merk:","Brand:","Marka:","العلامة:","Marka:","Бренд:"],
+["Welk merk wil je vergelijken?","Which brand do you want to compare?","Hangi markayı karşılaştırmak istiyorsun?","أي علامة تريد أن تقارن؟","Jaką markę porównać?","Який бренд порівняти?"],
+["Alles","All","Hepsi","الكل","Wszystko","Усі"],
+["Alleen huismerk","Store brand only","Sadece market markası","علامة المتجر فقط","Tylko marka sklepu","Лише власна марка"],
+["Alleen A-merk","Name brands only","Sadece bilinen markalar","العلامات المعروفة فقط","Tylko znane marki","Лише відомі бренди"],
+["A-merk","Name brand","Bilinen marka","علامة معروفة","Znana marka","Відомий бренд"],
+["Typ wat je wilt kopen","Type what you want to buy","Almak istediğini yaz","اكتب ما تريد شراءه","Wpisz, co chcesz kupić","Напишіть, що хочете купити"],
+["Tik op “Op mijn lijstje”","Tap “Add to my list”","“Listeme ekle”ye dokun","اضغط على “أضف إلى قائمتي”","Dotknij „Dodaj do listy”","Натисніть «Додати до списку»"],
+["Tik onderaan op “Goedkoopst”","Tap “Cheapest” at the bottom","Alttaki “En ucuz”a dokun","اضغط على “الأرخص” في الأسفل","Dotknij na dole „Najtaniej”","Натисніть внизу «Найдешевше»"],
+["+ Op mijn lijstje","+ Add to my list","+ Listeme ekle","+ أضف إلى قائمتي","+ Dodaj do listy","+ Додати до списку"],
+["✓ Op je lijstje","✓ On your list","✓ Listende","✓ في قائمتك","✓ Na liście","✓ У списку"],
+["✓ Op mijn lijstje","✓ On my list","✓ Listemde","✓ في قائمتي","✓ Na liście","✓ У списку"],
+["Op mijn lijstje","Add to my list","Listeme ekle","أضف إلى قائمتي","Dodaj do listy","Додати до списку"],
+["Goedkoopst","Cheapest","En ucuz","الأرخص","Najtaniej","Найдешевше"],
+["Andere prijs of aanbieding?","Different price or offer?","Farklı fiyat veya kampanya?","سعر أو عرض مختلف؟","Inna cena lub promocja?","Інша ціна чи акція?"],
+["Ander product","Other product","Başka ürün","منتج آخر","Inny produkt","Інший товар"],
+["Bekijk","View","Gör","عرض","Zobacz","Переглянути"],
+["Door jou ingevuld","Entered by you","Senin girdiğin","أدخلته أنت","Wpisane przez Ciebie","Введено вами"],
+["Prijs onbekend","Price unknown","Fiyat bilinmiyor","السعر غير معروف","Cena nieznana","Ціна невідома"],
+["Aldi zet geen prijzen online. Weet jij de prijs?","Aldi doesn't put prices online. Do you know the price?","Aldi fiyatları internete koymuyor. Fiyatı biliyor musun?","ألدي لا تنشر الأسعار على الإنترنت. هل تعرف السعر؟","Aldi nie publikuje cen online. Znasz cenę?","Aldi не публікує ціни онлайн. Знаєте ціну?"],
+["Aldi-prijs invullen","Enter Aldi price","Aldi fiyatını gir","أدخل سعر ألدي","Wpisz cenę Aldi","Ввести ціну Aldi"],
+["Prijs aanpassen","Change price","Fiyatı değiştir","غيّر السعر","Zmień cenę","Змінити ціну"],
+["Gevonden via barcode","Found by barcode","Barkodla bulundu","تم العثور عليه بالباركود","Znaleziono po kodzie","Знайдено за штрихкодом"],
+["Productinfo: Open Food Facts","Product info: Open Food Facts","Ürün bilgisi: Open Food Facts","معلومات المنتج: Open Food Facts","Informacje: Open Food Facts","Інформація: Open Food Facts"],
+["Mijn lijstje","My list","Listem","قائمتي","Moja lista","Мій список"],
+["Lijstje","List","Liste","القائمة","Lista","Список"],
+["Lijstje plakken","Paste a list","Liste yapıştır","الصق قائمة","Wklej listę","Вставити список"],
+["Kopiëren","Copy","Kopyala","نسخ","Kopiuj","Копіювати"],
+["Gekopieerd ✓","Copied ✓","Kopyalandı ✓","تم النسخ ✓","Skopiowano ✓","Скопійовано ✓"],
+["Lukt hier niet","Not possible here","Burada olmuyor","غير ممكن هنا","Tu nie działa","Тут не працює"],
+["Alles wissen","Clear all","Hepsini sil","امسح الكل","Wyczyść wszystko","Очистити все"],
+["Zeker weten? Tik nog eens","Are you sure? Tap again","Emin misin? Tekrar dokun","هل أنت متأكد؟ اضغط مرة أخرى","Na pewno? Dotknij ponownie","Ви впевнені? Натисніть ще раз"],
+["Plak je lijstje","Paste your list","Listeni yapıştır","الصق قائمتك","Wklej swoją listę","Вставте свій список"],
+["Eén ding per regel, bijv.\n2 halfvolle melk\neieren\nturks brood","One item per line, e.g.\n2 milk\neggs\nbread","Her satıra bir ürün, örn.\n2 süt\nyumurta\nekmek","عنصر واحد في كل سطر، مثلاً\n2 حليب\nبيض\nخبز","Jedna rzecz w linii, np.\n2 mleko\njajka\nchleb","Один товар на рядок, напр.\n2 молоко\nяйця\nхліб"],
+["Zet op mijn lijstje","Add to my list","Listeme ekle","أضف إلى قائمتي","Dodaj do listy","Додати до списку"],
+["Weghalen","Remove","Kaldır","إزالة","Usuń","Прибрати"],
+["Meer","More","Daha fazla","المزيد","Więcej","Більше"],
+["Minder","Less","Daha az","أقل","Mniej","Менше"],
+["Niet gevonden","Not found","Bulunamadı","غير موجود","Nie znaleziono","Не знайдено"],
+["tik voor alle winkels","tap for all shops","tüm marketler için dokun","اضغط لكل المتاجر","dotknij, by zobaczyć sklepy","натисніть для всіх магазинів"],
+["Je lijstje is nog leeg. Tik onderaan op “Zoeken” om iets toe te voegen.","Your list is empty. Tap “Search” at the bottom to add something.","Listen henüz boş. Eklemek için alttaki “Ara”ya dokun.","قائمتك فارغة. اضغط على “بحث” في الأسفل لإضافة شيء.","Twoja lista jest pusta. Dotknij na dole „Szukaj”, aby coś dodać.","Ваш список порожній. Натисніть внизу «Пошук», щоб щось додати."],
+["Waar is mijn lijstje het goedkoopst? →","Where is my list cheapest? →","Listem en ucuz nerede? →","أين قائمتي الأرخص؟ →","Gdzie moja lista jest najtańsza? →","Де мій список найдешевший? →"],
+["Goedkoopste winkel","Cheapest shop","En ucuz market","أرخص متجر","Najtańszy sklep","Найдешевший магазин"],
+["Ga naar","Go to","Şuraya git","اذهب إلى","Idź do","Ідіть до"],
+["Dat is het goedkoopst voor je hele lijstje.","That is the cheapest for your whole list.","Tüm listen için en ucuz olan bu.","هذا هو الأرخص لقائمتك كلها.","To najtaniej dla całej listy.","Це найдешевше для всього списку."],
+["Wil je naar meer winkels?","Willing to visit more shops?","Birden fazla markete gider misin?","هل تريد زيارة متاجر أكثر؟","Chcesz iść do kilku sklepów?","Готові піти в кілька магазинів?"],
+["Aldi doen?","Including Aldi?","Aldi de olsun mu?","هل تشمل ألدي؟","Też Aldi?","Також Aldi?"],
+["Aldi-prijzen invullen","Enter Aldi prices","Aldi fiyatlarını gir","أدخل أسعار ألدي","Wpisz ceny Aldi","Ввести ціни Aldi"],
+["Zet eerst iets op je lijstje. Dan zie je hier waar je het goedkoopst uit bent.","First add something to your list. Then you'll see here where it's cheapest.","Önce listene bir şey ekle. Sonra en ucuz yeri burada görürsün.","أضف شيئًا إلى قائمتك أولاً. ثم سترى هنا أين الأرخص.","Najpierw dodaj coś do listy. Wtedy zobaczysz tu, gdzie najtaniej.","Спочатку додайте щось до списку. Тоді тут побачите, де найдешевше."],
+["Zet hieronder minstens één supermarkt aan.","Turn on at least one supermarket below.","Aşağıda en az bir marketi aç.","فعّل متجرًا واحدًا على الأقل في الأسفل.","Włącz poniżej co najmniej jeden sklep.","Увімкніть нижче хоча б один магазин."],
+["Even geduld, de prijzen worden geladen…","One moment, prices are loading…","Biraz bekle, fiyatlar yükleniyor…","لحظة، يتم تحميل الأسعار…","Chwileczkę, ładowanie cen…","Зачекайте, ціни завантажуються…"],
+["Even geduld…","One moment…","Biraz bekle…","لحظة…","Chwileczkę…","Зачекайте…"],
+["Supermarkten bij mij in de buurt","Supermarkets near me","Yakınımdaki marketler","المتاجر القريبة مني","Sklepy w pobliżu","Супермаркети поруч"],
+["Vul je postcode of woonplaats in. Dan zet de app alleen de winkels aan die dichtbij zijn.","Enter your postcode or town. The app will then only show shops near you.","Posta kodunu veya şehrini yaz. Uygulama sadece yakındaki marketleri gösterir.","أدخل الرمز البريدي أو مدينتك. سيعرض التطبيق المتاجر القريبة فقط.","Wpisz kod pocztowy lub miejscowość. Aplikacja pokaże tylko sklepy w pobliżu.","Введіть поштовий індекс або місто. Додаток покаже лише магазини поруч."],
+["Bijv. 1012 JS of Delft","E.g. 1012 JS or Delft","Örn. 1012 JS veya Delft","مثلاً 1012 JS أو Delft","Np. 1012 JS lub Delft","Напр. 1012 JS або Delft"],
+["Postcode of woonplaats","Postcode or town","Posta kodu veya şehir","الرمز البريدي أو المدينة","Kod pocztowy lub miejscowość","Індекс або місто"],
+["Zoek","Search","Ara","بحث","Szukaj","Шукати"],
+["Gebruik mijn locatie","Use my location","Konumumu kullan","استخدم موقعي","Użyj mojej lokalizacji","Використати моє місцезнаходження"],
+["Hoe ver wil je reizen?","How far will you travel?","Ne kadar uzağa gidersin?","إلى أي مسافة ستذهب؟","Jak daleko chcesz jechać?","Як далеко готові їхати?"],
+["Mijn supermarkten","My supermarkets","Marketlerim","متاجري","Moje sklepy","Мої магазини"],
+["Tik om een winkel aan of uit te zetten.","Tap to turn a shop on or off.","Bir marketi açıp kapatmak için dokun.","اضغط لتشغيل متجر أو إيقافه.","Dotknij, aby włączyć lub wyłączyć sklep.","Натисніть, щоб увімкнути чи вимкнути магазин."],
+["Gekozen:","Selected:","Seçilen:","المختار:","Wybrano:","Обрано:"],
+["Mijn locatie","My location","Konumum","موقعي","Moja lokalizacja","Моє місцезнаходження"],
+["Bij mijn locatie","Near my location","Konumuma yakın","قرب موقعي","W pobliżu mnie","Поруч зі мною"],
+["Op de kaart","On the map","Haritada","على الخريطة","Na mapie","На карті"],
+["te ver weg","too far","çok uzak","بعيد جدًا","za daleko","задалеко"],
+["geen filiaal bekend","no shop known","bilinen şube yok","لا يوجد فرع معروف","brak znanego sklepu","немає відомого магазину"],
+["Dichtstbijzijnde filiaal","Nearest shop","En yakın şube","أقرب فرع","Najbliższy sklep","Найближчий магазин"],
+["Filialen: © OpenStreetMap-bijdragers","Shops: © OpenStreetMap contributors","Şubeler: © OpenStreetMap katkıcıları","الفروع: © مساهمو OpenStreetMap","Sklepy: © współtwórcy OpenStreetMap","Магазини: © учасники OpenStreetMap"],
+["Zoeken…","Searching…","Aranıyor…","جارٍ البحث…","Szukam…","Пошук…"],
+["Locatie opvragen…","Getting location…","Konum alınıyor…","جارٍ تحديد الموقع…","Pobieranie lokalizacji…","Визначення місця…"],
+["Die plek kon ik niet vinden. Probeer je postcode, bijvoorbeeld 1012 JS.","I couldn't find that place. Try your postcode, e.g. 1012 JS.","Bu yeri bulamadım. Posta kodunu dene, örn. 1012 JS.","لم أجد هذا المكان. جرّب رمزك البريدي، مثلاً 1012 JS.","Nie znalazłem tego miejsca. Spróbuj kodu pocztowego, np. 1012 JS.","Не вдалося знайти це місце. Спробуйте індекс, напр. 1012 JS."],
+["Je locatie delen werkt hier niet. Vul je postcode in.","Sharing your location doesn't work here. Enter your postcode.","Konum paylaşımı burada çalışmıyor. Posta kodunu gir.","مشاركة الموقع لا تعمل هنا. أدخل رمزك البريدي.","Udostępnianie lokalizacji tu nie działa. Wpisz kod pocztowy.","Тут не можна поділитися місцем. Введіть індекс."],
+["Je locatie kon niet worden opgehaald (of je gaf geen toestemming). Vul je postcode in.","Your location could not be found (or you didn't allow it). Enter your postcode.","Konumun alınamadı (veya izin vermedin). Posta kodunu gir.","تعذّر تحديد موقعك (أو لم تسمح بذلك). أدخل رمزك البريدي.","Nie udało się ustalić lokalizacji (lub brak zgody). Wpisz kod pocztowy.","Не вдалося визначити місце (або ви не дозволили). Введіть індекс."],
+["De lijst met filialen is er nog niet. Die komt bij de volgende run van de scraper.","The list of shops isn't available yet. It will come with the next update.","Şube listesi henüz yok. Bir sonraki güncellemede gelecek.","قائمة الفروع غير متوفرة بعد. ستأتي مع التحديث القادم.","Lista sklepów nie jest jeszcze dostępna. Pojawi się przy następnej aktualizacji.","Списку магазинів ще немає. Він з'явиться з наступним оновленням."],
+["Aanbiedingen","Offers","Kampanyalar","العروض","Promocje","Акції"],
+["Acties","Offers","Kampanya","العروض","Promocje","Акції"],
+["De aanbiedingen van deze week, van de sites van de supermarkten. Plus wat je zelf hebt ingevuld.","This week's offers from the supermarkets' websites, plus what you entered yourself.","Bu haftanın market kampanyaları ve senin girdiklerin.","عروض هذا الأسبوع من مواقع المتاجر، بالإضافة إلى ما أدخلته بنفسك.","Promocje z tego tygodnia ze stron sklepów oraz to, co wpisałeś sam.","Акції цього тижня з сайтів магазинів, а також те, що ви ввели самі."],
+["Zoek in aanbiedingen…","Search offers…","Kampanyalarda ara…","ابحث في العروض…","Szukaj w promocjach…","Пошук в акціях…"],
+["Zoek in aanbiedingen","Search offers","Kampanyalarda ara","ابحث في العروض","Szukaj w promocjach","Пошук в акціях"],
+["Meer laten zien","Show more","Daha fazla göster","عرض المزيد","Pokaż więcej","Показати більше"],
+["Geen aanbiedingen gevonden.","No offers found.","Kampanya bulunamadı.","لم يتم العثور على عروض.","Nie znaleziono promocji.","Акцій не знайдено."],
+["Folders","Leaflets","Broşürler","النشرات","Gazetki","Буклети"],
+["Blader door de folder van deze week, rechtstreeks op de site van de supermarkt.","Browse this week's leaflet, directly on the supermarket's website.","Bu haftanın broşürüne doğrudan marketin sitesinden göz at.","تصفح نشرة هذا الأسبوع مباشرة على موقع المتجر.","Przeglądaj gazetkę z tego tygodnia na stronie sklepu.","Переглядайте буклет цього тижня прямо на сайті магазину."],
+["Bekijk de folder →","View the leaflet →","Broşürü gör →","عرض النشرة ←","Zobacz gazetkę →","Переглянути буклет →"],
+["Bij jou in de buurt","Near you","Yakınında","بالقرب منك","W pobliżu","Поруч з вами"],
+["Verder weg","Further away","Daha uzakta","أبعد","Dalej","Далі"],
+["Alle supermarkten","All supermarkets","Tüm marketler","كل المتاجر","Wszystkie sklepy","Усі супермаркети"],
+["Zoeken","Search","Ara","بحث","Szukaj","Пошук"],
+["Menu","Menu","Menü","القائمة","Menu","Меню"],
+["Barcode zoeken","Find by barcode","Barkodla ara","ابحث بالباركود","Szukaj po kodzie","Пошук за штрихкодом"],
+["Richt de camera op de streepjescode op de verpakking.","Point the camera at the barcode on the package.","Kamerayı ambalajdaki barkoda tut.","وجّه الكاميرا نحو الباركود على العبوة.","Skieruj aparat na kod kreskowy na opakowaniu.","Наведіть камеру на штрихкод на упаковці."],
+["Camera starten…","Starting camera…","Kamera açılıyor…","جارٍ تشغيل الكاميرا…","Uruchamianie aparatu…","Запуск камери…"],
+["Scanner laden…","Loading scanner…","Tarayıcı yükleniyor…","جارٍ تحميل الماسح…","Ładowanie skanera…","Завантаження сканера…"],
+["Zoeken naar een barcode…","Looking for a barcode…","Barkod aranıyor…","جارٍ البحث عن باركود…","Szukam kodu kreskowego…","Пошук штрихкоду…"],
+["Of typ de cijfers onder de streepjes","Or type the numbers under the stripes","Veya çizgilerin altındaki rakamları yaz","أو اكتب الأرقام تحت الخطوط","Lub wpisz cyfry pod kreskami","Або введіть цифри під смужками"],
+["Scannen met de camera werkt hier niet. Typ de cijfers hieronder.","Scanning with the camera doesn't work here. Type the numbers below.","Kamerayla tarama burada çalışmıyor. Rakamları aşağıya yaz.","المسح بالكاميرا لا يعمل هنا. اكتب الأرقام أدناه.","Skanowanie aparatem tu nie działa. Wpisz cyfry poniżej.","Сканування камерою тут не працює. Введіть цифри нижче."],
+["De camera kon niet starten (of je gaf geen toestemming). Typ de cijfers hieronder.","The camera couldn't start (or you didn't allow it). Type the numbers below.","Kamera açılamadı (veya izin vermedin). Rakamları aşağıya yaz.","تعذّر تشغيل الكاميرا (أو لم تسمح بذلك). اكتب الأرقام أدناه.","Nie udało się uruchomić aparatu (lub brak zgody). Wpisz cyfry poniżej.","Не вдалося запустити камеру (або ви не дозволили). Введіть цифри нижче."],
+["Opzoeken lukt nu niet. Controleer je internet en probeer het nog eens.","Lookup isn't working right now. Check your internet and try again.","Şu an aranamıyor. İnternetini kontrol edip tekrar dene.","تعذّر البحث الآن. تحقق من الإنترنت وحاول مرة أخرى.","Wyszukiwanie teraz nie działa. Sprawdź internet i spróbuj ponownie.","Пошук зараз не працює. Перевірте інтернет і спробуйте ще раз."],
+["Sluiten","Close","Kapat","إغلاق","Zamknij","Закрити"],
+["Annuleren","Cancel","İptal","إلغاء","Anuluj","Скасувати"],
+["Opslaan","Save","Kaydet","حفظ","Zapisz","Зберегти"],
+["Prijs voor 1 stuk","Price for 1 item","1 adet fiyatı","سعر القطعة الواحدة","Cena za 1 sztukę","Ціна за 1 шт."],
+["Is er een aanbieding?","Is there an offer?","Kampanya var mı?","هل يوجد عرض؟","Czy jest promocja?","Чи є акція?"],
+["Nee","No","Hayır","لا","Nie","Ні"],
+["2 voor …","2 for …","2 adet …","2 مقابل …","2 za …","2 за …"],
+["… % korting","… % off","… % indirim","خصم … %","… % rabatu","знижка … %"],
+["Hoeveel kosten er 2 samen? (in euro)","How much do 2 cost together? (in euros)","2 tanesi birlikte kaç euro?","كم سعر قطعتين معًا؟ (باليورو)","Ile kosztują 2 razem? (w euro)","Скільки коштують 2 разом? (в євро)"],
+["Hoeveel procent korting?","How many percent off?","Yüzde kaç indirim?","كم نسبة الخصم؟","Ile procent rabatu?","Скільки відсотків знижки?"],
+["Mijn prijs weghalen","Remove my price","Fiyatımı kaldır","احذف سعري","Usuń moją cenę","Прибрати мою ціну"],
+["Je eigen prijs wordt gebruikt in plaats van de webshopprijs.","Your own price is used instead of the web shop price.","Web mağaza fiyatı yerine kendi fiyatın kullanılır.","يُستخدم سعرك بدلاً من سعر المتجر الإلكتروني.","Twoja cena zastąpi cenę ze sklepu internetowego.","Ваша ціна використовується замість ціни інтернет-магазину."],
+["Vul de prijs in die je in de winkel, op je bon of in de folder ziet.","Enter the price you see in the shop, on your receipt or in the leaflet.","Markette, fişte veya broşürde gördüğün fiyatı gir.","أدخل السعر الذي تراه في المتجر أو على الإيصال أو في النشرة.","Wpisz cenę ze sklepu, paragonu lub gazetki.","Введіть ціну з магазину, чека або буклета."],
+["Laat leeg wat je niet weet.","Leave empty what you don't know.","Bilmediklerini boş bırak.","اترك ما لا تعرفه فارغًا.","Zostaw puste, czego nie wiesz.","Залиште порожнім, чого не знаєте."],
+["Weekactie","Weekly deal","Haftanın fırsatı","عرض الأسبوع","Promocja tygodnia","Акція тижня"],
+["Aanbieding","Offer","Kampanya","عرض","Promocja","Акція"],
+["2e halve prijs","2nd half price","2.si yarı fiyat","الثاني بنصف السعر","2. za pół ceny","2-й за пів ціни"],
+["Bonus","Bonus offer","Bonus","عرض بونص","Bonus","Бонус"],
+["Echte prijzen","Real prices","Gerçek fiyatlar","أسعار حقيقية","Prawdziwe ceny","Реальні ціни"],
+["Zie je in een folder een aanbieding die nog niet in de app staat? Zoek het product op en tik op “Andere prijs of aanbieding?”. Dan rekent de app er meteen mee.","See an offer in a leaflet that isn't in the app yet? Find the product and tap “Different price or offer?”. The app will use it right away.","Broşürde uygulamada olmayan bir kampanya mı gördün? Ürünü bul ve “Farklı fiyat veya kampanya?”ya dokun. Uygulama hemen hesaba katar.","هل ترى عرضًا في النشرة غير موجود في التطبيق؟ ابحث عن المنتج واضغط على “سعر أو عرض مختلف؟”. سيحسبه التطبيق فورًا.","Widzisz w gazetce promocję, której nie ma w aplikacji? Znajdź produkt i dotknij „Inna cena lub promocja?”. Aplikacja od razu ją uwzględni.","Бачите в буклеті акцію, якої немає в додатку? Знайдіть товар і натисніть «Інша ціна чи акція?». Додаток одразу її врахує."],
+["Prijzen komen uit de webshops en aanbiedingenpagina's van de supermarkten. In de winkel kan het anders zijn.","Prices come from the supermarkets' web shops and offer pages. Prices in the shop may differ.","Fiyatlar marketlerin web mağazalarından ve kampanya sayfalarından gelir. Mağazada farklı olabilir.","الأسعار مأخوذة من المتاجر الإلكترونية وصفحات العروض. قد تختلف في المتجر.","Ceny pochodzą ze sklepów internetowych i stron promocji. W sklepie mogą się różnić.","Ціни взято з інтернет-магазинів і сторінок акцій. У магазині вони можуть відрізнятися."],
+["De prijzen konden niet laden. Herlaad de pagina.","Prices could not be loaded. Please reload the page.","Fiyatlar yüklenemedi. Sayfayı yenile.","تعذّر تحميل الأسعار. أعد تحميل الصفحة.","Nie udało się wczytać cen. Odśwież stronę.","Не вдалося завантажити ціни. Оновіть сторінку."],
+["Bron van de gewone prijzen:","Source of regular prices:","Normal fiyatların kaynağı:","مصدر الأسعار العادية:","Źródło zwykłych cen:","Джерело звичайних цін:"],
+
+];
+// Zinnen met een getal of naam erin: [patroon, Engels, Turks, Arabisch, Pools, Oekraïens]
+const TP=[
+[/^Goedkoopst bij (.+)$/,"Cheapest at $1","En ucuz: $1","الأرخص في $1","Najtaniej w $1","Найдешевше в $1"],
+[/^Huismerk (.+)$/,"$1 store brand","$1 market markası","علامة $1","Marka sklepu $1","Власна марка $1"],
+[/^Merk: (.+)$/,"Brand: $1","Marka: $1","العلامة: $1","Marka: $1","Бренд: $1"],
+[/^mist (\d+)$/,"missing $1","$1 eksik","ينقص $1","brak $1","бракує $1"],
+[/^Kies een product bij (.+)$/,"Choose a product at $1","$1 marketinde ürün seç","اختر منتجًا في $1","Wybierz produkt w $1","Оберіть товар у $1"],
+[/^Voor “(.+)”$/,"For “$1”","“$1” için","لـ “$1”","Dla „$1”","Для «$1»"],
+[/^Volgens de webshop: (€ [\d,]+)\. Zie je in de winkel of folder iets anders\? Vul het hier in\.$/,"The web shop says $1. See something else in the shop or leaflet? Enter it here.","Web mağazaya göre: $1. Markette veya broşürde farklı mı? Buraya yaz.","حسب المتجر الإلكتروني: $1. هل ترى سعرًا آخر في المتجر أو النشرة؟ أدخله هنا.","Według sklepu internetowego: $1. Widzisz coś innego w sklepie lub gazetce? Wpisz tutaj.","За даними інтернет-магазину: $1. Бачите іншу ціну в магазині чи буклеті? Введіть тут."],
+[/^Let op: (\d+) dingen? van je lijstje (?:hebben|heeft) ze niet\.$/,"Note: they don't have $1 item(s) from your list.","Dikkat: listendeki $1 ürün orada yok.","انتبه: لا يتوفر لديهم $1 من عناصر قائمتك.","Uwaga: brakuje $1 rzeczy z Twojej listy.","Увага: у них немає $1 товар(ів) з вашого списку."],
+[/^Je bespaart (€ [\d,]+) vergeleken met de duurste winkel\.$/,"You save $1 compared to the most expensive shop.","En pahalı markete göre $1 tasarruf edersin.","توفّر $1 مقارنة بأغلى متجر.","Oszczędzasz $1 w porównaniu z najdroższym sklepem.","Ви заощаджуєте $1 порівняно з найдорожчим магазином."],
+[/^Daarvan (€ [\d,]+) door aanbiedingen\.$/,"Of that, $1 comes from offers.","Bunun $1 kadarı kampanyalardan.","منها $1 بفضل العروض.","Z tego $1 dzięki promocjom.","З них $1 завдяки акціям."],
+[/^Als je alles koopt waar het het goedkoopst is \((.+)\), betaal je (€ [\d,]+)\.$/,"If you buy everything where it's cheapest ($1), you pay $2.","Her şeyi en ucuz yerden alırsan ($1), $2 ödersin.","إذا اشتريت كل شيء من حيث هو أرخص ($1)، تدفع $2.","Kupując wszystko tam, gdzie najtaniej ($1), zapłacisz $2.","Якщо купувати все там, де найдешевше ($1), заплатите $2."],
+[/^Van (\d+) dingen? weten we de Aldi-prijs nog niet\. Vul ze in, dan rekent de app Aldi ook mee\.$/,"We don't know the Aldi price of $1 item(s) yet. Enter them and the app will include Aldi.","$1 ürünün Aldi fiyatını henüz bilmiyoruz. Girersen uygulama Aldi'yi de hesaba katar.","لا نعرف بعد سعر ألدي لـ $1 من العناصر. أدخلها ليحسب التطبيق ألدي أيضًا.","Nie znamy jeszcze ceny Aldi dla $1 rzeczy. Wpisz je, a aplikacja uwzględni Aldi.","Ми ще не знаємо ціни Aldi для $1 товар(ів). Введіть їх, і додаток врахує Aldi."],
+[/^Echte prijzen van (.+)$/,"Real prices from $1","$1 tarihli gerçek fiyatlar","أسعار حقيقية بتاريخ $1","Prawdziwe ceny z $1","Реальні ціни від $1"],
+[/^(\d+) supermarkten$/,"$1 supermarkets","$1 market","$1 متجرًا","$1 sklepów","$1 супермаркетів"],
+[/^In de buurt van (.+)$/,"Near $1","$1 yakını","بالقرب من $1","W pobliżu $1","Поруч з $1"],
+[/^Tip: neem er (\d+), dan betaal je (€ [\d,]+)$/,"Tip: take $1, then you pay $2","İpucu: $1 tane al, $2 ödersin","نصيحة: خذ $1، فتدفع $2","Wskazówka: weź $1, zapłacisz $2","Порада: візьміть $1, заплатите $2"],
+[/^(\d+) stuks$/,"$1 items","$1 adet","$1 قطع","$1 szt.","$1 шт."],
+[/^(\d+) stuks, (€ [\d,]+) per stuk$/,"$1 items, $2 each","$1 adet, tanesi $2","$1 قطع، $2 للقطعة","$1 szt., $2 za sztukę","$1 шт., $2 за штуку"],
+[/^(€ [\d,]+) per (kg|l)$/,"$1 per $2","$2 başına $1","$1 لكل $2","$1 za $2","$1 за $2"],
+[/^Je vergelijkt nu alleen huismerken\. Dit verander je bij Zoeken\.$/,"You're now comparing store brands only. Change this under Search.","Şu an sadece market markalarını karşılaştırıyorsun. Bunu Ara'da değiştirebilirsin.","أنت تقارن الآن علامات المتاجر فقط. غيّر ذلك في البحث.","Porównujesz teraz tylko marki sklepów. Zmienisz to w Szukaj.","Ви зараз порівнюєте лише власні марки. Змініть це в Пошуку."],
+[/^Je vergelijkt nu alleen A-merken\. Dit verander je bij Zoeken\.$/,"You're now comparing name brands only. Change this under Search.","Şu an sadece bilinen markaları karşılaştırıyorsun. Bunu Ara'da değiştirebilirsin.","أنت تقارن الآن العلامات المعروفة فقط. غيّر ذلك في البحث.","Porównujesz teraz tylko znane marki. Zmienisz to w Szukaj.","Ви зараз порівнюєте лише відомі бренди. Змініть це в Пошуку."],
+[/^Barcode (\d+) opzoeken…$/,"Looking up barcode $1…","$1 barkodu aranıyor…","جارٍ البحث عن الباركود $1…","Szukam kodu $1…","Пошук штрихкоду $1…"],
+[/^Deze barcode \((\d+)\) kennen we nog niet\. Typ de naam van het product in het zoekvak\.$/,"We don't know this barcode ($1) yet. Type the product name in the search box.","Bu barkodu ($1) henüz bilmiyoruz. Ürün adını arama kutusuna yaz.","لا نعرف هذا الباركود ($1) بعد. اكتب اسم المنتج في خانة البحث.","Nie znamy jeszcze tego kodu ($1). Wpisz nazwę produktu w wyszukiwarkę.","Ми ще не знаємо цього штрихкоду ($1). Введіть назву товару в поле пошуку."],
+[/^Barcode gevonden bij (.+)$/,"Barcode found at $1","Barkod $1 marketinde bulundu","تم العثور على الباركود في $1","Kod znaleziony w $1","Штрихкод знайдено в $1"],
+[/^Niets gevonden voor “(.+)”\. Probeer het anders te schrijven, bijvoorbeeld “brood” in plaats van “broodje”\.$/,"Nothing found for “$1”. Try another word (product names are in Dutch).","“$1” için bir şey bulunamadı. Başka bir kelime dene (ürün adları Felemenkçe).","لم يُعثر على شيء لـ “$1”. جرّب كلمة أخرى (أسماء المنتجات بالهولندية).","Nic nie znaleziono dla „$1”. Spróbuj innego słowa (nazwy są po niderlandzku).","Нічого не знайдено для «$1». Спробуйте інше слово (назви нідерландською)."],
+[/^per stuk als je er (\d+) koopt$/,"each if you buy $1","$1 tane alırsan tanesi","للقطعة إذا اشتريت $1","za sztukę przy zakupie $1","за штуку, якщо купити $1"],
+[/^Prijs gezakt, was (.+)$/,"Price dropped, was $1","Fiyat düştü, önceki $1","انخفض السعر، كان $1","Cena spadła, była $1","Ціна знизилась, була $1"],
+[/^was (.+)$/,"was $1","önceki $1","كان $1","była $1","була $1"],
+[/^(\d+)\s*% korting$/i,"$1% off","%$1 indirim","خصم $1%","$1% rabatu","знижка $1%"],
+[/^(\d+)\s*\+\s*(\d+) gratis$/i,"$1+$2 free","$1+$2 bedava","$1+$2 مجانًا","$1+$2 gratis","$1+$2 безкоштовно"],
+[/^(\d+) voor (€?\s?[\d.,]+)$/i,"$1 for $2","$1 tane $2","$1 مقابل $2","$1 za $2","$1 за $2"],
+[/^Nu (€ [\d,]+)$/,"Now $1","Şimdi $1","الآن $1","Teraz $1","Зараз $1"],
+[/^Van (.+) voor (.+)$/,"From $1 to $2","$1 yerine $2","من $1 إلى $2","Z $1 na $2","З $1 на $2"],
+[/^t\/m (.+)$/,"until $1","$1 tarihine kadar","حتى $1","do $1","до $1"],
+[/^Laatst bijgewerkt: (.+)$/,"Last updated: $1","Son güncelleme: $1","آخر تحديث: $1","Ostatnia aktualizacja: $1","Останнє оновлення: $1"],
+[/^(\d+) km$/,"$1 km","$1 km","$1 كم","$1 km","$1 км"],
+[/^Meer (.+)$/,"More $1","Daha fazla $1","المزيد من $1","Więcej $1","Більше $1"],
+[/^Minder (.+)$/,"Less $1","Daha az $1","أقل من $1","Mniej $1","Менше $1"],
+[/^(.+) afvinken$/,"Tick off $1","$1 işaretle","ضع علامة على $1","Odhacz $1","Позначити $1"],
+];
+// Veelgekochte boodschappen: [Nederlands, English, Türkçe, العربية, Polski, Українська]. Wordt gebruikt om te zoeken en om je lijstje te vertalen.
+const FOOD=[
+["turks brood","turkish bread","pide","خبز تركي","chleb turecki","турецький хліб"],["brood","bread","ekmek","خبز","chleb","хліб"],
+["halfvolle melk","semi-skimmed milk","yarım yağlı süt","حليب نصف دسم","mleko półtłuste","напівзнежирене молоко"],["melk","milk","süt","حليب","mleko","молоко"],
+["bananen","bananas","muz","موز","banany","банани"],["eieren","eggs","yumurta","بيض","jajka","яйця"],["kaas","cheese","peynir","جبن","ser","сир"],
+["kipfilet","chicken breast","tavuk göğsü","صدر دجاج","pierś z kurczaka","куряче філе"],["kip","chicken","tavuk","دجاج","kurczak","курка"],
+["pindakaas","peanut butter","fıstık ezmesi","زبدة الفول السوداني","masło orzechowe","арахісова паста"],["koffie","coffee","kahve","قهوة","kawa","кава"],
+["thee","tea","çay","شاي","herbata","чай"],["spaghetti","spaghetti","spagetti","سباغيتي","spaghetti","спагеті"],["pasta","pasta","makarna","معكرونة","makaron","макарони"],
+["rijst","rice","pirinç","أرز","ryż","рис"],["boter","butter","tereyağı","زبدة","masło","масло"],["yoghurt","yogurt","yoğurt","زبادي","jogurt","йогурт"],
+["appels","apples","elma","تفاح","jabłka","яблука"],["sinaasappels","oranges","portakal","برتقال","pomarańcze","апельсини"],["druiven","grapes","üzüm","عنب","winogrona","виноград"],
+["aardbeien","strawberries","çilek","فراولة","truskawki","полуниця"],["tomaten","tomatoes","domates","طماطم","pomidory","помідори"],["komkommer","cucumber","salatalık","خيار","ogórek","огірок"],
+["paprika","bell pepper","biber","فلفل حلو","papryka","перець"],["uien","onions","soğan","بصل","cebula","цибуля"],["knoflook","garlic","sarımsak","ثوم","czosnek","часник"],
+["aardappelen","potatoes","patates","بطاطس","ziemniaki","картопля"],["wortels","carrots","havuç","جزر","marchew","морква"],["sla","lettuce","marul","خس","sałata","салат"],
+["gehakt","minced meat","kıyma","لحم مفروم","mięso mielone","фарш"],["vlees","meat","et","لحم","mięso","м'ясо"],["vis","fish","balık","سمك","ryba","риба"],
+["zalm","salmon","somon","سلمون","łosoś","лосось"],["worst","sausage","sosis","نقانق","kiełbasa","ковбаса"],["ham","ham","jambon","لحم خنزير مقدد","szynka","шинка"],
+["suiker","sugar","şeker","سكر","cukier","цукор"],["zout","salt","tuz","ملح","sól","сіль"],["bloem","flour","un","طحين","mąka","борошно"],
+["olijfolie","olive oil","zeytinyağı","زيت زيتون","oliwa","оливкова олія"],["olie","oil","yağ","زيت","olej","олія"],["water","water","su","ماء","woda","вода"],
+["sap","juice","meyve suyu","عصير","sok","сік"],["cola","cola","kola","كولا","cola","кола"],["bier","beer","bira","بيرة","piwo","пиво"],
+["chocolade","chocolate","çikolata","شوكولاتة","czekolada","шоколад"],["koekjes","biscuits","bisküvi","بسكويت","ciastka","печиво"],["chips","crisps","cips","رقائق البطاطس","chipsy","чіпси"],
+["snoep","sweets","şeker (tatlı)","حلوى","słodycze","цукерки"],["honing","honey","bal","عسل","miód","мед"],["jam","jam","reçel","مربى","dżem","варення"],
+["linzen","lentils","mercimek","عدس","soczewica","сочевиця"],["kikkererwten","chickpeas","nohut","حمص","ciecierzyca","нут"],["couscous","couscous","kuskus","كسكس","kuskus","кускус"],
+["bulgur","bulgur","bulgur","برغل","bulgur","булгур"],["olijven","olives","zeytin","زيتون","oliwki","оливки"],["toiletpapier","toilet paper","tuvalet kağıdı","ورق تواليت","papier toaletowy","туалетний папір"],
+["wasmiddel","laundry detergent","çamaşır deterjanı","مسحوق غسيل","proszek do prania","пральний засіб"],["afwasmiddel","washing-up liquid","bulaşık deterjanı","سائل غسيل الصحون","płyn do naczyń","засіб для посуду"],
+["tandpasta","toothpaste","diş macunu","معجون أسنان","pasta do zębów","зубна паста"],["shampoo","shampoo","şampuan","شامبو","szampon","шампунь"],["zeep","soap","sabun","صابون","mydło","мило"],
+["luiers","nappies","bebek bezi","حفاضات","pieluchy","підгузки"],["babyvoeding","baby food","bebek maması","طعام الأطفال","jedzenie dla niemowląt","дитяче харчування"],
+];
+let LANG="nl";
+const ORIG=new WeakMap();  // tekstknoop -> oorspronkelijke Nederlandse tekst
+const EX={};for(const r of TX)EX[r[0]]=r;for(const r of FOOD)EX[r[0]]=r;
+const REV={};for(const r of FOOD)for(let k=1;k<6;k++){REV[r[k].toLowerCase()]=r[0];for(const w of r[k].toLowerCase().split(/[,\s]+/))if(w.length>2&&!REV[w])REV[w]=r[0]}
+const MND=["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"],DGN=["zo","ma","di","wo","do","vr","za"];
+function locDate(t){const m=t.match(/^(?:(ma|di|wo|do|vr|za|zo)\w*\s+)?(\d{1,2})\s+([a-z]{3})[a-z]*\.?(?:\s+(\d{4}))?$/i);if(!m)return null;
+ const mi=MND.indexOf(m[3].toLowerCase().replace("maa","mrt"));if(mi<0)return null;const y=m[4]?+m[4]:new Date().getFullYear();
+ const o={day:"numeric",month:m[1]?"short":"long"};if(m[1])o.weekday="short";if(m[4])o.year="numeric";
+ try{return new Date(y,mi,+m[2]).toLocaleDateString(LANG=="ar"?"ar-u-nu-latn":LANG,o)}catch(e){return null}}
+function trOne(s){if(LANG=="nl"||!s)return s;const k=LI[LANG]+1;const t=s.trim();if(!t)return s;
+ const e=EX[t];if(e)return s.replace(t,e[k]);const d=locDate(t);if(d)return s.replace(t,d);
+ for(const p of TP){const m=t.match(p[0]);if(m)return s.replace(t,p[k].replace(/\$(\d)/g,(_,i)=>trOne(m[i]||"")))}
+ if(t.includes(" · "))return s.replace(t,t.split(" · ").map(trOne).join(" · "));
+ return s}
+function trNode(n){if(n.nodeType==3){const p=n.parentElement;if(!p||p.closest("script,style,[data-nt]"))return;
+  let o=ORIG.get(n);if(o===undefined||(n.nodeValue!==o&&n.nodeValue!==n.__tr)){o=n.nodeValue;ORIG.set(n,o)}
+  const v=trOne(o);n.__tr=v;if(n.nodeValue!==v)n.nodeValue=v;return}
+ if(n.nodeType!=1)return;
+ for(const a of ["placeholder","aria-label","title"])if(n.hasAttribute(a)){const key="nl_"+a.replace("-","");if(n.dataset[key]===undefined||(n.getAttribute(a)!==n.dataset["t_"+key]))n.dataset[key]=n.getAttribute(a);const v=trOne(n.dataset[key]);n.dataset["t_"+key]=v;if(n.getAttribute(a)!==v)n.setAttribute(a,v)}
+ for(const c of n.childNodes)trNode(c)}
+let trBusy=false;
+const trObs=new MutationObserver(ms=>{if(trBusy)return;trBusy=true;try{for(const m of ms){if(m.type=="characterData")trNode(m.target);else if(m.type=="attributes")trNode(m.target);else m.addedNodes.forEach(trNode)}}finally{trBusy=false}});
+function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=LANG=="ar"?"rtl":"ltr";$("lng").textContent=LANG.toUpperCase();
+ trBusy=true;try{trNode(document.body)}finally{trBusy=false}}
+// Een zoekwoord in een andere taal omzetten naar het Nederlands, zodat de winkelproducten gevonden worden
+function toDutch(q){if(LANG=="nl")return q;const l=q.trim().toLowerCase();if(REV[l])return REV[l];
+ return l.split(/\s+/).map(w=>REV[w]||w).join(" ")}
+function openLang(){sheet={type:"lang"};
+ $("sh").innerHTML=`<h3 id="sht">Kies je taal</h3><p class="mut" style="margin:0 0 .8rem">Productnamen blijven in het Nederlands, zoals de winkel ze noemt.</p><div class="opts" id="lngs">${LANGS.map(([c,n])=>`<button type="button" data-lang="${c}" aria-pressed="${c==LANG}" data-nt lang="${c}" dir="${c=="ar"?"rtl":"ltr"}">${n}</button>`).join("")}</div><div class="shb"><button class="btn line" type="button" id="ecan">Sluiten</button></div>`;
+ $("ov").classList.add("on");applyLang()}
+
+$("lng").onclick=openLang;
+$("sh").addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(!b)return;LANG=b.dataset.lang;st.lang=LANG;save();closeSheet();applyLang();renderAll()});
 async function load(){
  try{const res=await fetch("prices.json");const tot=+res.headers.get("content-length")||0;const rd=res.body.getReader();const ch=[];let got=0;
   for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$("lt").textContent=Math.round(got/1048576*10)/10+" MB";$("lb").style.width=tot?(got/tot*100)+"%":Math.min(95,got/92000)+"%"}
@@ -495,9 +772,12 @@ function start(d){let s=d&&d.st;
  if(!s){try{s=JSON.parse(localStorage.getItem("bv3")||"null")}catch(e){}}
  if(!s){let old=null;try{old=JSON.parse(localStorage.getItem("bv2")||"null")}catch(e){}
   s=old&&Array.isArray(old.items)?{items:old.items,off:old.off||["vomar","poiesz"],own:{},big:false}:{items:[[2,"halfvolle melk"],[1,"turks brood"],[1,"eieren"],[1,"bananen"],[2,"spaghetti"],[1,"kipfilet"]].map(([q,t])=>({q,t,pick:{},done:false})),off:["vomar","poiesz"],own:{},big:false}}
- st={offv:s.offv||1,items:Array.isArray(s.items)?s.items:[],off:Array.isArray(s.off)?s.off:[],own:s.own&&typeof s.own=="object"?s.own:{},big:!!s.big,loc:s.loc&&isFinite(s.loc.lat)?s.loc:null,rad:+s.rad||5};
+ st={lang:s.lang||"",merk:["","h","a"].includes(s.merk)?s.merk:"",offv:s.offv||1,items:Array.isArray(s.items)?s.items:[],off:Array.isArray(s.off)?s.off:[],own:s.own&&typeof s.own=="object"?s.own:{},big:!!s.big,loc:s.loc&&isFinite(s.loc.lat)?s.loc:null,rad:+s.rad||5};
  if(st.offv<2){for(const x of ["gall","amazing"])if(!st.off.includes(x))st.off.push(x);st.offv=2}  // speciaalzaken standaard uit
  if(st.loc)loadW8().then(()=>renderAll());
+ LANG=st.lang||((navigator.languages||[navigator.language||"nl"]).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>LANGS.some(l=>l[0]==x))||"nl");
+ trObs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title"]});
+ applyLang();
  document.documentElement.classList.toggle("big",st.big);$("size").setAttribute("aria-pressed",st.big);
  window.claude?.hot?.snapshot?.(()=>({st,q:$("q").value,view}));
  if(d&&d.q)$("q").value=d.q;
