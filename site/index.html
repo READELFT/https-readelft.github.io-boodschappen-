@@ -222,7 +222,7 @@ nav .cnt{position:absolute;top:.3rem;right:calc(50% - 1.9rem);background:var(--a
 
 <script>
 {
-const COL={ah:"#00a0e2",aldi:"#00968f",dekamarkt:"#f39200",dirk:"#d6001c",hoogvliet:"#7a3db8",jumbo:"#e6b400",lidl:"#0050aa",plus:"#5a9e3a",poiesz:"#b5651d",spar:"#00843d",vomar:"#e5007d"};
+const COL={kruidvat:"#e3001b",etos:"#6a2c8e",trekpleister:"#0a8f3c",action:"#1e4fa3",ekoplaza:"#7ab51d",gall:"#7a1f3d",amazing:"#d4145a",nettorama:"#f7b500",boni:"#c8102e",boons:"#e85d04",da:"#00915a",hema:"#d1001c",ah:"#00a0e2",aldi:"#00968f",dekamarkt:"#f39200",dirk:"#d6001c",hoogvliet:"#7a3db8",jumbo:"#e6b400",lidl:"#0050aa",plus:"#5a9e3a",poiesz:"#b5651d",spar:"#00843d",vomar:"#e5007d"};
 const STOP=new Set("ah jumbo plus spar dirk lidl aldi deka dekamarkt hoogvliet vomar poiesz huismerk gwoon g woon beste de het een en per pak fles zak doos los losse tros vers verse houdbaar houdbare fairtrade vrije uitloop scharrel gezouten ongezouten biologisch bio wit witte bruin stuk stuks st g gr gram kg kilo ml cl l liter lt x ca circa".split(" "));
 const $=i=>document.getElementById(i);
 const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -311,7 +311,7 @@ function cardHTML(t,s,q,best){const o=offer(t,s),sid=stores[s].id,nm=E(stores[s]
 
 function renderZoek(){const v=$("q").value.trim();$("qx").hidden=!v;const RS=$("res");
  if(bc&&norm(v)!=norm(bc.name)&&!norm(bc.name).includes(norm(v)))bc=null;
- if(bc)$("bcinfo").innerHTML=`<div class="card" style="margin-top:.8rem;grid-template-columns:3.6rem minmax(0,1fr)">${picHTML(bc.img,bc.name)}<span class="s">Gevonden via barcode</span><span class="n"><b>${E(bc.name)}</b> <span class="mut">${E(bc.qty)}</span><br><span class="mut" style="font-size:.8rem">Productinfo: Open Food Facts · ${E(bc.code)}</span></span></div>`;else if(!/opzoeken|kennen we|lukt nu niet/.test($("bcinfo").textContent))$("bcinfo").innerHTML="";
+ if(bc)$("bcinfo").innerHTML=`<div class="card" style="margin-top:.8rem;grid-template-columns:3.6rem minmax(0,1fr)">${picHTML(bc.img,bc.name)}<span class="s">Gevonden via barcode</span><span class="n"><b>${E(bc.name)}</b> <span class="mut">${E(bc.qty)}</span><br><span class="mut" style="font-size:.8rem">${bc.src?"Barcode gevonden bij "+E(bc.src):"Productinfo: Open Food Facts"} · ${E(bc.code)}</span></span></div>`;else if(!/opzoeken|kennen we|lukt nu niet/.test($("bcinfo").textContent))$("bcinfo").innerHTML="";
  if(v.length<2){RS.innerHTML=`<ol class="steps"><li><b>1</b>Typ wat je wilt kopen</li><li><b>2</b>Tik op <strong>Op mijn lijstje</strong></li><li><b>3</b>Tik onderaan op <strong>Goedkoopst</strong></li></ol>`;cur="";return}
  if(!D){RS.innerHTML='<p class="empty">Even geduld, de prijzen worden geladen…</p>';return}
  const p=parse(v);cur=p.t;const it=itemOf(p.t),q=it?it.q:p.q;
@@ -356,10 +356,10 @@ function renderActies(){const DG=$("dg");if(!D){DG.innerHTML='<p class="empty">E
   ...a.slice(0,dealN).map(i=>{const r=R(i);let price,tag;if(r[5]){price=`${fm(r[2])}<s>${fm(r[5])}</s>`;tag=`<span class="tag t-deal">−${Math.round((1-r[2]/r[5])*100)}%</span>`}else{const g=grp(r[8]),u=r[8]?cost(r[2],r[8],g)/g:r[2];price=g>1?`${fm(u)}<s>${fm(r[2])}</s><br><span class="mut" style="font-size:.8rem;font-weight:600">per stuk als je er ${g} koopt</span>`:u<r[2]-.004?`${fm(u)}<s>${fm(r[2])}</s>`:fm(r[2]);tag=`<span class="tag t-deal">${E(r[9]||lab(r[8]))}</span>${r[10]?`<span class="mut" style="font-size:.85rem">${E(r[10])}</span>`:""}`}return dc(r[0],r[1]+" "+r[3],price,tag,`<button class="link" type="button" data-deal="${i}">+ Op mijn lijstje</button>`,r[11])})].join("")||'<p class="empty">Geen aanbiedingen gevonden.</p>';
  $("dm").hidden=a.length<=dealN}
 
-const FOLDERS={ah:"https://www.ah.nl/bonus",jumbo:"https://www.jumbo.com/acties/weekaanbiedingen",lidl:"https://www.lidl.nl/c/service-contact-folders/s10008124",aldi:"https://www.aldi.nl/folders.html",plus:"https://www.plus.nl/folder",dirk:"https://www.dirk.nl/folder",dekamarkt:"https://www.dekamarkt.nl/folder",hoogvliet:"https://hoogvliet.nl/folders",spar:"https://www.spar.nl/folder/",vomar:"https://www.vomar.nl/folder",poiesz:"https://www.poiesz-supermarkten.nl/folder"};
-const INIT={ah:"AH",jumbo:"J",lidl:"L",aldi:"A",plus:"P",dirk:"D",dekamarkt:"DM",hoogvliet:"H",spar:"S",vomar:"V",poiesz:"P"};
+const FOLDERS={ah:"https://www.ah.nl/bonus",jumbo:"https://www.jumbo.com/acties/weekaanbiedingen",lidl:"https://www.lidl.nl/c/service-contact-folders/s10008124",aldi:"https://www.aldi.nl/folders.html",plus:"https://www.plus.nl/folder",dirk:"https://www.dirk.nl/folder",dekamarkt:"https://www.dekamarkt.nl/folder",hoogvliet:"https://hoogvliet.nl/folders",spar:"https://www.spar.nl/folder/",kruidvat:"https://www.kruidvat.nl/acties",etos:"https://www.etos.nl/aanbiedingen/",trekpleister:"https://www.trekpleister.nl/acties",da:"https://www.da.nl/over-da/folder",action:"https://www.action.com/nl-nl/weekactie/",hema:"https://www.hema.nl/aanbiedingen",ekoplaza:"https://www.ekoplaza.nl/nl/aanbiedingen",gall:"https://www.gall.nl/acties/",amazing:"https://amazingoriental.com/aanbiedingen/",nettorama:"https://www.nettorama.nl/actiefolder",boni:"https://bonisupermarkt.nl/folders",boons:"https://boonsmarkt.nl/folder",vomar:"https://www.vomar.nl/folder",poiesz:"https://www.poiesz-supermarkten.nl/folder"};
+const INIT={kruidvat:"K",etos:"E",trekpleister:"T",da:"DA",action:"A",hema:"H",ekoplaza:"E",gall:"G",amazing:"AO",nettorama:"N",boni:"B",boons:"B",ah:"AH",jumbo:"J",lidl:"L",aldi:"A",plus:"P",dirk:"D",dekamarkt:"DM",hoogvliet:"H",spar:"S",vomar:"V",poiesz:"P"};
 function renderFolders(){const nb=nearest();
- const list=stores.filter(s=>FOLDERS[s.id]).map(s=>({s,d:nb&&nb[s.id]?nb[s.id].d:null}));
+ const NM={kruidvat:"Kruidvat",etos:"Etos",trekpleister:"Trekpleister",da:"DA",action:"Action",hema:"HEMA",ekoplaza:"Ekoplaza",gall:"Gall & Gall",amazing:"Amazing Oriental",nettorama:"Nettorama",boni:"Boni",boons:"Boon's Markt"};const list=Object.keys(FOLDERS).map(id=>stores.find(s=>s.id==id)||(NM[id]?{id,n:NM[id]}:null)).filter(Boolean).map(s=>({s,d:nb&&nb[s.id]?nb[s.id].d:null}));
  const card=({s,d})=>{const far=st.loc&&(d===null||d>st.rad);return `<a class="fo${far?" far":""}" href="${FOLDERS[s.id]}" target="_blank" rel="noopener"><span class="lg" style="background:${COL[s.id]||"#888"};color:${s.id=="jumbo"?"#1a1a1a":"#fff"}">${INIT[s.id]||""}</span><b>${E(s.n)}${d!==null?`<span class="km">${fkm(d)}</span>`:""}</b><span class="go">Bekijk de folder →</span></a>`};
  if(st.loc){const near=list.filter(x=>x.d!==null&&x.d<=st.rad).sort((a,b)=>a.d-b.d),rest=list.filter(x=>!near.includes(x)).sort((a,b)=>a.s.n.localeCompare(b.s.n));
   $("fl").innerHTML=(near.length?`<h3 class="fh">Bij jou in de buurt</h3><div class="fl">${near.map(card).join("")}</div>`:"")+`<h3 class="fh">${near.length?"Verder weg":"Alle supermarkten"}</h3><div class="fl">${rest.map(card).join("")}</div>`}
@@ -413,6 +413,8 @@ async function startCam(){const V=$("vid"),M=$("camm");const fail=m=>{M.textCont
  catch(e){stopCam();fail("De camera kon niet starten (of je gaf geen toestemming). Typ de cijfers hieronder.")}}
 function found(code){stopCam();closeSheet();lookupBarcode(code)}
 async function lookupBarcode(code){code=String(code).replace(/\D/g,"");if(code.length<8)return;go("zoek");
+ const own=D&&D.byEan&&(D.byEan.get(code)||D.byEan.get(code.replace(/^0+/,"")));
+ if(own!==undefined){const r=R(own);bc={code,name:r[1],qty:r[3]||"",img:r[11]||"",src:stores[r[0]].n};$("q").value=r[1];renderZoek();return}
  $("bcinfo").innerHTML=`<p class="empty" style="margin-top:.8rem">Barcode ${E(code)} opzoeken…</p>`;
  try{const j=await (await fetch(`https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,product_name_nl,brands,quantity,image_front_small_url`)).json();
   const p=j.status==1&&j.product;const name=p&&(p.product_name_nl||p.product_name);
@@ -482,7 +484,7 @@ async function load(){
  stores=D.stores.map(s=>({id:s.id,n:s.n,u:s.u}));if(!stores.some(s=>s.id=="aldi"))stores.push({id:"aldi",n:"Aldi",u:""});
  stores.sort((a,b)=>a.n.localeCompare(b.n));ALDI=stores.findIndex(s=>s.id=="aldi");
  const remap=new Map(D.stores.map((s,i)=>[i,stores.findIndex(x=>x.id==s.id)]));for(const r of D.rows)r[0]=remap.get(r[0]);
- T=D.rows.map(r=>" "+norm(r[1])+" ");D.byLink=new Map(D.rows.map((r,i)=>[r[0]+"|"+r[4],i]));
+ T=D.rows.map(r=>" "+norm(r[1])+" ");D.byLink=new Map(D.rows.map((r,i)=>[r[0]+"|"+r[4],i]));D.byEan=new Map();D.rows.forEach((r,i)=>{if(r[12]){D.byEan.set(String(r[12]),i);D.byEan.set(String(r[12]).replace(/^0+/,""),i)}});
  const sv=i=>{const r=R(i);if(r[5])return 1-r[2]/r[5];const g=grp(r[8]);return r[8]?1-cost(r[2],r[8],g)/(r[2]*g):0};D.deals=D.rows.map((r,i)=>i).filter(i=>R(i)[5]||R(i)[8]||R(i)[9]).sort((a,b)=>sv(b)-sv(a));
  const dt=new Date(D.date+"T12:00:00").toLocaleDateString("nl-NL",{day:"numeric",month:"long"});
  $("load").textContent=`Echte prijzen van ${dt} · ${stores.length} supermarkten`;
@@ -493,7 +495,8 @@ function start(d){let s=d&&d.st;
  if(!s){try{s=JSON.parse(localStorage.getItem("bv3")||"null")}catch(e){}}
  if(!s){let old=null;try{old=JSON.parse(localStorage.getItem("bv2")||"null")}catch(e){}
   s=old&&Array.isArray(old.items)?{items:old.items,off:old.off||["vomar","poiesz"],own:{},big:false}:{items:[[2,"halfvolle melk"],[1,"turks brood"],[1,"eieren"],[1,"bananen"],[2,"spaghetti"],[1,"kipfilet"]].map(([q,t])=>({q,t,pick:{},done:false})),off:["vomar","poiesz"],own:{},big:false}}
- st={items:Array.isArray(s.items)?s.items:[],off:Array.isArray(s.off)?s.off:[],own:s.own&&typeof s.own=="object"?s.own:{},big:!!s.big,loc:s.loc&&isFinite(s.loc.lat)?s.loc:null,rad:+s.rad||5};
+ st={offv:s.offv||1,items:Array.isArray(s.items)?s.items:[],off:Array.isArray(s.off)?s.off:[],own:s.own&&typeof s.own=="object"?s.own:{},big:!!s.big,loc:s.loc&&isFinite(s.loc.lat)?s.loc:null,rad:+s.rad||5};
+ if(st.offv<2){for(const x of ["gall","amazing"])if(!st.off.includes(x))st.off.push(x);st.offv=2}  // speciaalzaken standaard uit
  if(st.loc)loadW8().then(()=>renderAll());
  document.documentElement.classList.toggle("big",st.big);$("size").setAttribute("aria-pressed",st.big);
  window.claude?.hot?.snapshot?.(()=>({st,q:$("q").value,view}));
