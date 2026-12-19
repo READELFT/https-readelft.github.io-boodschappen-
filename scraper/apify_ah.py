@@ -11,7 +11,7 @@ from datetime import date
 
 import requests
 
-from .common import log, money, parse_deal, promo
+from .common import log, money, parse_deal, previous, promo
 from .stores import tm
 
 ACTOR = "ratatoskr~albert-heijn-scraper"
@@ -47,14 +47,8 @@ def _msg(r):
         return r.text[:200]
 
 
-def _from_previous_site(site_url):
-    if not site_url:
-        return None
-    try:
-        r = requests.get(site_url.rstrip("/") + "/" + CACHE_NAME, timeout=60)
-        return r.json() if r.ok else None
-    except (requests.RequestException, ValueError):
-        return None
+def _from_previous_site(_site_url=""):
+    return previous(CACHE_NAME)
 
 
 def _to_promos(items):

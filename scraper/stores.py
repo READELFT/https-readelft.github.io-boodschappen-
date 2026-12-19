@@ -187,7 +187,8 @@ CARD_JS = r"""
   if (anchor) {  // winkels waar elke productkaart een link is (zoals Action)
     return [...document.querySelectorAll(anchor)].filter(a => /\d/.test(a.innerText)).map(a => {
       const im = [...a.querySelectorAll('img')].map(i => i.currentSrc || i.src || i.dataset.src || '').find(u => u.startsWith('https://'));
-      return { text: a.innerText.replace(/\s*\n\s*/g, ' | '), href: a.href, img: im || '' };
+      const ln = a.href ? a : a.querySelector('a[href]');
+      return { text: a.innerText.replace(/\s*\n\s*/g, ' | '), href: ln ? ln.href : '', img: im || '' };
     });
   }
   const isPrice = e => /^\s*€?\s*\d{1,3}[.,]\s*\d{2}\s*$/.test(e.innerText || '');
@@ -229,7 +230,7 @@ CARD_STORES = {
     "hoogvliet": {"urls": ["https://www.hoogvliet.com/aanbiedingen"]},
     "plus": {"urls": ["https://www.plus.nl/aanbiedingen"]},
     "aldi": {"urls": ["https://www.aldi.nl/aanbiedingen.html"]},
-    "ekoplaza": {"urls": ["https://www.ekoplaza.nl/nl/aanbiedingen"]},
+    "ekoplaza": {"anchor": "main article", "pages": 25, "urls": ["https://www.ekoplaza.nl/nl/aanbiedingen"]},
     "amazing": {"urls": ["https://amazingoriental.com/aanbiedingen/"]},
     "gall": {"urls": ["https://www.gall.nl/acties/"]},
     "action": {"anchor": "a[href*='/p/']", "regular": True, "pages": 30,
@@ -256,6 +257,8 @@ def parse_card(text):
             label = s
         elif SIZE_RE.match(s) and not size:
             size = s
+        elif not size and re.search(r"\s-\s*[\d.,]+\s*(g|gr|gram|kg|ml|cl|l|liter|stuks?)$", s, re.I):
+            size = s.rsplit("-", 1)[1].strip()  # "Griekenland - 2.3 kg" (Ekoplaza)
     for s in segs:
         if PRICE_RE.match(s) or s == label or s == size or len(s) < 3:
             continue

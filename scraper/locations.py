@@ -9,7 +9,7 @@ from urllib.parse import quote
 
 import requests
 
-from .common import USER_AGENT, log
+from .common import USER_AGENT, log, previous
 
 # Openbare Overpass-servers; als de eerste niet antwoordt, proberen we de volgende
 OVERPASS = [u for u in os.environ.get("OVERPASS_URL", "").split(",") if u] or [
@@ -69,14 +69,7 @@ def fetch():
 
 def update(out_dir):
     path = os.path.join(out_dir, NAME)
-    prev = None
-    site = os.environ.get("SITE_URL", "")
-    if site:
-        try:
-            r = requests.get(site.rstrip("/") + "/" + NAME, timeout=60)
-            prev = r.json() if r.ok else None
-        except (requests.RequestException, ValueError):
-            prev = None
+    prev = previous(NAME)
     data, err = prev, ""
     if not prev or (date.today().weekday() == 0 and prev.get("date") != date.today().isoformat()):
         try:

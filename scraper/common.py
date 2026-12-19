@@ -16,7 +16,7 @@ USER_AGENT = os.environ.get(
 DELAY = float(os.environ.get("SCRAPER_DELAY", "1.5"))  # seconden tussen verzoeken per winkel
 
 # Sommige winkels willen dat we rustiger aan doen: daar wachten we langer tussen pagina's
-SLOW = {"www.jumbo.com": float(os.environ.get("JUMBO_DELAY", "4"))}
+SLOW = {"www.jumbo.com": float(os.environ.get("JUMBO_DELAY", "4")), "www.kruidvat.nl": 2.5}
 
 _session = requests.Session()
 _session.headers.update({"User-Agent": USER_AGENT, "Accept-Language": "nl-NL,nl;q=0.9"})
@@ -203,3 +203,16 @@ def promo(store, title, code, text, until="", key="", now=0.0, was=0.0, size="",
         "now": round(now or 0, 2), "was": round(was or 0, 2), "url": url or "",
         "img": img if isinstance(img, str) and img.startswith("https://") else "",
     }
+
+
+def previous(name):
+    """Haalt een bestand van de vorige versie van de site op. SITE_URL mag meerdere adressen bevatten
+    (gescheiden door spaties); de eerste die werkt wordt gebruikt."""
+    for site in os.environ.get("SITE_URL", "").replace(",", " ").split():
+        try:
+            r = requests.get(site.rstrip("/") + "/" + name, timeout=60)
+            if r.ok:
+                return r.json()
+        except (requests.RequestException, ValueError):
+            continue
+    return None

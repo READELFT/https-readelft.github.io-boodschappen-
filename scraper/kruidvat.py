@@ -13,7 +13,7 @@ from datetime import date
 
 import requests
 
-from .common import Blocked, _session, allowed, get, log, money, parse_deal, promo
+from .common import Blocked, _session, allowed, get, log, money, parse_deal, previous, promo
 
 # Kruidvat en Trekpleister draaien op hetzelfde systeem. Per winkel: website en de weekdag waarop we alles ophalen.
 SHOPS = {"kruidvat": ("https://www.kruidvat.nl", 0), "trekpleister": ("https://www.trekpleister.nl", 1)}
@@ -142,14 +142,7 @@ def kruidvat(out_dir, shop="kruidvat"):
     """Geeft (lijst met producten, statustekst)."""
     base, weekday = SHOPS[shop]
     CACHE_NAME = f"{shop}.json"
-    site = os.environ.get("SITE_URL", "")
-    cache = None
-    if site:
-        try:
-            r = requests.get(site.rstrip("/") + "/" + CACHE_NAME, timeout=60)
-            cache = r.json() if r.ok else None
-        except (requests.RequestException, ValueError):
-            cache = None
+    cache = previous(CACHE_NAME)
     note = f"lijst van {cache.get('fetched', '?')}" if cache else ""
     if not cache or (date.today().weekday() == weekday and cache.get("fetched") != date.today().isoformat()) or os.environ.get("KRUIDVAT_FORCE") == "1":
         try:
