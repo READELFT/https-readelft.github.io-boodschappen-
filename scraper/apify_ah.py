@@ -22,20 +22,29 @@ CACHE_NAME = "ah_bonus.json"
 def _fetch_from_apify(token, max_items):
     body = {"countries": ["NL"], "bonusOnly": True, "leaveOutBundles": True, "includeDetails": False,
             "maxItems": max_items, "sendErrorReports": False}
-    r = requests.post(f"{API}/acts/{ACTOR}/runs", params={"token": token}, json=body, timeout=60)
-    r.raise_for_status()
+    auth = {"Authorization": f"Bearer {token}"}  # sleutel in de kop, zodat hij nooit in een foutmelding of adres staat
+    r = requests.post(f"{API}/acts/{ACTOR}/runs", headers=auth, json=body, timeout=60)
+    if not r.ok:
+        raise RuntimeError(f"Apify weigerde het starten ({r.status_code}): {_msg(r)}")
     run = r.json()["data"]
     log(f"ah (Apify): run gestart, maximaal {max_items} producten")
     for _ in range(120):  # maximaal ~40 minuten wachten
         time.sleep(20)
-        run = requests.get(f"{API}/actor-runs/{run['id']}", params={"token": token}, timeout=60).json()["data"]
+        run = requests.get(f"{API}/actor-runs/{run['id']}", headers=auth, timeout=60).json()["data"]
         if run["status"] not in ("READY", "RUNNING"):
             break
     if run["status"] != "SUCCEEDED":
-        raise RuntimeError(f"Apify-run eindigde met status {run['status']}")
-    items = requests.get(f"{API}/datasets/{run['defaultDatasetId']}/items",
-                         params={"token": token, "clean": "true", "format": "json"}, timeout=120).json()
+        raise RuntimeError(f"Apify-run eindigde met status {run['status']}: {(run.get('statusMessage') or '')[:150]}")
+    items = requests.get(f"{API}/datasets/{run['defaultDatasetId']}/items", headers=auth,
+                         params={"clean": "true", "format": "json"}, timeout=120).json()
     return {"fetched": date.today().isoformat(), "items": items}
+
+
+def _msg(r):
+    try:
+        return str((r.json().get("error") or {}).get("message") or r.text)[:200]
+    except ValueError:
+        return r.text[:200]
 
 
 def _from_previous_site(site_url):
@@ -89,11 +98,11 @@ def ah_bonus(out_dir):
             note = "vandaag opgehaald via Apify"
         except Exception as e:  # bv. gratis tegoed op: dan de vorige lijst blijven gebruiken
             log(f"ah (Apify): mislukt ({e})")
-            note = f"Apify mislukt ({type(e).__name__}), vorige lijst gebruikt"
+            note = f"Apify mislukt: {str(e)[:220]}"
     else:
         note = f"lijst van {cache.get('fetched', '?')} via Apify"
     if not cache:
-        return None, "nog geen AH-bonus beschikbaar"
+        return None, f"nog geen AH-bonus beschikbaar ({note})"
     with open(os.path.join(out_dir, CACHE_NAME), "w", encoding="utf-8") as f:
         json.dump(cache, f, ensure_ascii=False, separators=(",", ":"))
     promos = _to_promos(cache.get("items") or [])

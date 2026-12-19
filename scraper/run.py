@@ -76,7 +76,8 @@ def scrape(selected):
             continue
         try:
             found[s] = fn()
-            status[s] = f"{len(found[s])} aanbiedingen"
+            note = getattr(fn, "note", "")
+            status[s] = f"{len(found[s])} aanbiedingen" + (f" ({note})" if note else "")
         except Blocked as e:
             status[s] = f"overgeslagen: {e}"
         except Exception as e:

@@ -15,6 +15,9 @@ USER_AGENT = os.environ.get(
 )
 DELAY = float(os.environ.get("SCRAPER_DELAY", "1.5"))  # seconden tussen verzoeken per winkel
 
+# Sommige winkels willen dat we rustiger aan doen: daar wachten we langer tussen pagina's
+SLOW = {"www.jumbo.com": float(os.environ.get("JUMBO_DELAY", "4"))}
+
 _session = requests.Session()
 _session.headers.update({"User-Agent": USER_AGENT, "Accept-Language": "nl-NL,nl;q=0.9"})
 _robots = {}
@@ -47,7 +50,7 @@ def get(url):
     if not allowed(url):
         raise Blocked(f"robots.txt staat {url} niet toe")
     host = urlparse(url).netloc
-    wait = DELAY - (time.time() - _last.get(host, 0))
+    wait = SLOW.get(host, DELAY) - (time.time() - _last.get(host, 0))
     if wait > 0:
         time.sleep(wait)
     _last[host] = time.time()

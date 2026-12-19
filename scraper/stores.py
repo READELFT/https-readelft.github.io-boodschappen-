@@ -20,20 +20,26 @@ def tm(iso):
 
 # ---------------- Jumbo ----------------
 def jumbo(max_pages=300):
+    jumbo.note = ""
     out, seen, total, empty = [], set(), None, 0
     for page in range(max_pages):
         if total is not None and page * 24 >= total:
             break
         url = "https://www.jumbo.com/producten/alle-aanbiedingen/" + (f"?offSet={page * 24}" if page else "")
-        root = nuxt_data(get(url))
+        try:
+            root = nuxt_data(get(url))
+        except Blocked as e:  # Jumbo wil even niet meer: bewaar wat we hebben en stop netjes
+            jumbo.note = f"gestopt bij pagina {page + 1}: {e}"
+            break
         if root is None:
             empty += 1
             log("jumbo: geen productgegevens op", url)
             if empty >= 3:  # drie keer achter elkaar niets: dan stoppen we netjes
+                jumbo.note = f"gestopt bij pagina {page + 1}: Jumbo gaf geen productgegevens meer"
                 break
             continue
-        if total is None:
-            for o in walk(root, lambda d: "headerText" in d and isinstance(d.get("count"), int)):
+        if total is None:  # het totaal staat in de kop van de zoekresultaten
+            for o in walk(root, lambda d: d.get("__typename") == "SearchResultPageHeader" and isinstance(d.get("count"), int)):
                 total = o["count"]
                 break
         new = 0
@@ -61,7 +67,10 @@ def jumbo(max_pages=300):
         # De volgorde kan tussen pagina's verschuiven, dus een pagina zonder nieuwe producten is geen reden om te stoppen.
         empty = empty + 1 if not new else 0
         if empty >= 3:
+            jumbo.note = f"gestopt bij pagina {page + 1}: geen nieuwe producten meer"
             break
+    if total and not jumbo.note:
+        jumbo.note = f"{len(seen)} van {total} bekeken"
     return out
 
 

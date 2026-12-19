@@ -11,7 +11,12 @@ import requests
 
 from .common import USER_AGENT, log
 
-OVERPASS = os.environ.get("OVERPASS_URL", "https://overpass-api.de/api/interpreter")
+# Openbare Overpass-servers; als de eerste niet antwoordt, proberen we de volgende
+OVERPASS = [u for u in os.environ.get("OVERPASS_URL", "").split(",") if u] or [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+]
 QUERY = '[out:json][timeout:180];area["ISO3166-1"="NL"][admin_level=2]->.nl;nwr["shop"="supermarket"](area.nl);out center tags;'
 NAME = "winkels.json"
 
@@ -34,10 +39,20 @@ def brand_of(tags):
 
 
 def fetch():
-    r = requests.get(OVERPASS + "?data=" + quote(QUERY), headers={"User-Agent": USER_AGENT, "Accept": "*/*"}, timeout=240)
-    r.raise_for_status()
+    errors, data = [], None
+    for url in OVERPASS:
+        try:
+            r = requests.get(url + "?data=" + quote(QUERY), headers={"User-Agent": USER_AGENT, "Accept": "*/*"}, timeout=240)
+            if r.ok:
+                data = r.json()
+                break
+            errors.append(f"{url.split('/')[2]}: {r.status_code}")
+        except (requests.RequestException, ValueError) as e:
+            errors.append(f"{url.split('/')[2]}: {type(e).__name__}")
+    if data is None:
+        raise RuntimeError("; ".join(errors))
     out = []
-    for e in r.json().get("elements", []):
+    for e in data.get("elements", []):
         t = e.get("tags") or {}
         sid = brand_of(t)
         lat = e.get("lat") or (e.get("center") or {}).get("lat")
@@ -60,15 +75,16 @@ def update(out_dir):
             prev = r.json() if r.ok else None
         except (requests.RequestException, ValueError):
             prev = None
-    data = prev
+    data, err = prev, ""
     if date.today().weekday() == 0 or not prev:
         try:
             data = {"date": date.today().isoformat(), "bron": "© OpenStreetMap-bijdragers (ODbL)", "w": fetch()}
             log(f"winkels: {len(data['w'])} filialen opgehaald")
         except Exception as e:
-            log(f"winkels: ophalen mislukt ({e}), vorige lijst gebruikt")
+            err = str(e)[:200]
+            log(f"winkels: ophalen mislukt ({err}), vorige lijst gebruikt")
     if data:
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
         return f"{len(data['w'])} filialen (lijst van {data.get('date', '?')})"
-    return "geen filialenlijst"
+    return f"geen filialenlijst ({err or 'onbekende fout'})"
