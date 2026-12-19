@@ -99,3 +99,23 @@ def test_kruidvat_product():
 def test_ekoplaza_card():
     from scraper.stores import parse_card
     assert parse_card("+ | 2 | AANBIEDING | Mortadella | Fumagalli - 70 Gram | 2 | 87 | 3,19 | Mortadella") == ("Mortadella", "", "70 Gram", 2.87, 3.19)
+
+
+def test_aldi_tiles():
+    from scraper.catalog import parse_aldi_tiles
+    page = ('<div class="product-tile" role="link"><img src="https://prd.an-pcm.com/x.png?a=1&amp;b=2"/>'
+            '<p class="product-tile__content__upper__brand-name" data-testid="brand-name">MILSANI</p>'
+            '<h2 class="heading product-tile__content__upper__product-name" data-testid="product-name">Romige kwark</h2>'
+            '<span class="tag__label tag__label--price" data-testid="tag-current-price-amount">1.89</span>'
+            '<span class="tag__marker tag__marker--salesunit" data-testid="tag-sales-unit">500 g</span>'
+            '<a title="Romige kwark" href="https://www.aldi.nl/product/romige-kwark-1235974.html" class="link">x</a></div>'
+            '<div class="product-tile" role="link"><div class="tag__promo"><span class="tag__label label" data-testid="tag-promo-label">-52%</span></div>'
+            '<h2 class="x product-name" data-testid="product-name">Gerookte Noorse zalm</h2>'
+            '<span class="tag__label tag__label--price" data-testid="tag-current-price-amount">1.79</span>'
+            '<div class="tag__cross-price" data-testid="tag-cross-price"><span class="tag__label strike-price"><span>3.79</span></span></div>'
+            '<span class="tag__marker tag__marker--salesunit">100 g</span>'
+            '<a title="Gerookte Noorse zalm" href="https://www.aldi.nl/product/zalm-1234567.html">x</a></div>')
+    a, b = parse_aldi_tiles(page)
+    assert a["name"] == "Milsani Romige kwark" and a["price"] == 1.89 and a["size"] == "500 g" and a["key"] == "1235974"
+    assert a["img"] == "https://prd.an-pcm.com/x.png?a=1&b=2"
+    assert b["price"] == 3.79 and b["now"] == 1.79 and b["was"] == 3.79 and b["promo"] == "-52%"
