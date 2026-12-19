@@ -163,6 +163,22 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 #dq{width:100%;min-height:3.4rem;padding:0 1rem;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-size:1.05rem;margin-bottom:.8rem}
 .deal .p s{font-size:.9rem;font-weight:500;color:var(--mut);margin-left:.4rem}
 </style>
+<style>
+.fl{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr))}
+.fo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem .9rem;align-items:center;border:2px solid var(--line);border-radius:16px;padding:.9rem 1rem;text-decoration:none;color:inherit;background:var(--bg)}
+.fo:hover,.fo:focus-visible{border-color:var(--pri)}
+.fo .lg{grid-row:1/3;width:3.4rem;height:3.4rem;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.1rem}
+.fo b{font-size:1.15rem}
+.fo .go{color:var(--pri);font-weight:700;font-size:.95rem}
+.fo.far{opacity:.55}
+.fh{margin:1.4rem 0 .6rem;font-size:1.05rem}
+</style>
+<section class="view" id="v-folders" aria-labelledby="hf">
+ <h2 id="hf">Folders</h2>
+ <p class="mut" style="margin-top:-.2rem">Blader door de folder van deze week, rechtstreeks op de site van de supermarkt.</p>
+ <div id="fl"></div>
+ <p class="mut" style="font-size:.9rem;margin-top:1.4rem">Zie je in een folder een aanbieding die nog niet in de app staat? Zoek het product op en tik op <b>Andere prijs of aanbieding?</b>. Dan rekent de app er meteen mee.</p>
+</section>
 <section class="view" id="v-acties" aria-labelledby="ha">
  <h2 id="ha">Aanbiedingen</h2>
  <p class="mut" style="margin-top:-.2rem">De aanbiedingen van deze week, van de sites van de supermarkten. Plus wat je zelf hebt ingevuld.</p>
@@ -175,8 +191,8 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);z-index:9;padding-bottom:env(safe-area-inset-bottom)}
-nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;padding-top:.35rem;padding-bottom:.35rem}
-nav button{background:none;border:0;border-radius:14px;min-height:4.6rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;font-size:.82rem;font-weight:700;color:var(--mut);position:relative;line-height:1.1}
+nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.2rem;padding-top:.35rem;padding-bottom:.35rem}
+nav button{background:none;border:0;border-radius:14px;min-height:4.6rem;padding:0 .1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;font-size:.82rem;font-weight:700;color:var(--mut);position:relative;line-height:1.1}
 nav button svg{width:1.7rem;height:1.7rem}
 nav button[aria-current=page]{background:var(--pri);color:var(--onpri)}
 nav .cnt{position:absolute;top:.3rem;right:calc(50% - 1.9rem);background:var(--acc);color:var(--onacc);border-radius:99px;min-width:1.4rem;height:1.4rem;font-size:.75rem;display:grid;place-items:center;padding:0 .3rem}
@@ -197,9 +213,10 @@ nav .cnt{position:absolute;top:.3rem;right:calc(50% - 1.9rem);background:var(--a
 </style>
 <nav aria-label="Menu"><div class="wrap">
  <button type="button" data-v="zoek" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Zoeken</button>
- <button type="button" data-v="lijst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>Mijn lijstje<span class="cnt" id="cnt" hidden></span></button>
- <button type="button" data-v="winkel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 9h18l-1.5 11h-15z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg><span id="nw">Goedkoopste</span></button>
- <button type="button" data-v="acties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4" fill="currentColor"/></svg>Aanbiedingen</button>
+ <button type="button" data-v="lijst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>Lijstje<span class="cnt" id="cnt" hidden></span></button>
+ <button type="button" data-v="winkel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 9h18l-1.5 11h-15z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg><span id="nw">Goedkoopst</span></button>
+ <button type="button" data-v="acties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4" fill="currentColor"/></svg>Acties</button>
+ <button type="button" data-v="folders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z"/><path d="M9 3v16M15 5v16"/></svg>Folders</button>
 </div></nav>
 <div id="ov" role="dialog" aria-modal="true" aria-labelledby="sht"><div id="sh"></div></div>
 
@@ -295,7 +312,7 @@ function cardHTML(t,s,q,best){const o=offer(t,s),sid=stores[s].id,nm=E(stores[s]
 function renderZoek(){const v=$("q").value.trim();$("qx").hidden=!v;const RS=$("res");
  if(bc&&norm(v)!=norm(bc.name)&&!norm(bc.name).includes(norm(v)))bc=null;
  if(bc)$("bcinfo").innerHTML=`<div class="card" style="margin-top:.8rem;grid-template-columns:3.6rem minmax(0,1fr)">${picHTML(bc.img,bc.name)}<span class="s">Gevonden via barcode</span><span class="n"><b>${E(bc.name)}</b> <span class="mut">${E(bc.qty)}</span><br><span class="mut" style="font-size:.8rem">Productinfo: Open Food Facts · ${E(bc.code)}</span></span></div>`;else if(!/opzoeken|kennen we|lukt nu niet/.test($("bcinfo").textContent))$("bcinfo").innerHTML="";
- if(v.length<2){RS.innerHTML=`<ol class="steps"><li><b>1</b>Typ wat je wilt kopen</li><li><b>2</b>Tik op <strong>Op mijn lijstje</strong></li><li><b>3</b>Tik onderaan op <strong>Goedkoopste</strong></li></ol>`;cur="";return}
+ if(v.length<2){RS.innerHTML=`<ol class="steps"><li><b>1</b>Typ wat je wilt kopen</li><li><b>2</b>Tik op <strong>Op mijn lijstje</strong></li><li><b>3</b>Tik onderaan op <strong>Goedkoopst</strong></li></ol>`;cur="";return}
  if(!D){RS.innerHTML='<p class="empty">Even geduld, de prijzen worden geladen…</p>';return}
  const p=parse(v);cur=p.t;const it=itemOf(p.t),q=it?it.q:p.q;
  const ss=sel().filter(s=>s!=ALDI||true);const os=ss.map(s=>({s,o:offer(p.t,s)})).filter(x=>x.o);
@@ -317,8 +334,8 @@ function renderLijst(){const L=$("list"),its=st.items;
 function totals(){return sel().map(s=>{let t=0,miss=0,deal=0;for(const it of st.items){const o=offer(it.t,s);if(!o){miss++;continue}const c=cost(o.p,o.d,it.q);t+=c;if(o.d)deal+=o.p*it.q-c;if(o.was)deal+=(o.was-o.p)*it.q}return{s,t,miss,deal}}).sort((a,b)=>a.miss-b.miss||a.t-b.t)}
 function renderWinkel(){const W=$("win");renderNear();
  $("sc").innerHTML=stores.map((s,i)=>`<button type="button" data-st="${s.id}" aria-pressed="${on(i)}"><span class="dot" style="background:${COL[s.id]||"#888"}"></span>${E(s.n)}</button>`).join("");
- if(!D){W.innerHTML='<p class="empty">Even geduld, de prijzen worden geladen…</p>';$("nw").textContent="Goedkoopste";return}
- if(!st.items.length){W.innerHTML='<p class="empty">Zet eerst iets op je lijstje. Dan zie je hier waar je het goedkoopst uit bent.</p>';$("nw").textContent="Goedkoopste";return}
+ if(!D){W.innerHTML='<p class="empty">Even geduld, de prijzen worden geladen…</p>';$("nw").textContent="Goedkoopst";return}
+ if(!st.items.length){W.innerHTML='<p class="empty">Zet eerst iets op je lijstje. Dan zie je hier waar je het goedkoopst uit bent.</p>';$("nw").textContent="Goedkoopst";return}
  const tt=totals();if(!tt.length){W.innerHTML='<p class="empty">Zet hieronder minstens één supermarkt aan.</p>';return}
  const b=tt[0],mx=Math.max(...tt.map(x=>x.t)),comp=tt.filter(x=>!x.miss),worst=comp.length?Math.max(...comp.map(x=>x.t)):b.t;
  $("nw").textContent=fm(b.t);
@@ -339,9 +356,17 @@ function renderActies(){const DG=$("dg");if(!D){DG.innerHTML='<p class="empty">E
   ...a.slice(0,dealN).map(i=>{const r=R(i);let price,tag;if(r[5]){price=`${fm(r[2])}<s>${fm(r[5])}</s>`;tag=`<span class="tag t-deal">−${Math.round((1-r[2]/r[5])*100)}%</span>`}else{const g=grp(r[8]),u=r[8]?cost(r[2],r[8],g)/g:r[2];price=g>1?`${fm(u)}<s>${fm(r[2])}</s><br><span class="mut" style="font-size:.8rem;font-weight:600">per stuk als je er ${g} koopt</span>`:u<r[2]-.004?`${fm(u)}<s>${fm(r[2])}</s>`:fm(r[2]);tag=`<span class="tag t-deal">${E(r[9]||lab(r[8]))}</span>${r[10]?`<span class="mut" style="font-size:.85rem">${E(r[10])}</span>`:""}`}return dc(r[0],r[1]+" "+r[3],price,tag,`<button class="link" type="button" data-deal="${i}">+ Op mijn lijstje</button>`,r[11])})].join("")||'<p class="empty">Geen aanbiedingen gevonden.</p>';
  $("dm").hidden=a.length<=dealN}
 
-function renderAll(){$("where").textContent=st.loc?`${st.loc.label=="Mijn locatie"?"Bij mijn locatie":"In de buurt van "+st.loc.label.split(",").pop().trim()} · ${st.rad} km`:"Stel je buurt in";if(view=="zoek")renderZoek();if(view=="lijst")renderLijst();if(view=="winkel")renderWinkel();if(view=="acties")renderActies();
+const FOLDERS={ah:"https://www.ah.nl/bonus",jumbo:"https://www.jumbo.com/acties/weekaanbiedingen",lidl:"https://www.lidl.nl/c/service-contact-folders/s10008124",aldi:"https://www.aldi.nl/folders.html",plus:"https://www.plus.nl/folder",dirk:"https://www.dirk.nl/folder",dekamarkt:"https://www.dekamarkt.nl/folder",hoogvliet:"https://hoogvliet.nl/folders",spar:"https://www.spar.nl/folder/",vomar:"https://www.vomar.nl/folder",poiesz:"https://www.poiesz-supermarkten.nl/folder"};
+const INIT={ah:"AH",jumbo:"J",lidl:"L",aldi:"A",plus:"P",dirk:"D",dekamarkt:"DM",hoogvliet:"H",spar:"S",vomar:"V",poiesz:"P"};
+function renderFolders(){const nb=nearest();
+ const list=stores.filter(s=>FOLDERS[s.id]).map(s=>({s,d:nb&&nb[s.id]?nb[s.id].d:null}));
+ const card=({s,d})=>{const far=st.loc&&(d===null||d>st.rad);return `<a class="fo${far?" far":""}" href="${FOLDERS[s.id]}" target="_blank" rel="noopener"><span class="lg" style="background:${COL[s.id]||"#888"};color:${s.id=="jumbo"?"#1a1a1a":"#fff"}">${INIT[s.id]||""}</span><b>${E(s.n)}${d!==null?`<span class="km">${fkm(d)}</span>`:""}</b><span class="go">Bekijk de folder →</span></a>`};
+ if(st.loc){const near=list.filter(x=>x.d!==null&&x.d<=st.rad).sort((a,b)=>a.d-b.d),rest=list.filter(x=>!near.includes(x)).sort((a,b)=>a.s.n.localeCompare(b.s.n));
+  $("fl").innerHTML=(near.length?`<h3 class="fh">Bij jou in de buurt</h3><div class="fl">${near.map(card).join("")}</div>`:"")+`<h3 class="fh">${near.length?"Verder weg":"Alle supermarkten"}</h3><div class="fl">${rest.map(card).join("")}</div>`}
+ else $("fl").innerHTML=`<div class="fl">${list.sort((a,b)=>a.s.n.localeCompare(b.s.n)).map(card).join("")}</div><p class="mut" style="font-size:.9rem">Tip: stel bij <b>Goedkoopst</b> je buurt in, dan staan de supermarkten bij jou in de buurt bovenaan.</p>`}
+function renderAll(){if(view=="folders"){if(D)renderFolders();else $("fl").innerHTML='<p class="empty">Even geduld…</p>'}$("where").textContent=st.loc?`${st.loc.label=="Mijn locatie"?"Bij mijn locatie":"In de buurt van "+st.loc.label.split(",").pop().trim()} · ${st.rad} km`:"Stel je buurt in";if(view=="zoek")renderZoek();if(view=="lijst")renderLijst();if(view=="winkel")renderWinkel();if(view=="acties")renderActies();
  $("cnt").hidden=!st.items.length;$("cnt").textContent=st.items.length;
- if(D&&st.items.length&&view!="winkel"){const tt=totals();$("nw").textContent=tt.length?fm(tt[0].t):"Goedkoopste"}else if(!st.items.length)$("nw").textContent="Goedkoopste"}
+ if(D&&st.items.length&&view!="winkel"){const tt=totals();$("nw").textContent=tt.length?fm(tt[0].t):"Goedkoopst"}else if(!st.items.length)$("nw").textContent="Goedkoopst"}
 
 function add(q,t,pk){t=t.trim();if(!t)return;const ex=itemOf(t);
  if(ex){ex.q=Math.min(99,ex.q+q);if(pk)ex.pick={...ex.pick,...pk}}else st.items.push({q,t,pick:pk||{},done:false});save();renderAll()}
