@@ -52,3 +52,45 @@ def test_ah_rsc():
     html = "<script>self.__next_f.push([1," + json.dumps(inner) + "])</script>"
     cats = _json_after(_rsc_text(html), '"bonusCategories":[')
     assert cats[0]["promotions"][0]["promotionLabels"][0]["bottomText"] == "3.49"
+
+
+def test_apify_ah_items():
+    from datetime import date, timedelta
+    from scraper.apify_ah import _to_promos
+    t = date.today()
+    items = [
+        {"productId": "430599", "name": "Segafredo bonen", "price": 7.49, "wasPrice": 9.99, "promotionLabel": "25% korting",
+         "promotionStart": (t - timedelta(days=1)).isoformat(), "promotionEnd": (t + timedelta(days=5)).isoformat(), "url": "u"},
+        {"productId": "1", "name": "AH brood", "price": 2.39, "promotionLabel": "2 voor 3.49", "quantityFrom": 2, "quantityPrice": 3.49,
+         "promotionStart": t.isoformat(), "promotionEnd": t.isoformat()},
+        {"productId": "2", "name": "Volgende week", "price": 1, "promotionLabel": "1+1 gratis",
+         "promotionStart": (t + timedelta(days=3)).isoformat(), "promotionEnd": (t + timedelta(days=9)).isoformat()},
+    ]
+    p = _to_promos(items)
+    assert [x["key"] for x in p] == ["wi430599", "wi1"]
+    assert p[0]["code"] == "f7.49" and p[1]["code"] == "n2:3.49"
+
+
+def test_brands():
+    from scraper.locations import brand_of
+    assert brand_of({"brand": "Albert Heijn XL"}) == "ah"
+    assert brand_of({"brand": "AH to go"}) == ""
+    assert brand_of({"brand": "PLUS"}) == "plus"
+    assert brand_of({"brand": "Dirk van den Broek"}) == "dirk"
+    assert brand_of({"name": "DekaMarkt"}) == "dekamarkt"
+    assert brand_of({"brand": "Ekoplaza"}) == "ekoplaza" and brand_of({"brand": "Marqt"}) == ""
+
+
+def test_kruidvat_product():
+    import json as _j
+    from scraper.kruidvat import parse_product
+    state = {"cx-state": {"product": {"details": {"entities": {"123": {"value": {
+        "code": "123", "name": "Kruidvat Toiletpapier 3-laags 16 rollen", "ean": "8710000000001",
+        "price": {"value": 5.99, "oldValue": 7.99}, "topPromotion": {"description": "25% korting"},
+        "images": [{"format": "product", "url": "/medias/x.jpg"}]}}}}}}}
+    html = '<script id="spartacus-app-state" type="application/json">' + _j.dumps(state) + "</script>"
+    p = parse_product(html, "https://www.kruidvat.nl/kruidvat-toiletpapier/p/123")
+    assert p["price"] == 7.99 and p["now"] == 5.99 and p["code"] == "f5.99" and p["ean"] == "8710000000001"
+    assert p["img"] == "https://www.kruidvat.nl/medias/x.jpg" and p["text"] == "25% korting"
+    from scraper.locations import brand_of
+    assert brand_of({"brand": "Kruidvat"}) == "kruidvat"
