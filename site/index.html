@@ -264,6 +264,7 @@ nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.2rem;p
 nav button{background:none;border:0;border-radius:14px;min-height:4.6rem;padding:0 .1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;font-size:.82rem;font-weight:700;color:var(--mut);position:relative;line-height:1.1}
 nav button svg{width:1.7rem;height:1.7rem}
 nav button[aria-current=page]{background:var(--pri);color:var(--onpri)}
+nav .cnt[hidden]{display:none}
 nav .cnt{position:absolute;top:.3rem;inset-inline-end:calc(50% - 1.9rem);background:var(--acc);color:var(--onacc);border-radius:99px;min-width:1.4rem;height:1.4rem;font-size:.75rem;display:grid;place-items:center;padding:0 .3rem}
 #ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:none;align-items:flex-end;justify-content:center}
 #ov.on{display:flex}
@@ -991,9 +992,11 @@ async function load(){
 function start(d){let s=d&&d.st;
  if(!s){try{s=JSON.parse(localStorage.getItem("bv3")||"null")}catch(e){}}
  if(!s){let old=null;try{old=JSON.parse(localStorage.getItem("bv2")||"null")}catch(e){}
-  s=old&&Array.isArray(old.items)?{items:old.items,off:old.off||["vomar","poiesz"],own:{},big:false}:{items:[[2,"halfvolle melk"],[1,"turks brood"],[1,"eieren"],[1,"bananen"],[2,"spaghetti"],[1,"kipfilet"]].map(([q,t])=>({q,t,pick:{},done:false})),off:["vomar","poiesz"],own:{},big:false}}
+  s=old&&Array.isArray(old.items)?{items:old.items,off:old.off||["vomar","poiesz"],own:{},big:false}:{items:[],off:["vomar","poiesz"],own:{},big:false,offv:3}}   // nieuwe bezoekers beginnen met een leeg lijstje
  st={lang:s.lang||"",merk:["","h","a"].includes(s.merk)?s.merk:"",offv:s.offv||1,items:Array.isArray(s.items)?s.items:[],off:Array.isArray(s.off)?s.off:[],own:s.own&&typeof s.own=="object"?s.own:{},big:!!s.big,loc:s.loc&&isFinite(s.loc.lat)?s.loc:null,rad:+s.rad||5};
  if(st.offv<2){for(const x of ["gall","amazing"])if(!st.off.includes(x))st.off.push(x);st.offv=2}  // speciaalzaken standaard uit
+ if(st.offv<3){const demo="1 bananen|1 eieren|1 kipfilet|1 turks brood|2 halfvolle melk|2 spaghetti";   // het oude voorbeeldlijstje, nooit aangepast? dan leegmaken
+  if(st.items.map(i=>i.q+" "+i.t).sort().join("|")==demo&&!st.items.some(i=>i.done||Object.keys(i.pick||{}).length))st.items=[];st.offv=3}
  if(st.loc)loadW8().then(()=>renderAll());
  LANG=st.lang||((navigator.languages||[navigator.language||"nl"]).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>LANGS.some(l=>l[0]==x))||"nl");
  trObs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title"]});
