@@ -67,7 +67,12 @@ a{color:#1f5fbf}
 <p>Je mag altijd vragen welke gegevens we van je hebben, ze laten aanpassen of laten verwijderen. Stuur daarvoor een mail naar <a href="mailto:info@spaarmand.nl">info@spaarmand.nl</a>. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
 
 <h2>Prijzen</h2>
-<p>De prijzen in Spaarmand komen van de websites van supermarkten en uit open data. Ze kunnen afwijken van de prijs in de winkel. Kijk bij twijfel altijd op het schap of op je bon.</p>
+<p>De prijzen in Spaarmand komen uit de webshops en aanbiedingenpagina's van de supermarkten. In de winkel kan het anders zijn. Kijk bij twijfel altijd op het schap of op je bon.</p>
+<p>Bron van de gewone prijzen: <a href="https://www.checkjebon.nl/">Checkjebon.nl</a> (open data). <span id="stat"></span></p>
+<script>
+fetch("status.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(!d.date)return;const t=new Date(d.date+"T12:00:00");
+document.getElementById("stat").textContent="Laatst bijgewerkt: "+t.toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric"})+".";}).catch(()=>{});
+</script>
 
 <p style="margin:2.5rem 0"><a href="./">← Terug naar Spaarmand</a></p>
 </main>

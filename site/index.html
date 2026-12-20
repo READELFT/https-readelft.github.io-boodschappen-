@@ -254,7 +254,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
   <a href="winkels.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg><span><small>Heb je een winkel?</small><b>Zet je prijzen in Spaarmand →</b></span></a>
   <a href="hulpverleners.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span><small>Help je mensen met geld?</small><b>Spaarmand voor hulpverleners →</b></span></a>
  </div>
- <p class="mut"><span>Prijzen komen uit de webshops en aanbiedingenpagina's van de supermarkten. In de winkel kan het anders zijn.</span> <span>Bron van de gewone prijzen:</span> <a href="https://www.checkjebon.nl/">Checkjebon.nl</a>. <a href="privacy.html">Privacyverklaring</a>. <span id="stat"></span></p>
+ <p class="mut"><a href="privacy.html">Privacyverklaring</a></p>
 </footer>
 </main>
 
@@ -976,7 +976,7 @@ async function load(){
  const sv=i=>{const r=R(i);if(r[5])return 1-r[2]/r[5];const g=grp(r[8]);return r[8]?1-cost(r[2],r[8],g)/(r[2]*g):0};D.deals=D.rows.map((r,i)=>i).filter(i=>R(i)[5]||R(i)[8]||R(i)[9]).sort((a,b)=>sv(b)-sv(a));
  const dt=new Date(D.date+"T12:00:00").toLocaleDateString("nl-NL",{day:"numeric",month:"long"});
  $("load").textContent=`Echte prijzen van ${dt} · ${stores.length} supermarkten`;
- $("stat").textContent="Laatst bijgewerkt: "+dt;
+ if($("stat"))$("stat").textContent="Laatst bijgewerkt: "+dt;
  renderAll()}
 
 function start(d){let s=d&&d.st;
