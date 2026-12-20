@@ -25,7 +25,7 @@ jobs:
       - name: Huidige prijzen ophalen van de live site
         run: |
           mkdir -p site/catalogus
-          for f in prices.json status.json ah_bonus.json kruidvat.json trekpleister.json winkels.json \
+          for f in prices.json status.json deals.json ah_bonus.json kruidvat.json trekpleister.json winkels.json \
                    catalogus/jumbo.json catalogus/plus.json catalogus/dirk.json catalogus/dekamarkt.json catalogus/hoogvliet.json \
                    catalogus/spar.json catalogus/vomar.json catalogus/poiesz.json catalogus/ekoplaza.json catalogus/lidl.json; do
             for site in https://spaarmand.nl https://spaarmand.pages.dev; do

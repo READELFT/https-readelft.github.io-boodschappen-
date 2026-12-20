@@ -50,6 +50,14 @@ jobs:
       - name: Resultaat
         run: cat site/status.json
 
+      - name: Controle (mail bij nieuwe problemen)
+        continue-on-error: true
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SITE_URL: https://spaarmand.nl/ https://spaarmand.pages.dev/
+        run: python -m scraper.controle
+
       - name: Nieuwste versie van de app erbij pakken
         # Is de app tijdens deze run aangepast? Dan publiceren we die nieuwe versie, niet de oude.
         run: |
@@ -63,3 +71,10 @@ jobs:
         run: |
           npx --yes wrangler pages project create spaarmand --production-branch=main || true
           npx --yes wrangler pages deploy site --project-name=spaarmand --branch=main --commit-dirty=true
+
+      - name: Mail als deze run mislukt
+        if: failure()
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python -m scraper.controle mislukt "Prijzen en aanbiedingen bijwerken"

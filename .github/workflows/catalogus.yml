@@ -81,7 +81,7 @@ jobs:
       - name: Huidige gegevens ophalen van de live site
         run: |
           mkdir -p site/catalogus
-          for f in prices.json status.json ah_bonus.json kruidvat.json trekpleister.json winkels.json \
+          for f in prices.json status.json deals.json ah_bonus.json kruidvat.json trekpleister.json winkels.json \
                    catalogus/jumbo.json catalogus/plus.json catalogus/dirk.json catalogus/dekamarkt.json catalogus/hoogvliet.json \
                    catalogus/spar.json catalogus/vomar.json catalogus/poiesz.json catalogus/ekoplaza.json catalogus/lidl.json; do
             [ -s "site/$f" ] && { echo "$f: nieuw van vannacht"; continue; }
@@ -91,6 +91,20 @@ jobs:
           done
           test -s site/prices.json || { echo "Geen prijzen gevonden op de site."; exit 1; }
           for f in site/catalogus/*.json; do echo "$f: $(python3 -c "import json,sys;d=json.load(open(sys.argv[1]));print(d.get('note',''))" "$f")"; done
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Controle (mail bij problemen)
+        continue-on-error: true
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SITE_URL: https://spaarmand.nl/ https://spaarmand.pages.dev/
+        run: |
+          pip install -q requests
+          python -m scraper.controle catalogus
 
       - name: Publiceren op Cloudflare Pages
         env:
