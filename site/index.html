@@ -311,13 +311,13 @@ function search(q){if(cache.has(q))return cache.get(q);
  for(let i=0;i<T.length;i++){const t=T[i];let m=0;
   for(const v of w){if(t.includes(" "+v+" "))continue;if(t.includes(" "+v)){m=Math.max(m,1);continue}if(t.includes(v)){m=2;continue}m=9;break}
   if(m<9)by[D.rows[i][0]][m].push(i)}
- by.forEach((b,s)=>{res[s]=b[0].length?b[0]:b[1].length?b[1]:b[2]});
+ const tr=new Map();by.forEach((b,s)=>{b.forEach((x,k)=>x.forEach(i=>tr.set(i,k)));res[s]=b[0].concat(b[1],b[2])});
  const ws=new Set(w),ex=new Map();
  for(const a of res)for(const i of a)ex.set(i,T[i].trim().split(" ").filter(x=>x.length>1&&!ws.has(x)&&!STOP.has(x)&&!/^\d/.test(x)).length);
- const qs=[];for(const a of res){if(!a.length)continue;const mn=Math.min(...a.map(i=>ex.get(i)));for(const i of a)if(ex.get(i)==mn&&R(i)[6])qs.push(R(i)[2]/R(i)[6])}
+ const qs=[];for(const a of res){if(!a.length)continue;const t0=tr.get(a[0]),aa=a.filter(i=>tr.get(i)==t0),mn=Math.min(...aa.map(i=>ex.get(i)));for(const i of aa)if(ex.get(i)==mn&&R(i)[6])qs.push(R(i)[2]/R(i)[6])}
  qs.sort((a,b)=>a-b);const M=qs.length?qs[qs.length>>1]:0;
  const bk=i=>{const r=R(i);if(!M||!r[6])return 1;return Math.round(Math.abs(Math.log(r[2]/r[6]/M))/.5)};
- for(const a of res){a.sort((x,y)=>{const d=ex.get(x)-ex.get(y)||bk(x)-bk(y);if(d)return d;const X=R(x),Y=R(y);return X[6]&&Y[6]&&X[7]==Y[7]?X[6]-Y[6]:X[2]-Y[2]});a.length=Math.min(a.length,40)}
+ for(const a of res){a.sort((x,y)=>{const d=tr.get(x)-tr.get(y)||ex.get(x)-ex.get(y)||bk(x)-bk(y);if(d)return d;const X=R(x),Y=R(y);return X[6]&&Y[6]&&X[7]==Y[7]?X[6]-Y[6]:X[2]-Y[2]});a.length=Math.min(a.length,40)}
  cache.set(q,res);if(cache.size>200)cache.delete(cache.keys().next().value);return res}
 
 const itemOf=t=>st.items.find(i=>norm(i.t)==norm(t));
@@ -955,7 +955,7 @@ async function load(){
  stores=D.stores.map(s=>({id:s.id,n:s.n,u:s.u}));if(!stores.some(s=>s.id=="aldi"))stores.push({id:"aldi",n:"Aldi",u:""});
  stores.sort((a,b)=>a.n.localeCompare(b.n));ALDI=stores.findIndex(s=>s.id=="aldi");
  const remap=new Map(D.stores.map((s,i)=>[i,stores.findIndex(x=>x.id==s.id)]));for(const r of D.rows)r[0]=remap.get(r[0]);
- T=D.rows.map(r=>" "+norm(r[1])+" ");D.byLink=new Map(D.rows.map((r,i)=>[r[0]+"|"+r[4],i]));D.byEan=new Map();D.rows.forEach((r,i)=>{if(r[12]){D.byEan.set(String(r[12]),i);D.byEan.set(String(r[12]).replace(/^0+/,""),i)}});
+ const HB=/^ (wahid|lezziz|efendi|mekkafood|mekka food|isla delice|al amin|sahin|kasap|selamlique) /;T=D.rows.map(r=>{let t=" "+norm(r[1])+" ";if(HB.test(t)||t.includes(" halal "))t+=(t.includes(" halal ")?"":"halal ")+"helal ";return t});D.byLink=new Map(D.rows.map((r,i)=>[r[0]+"|"+r[4],i]));D.byEan=new Map();D.rows.forEach((r,i)=>{if(r[12]){D.byEan.set(String(r[12]),i);D.byEan.set(String(r[12]).replace(/^0+/,""),i)}});
  const sv=i=>{const r=R(i);if(r[5])return 1-r[2]/r[5];const g=grp(r[8]);return r[8]?1-cost(r[2],r[8],g)/(r[2]*g):0};D.deals=D.rows.map((r,i)=>i).filter(i=>R(i)[5]||R(i)[8]||R(i)[9]).sort((a,b)=>sv(b)-sv(a));
  const dt=new Date(D.date+"T12:00:00").toLocaleDateString("nl-NL",{day:"numeric",month:"long"});
  $("load").textContent=`Echte prijzen van ${dt} · ${stores.length} supermarkten`;
