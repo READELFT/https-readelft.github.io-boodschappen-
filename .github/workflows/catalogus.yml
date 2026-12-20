@@ -72,6 +72,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Nieuwste versie van de app gebruiken
+        # Deze taak draait uren na de start; zonder deze stap zou een oude versie van de app online komen.
+        run: |
+          git fetch --depth=1 origin "${{ github.ref_name }}"
+          git checkout FETCH_HEAD -- site
+
       - uses: actions/download-artifact@v4
         with:
           pattern: catalogus-*
