@@ -310,7 +310,7 @@ function offer(t,s){const sid=stores[s].id,it=itemOf(t);
  const dd=o?(o.d||""):(r[8]||"");return{i,img:r[11]||"",p:o?o.p:r[2],d:dd,txt:o?"":(r[9]||""),until:o?"":(r[10]||""),n:r[1],z:r[3],was:o?0:r[5],own:!!o,key,url:/^https?:/.test(r[4])?r[4]:(stores[s].u?stores[s].u+r[4]:""),up:r[6]&&!o&&!dd?`${fm(r[6])} per ${r[7]}`:""}}
 
 function save(){if(typeof syncSoon=="function")syncSoon();try{localStorage.setItem("bv3",JSON.stringify(st))}catch(e){}}
-function go(v){view=v;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id=="v-"+v));document.querySelectorAll("nav button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.v==v));document.querySelector(`nav [data-v="${v}"]`).setAttribute("aria-current","page");window.scrollTo({top:0});renderAll()}
+function go(v){if(v!=view){ev("tabblad",{tab:v});if(v=="winkel"&&D&&st.items.length){try{const tt=totals();if(tt.length)ev("goedkoopst",{winkel:stores[tt[0].s]?.n||"",producten:st.items.length})}catch(e){}}}view=v;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id=="v-"+v));document.querySelectorAll("nav button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.v==v));document.querySelector(`nav [data-v="${v}"]`).setAttribute("aria-current","page");window.scrollTo({top:0});renderAll()}
 
 // ---- In de buurt ----
 let W8=null,w8busy=false;
@@ -320,7 +320,7 @@ const fkm=d=>d<1?Math.round(d*1000/50)*50+" m":(d<10?d.toFixed(1).replace(".",",
 async function loadW8(){if(W8||w8busy)return W8;w8busy=true;try{const r=await fetch("winkels.json");if(r.ok)W8=await r.json()}catch(e){}w8busy=false;return W8}
 function nearest(){if(!st.loc||!W8)return null;const best={};for(const w of W8.w){const d=km(st.loc.lat,st.loc.lon,w[1],w[2]);if(!best[w[0]]||d<best[w[0]].d)best[w[0]]={d,w}}return best}
 function applyNear(){const nb=nearest();if(!nb)return;st.off=stores.filter(s=>!(nb[s.id]&&nb[s.id].d<=st.rad)).map(s=>s.id);save()}
-async function setLoc(loc){st.loc=loc;st.rad=st.rad||5;await loadW8();if(!W8){$("near").innerHTML='<p class="mut">De lijst met filialen is er nog niet. Die komt bij de volgende run van de scraper.</p>';save();renderAll();return}applyNear();renderAll()}
+async function setLoc(loc){ev("buurt-ingesteld",{straal:st.rad||5});st.loc=loc;st.rad=st.rad||5;await loadW8();if(!W8){$("near").innerHTML='<p class="mut">De lijst met filialen is er nog niet. Die komt bij de volgende run van de scraper.</p>';save();renderAll();return}applyNear();renderAll()}
 async function findPlace(q){q=q.trim();if(!q)return;$("near").innerHTML='<p class="mut">Zoeken…</p>';
  try{const pc=q.replace(/\s+/g,"").toUpperCase();const isPc=/^\d{4}[A-Z]{0,2}$/.test(pc);
   const url="https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?rows=1&fl=centroide_ll,weergavenaam&fq="+encodeURIComponent(isPc?"type:postcode OR type:woonplaats":"type:woonplaats OR type:postcode OR type:adres")+"&q="+encodeURIComponent(isPc?pc:q);
@@ -412,7 +412,7 @@ function renderAll(){if(view=="folders"){if(D)renderFolders();else $("fl").inner
  $("cnt").hidden=!st.items.length;$("cnt").textContent=st.items.length;
  if(D&&st.items.length&&view!="winkel"){const tt=totals();$("nw").textContent=tt.length?fm(tt[0].t):"Goedkoopst"}else if(!st.items.length)$("nw").textContent="Goedkoopst"}
 
-function add(q,t,pk){t=t.trim();if(!t)return;const ex=itemOf(t);
+function add(q,t,pk){t=t.trim();if(!t)return;ev("op-lijstje",{product:norm(t).slice(0,40)});const ex=itemOf(t);
  if(ex){ex.q=Math.min(99,ex.q+q);if(pk)ex.pick={...ex.pick,...pk}}else st.items.push({q,t,pick:pk||{},done:false});save();renderAll()}
 
 // Venster voor eigen prijs / aanbieding
@@ -456,7 +456,7 @@ async function startCam(){const V=$("vid"),M=$("camm");const fail=m=>{M.textCont
   cam.reader.decodeFromConstraints({video:{facingMode:"environment"}},V,(res)=>{if(res&&cam&&cam.on)found(res.getText())})}
  catch(e){stopCam();fail("De camera kon niet starten (of je gaf geen toestemming). Typ de cijfers hieronder.")}}
 function found(code){stopCam();closeSheet();lookupBarcode(code)}
-async function lookupBarcode(code){code=String(code).replace(/\D/g,"");if(code.length<8)return;go("zoek");
+async function lookupBarcode(code){code=String(code).replace(/\D/g,"");if(code.length<8)return;ev("barcode");go("zoek");
  const own=D&&D.byEan&&(D.byEan.get(code)||D.byEan.get(code.replace(/^0+/,"")));
  if(own!==undefined){const r=R(own);bc={code,name:r[1],qty:r[3]||"",img:r[11]||"",src:stores[r[0]].n};$("q").value=r[1];renderZoek();return}
  $("bcinfo").innerHTML=`<p class="empty" style="margin-top:.8rem">Barcode ${E(code)} opzoeken…</p>`;
@@ -477,7 +477,7 @@ $("sh").addEventListener("click",e=>{const t=e.target;
  const ob=t.closest("[data-o]");if(ob){const k=ob.dataset.o;sheet.d=k=="v"||k=="p"?k+(sheet.d[0]==k?sheet.d.slice(1):""):k;document.querySelectorAll("#eo button").forEach(b=>b.setAttribute("aria-pressed",b===ob));exField();return}
  if(t.closest("#esave")){const p=num($("ep").value);if(!p){$("ep").focus();$("ep").style.borderColor="var(--acc)";return}
   let d=sheet.d;if(d&&(d[0]=="v"||d[0]=="p")){const v=num($("ev").value);if(!v){$("ev").focus();return}d=d[0]+(d[0]=="v"?v.toFixed(2):Math.min(99,Math.round(v)))}
-  const o=offer(sheet.t,sheet.s);st.own[sheet.key]={p,d,n:o?o.n:sheet.t};save();closeSheet();renderAll();return}
+  ev("eigen-prijs",{winkel:stores[sheet.s]?.n||""});const o=offer(sheet.t,sheet.s);st.own[sheet.key]={p,d,n:o?o.n:sheet.t};save();closeSheet();renderAll();return}
  if(t.closest("#edel")){delete st.own[sheet.key];save();closeSheet();renderAll();return}
  const c=t.closest("[data-cand]");if(c){const it=itemOf(sheet.t),r=R(+c.dataset.cand);it.pick={...it.pick,[stores[r[0]].id]:r[4]};save();closeSheet();renderAll();return}
  if(t.closest("#asave")){document.querySelectorAll("[data-al]").forEach(i=>{const p=num(i.value);if(p)st.own["aldi|"+norm(i.dataset.al)]={p,d:"",n:i.dataset.al}});save();closeSheet();renderAll()}});
@@ -485,7 +485,7 @@ $("ov").addEventListener("click",e=>{if(e.target.id=="ov")closeSheet()});
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&sheet)closeSheet();if(e.key=="Enter"&&e.target.id=="bci"){e.preventDefault();$("bcgo").click()}});
 
 $("f").addEventListener("submit",e=>{e.preventDefault();renderZoek();$("q").blur()});
-let tm;$("q").addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(renderZoek,150)});
+let tm;$("q").addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(renderZoek,150);clearTimeout(evQ);evQ=setTimeout(()=>{const q=norm(toDutch($("q").value)).trim();if(q.length>=3&&D)ev("zoeken",{woord:q.slice(0,40),gevonden:sel().some(s=>search(q)[s].length)})},2000)});
 $("bcb").onclick=openBarcode;
 $("mf").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;st.merk=b.dataset.m;save();renderAll()});
 $("qx").onclick=()=>{bc=null;$("bcinfo").innerHTML="";$("q").value="";renderZoek();$("q").focus()};
@@ -807,7 +807,13 @@ function openLang(){sheet={type:"lang"};
  $("ov").classList.add("on");applyLang()}
 
 $("lng").onclick=openLang;
-$("sh").addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(!b)return;LANG=b.dataset.lang;st.lang=LANG;save();closeSheet();applyLang();renderAll()});
+document.addEventListener("click",e=>{const a=e.target.closest("a[href^='http']");if(!a)return;try{const h=new URL(a.href).hostname.replace(/^www\./,"");if(!/spaarmand\.nl$/.test(h))ev(view=="folders"?"folder-geopend":"winkel-link",{site:h})}catch(x){}});
+$("sh").addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(!b)return;LANG=b.dataset.lang;st.lang=LANG;ev("taal",{taal:LANG});save();closeSheet();applyLang();renderAll()});
+// ---- Statistieken (Umami: zonder cookies, zonder persoonsgegevens) ----
+const UMAMI_ID="6e26c642-6325-4de6-9895-763cf537d915";
+function ev(n,d){try{if(window.umami)window.umami.track(n,d)}catch(e){}}
+if(UMAMI_ID&&/(^|\.)spaarmand\.nl$/.test(location.hostname)){const u=document.createElement("script");u.defer=true;u.src="https://cloud.umami.is/script.js";u.dataset.websiteId=UMAMI_ID;u.dataset.domains="spaarmand.nl,www.spaarmand.nl";document.head.appendChild(u)}
+let evQ="";
 // ---- Accounts (Supabase) ----
 // De sleutel hieronder is de openbare ("publishable") sleutel: die mag in de website staan.
 // Wat iemand mag zien en wijzigen regelt de database zelf (Row Level Security).
@@ -877,7 +883,7 @@ $("sh").addEventListener("click",async e=>{if(!sheet||sheet.type!="acct")return;
   busy(t);const{data,error}=await sb.auth.signUp({email:mail,password:pw,options:{data:{naam:naam.slice(0,60)},emailRedirectTo:location.origin+"/"}});
   if(error)return aErr(authErr(error));
   if(data?.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)return aErr("Er bestaat al een account met dit e-mailadres. Log in of kies Wachtwoord vergeten.");
-  sheet.msg=`We hebben een mail gestuurd naar ${E(mail)}. Klik op de knop in die mail om je account te bevestigen.`;openAccount("verstuurd");return}
+  ev("account-gemaakt");sheet.msg=`We hebben een mail gestuurd naar ${E(mail)}. Klik op de knop in die mail om je account te bevestigen.`;openAccount("verstuurd");return}
  if(t.closest("#ain")){const mail=$("amail").value.trim(),pw=$("apw").value;if(!okMail(mail))return aErr("Vul een geldig e-mailadres in.");
   busy(t);const{error}=await sb.auth.signInWithPassword({email:mail,password:pw});if(error)return aErr(authErr(error));closeSheet();toast("Je bent ingelogd.");return}
  if(t.closest("#areset")){const mail=$("amail").value.trim();if(!okMail(mail))return aErr("Vul een geldig e-mailadres in.");
