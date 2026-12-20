@@ -29,7 +29,8 @@ jobs:
                    catalogus/jumbo.json catalogus/plus.json catalogus/dirk.json catalogus/dekamarkt.json catalogus/hoogvliet.json \
                    catalogus/spar.json catalogus/vomar.json catalogus/poiesz.json catalogus/ekoplaza.json catalogus/lidl.json; do
             for site in https://spaarmand.nl https://spaarmand.pages.dev; do
-              if curl -fsSL --retry 2 "$site/$f?v=$GITHUB_RUN_ID" -o "/tmp/$f"; then mv "/tmp/$f" "site/$f"; echo "$f opgehaald van $site"; break; fi
+              # alleen echte gegevens bewaren (bestaat een bestand niet, dan stuurt de site de app-pagina terug)
+              if curl -fsSL --retry 2 "$site/$f?v=$GITHUB_RUN_ID" -o /tmp/f && head -c1 /tmp/f | grep -q '[[{]'; then mv /tmp/f "site/$f"; echo "$f opgehaald van $site"; break; fi
             done
           done
           test -s site/prices.json || { echo "Geen prijzen gevonden: start eerst de workflow 'Prijzen en aanbiedingen bijwerken'."; exit 1; }
