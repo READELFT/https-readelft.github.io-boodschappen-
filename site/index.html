@@ -322,13 +322,22 @@ function parse(line){const m=line.trim().match(/^(\d+)\s*(?:x|×|st(?:uks?)?\.?)
 const on=s=>!st.off.includes(stores[s].id);
 const sel=()=>stores.map((_,s)=>s).filter(on);
 const cache=new Map();
+// Woorden die hetzelfde betekenen in productnamen (bijv. "puur" staat er vaak als "pure" of "donker 70%")
+const SYN={puur:["pure","donker","dark","noir","70","72","85","90"],pure:["puur","donker","dark","noir"],donker:["puur","pure","dark"],
+ melk:["milk","lait"],kip:["chicken","poulet","tavuk"],rund:["beef","runder"],varken:["varkens","pork"],aardbei:["strawberry","aardbeien"],
+ sinaasappel:["sinaasappelen","orange","jus"],appel:["appels","apple"],ui:["uien"],tomaat:["tomaten"],ei:["eieren"],eieren:["ei"],
+ halal:["helal"],helal:["halal"],vega:["vegetarisch","vegan","plantaardig"],vegan:["plantaardig","vega"]};
 function search(q){if(cache.has(q))return cache.get(q);
  const w=qwords(q);const res=stores.map(()=>[]);if(!w.length||!D)return res;
- const by=stores.map(()=>[[],[],[]]);
- for(let i=0;i<T.length;i++){const t=T[i];let m=0;
-  for(const v of w){if(t.includes(" "+v+" "))continue;if(t.includes(" "+v)){m=Math.max(m,1);continue}if(t.includes(v)){m=2;continue}m=9;break}
-  if(m<9)by[D.rows[i][0]][m].push(i)}
- const tr=new Map();by.forEach((b,s)=>{b.forEach((x,k)=>x.forEach(i=>tr.set(i,k)));res[s]=b[0].concat(b[1],b[2])});
+ const alt=v=>[v,...(SYN[v]||[]).filter(a=>w.length>1||!/^\d/.test(a))];   // "70" alleen samen met een ander woord
+ const fit=(t,v)=>{let b=9;for(const a of alt(v)){if(t.includes(" "+a+" "))return 0;if(t.includes(" "+a))b=Math.min(b,1);else if(a.length>2&&t.includes(a))b=Math.min(b,2)}return b};
+ // bij 3 of meer zoekwoorden mag het meest algemene woord (bijv. "chocola") ontbreken, maar alleen als een winkel niets beters heeft
+ let drop=-1;if(w.length>=3){let mx=0;w.forEach((v,k)=>{let n=0;for(let i=0;i<T.length;i+=7)if(fit(T[i],v)<9)n++;if(n>mx){mx=n;drop=k}})}
+ const by=stores.map(()=>[[],[],[],[]]);
+ for(let i=0;i<T.length;i++){const t=T[i];let m=0,miss=0;
+  for(let k=0;k<w.length;k++){const f=fit(t,w[k]);if(f<9){m=Math.max(m,f);continue}if(k==drop&&!miss){miss=1;continue}m=9;break}
+  if(m<9)by[D.rows[i][0]][miss?3:m].push(i)}
+ const tr=new Map();by.forEach((b,s)=>{b.forEach((x,k)=>x.forEach(i=>tr.set(i,k)));const full=b[0].concat(b[1],b[2]);res[s]=full.length?full:b[3]});
  const ws=new Set(w),ex=new Map();
  for(const a of res)for(const i of a)ex.set(i,T[i].trim().split(" ").filter(x=>x.length>1&&!ws.has(x)&&!STOP.has(x)&&!/^\d/.test(x)).length);
  const qs=[];for(const a of res){if(!a.length)continue;const t0=tr.get(a[0]),aa=a.filter(i=>tr.get(i)==t0),mn=Math.min(...aa.map(i=>ex.get(i)));for(const i of aa)if(ex.get(i)==mn&&R(i)[6])qs.push(R(i)[2]/R(i)[6])}
