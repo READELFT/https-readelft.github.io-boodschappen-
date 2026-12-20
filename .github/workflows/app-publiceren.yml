@@ -1,0 +1,38 @@
+name: App snel publiceren
+
+# Zet een nieuwe versie van de app (de map site) binnen een minuut online,
+# met de prijzen die al op spaarmand.nl staan. Prijzen ophalen doet de andere workflow.
+on:
+  push:
+    paths:
+      - "site/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-publiceren
+  cancel-in-progress: true
+
+jobs:
+  publiceren:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Huidige prijzen ophalen van de live site
+        run: |
+          for f in prices.json status.json ah_bonus.json kruidvat.json trekpleister.json winkels.json; do
+            for site in https://spaarmand.nl https://spaarmand.pages.dev; do
+              if curl -fsSL --retry 2 "$site/$f?v=$GITHUB_RUN_ID" -o "/tmp/$f"; then mv "/tmp/$f" "site/$f"; echo "$f opgehaald van $site"; break; fi
+            done
+          done
+          test -s site/prices.json || { echo "Geen prijzen gevonden: start eerst de workflow 'Prijzen en aanbiedingen bijwerken'."; exit 1; }
+
+      - name: Publiceren op Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler pages deploy site --project-name=spaarmand --branch=main --commit-dirty=true

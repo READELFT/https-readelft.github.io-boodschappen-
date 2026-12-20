@@ -50,6 +50,12 @@ jobs:
       - name: Resultaat
         run: cat site/status.json
 
+      - name: Nieuwste versie van de app erbij pakken
+        # Is de app tijdens deze run aangepast? Dan publiceren we die nieuwe versie, niet de oude.
+        run: |
+          git fetch --depth=1 origin "${{ github.ref_name }}"
+          git checkout FETCH_HEAD -- site
+
       - name: Publiceren op Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
