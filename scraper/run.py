@@ -202,6 +202,53 @@ def merge(stores, rows, found):
     log(f"Aanbiedingen gekoppeld aan producten: {linked}, los toegevoegd: {extra}")
 
 
+def discount(price, code):
+    """Hoeveel korting een actiecode geeft (0..1), om de beste deals te vinden."""
+    try:
+        if not code or not price:
+            return 0.0
+        m = re.match(r"^(\d+)\+(\d+)$", code)
+        if m:
+            a, g = int(m.group(1)), int(m.group(2))
+            return g / (a + g)
+        if code == "2e":
+            return 0.25
+        if code[0] == "p":
+            return int(code[1:]) / 100
+        if code[0] == "f":
+            return max(0.0, 1 - float(code[1:]) / price)
+        if code[0] == "n":
+            k, tot = code[1:].split(":")
+            return max(0.0, 1 - float(tot) / (int(k) * price))
+    except (ValueError, ZeroDivisionError):
+        pass
+    return 0.0
+
+
+def best_deals(stores, rows, per_store=15):
+    out = {}
+    for si, st in enumerate(stores):
+        cand = []
+        for r in rows:
+            if r[0] != si or not r[8]:
+                continue
+            d = discount(r[2], r[8])
+            if 0.2 <= d < 0.95:
+                cand.append({"n": r[1], "z": r[3], "prijs": r[2], "actie": r[9] or r[8], "tm": r[10], "korting": round(d * 100)})
+        cand.sort(key=lambda x: -x["korting"])
+        seen, top = set(), []
+        for c in cand:
+            if c["n"].lower() in seen:
+                continue
+            seen.add(c["n"].lower())
+            top.append(c)
+            if len(top) >= per_store:
+                break
+        if top:
+            out[st["n"]] = top
+    return out
+
+
 def main(argv):
     selected = set(argv) if argv else {"jumbo", "ah", "dirk", "kruidvat", "trekpleister", *S.CARD_STORES}
     os.makedirs(OUT, exist_ok=True)
@@ -254,8 +301,19 @@ def main(argv):
     today = date.today().isoformat()
     with open(os.path.join(OUT, "prices.json"), "w", encoding="utf-8") as f:
         json.dump({"date": today, "stores": stores, "rows": rows}, f, ensure_ascii=False, separators=(",", ":"))
+    counts = {}
+    for r in rows:
+        k = stores[r[0]]["id"]
+        counts[k] = counts.get(k, 0) + 1
+    deals = {}
+    for r in rows:
+        if r[8] or r[9]:
+            k = stores[r[0]]["id"]
+            deals[k] = deals.get(k, 0) + 1
     with open(os.path.join(OUT, "status.json"), "w", encoding="utf-8") as f:
-        json.dump({"date": today, "stores": status}, f, ensure_ascii=False, indent=1)
+        json.dump({"date": today, "stores": status, "producten": counts, "aanbiedingen": deals}, f, ensure_ascii=False, indent=1)
+    with open(os.path.join(OUT, "deals.json"), "w", encoding="utf-8") as f:   # voor de wekelijkse marketing
+        json.dump({"date": today, "winkels": best_deals(stores, rows)}, f, ensure_ascii=False, indent=1)
     log(f"Klaar: {len(rows)} producten, {sum(1 for r in rows if r[8] or r[9])} met aanbieding.")
 
 
