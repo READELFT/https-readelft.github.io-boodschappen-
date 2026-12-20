@@ -50,9 +50,40 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .view.on{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+[dir=rtl] .eur,[dir=rtl] .card .p,[dir=rtl] .deal .p{direction:ltr;unicode-bidi:isolate}[dir=rtl] .card .p,[dir=rtl] .deal .p{text-align:left;white-space:normal}[dir=rtl] .deal .p s{display:block;margin:0}
+/* ---- Computerversie (breed scherm) ---- */
+@media (min-width:1000px){
+ body{padding-bottom:2rem}
+ .wrap{max-width:1240px}
+ body{padding-inline-start:15.5rem}
+ body>header{margin-inline-start:-15.5rem;padding-inline-start:15.5rem}
+ html body nav{top:var(--hh,9rem);bottom:0;left:0;right:auto;width:15.5rem;border-top:0;border-inline-end:2px solid var(--line);padding:0}
+ html[dir=rtl] body nav{left:auto;right:0}
+ html body nav .wrap{display:flex;flex-direction:column;gap:.35rem;padding:1.2rem .8rem;max-width:none;margin:0}
+ html body nav button{flex-direction:row;justify-content:flex-start;gap:.8rem;min-height:3.4rem;padding:0 1rem;font-size:1.02rem;text-align:start}
+ html body nav button svg{width:1.5rem;height:1.5rem;flex:none}
+ html body nav button:hover:not([aria-current]){background:var(--card)}
+ header{padding:1.1rem 0 1.2rem}
+ header h1{font-size:2.3rem}
+ main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 25rem;column-gap:2.4rem;align-items:start}
+ .view{grid-column:1/-1;grid-row:1}
+ body[data-v=zoek] #v-zoek{grid-column:1}
+ body[data-v=zoek] #v-lijst{display:block;grid-column:2;position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:1.2rem 1.3rem;margin-top:1.4rem;animation:none}
+ body[data-v=zoek] #v-lijst h2{font-size:1.7rem}
+ body[data-v=zoek] #v-lijst .bar2,body[data-v=zoek] #v-lijst #paste{display:none}
+ #res .card{max-width:none}
+ #v-winkel.on{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:0 2rem;align-items:start}
+ #v-winkel h2{grid-column:1/-1}
+ #v-winkel #win{grid-column:1;grid-row:2/5}
+ #v-winkel .box{grid-column:2;margin-top:0;margin-bottom:1rem}
+ .cards{grid-template-columns:repeat(auto-fill,minmax(19rem,1fr))}
+ #ov{align-items:center}
+}
+@media (min-width:1000px) and (max-width:1180px){main.wrap{grid-template-columns:minmax(0,1fr) 21rem}}
 </style>
 </head>
-<body>
+<body data-v="zoek">
 
 <style>
 header{background:var(--hero);color:#fff;padding:1rem 0 1.1rem}
@@ -310,7 +341,7 @@ function offer(t,s){const sid=stores[s].id,it=itemOf(t);
  const dd=o?(o.d||""):(r[8]||"");return{i,img:r[11]||"",p:o?o.p:r[2],d:dd,txt:o?"":(r[9]||""),until:o?"":(r[10]||""),n:r[1],z:r[3],was:o?0:r[5],own:!!o,key,url:/^https?:/.test(r[4])?r[4]:(stores[s].u?stores[s].u+r[4]:""),up:r[6]&&!o&&!dd?`${fm(r[6])} per ${r[7]}`:""}}
 
 function save(){if(typeof syncSoon=="function")syncSoon();try{localStorage.setItem("bv3",JSON.stringify(st))}catch(e){}}
-function go(v){if(v!=view){ev("tabblad",{tab:v});if(v=="winkel"&&D&&st.items.length){try{const tt=totals();if(tt.length)ev("goedkoopst",{winkel:stores[tt[0].s]?.n||"",producten:st.items.length})}catch(e){}}}view=v;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id=="v-"+v));document.querySelectorAll("nav button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.v==v));document.querySelector(`nav [data-v="${v}"]`).setAttribute("aria-current","page");window.scrollTo({top:0});renderAll()}
+function go(v){document.body.dataset.v=v;if(v!=view){ev("tabblad",{tab:v});if(v=="winkel"&&D&&st.items.length){try{const tt=totals();if(tt.length)ev("goedkoopst",{winkel:stores[tt[0].s]?.n||"",producten:st.items.length})}catch(e){}}}view=v;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id=="v-"+v));document.querySelectorAll("nav button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.v==v));document.querySelector(`nav [data-v="${v}"]`).setAttribute("aria-current","page");window.scrollTo({top:0});renderAll()}
 
 // ---- In de buurt ----
 let W8=null,w8busy=false;
@@ -408,7 +439,8 @@ function renderFolders(){const nb=nearest();
  if(st.loc){const near=list.filter(x=>x.d!==null&&x.d<=st.rad).sort((a,b)=>a.d-b.d),rest=list.filter(x=>!near.includes(x)).sort((a,b)=>a.s.n.localeCompare(b.s.n));
   $("fl").innerHTML=(near.length?`<h3 class="fh">Bij jou in de buurt</h3><div class="fl">${near.map(card).join("")}</div>`:"")+`<h3 class="fh">${near.length?"Verder weg":"Alle supermarkten"}</h3><div class="fl">${rest.map(card).join("")}</div>`}
  else $("fl").innerHTML=`<div class="fl">${list.sort((a,b)=>a.s.n.localeCompare(b.s.n)).map(card).join("")}</div><p class="mut" style="font-size:.9rem">Tip: stel bij <b>Goedkoopst</b> je buurt in, dan staan de supermarkten bij jou in de buurt bovenaan.</p>`}
-function renderAll(){if(view=="folders"){if(D)renderFolders();else $("fl").innerHTML='<p class="empty">Even geduld…</p>'}$("where").textContent=st.loc?`${st.loc.label=="Mijn locatie"?"Bij mijn locatie":"In de buurt van "+st.loc.label.split(",").pop().trim()} · ${st.rad} km`:"Stel je buurt in";if(view=="zoek")renderZoek();if(view=="lijst")renderLijst();if(view=="winkel")renderWinkel();if(view=="acties")renderActies();
+const DESK=matchMedia("(min-width:1000px)");try{new ResizeObserver(()=>document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px")).observe(document.querySelector("header"))}catch(e){}DESK.addEventListener?.("change",()=>renderAll());
+function renderAll(){if(view=="folders"){if(D)renderFolders();else $("fl").innerHTML='<p class="empty">Even geduld…</p>'}$("where").textContent=st.loc?`${st.loc.label=="Mijn locatie"?"Bij mijn locatie":"In de buurt van "+st.loc.label.split(",").pop().trim()} · ${st.rad} km`:"Stel je buurt in";if(view=="zoek")renderZoek();if(view=="lijst"||(view=="zoek"&&DESK.matches))renderLijst();if(view=="winkel")renderWinkel();if(view=="acties")renderActies();
  $("cnt").hidden=!st.items.length;$("cnt").textContent=st.items.length;
  if(D&&st.items.length&&view!="winkel"){const tt=totals();$("nw").textContent=tt.length?fm(tt[0].t):"Goedkoopst"}else if(!st.items.length)$("nw").textContent="Goedkoopst"}
 
