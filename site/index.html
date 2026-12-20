@@ -953,7 +953,7 @@ async function load(){
  const sv=i=>{const r=R(i);if(r[5])return 1-r[2]/r[5];const g=grp(r[8]);return r[8]?1-cost(r[2],r[8],g)/(r[2]*g):0};D.deals=D.rows.map((r,i)=>i).filter(i=>R(i)[5]||R(i)[8]||R(i)[9]).sort((a,b)=>sv(b)-sv(a));
  const dt=new Date(D.date+"T12:00:00").toLocaleDateString("nl-NL",{day:"numeric",month:"long"});
  $("load").textContent=`Echte prijzen van ${dt} · ${stores.length} supermarkten`;
- try{const st2=await (await fetch("status.json")).json();$("stat").textContent="Laatst bijgewerkt: "+Object.entries(st2.stores).map(([k,v])=>`${(stores.find(x=>x.id==k)||{n:k}).n}: ${v}`).join(" · ")}catch(e){}
+ $("stat").textContent="Laatst bijgewerkt: "+dt;
  renderAll()}
 
 function start(d){let s=d&&d.st;
