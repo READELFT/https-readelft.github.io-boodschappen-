@@ -68,7 +68,7 @@ header h1{font-size:clamp(1.6rem,5vw,2.2rem)}
 <header>
  <div class="wrap">
   <div><div class="brand"><img src="icon.svg" alt="" width="30" height="30"><span>Spaarmand</span></div><h1>Waar is het goedkoopst?</h1><div id="load">Prijzen laden… <span id="lt"></span><div class="t"><i id="lb"></i></div></div><button id="where" type="button">Stel je buurt in</button></div>
-  <div style="display:flex;gap:.4rem;flex:none"><button id="lng" class="hb" type="button" aria-label="Taal">NL</button><button id="size" class="hb" type="button" aria-pressed="false" aria-label="Grotere letters">A<span style="font-size:1.3em">A</span></button></div>
+  <div style="display:flex;gap:.4rem;flex:none"><button id="acct" class="hb" type="button" aria-label="Account"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button><button id="lng" class="hb" type="button" aria-label="Taal">NL</button><button id="size" class="hb" type="button" aria-pressed="false" aria-label="Grotere letters">A<span style="font-size:1.3em">A</span></button></div>
  </div>
 </header>
 
@@ -205,7 +205,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
  <input id="dq" type="search" placeholder="Zoek in aanbiedingen…" aria-label="Zoek in aanbiedingen">
  <div class="cards" id="dg"></div>
  <button class="btn line" type="button" id="dm" hidden style="margin-top:1rem">Meer laten zien</button>
- <p class="mut" style="font-size:.85rem;margin-top:2rem"><span>Prijzen komen uit de webshops en aanbiedingenpagina's van de supermarkten. In de winkel kan het anders zijn.</span> <span>Bron van de gewone prijzen:</span> <a href="https://www.checkjebon.nl/" style="color:inherit">Checkjebon.nl</a>. <span id="stat"></span></p>
+ <p class="mut" style="font-size:.85rem;margin-top:2rem"><span>Prijzen komen uit de webshops en aanbiedingenpagina's van de supermarkten. In de winkel kan het anders zijn.</span> <span>Bron van de gewone prijzen:</span> <a href="https://www.checkjebon.nl/" style="color:inherit">Checkjebon.nl</a>. <a href="privacy.html" style="color:inherit">Privacyverklaring</a>. <span id="stat"></span></p>
 </section>
 </main>
 
@@ -221,6 +221,15 @@ nav .cnt{position:absolute;top:.3rem;inset-inline-end:calc(50% - 1.9rem);backgro
 #sh{background:var(--bg);width:min(100%,560px);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:1.3rem 1.2rem 1.6rem;animation:fade .2s}
 @media(min-width:600px){#ov{align-items:center}#sh{border-radius:22px}}
 #sh h3{margin:0 0 .3rem;font-size:1.35rem}
+#sh input.af{width:100%;min-height:3.6rem;border-radius:14px;border:3px solid var(--pri);padding:0 1rem;font-size:1.2rem;background:var(--bg);color:var(--ink)}
+#sh .chk{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-weight:600;margin-top:1.1rem}
+#sh .chk input{width:1.6rem;height:1.6rem;accent-color:var(--pri);flex:none}
+#sh .chk a{color:var(--pri);font-weight:700}
+.aerr{color:var(--acc);font-weight:700;margin:.8rem 0 0;min-height:1em}
+#acct{display:grid;place-items:center;position:relative}
+#acct.in::after{content:"";position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:#2ea86b;border:2px solid #fff}
+#toast{position:fixed;left:50%;top:max(1rem,env(safe-area-inset-top));transform:translate(-50%,-1rem);background:#16243a;color:#fff;padding:.9rem 1.2rem;border-radius:14px;font-weight:700;z-index:30;opacity:0;pointer-events:none;transition:.25s;max-width:min(92vw,460px);text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
 #sh label{display:block;font-weight:700;margin:1rem 0 .35rem}
 #sh input[type=text]{width:100%;min-height:3.6rem;border-radius:14px;border:3px solid var(--pri);padding:0 1rem;font-size:1.4rem;background:var(--bg)}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
@@ -238,6 +247,7 @@ nav .cnt{position:absolute;top:.3rem;inset-inline-end:calc(50% - 1.9rem);backgro
  <button type="button" data-v="acties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4" fill="currentColor"/></svg>Acties</button>
  <button type="button" data-v="folders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z"/><path d="M9 3v16M15 5v16"/></svg>Folders</button>
 </div></nav>
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="ov" role="dialog" aria-modal="true" aria-labelledby="sht"><div id="sh"></div></div>
 
 <script>
@@ -299,7 +309,7 @@ function offer(t,s){const sid=stores[s].id,it=itemOf(t);
  const r=R(i),key=sid+"|"+r[4],o=st.own[key];
  const dd=o?(o.d||""):(r[8]||"");return{i,img:r[11]||"",p:o?o.p:r[2],d:dd,txt:o?"":(r[9]||""),until:o?"":(r[10]||""),n:r[1],z:r[3],was:o?0:r[5],own:!!o,key,url:/^https?:/.test(r[4])?r[4]:(stores[s].u?stores[s].u+r[4]:""),up:r[6]&&!o&&!dd?`${fm(r[6])} per ${r[7]}`:""}}
 
-function save(){try{localStorage.setItem("bv3",JSON.stringify(st))}catch(e){}}
+function save(){if(typeof syncSoon=="function")syncSoon();try{localStorage.setItem("bv3",JSON.stringify(st))}catch(e){}}
 function go(v){view=v;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id=="v-"+v));document.querySelectorAll("nav button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.v==v));document.querySelector(`nav [data-v="${v}"]`).setAttribute("aria-current","page");window.scrollTo({top:0});renderAll()}
 
 // ---- In de buurt ----
@@ -644,6 +654,49 @@ const TX=[
 ["Aanbieding","Offer","Kampanya","عرض","Promocja","Акція"],
 ["2e halve prijs","2nd half price","2.si yarı fiyat","الثاني بنصف السعر","2. za pół ceny","2-й за пів ціни"],
 ["Bonus","Bonus offer","Bonus","عرض بونص","Bonus","Бонус"],
+["Privacyverklaring","Privacy statement","Gizlilik bildirimi","بيان الخصوصية","Oświadczenie o prywatności","Заява про конфіденційність"],
+["Account", "Account", "Hesap", "الحساب", "Konto", "Обліковий запис"],
+["Maak een gratis account", "Create a free account", "Ücretsiz hesap oluştur", "أنشئ حسابًا مجانيًا", "Załóż darmowe konto", "Створіть безкоштовний обліковий запис"],
+["Dan wordt je lijstje bewaard en zie je het op al je apparaten.", "Your list will be saved and you'll see it on all your devices.", "Listen kaydedilir ve tüm cihazlarında görürsün.", "ستُحفظ قائمتك وتراها على جميع أجهزتك.", "Twoja lista zostanie zapisana i zobaczysz ją na wszystkich urządzeniach.", "Ваш список збережеться, і ви бачитимете його на всіх пристроях."],
+["Je voornaam", "Your first name", "Adın", "اسمك الأول", "Twoje imię", "Ваше ім'я"],
+["E-mailadres", "Email address", "E-posta adresi", "البريد الإلكتروني", "Adres e-mail", "Електронна пошта"],
+["Wachtwoord (minstens 8 tekens)", "Password (at least 8 characters)", "Şifre (en az 8 karakter)", "كلمة المرور (8 أحرف على الأقل)", "Hasło (co najmniej 8 znaków)", "Пароль (щонайменше 8 символів)"],
+["Wachtwoord", "Password", "Şifre", "كلمة المرور", "Hasło", "Пароль"],
+["Ik ga akkoord met de", "I agree to the", "Kabul ediyorum:", "أوافق على", "Akceptuję", "Я погоджуюся з"],
+["privacyverklaring", "privacy statement", "gizlilik bildirimi", "بيان الخصوصية", "oświadczenie o prywatności", "заявою про конфіденційність"],
+["Account maken", "Create account", "Hesap oluştur", "إنشاء حساب", "Załóż konto", "Створити обліковий запис"],
+["Heb je al een account?", "Already have an account?", "Zaten hesabın var mı?", "هل لديك حساب بالفعل؟", "Masz już konto?", "Вже маєте обліковий запис?"],
+["Inloggen", "Log in", "Giriş yap", "تسجيل الدخول", "Zaloguj się", "Увійти"],
+["Nog geen account?", "No account yet?", "Henüz hesabın yok mu?", "ليس لديك حساب بعد؟", "Nie masz jeszcze konta?", "Ще немає облікового запису?"],
+["Wachtwoord vergeten?", "Forgot your password?", "Şifreni mi unuttun?", "نسيت كلمة المرور؟", "Nie pamiętasz hasła?", "Забули пароль?"],
+["Wachtwoord vergeten", "Forgot password", "Şifremi unuttum", "نسيت كلمة المرور", "Nie pamiętam hasła", "Забули пароль"],
+["Vul je e-mailadres in. Je krijgt een mail om een nieuw wachtwoord te kiezen.", "Enter your email address. You'll get an email to choose a new password.", "E-posta adresini gir. Yeni şifre seçmen için bir e-posta alacaksın.", "أدخل بريدك الإلكتروني. ستصلك رسالة لاختيار كلمة مرور جديدة.", "Wpisz adres e-mail. Dostaniesz wiadomość, aby ustawić nowe hasło.", "Введіть свою пошту. Ви отримаєте лист, щоб вибрати новий пароль."],
+["Stuur mail", "Send email", "E-posta gönder", "أرسل الرسالة", "Wyślij e-mail", "Надіслати лист"],
+["Kies een nieuw wachtwoord", "Choose a new password", "Yeni bir şifre seç", "اختر كلمة مرور جديدة", "Ustaw nowe hasło", "Виберіть новий пароль"],
+["Nieuw wachtwoord (minstens 8 tekens)", "New password (at least 8 characters)", "Yeni şifre (en az 8 karakter)", "كلمة مرور جديدة (8 أحرف على الأقل)", "Nowe hasło (co najmniej 8 znaków)", "Новий пароль (щонайменше 8 символів)"],
+["Bijna klaar!", "Almost done!", "Neredeyse bitti!", "اقتربت من الانتهاء!", "Prawie gotowe!", "Майже готово!"],
+["Geen mail gekregen? Kijk ook in je spam.", "No email? Check your spam folder too.", "E-posta gelmedi mi? Spam klasörüne de bak.", "لم تصلك رسالة؟ تحقق من مجلد البريد العشوائي.", "Brak wiadomości? Sprawdź też spam.", "Не отримали листа? Перевірте також спам."],
+["Je lijstje wordt bewaard in je account.", "Your list is saved in your account.", "Listen hesabında kaydediliyor.", "قائمتك محفوظة في حسابك.", "Twoja lista jest zapisana na koncie.", "Ваш список зберігається в обліковому записі."],
+["Uitloggen", "Log out", "Çıkış yap", "تسجيل الخروج", "Wyloguj się", "Вийти"],
+["Account verwijderen", "Delete account", "Hesabı sil", "حذف الحساب", "Usuń konto", "Видалити обліковий запис"],
+["Weet je het zeker? Je account en je bewaarde lijstje worden voorgoed verwijderd.", "Are you sure? Your account and saved list will be deleted permanently.", "Emin misin? Hesabın ve kayıtlı listen kalıcı olarak silinecek.", "هل أنت متأكد؟ سيتم حذف حسابك وقائمتك المحفوظة نهائيًا.", "Na pewno? Twoje konto i zapisana lista zostaną trwale usunięte.", "Ви впевнені? Обліковий запис і збережений список буде видалено назавжди."],
+["Ja, verwijder mijn account", "Yes, delete my account", "Evet, hesabımı sil", "نعم، احذف حسابي", "Tak, usuń moje konto", "Так, видалити мій обліковий запис"],
+["Je account is verwijderd.", "Your account has been deleted.", "Hesabın silindi.", "تم حذف حسابك.", "Twoje konto zostało usunięte.", "Ваш обліковий запис видалено."],
+["Je bent ingelogd.", "You are logged in.", "Giriş yaptın.", "لقد سجلت الدخول.", "Zalogowano.", "Ви увійшли."],
+["Je bent uitgelogd.", "You are logged out.", "Çıkış yaptın.", "لقد سجلت الخروج.", "Wylogowano.", "Ви вийшли."],
+["Je nieuwe wachtwoord is opgeslagen.", "Your new password has been saved.", "Yeni şifren kaydedildi.", "تم حفظ كلمة المرور الجديدة.", "Nowe hasło zostało zapisane.", "Новий пароль збережено."],
+["Welkom bij Spaarmand! Je account is bevestigd.", "Welcome to Spaarmand! Your account is confirmed.", "Spaarmand'a hoş geldin! Hesabın onaylandı.", "مرحبًا بك في Spaarmand! تم تأكيد حسابك.", "Witaj w Spaarmand! Twoje konto zostało potwierdzone.", "Ласкаво просимо до Spaarmand! Обліковий запис підтверджено."],
+["Kijk in je mail voor een link om een nieuw wachtwoord te kiezen.", "Check your email for a link to choose a new password.", "Yeni şifre seçmek için e-postandaki bağlantıya bak.", "تحقق من بريدك للحصول على رابط لاختيار كلمة مرور جديدة.", "Sprawdź e-mail – znajdziesz tam link do ustawienia nowego hasła.", "Перевірте пошту: там посилання для вибору нового пароля."],
+["Deze link werkt niet meer. Vraag een nieuwe aan.", "This link no longer works. Request a new one.", "Bu bağlantı artık çalışmıyor. Yenisini iste.", "هذا الرابط لم يعد يعمل. اطلب رابطًا جديدًا.", "Ten link już nie działa. Poproś o nowy.", "Це посилання більше не діє. Запросіть нове."],
+["Dat e-mailadres of wachtwoord klopt niet.", "That email address or password is incorrect.", "E-posta adresi veya şifre yanlış.", "البريد الإلكتروني أو كلمة المرور غير صحيحة.", "Nieprawidłowy e-mail lub hasło.", "Неправильна пошта або пароль."],
+["Bevestig eerst je account via de mail die we je stuurden.", "First confirm your account using the email we sent you.", "Önce sana gönderdiğimiz e-postayla hesabını onayla.", "أكّد حسابك أولاً من خلال الرسالة التي أرسلناها لك.", "Najpierw potwierdź konto przez wysłany e-mail.", "Спочатку підтвердьте обліковий запис через надісланий лист."],
+["Er bestaat al een account met dit e-mailadres. Log in of kies Wachtwoord vergeten.", "An account with this email already exists. Log in or choose Forgot password.", "Bu e-posta ile zaten bir hesap var. Giriş yap veya Şifremi unuttum'u seç.", "يوجد حساب بهذا البريد بالفعل. سجّل الدخول أو اختر نسيت كلمة المرور.", "Konto z tym adresem już istnieje. Zaloguj się lub wybierz „Nie pamiętam hasła”.", "Обліковий запис із цією поштою вже існує. Увійдіть або виберіть «Забули пароль»."],
+["Je wachtwoord moet minstens 8 tekens hebben.", "Your password must have at least 8 characters.", "Şifren en az 8 karakter olmalı.", "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.", "Hasło musi mieć co najmniej 8 znaków.", "Пароль має містити щонайменше 8 символів."],
+["Te veel pogingen. Wacht even en probeer het opnieuw.", "Too many attempts. Wait a moment and try again.", "Çok fazla deneme. Biraz bekleyip tekrar dene.", "محاولات كثيرة جدًا. انتظر قليلاً ثم حاول مرة أخرى.", "Zbyt wiele prób. Poczekaj chwilę i spróbuj ponownie.", "Забагато спроб. Зачекайте й спробуйте ще раз."],
+["Vul een geldig e-mailadres in.", "Enter a valid email address.", "Geçerli bir e-posta adresi gir.", "أدخل بريدًا إلكترونيًا صالحًا.", "Wpisz prawidłowy adres e-mail.", "Введіть правильну адресу пошти."],
+["Vul je voornaam in.", "Enter your first name.", "Adını gir.", "أدخل اسمك الأول.", "Wpisz swoje imię.", "Введіть своє ім'я."],
+["Vink aan dat je akkoord gaat met de privacyverklaring.", "Tick the box to agree to the privacy statement.", "Gizlilik bildirimini kabul ettiğini işaretle.", "ضع علامة للموافقة على بيان الخصوصية.", "Zaznacz akceptację oświadczenia o prywatności.", "Позначте згоду із заявою про конфіденційність."],
+["Er ging iets mis. Probeer het later nog eens.", "Something went wrong. Please try again later.", "Bir şeyler ters gitti. Daha sonra tekrar dene.", "حدث خطأ ما. حاول مرة أخرى لاحقًا.", "Coś poszło nie tak. Spróbuj później.", "Щось пішло не так. Спробуйте пізніше."],
 ["Echte prijzen","Real prices","Gerçek fiyatlar","أسعار حقيقية","Prawdziwe ceny","Реальні ціни"],
 ["Zie je in een folder een aanbieding die nog niet in de app staat? Zoek het product op en tik op “Andere prijs of aanbieding?”. Dan rekent de app er meteen mee.","See an offer in a leaflet that isn't in the app yet? Find the product and tap “Different price or offer?”. The app will use it right away.","Broşürde uygulamada olmayan bir kampanya mı gördün? Ürünü bul ve “Farklı fiyat veya kampanya?”ya dokun. Uygulama hemen hesaba katar.","هل ترى عرضًا في النشرة غير موجود في التطبيق؟ ابحث عن المنتج واضغط على “سعر أو عرض مختلف؟”. سيحسبه التطبيق فورًا.","Widzisz w gazetce promocję, której nie ma w aplikacji? Znajdź produkt i dotknij „Inna cena lub promocja?”. Aplikacja od razu ją uwzględni.","Бачите в буклеті акцію, якої немає в додатку? Знайдіть товар і натисніть «Інша ціна чи акція?». Додаток одразу її врахує."],
 ["Prijzen komen uit de webshops en aanbiedingenpagina's van de supermarkten. In de winkel kan het anders zijn.","Prices come from the supermarkets' web shops and offer pages. Prices in the shop may differ.","Fiyatlar marketlerin web mağazalarından ve kampanya sayfalarından gelir. Mağazada farklı olabilir.","الأسعار مأخوذة من المتاجر الإلكترونية وصفحات العروض. قد تختلف في المتجر.","Ceny pochodzą ze sklepów internetowych i stron promocji. W sklepie mogą się różnić.","Ціни взято з інтернет-магазинів і сторінок акцій. У магазині вони можуть відрізнятися."],
@@ -653,6 +706,9 @@ const TX=[
 ];
 // Zinnen met een getal of naam erin: [patroon, Engels, Turks, Arabisch, Pools, Oekraïens]
 const TP=[
+[/^Hallo (.*)$/,"Hello $1","Merhaba $1","مرحبًا $1","Cześć $1","Привіт, $1"],
+[/^Ingelogd als (.+)$/,"Logged in as $1","$1 olarak giriş yapıldı","تم تسجيل الدخول باسم $1","Zalogowano jako $1","Ви увійшли як $1"],
+[/^We hebben een mail gestuurd naar (.+)\. Klik op de knop in die mail om je account te bevestigen\.$/,"We've sent an email to $1. Click the button in that email to confirm your account.","$1 adresine bir e-posta gönderdik. Hesabını onaylamak için e-postadaki düğmeye tıkla.","أرسلنا رسالة إلى $1. اضغط على الزر في الرسالة لتأكيد حسابك.","Wysłaliśmy e-mail na $1. Kliknij przycisk w wiadomości, aby potwierdzić konto.","Ми надіслали лист на $1. Натисніть кнопку в листі, щоб підтвердити обліковий запис."],
 [/^Goedkoopst bij (.+)$/,"Cheapest at $1","En ucuz: $1","الأرخص في $1","Najtaniej w $1","Найдешевше в $1"],
 [/^Huismerk (.+)$/,"$1 store brand","$1 market markası","علامة $1","Marka sklepu $1","Власна марка $1"],
 [/^Merk: (.+)$/,"Brand: $1","Marka: $1","العلامة: $1","Marka: $1","Бренд: $1"],
@@ -752,6 +808,96 @@ function openLang(){sheet={type:"lang"};
 
 $("lng").onclick=openLang;
 $("sh").addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(!b)return;LANG=b.dataset.lang;st.lang=LANG;save();closeSheet();applyLang();renderAll()});
+// ---- Accounts (Supabase) ----
+// De sleutel hieronder is de openbare ("publishable") sleutel: die mag in de website staan.
+// Wat iemand mag zien en wijzigen regelt de database zelf (Row Level Security).
+const SB_URL="https://uvucjpvsrgwmxnhprivc.supabase.co", SB_KEY="sb_publishable__dNaVdluUfzf2Ujoogu82g_WhQJtPPd";
+let sb=null,user=null,prof=null,syncT=null,syncing=false;
+const SB_ON=!!(SB_URL&&SB_KEY);
+function loadSB(){if(sb)return Promise.resolve(sb);
+ return new Promise((ok,no)=>{if(window.supabase)return ok();const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})
+ .then(()=>{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit"}});
+  sb.auth.onAuthStateChange((ev,ses)=>{setTimeout(()=>authChanged(ev,ses),0)});return sb})}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),5000)}
+async function authChanged(ev,ses){const was=user;user=ses?.user||null;$("acct").classList.toggle("in",!!user);
+ if(ev=="PASSWORD_RECOVERY"){openAccount("nieuw");return}
+ if(user&&!was){try{const{data}=await sb.from("profiles").select("naam,plan").eq("id",user.id).maybeSingle();prof=data||{naam:user.user_metadata?.naam||"",plan:"gratis"}}catch(e){prof={naam:"",plan:"gratis"}}
+  await pullList();
+  if(/type=signup|type=email/.test(authChanged.hash||""))toast(`Welkom bij Spaarmand! Je account is bevestigd.`)}
+ if(!user){prof=null}
+ if(sheet&&sheet.type=="acct")openAccount()}
+// Lijstje en eigen prijzen bewaren in het account
+function listData(){return{items:st.items,own:st.own}}
+async function pullList(){if(!user)return;try{const{data}=await sb.from("lijstjes").select("data").eq("user_id",user.id).maybeSingle();
+  const r=data?.data;if(r&&Array.isArray(r.items)){const m=new Map(r.items.map(it=>[norm(it.t),it]));
+   for(const it of st.items){const k=norm(it.t);if(!m.has(k))m.set(k,it)}
+   st.items=[...m.values()];st.own={...(r.own||{}),...st.own};localStorage.setItem("bv3",JSON.stringify(st));renderAll()}
+  pushList()}catch(e){}}
+function syncSoon(){if(!user)return;clearTimeout(syncT);syncT=setTimeout(pushList,1500)}
+async function pushList(){if(!user||syncing)return;syncing=true;try{await sb.from("lijstjes").upsert({user_id:user.id,data:listData(),updated_at:new Date().toISOString()})}catch(e){}syncing=false}
+function authErr(e){const c=e?.code||"",m=(e?.message||"").toLowerCase();
+ if(c=="invalid_credentials"||m.includes("invalid login"))return"Dat e-mailadres of wachtwoord klopt niet.";
+ if(c=="email_not_confirmed"||m.includes("not confirmed"))return"Bevestig eerst je account via de mail die we je stuurden.";
+ if(c=="user_already_exists"||m.includes("already registered"))return"Er bestaat al een account met dit e-mailadres. Log in of kies Wachtwoord vergeten.";
+ if(c=="weak_password"||m.includes("password"))return"Je wachtwoord moet minstens 8 tekens hebben.";
+ if(c.includes("rate_limit")||m.includes("rate limit"))return"Te veel pogingen. Wacht even en probeer het opnieuw.";
+ if(c=="validation_failed"||m.includes("email"))return"Vul een geldig e-mailadres in.";
+ return"Er ging iets mis. Probeer het later nog eens."}
+const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+function field(id,label,type,ac,val){return`<label for="${id}">${label}</label><input class="af" id="${id}" type="${type}" autocomplete="${ac}" value="${E(val||"")}"${type=="email"?' inputmode="email" autocapitalize="off" spellcheck="false"':""}>`}
+async function openAccount(mode){if(!SB_ON)return;sheet={type:"acct",mode,msg:sheet&&sheet.msg};
+ if(!mode&&!sb)$("sh").innerHTML=`<p class="empty">Even geduld…</p>`,$("ov").classList.add("on");
+ try{await loadSB()}catch(e){$("sh").innerHTML=`<p class="empty">Er ging iets mis. Probeer het later nog eens.</p><div class="shb"><button class="btn line" type="button" id="ecan">Sluiten</button></div>`;$("ov").classList.add("on");return}
+ if(!mode&&user===null){const{data}=await sb.auth.getSession();user=data.session?.user||null}
+ mode=mode||(user?"profiel":"nieuw-account");sheet.mode=mode;let h="";
+ const close=`<button class="btn line" type="button" id="ecan">Sluiten</button>`;
+ if(mode=="profiel")h=`<h3 id="sht">Hallo ${E(prof?.naam||"")}</h3><p class="mut" style="margin:0">Je lijstje wordt bewaard in je account.</p><p class="mut" style="margin:.3rem 0 0">Ingelogd als ${E(user.email)}</p>
+  <div class="shb"><button class="btn" type="button" id="auit">Uitloggen</button>${close}</div><button class="link" type="button" id="adel" style="margin-top:1rem">Account verwijderen</button><div id="adelw"></div>`;
+ else if(mode=="nieuw-account")h=`<h3 id="sht">Maak een gratis account</h3><p class="mut" style="margin:0">Dan wordt je lijstje bewaard en zie je het op al je apparaten.</p>
+  ${field("anaam","Je voornaam","text","given-name")}${field("amail","E-mailadres","email","email")}${field("apw","Wachtwoord (minstens 8 tekens)","password","new-password")}
+  <label class="chk"><input type="checkbox" id="aok"> <span>Ik ga akkoord met de</span> <a href="privacy.html" target="_blank" rel="noopener">privacyverklaring</a></label>
+  <p id="aerr" class="aerr" role="alert"></p><div class="shb"><button class="btn" type="button" id="amaak">Account maken</button>${close}</div>
+  <p class="mut" style="margin:1rem 0 0"><span>Heb je al een account?</span> <button class="link" type="button" data-amode="inloggen">Inloggen</button></p>`;
+ else if(mode=="inloggen")h=`<h3 id="sht">Inloggen</h3>${field("amail","E-mailadres","email","email")}${field("apw","Wachtwoord","password","current-password")}
+  <p id="aerr" class="aerr" role="alert"></p><div class="shb"><button class="btn" type="button" id="ain">Inloggen</button>${close}</div>
+  <p style="margin:1rem 0 0"><button class="link" type="button" data-amode="vergeten">Wachtwoord vergeten?</button></p>
+  <p class="mut" style="margin:.2rem 0 0"><span>Nog geen account?</span> <button class="link" type="button" data-amode="nieuw-account">Account maken</button></p>`;
+ else if(mode=="vergeten")h=`<h3 id="sht">Wachtwoord vergeten</h3><p class="mut" style="margin:0">Vul je e-mailadres in. Je krijgt een mail om een nieuw wachtwoord te kiezen.</p>${field("amail","E-mailadres","email","email")}
+  <p id="aerr" class="aerr" role="alert"></p><div class="shb"><button class="btn" type="button" id="areset">Stuur mail</button>${close}</div>`;
+ else if(mode=="nieuw")h=`<h3 id="sht">Kies een nieuw wachtwoord</h3>${field("apw","Nieuw wachtwoord (minstens 8 tekens)","password","new-password")}
+  <p id="aerr" class="aerr" role="alert"></p><div class="shb"><button class="btn" type="button" id="anieuw">Opslaan</button>${close}</div>`;
+ else if(mode=="verstuurd")h=`<h3 id="sht">Bijna klaar!</h3><p style="margin:.4rem 0">${sheet.msg}</p><p class="mut">Geen mail gekregen? Kijk ook in je spam.</p><div class="shb">${close}</div>`;
+ $("sh").innerHTML=h;$("ov").classList.add("on");const f=$("sh").querySelector("input.af");if(f&&mode!="profiel")setTimeout(()=>f.focus(),50)}
+function aErr(m){const x=$("aerr");if(x)x.textContent=m}
+$("sh").addEventListener("click",async e=>{if(!sheet||sheet.type!="acct")return;const t=e.target;
+ const mb=t.closest("[data-amode]");if(mb){openAccount(mb.dataset.amode);return}
+ const busy=b=>{b.disabled=true;setTimeout(()=>b.disabled=false,2500)};
+ if(t.closest("#amaak")){const naam=$("anaam").value.trim(),mail=$("amail").value.trim(),pw=$("apw").value;
+  if(!naam)return aErr("Vul je voornaam in.");if(!okMail(mail))return aErr("Vul een geldig e-mailadres in.");if(pw.length<8)return aErr("Je wachtwoord moet minstens 8 tekens hebben.");if(!$("aok").checked)return aErr("Vink aan dat je akkoord gaat met de privacyverklaring.");
+  busy(t);const{data,error}=await sb.auth.signUp({email:mail,password:pw,options:{data:{naam:naam.slice(0,60)},emailRedirectTo:location.origin+"/"}});
+  if(error)return aErr(authErr(error));
+  if(data?.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)return aErr("Er bestaat al een account met dit e-mailadres. Log in of kies Wachtwoord vergeten.");
+  sheet.msg=`We hebben een mail gestuurd naar ${E(mail)}. Klik op de knop in die mail om je account te bevestigen.`;openAccount("verstuurd");return}
+ if(t.closest("#ain")){const mail=$("amail").value.trim(),pw=$("apw").value;if(!okMail(mail))return aErr("Vul een geldig e-mailadres in.");
+  busy(t);const{error}=await sb.auth.signInWithPassword({email:mail,password:pw});if(error)return aErr(authErr(error));closeSheet();toast("Je bent ingelogd.");return}
+ if(t.closest("#areset")){const mail=$("amail").value.trim();if(!okMail(mail))return aErr("Vul een geldig e-mailadres in.");
+  busy(t);const{error}=await sb.auth.resetPasswordForEmail(mail,{redirectTo:location.origin+"/"});if(error)return aErr(authErr(error));
+  sheet.msg="Kijk in je mail voor een link om een nieuw wachtwoord te kiezen.";openAccount("verstuurd");return}
+ if(t.closest("#anieuw")){const pw=$("apw").value;if(pw.length<8)return aErr("Je wachtwoord moet minstens 8 tekens hebben.");
+  busy(t);const{error}=await sb.auth.updateUser({password:pw});if(error)return aErr(authErr(error));closeSheet();toast("Je nieuwe wachtwoord is opgeslagen.");return}
+ if(t.closest("#auit")){await pushList();await sb.auth.signOut();user=null;prof=null;$("acct").classList.remove("in");closeSheet();toast("Je bent uitgelogd.");return}
+ if(t.closest("#adel")){$("adelw").innerHTML=`<p style="margin:.8rem 0 .4rem">Weet je het zeker? Je account en je bewaarde lijstje worden voorgoed verwijderd.</p><button class="btn" type="button" id="adelja" style="background:var(--acc);color:var(--onacc)">Ja, verwijder mijn account</button>`;return}
+ if(t.closest("#adelja")){busy(t);const{error}=await sb.rpc("verwijder_mijn_account");if(error){$("adelw").innerHTML=`<p class="aerr">Er ging iets mis. Probeer het later nog eens.</p>`;return}
+  await sb.auth.signOut();user=null;prof=null;$("acct").classList.remove("in");closeSheet();toast("Je account is verwijderd.");return}
+});
+function initAccount(){if(!SB_ON){$("acct").hidden=true;return}
+ authChanged.hash=location.hash;
+ const has=Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k));
+ if(has||/access_token|type=recovery|error_description/.test(location.hash))loadSB().then(async()=>{const{data}=await sb.auth.getSession();if(data.session&&!user)authChanged("SIGNED_IN",data.session);
+   if(/access_token|type=/.test(location.hash))history.replaceState(null,"",location.pathname+location.search);
+   if(/error_description/.test(location.hash)){toast("Deze link werkt niet meer. Vraag een nieuwe aan.");history.replaceState(null,"",location.pathname)}}).catch(()=>{})}
+$("acct").onclick=()=>openAccount();
+
 async function load(){
  try{const res=await fetch("prices.json");const tot=+res.headers.get("content-length")||0;const rd=res.body.getReader();const ch=[];let got=0;
   for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$("lt").textContent=Math.round(got/1048576*10)/10+" MB";$("lb").style.width=tot?(got/tot*100)+"%":Math.min(95,got/92000)+"%"}
@@ -777,7 +923,7 @@ function start(d){let s=d&&d.st;
  if(st.loc)loadW8().then(()=>renderAll());
  LANG=st.lang||((navigator.languages||[navigator.language||"nl"]).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>LANGS.some(l=>l[0]==x))||"nl");
  trObs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title"]});
- applyLang();
+ applyLang();initAccount();
  document.documentElement.classList.toggle("big",st.big);$("size").setAttribute("aria-pressed",st.big);
  window.claude?.hot?.snapshot?.(()=>({st,q:$("q").value,view}));
  if(d&&d.q)$("q").value=d.q;
