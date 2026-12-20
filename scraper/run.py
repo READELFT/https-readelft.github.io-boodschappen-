@@ -16,7 +16,8 @@ from .apify_ah import ah_bonus
 from . import locations
 from .kruidvat import kruidvat
 from .catalog import aldi_catalog
-from .common import Blocked, log, unit_price
+from .common import Blocked, log, unit_price, previous
+from .catalogus import STORES as CAT_STORES
 
 BASE_URL = "https://raw.githubusercontent.com/supermarkt/checkjebon/main/data/supermarkets.json"
 NAMES = {"kruidvat": "Kruidvat", "trekpleister": "Trekpleister", "action": "Action", "ekoplaza": "Ekoplaza", "gall": "Gall & Gall", "amazing": "Amazing Oriental", "ah": "Albert Heijn", "jumbo": "Jumbo", "lidl": "Lidl", "plus": "Plus", "dirk": "Dirk", "hoogvliet": "Hoogvliet",
@@ -61,6 +62,66 @@ def base_rows():
             # [winkel, naam, prijs, verpakking, link, was, prijs/eenheid, eenheid, actiecode, actietekst, geldig t/m, foto, barcode]
             rows.append([si, p["n"], pr, p.get("s") or "", p["l"], 0, up, unit, "", "", "", "", ""])
     return stores, rows
+
+
+def _nm(s):
+    return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+
+
+def add_catalogus(stores, rows, status):
+    """Voegt het zelf verzamelde assortiment toe (zie catalogus.py): betere prijzen en ontbrekende producten."""
+    os.makedirs(os.path.join(OUT, "catalogus"), exist_ok=True)
+    sidx = {s["id"]: i for i, s in enumerate(stores)}
+    for store in CAT_STORES:
+        data = previous(f"catalogus/{store}.json")
+        if not data:
+            continue
+        with open(os.path.join(OUT, "catalogus", f"{store}.json"), "w", encoding="utf-8") as f:   # bewaren voor de volgende keer
+            json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+        items = list((data.get("items") or {}).values())
+        if not items:
+            continue
+        if store not in sidx:
+            sidx[store] = len(stores)
+            stores.append({"id": store, "n": NAMES.get(store, store), "u": ""})
+        si = sidx[store]
+        by_key, by_name = {}, {}
+        for i, r in enumerate(rows):
+            if r[0] != si:
+                continue
+            k = key_of(store, r[4])
+            if k:
+                by_key[k] = i
+            by_name.setdefault(_nm(r[1]), i)
+        upd = new = 0
+        for it in items:
+            price = it.get("p") or 0
+            if not price or not it.get("n"):
+                continue
+            k = key_of(store, it.get("u") or "")
+            i = by_key.get(k) if k else None
+            if i is None:
+                i = by_name.get(_nm(it["n"]))
+            code = text = ""
+            if it.get("now") and it["now"] < price:
+                code = f"f{it['now']:.2f}"
+                text = it.get("l") or f"Nu € {it['now']:.2f}".replace(".", ",")
+            if i is not None:
+                r = rows[i]
+                r[2] = price
+                r[6], r[7] = unit_price(price, r[3] or it.get("z") or "")
+                if not r[11] and it.get("i"):
+                    r[11] = it["i"]
+                if code and not r[8]:
+                    r[8], r[9] = code, text
+                upd += 1
+            else:
+                up, unit = unit_price(price, it.get("z") or "")
+                rows.append([si, it["n"], price, it.get("z") or "", it.get("u") or "", 0, up, unit, code, text, "", it.get("i") or "", ""])
+                by_name[_nm(it["n"])] = len(rows) - 1
+                new += 1
+        status[f"assortiment {store}"] = f"{len(items)} producten van de eigen site ({upd} prijzen bijgewerkt, {new} nieuw) · {data.get('note', '')} · {data.get('date', '')}"
+        log(f"assortiment {store}: {upd} bijgewerkt, {new} nieuw")
 
 
 def scrape(selected):
@@ -164,6 +225,10 @@ def main(argv):
             status_cat["aldi"] = f"assortiment: fout {type(e).__name__}: {e}"
         log(f"aldi assortiment: {status_cat.get('aldi')}")
     found, status = scrape(selected)
+    try:
+        add_catalogus(stores, rows, status)
+    except Exception as e:
+        status["assortiment"] = f"fout: {type(e).__name__}: {e}"
     for s, note in status_cat.items():
         status[s] = f"{status.get(s, '')} · {note}".strip(" ·")
     merge(stores, rows, found)
