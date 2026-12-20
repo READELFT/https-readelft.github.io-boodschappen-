@@ -119,3 +119,16 @@ def test_aldi_tiles():
     assert a["name"] == "Milsani Romige kwark" and a["price"] == 1.89 and a["size"] == "500 g" and a["key"] == "1235974"
     assert a["img"] == "https://prd.an-pcm.com/x.png?a=1&b=2"
     assert b["price"] == 3.79 and b["now"] == 1.79 and b["was"] == 3.79 and b["promo"] == "-52%"
+
+
+def test_catalogus_leaves_and_items():
+    from scraper.catalogus import leaves_of, to_item
+    assert leaves_of(["https://x.nl/a", "https://x.nl/a/b", "https://x.nl/a/b/c", "https://x.nl/a/d", "https://x.nl/e"], 2) == \
+        ["https://x.nl/a/b/c", "https://x.nl/a/d"]
+    it = to_item({"text": "Eieren M/L - 6 stuks | 6 Stuks | 2 | 59", "href": "https://p/1", "img": ""}, "https://p")
+    assert (it["n"], it["p"], it["z"], it["now"]) == ("Eieren M/L - 6 stuks", 2.59, "6 stuks", 0)
+    it = to_item({"text": "Jumbo Handsinaasappelen 2 kg | 2 KG | voor 2,49 | Oude prijs: € 2,99 | 2,99 | Nieuwe prijs: € 2,49 | 2 | 49", "href": "h"}, "p")
+    assert (it["p"], it["now"], it["l"]) == (2.99, 2.49, "voor 2,49")
+    it = to_item({"text": "BELBAKE | Cheesecake | 2.63 | 365 g", "href": "h"}, "p")
+    assert it["n"] == "Belbake Cheesecake"
+    assert to_item({"text": "2 | 29 | Bio+ Biologische eieren s/m/l | 6 stuks", "href": "h"}, "p")["p"] == 2.29
