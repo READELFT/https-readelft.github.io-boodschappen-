@@ -5,7 +5,7 @@ Alleen openbare pagina's, met respect voor robots.txt en rustig tempo (zie commo
 import html as _html
 import re
 
-from .common import Blocked, get, log, money
+from .common import Blocked, allowed, log, money, DELAY
 
 ALDI = "https://www.aldi.nl"
 
@@ -47,16 +47,44 @@ def parse_aldi_tiles(page):
 
 
 def aldi_catalog(max_pages=400):
-    """Loopt alle productcategorieën van aldi.nl af. Geeft (producten, statustekst)."""
+    """Loopt alle productcategorieën van aldi.nl af. Geeft (producten, statustekst).
+
+    Via een gewone browser (Playwright): aldi.nl stuurt simpele verzoeken eindeloos door."""
+    import time
+    from playwright.sync_api import sync_playwright
     start = ALDI + "/producten.html"
     todo, seen, items = [start], set(), {}
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        ctx = b.new_context(locale="nl-NL", viewport={"width": 1280, "height": 1000})
+        tab = ctx.new_page()
+        try:
+            _crawl(tab, todo, seen, items, max_pages, time)
+        finally:
+            b.close()
+    log(f"aldi: {len(items)} producten uit {len(seen)} pagina's")
+    return list(items.values()), f"{len(items)} producten uit het assortiment ({len(seen)} pagina's)"
+
+
+def _crawl(tab, todo, seen, items, max_pages, time):
     try:
         while todo and len(seen) < max_pages:
             url = todo.pop(0)
             if url in seen:
                 continue
             seen.add(url)
-            page = get(url)
+            if not allowed(url):
+                raise Blocked(f"robots.txt staat {url} niet toe")
+            try:
+                resp = tab.goto(url, wait_until="domcontentloaded", timeout=60000)
+            except Exception as e:  # één trage pagina mag de rest niet stoppen
+                log(f"aldi: {url} overgeslagen ({str(e).splitlines()[0][:80]})")
+                continue
+            if resp is not None and resp.status in (401, 403, 429):
+                raise Blocked(f"{url} gaf status {resp.status}")
+            tab.wait_for_timeout(800)
+            page = tab.content()
+            time.sleep(DELAY)
             for it in parse_aldi_tiles(page):
                 items.setdefault(it["key"] or it["url"] or it["name"], it)
             for href in re.findall(r'href="((?:https://www\.aldi\.nl)?/producten/[a-z0-9/-]+\.html)"', page):
@@ -65,5 +93,3 @@ def aldi_catalog(max_pages=400):
                     todo.append(full)
     except Blocked as e:
         log(f"aldi: gestopt ({e})")
-    log(f"aldi: {len(items)} producten uit {len(seen)} pagina's")
-    return list(items.values()), f"{len(items)} producten uit het assortiment ({len(seen)} pagina's)"

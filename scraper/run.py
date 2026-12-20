@@ -101,7 +101,8 @@ def scrape(selected):
                 note = S.card_store.notes.get(s, "")
                 status[s] = f"{len(res[s])} aanbiedingen" + (f" ({note})" if note else "")
             else:
-                status[s] = "overgeslagen"
+                note = S.card_store.notes.get(s, "")
+                status[s] = "overgeslagen" + (f" ({note})" if note else "")
     for s in ("lidl", "spar", "vomar", "poiesz"):
         status.setdefault(s, "geen aanbiedingen online beschikbaar (alleen in folder of per winkel)")
     for s in ("nettorama", "boni", "boons", "da", "etos"):

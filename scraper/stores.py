@@ -364,6 +364,7 @@ def card_stores(stores):
                 log(f"{s}: {len(res[s])} aanbiedingen")
             except Exception as e:  # één winkel die faalt mag de rest niet stoppen
                 log(f"{s}: overgeslagen ({e})")
+                card_store.notes[s] = f"{type(e).__name__}: {str(e).splitlines()[0][:160]}"
             finally:
                 page.close()
         b.close()
