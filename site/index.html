@@ -81,6 +81,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
  #ov{align-items:center}
 }
 @media (min-width:1000px) and (max-width:1180px){main.wrap{grid-template-columns:minmax(0,1fr) 21rem}}
+.card.cp{cursor:pointer}.card.cp:hover{border-color:var(--acc,#5b9cf5)}
 </style>
 </head>
 <body data-v="zoek">
@@ -381,7 +382,7 @@ function cardHTML(t,s,q,best){const o=offer(t,s),sid=stores[s].id,nm=E(stores[s]
  if(o.own)tags.push('<span class="tag t-own">Door jou ingevuld</span>');
  const g=grp(o.d);if(g>1&&q%g)tags.push(`<span class="mut" style="font-size:.9rem;font-weight:700;color:var(--acc)">Tip: neem er ${q+g-q%g}, dan betaal je ${fm(cost(o.p,o.d,q+g-q%g))}</span>`);
  const it=itemOf(t);
- const dk=distOf(sid);return `<div class="card${best?" best":""}">${picHTML(o.img,o.n||t)}<span class="s">${dot}${nm}${dk?`<span class="km">${dk}</span>`:""}</span><span class="p eur">${fm(c)}</span><span class="n">${E(o.n)} <span class="mut">${E(o.z)}</span>${q>1?`<br><span class="mut">${q} stuks${o.d?"":`, ${fm(o.p)} per stuk`}</span>`:""}${o.up?`<br><span class="mut" style="font-size:.85rem">${o.up}</span>`:""}</span>${tags.length?`<div class="x">${tags.join("")}</div>`:""}
+ const dk=distOf(sid),cp=s!=ALDI&&search(t)[s].length>1;return `<div class="card${best?" best":""}${cp?" cp":""}"${cp?` data-pick="${s}" data-t="${E(t)}" title="Kies een ander product"`:""}>${picHTML(o.img,o.n||t)}<span class="s">${dot}${nm}${dk?`<span class="km">${dk}</span>`:""}</span><span class="p eur">${fm(c)}</span><span class="n">${E(o.n)} <span class="mut">${E(o.z)}</span>${q>1?`<br><span class="mut">${q} stuks${o.d?"":`, ${fm(o.p)} per stuk`}</span>`:""}${o.up?`<br><span class="mut" style="font-size:.85rem">${o.up}</span>`:""}</span>${tags.length?`<div class="x">${tags.join("")}</div>`:""}
  <div class="a"><button class="link" type="button" data-edit="${s}" data-t="${E(t)}">${s==ALDI?"Prijs aanpassen":"Andere prijs of aanbieding?"}</button>${s!=ALDI&&search(t)[s].length>1?`<button class="link" type="button" data-pick="${s}" data-t="${E(t)}">Ander product</button>`:""}${o.url?`<a href="${E(o.url)}" target="_blank" rel="noopener">Bekijk</a>`:""}</div></div>`}
 
 function renderZoek(){const v=$("q").value.trim();$("qx").hidden=!v;const RS=$("res");
@@ -528,7 +529,7 @@ $("res").addEventListener("click",e=>{const t=e.target;
  if(t.closest("#addq")){add(parse($("q").value).q,cur,tmpPick[norm(cur)]);return}
  const qa=t.closest("[data-qa]");if(qa){const it=itemOf(cur);if(!it)return;if(qa.dataset.qa=="+")it.q=Math.min(99,it.q+1);else if(--it.q<1)st.items=st.items.filter(x=>x!==it);save();renderAll();return}
  const ed=t.closest("[data-edit]");if(ed){openEdit(+ed.dataset.edit,ed.dataset.t);return}
- const pk=t.closest("[data-pick]");if(pk)openPick(+pk.dataset.pick,pk.dataset.t)});
+ if(t.closest("a"))return;const pk=t.closest("[data-pick]");if(pk)openPick(+pk.dataset.pick,pk.dataset.t)});
 $("list").addEventListener("click",e=>{const t=e.target;
  const sh=t.closest("[data-show]");if(sh){$("q").value=st.items[+sh.dataset.show].t;go("zoek");return}
  const a=t.closest("button[data-a]");if(a){const k=+a.dataset.k,it=st.items[k];if(a.dataset.a=="+")it.q=Math.min(99,it.q+1);else if(a.dataset.a=="-"){if(--it.q<1)st.items.splice(k,1)}else st.items.splice(k,1);save();renderAll()}});
