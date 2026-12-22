@@ -68,10 +68,27 @@ def _nm(s):
     return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
 
 
+def _maat(s):
+    """Inhoud als vergelijkbare waarde: '1,5 liter', 'Per 1500 ml' en '150 cl' worden gelijk. Onbekend = None."""
+    t = (s or "").lower().replace(",", ".")
+    m = re.search(r"(?:(\d+)\s*x\s*)?(\d+(?:\.\d+)?)\s*(kg|kilo|gram|gr|g|ml|cl|liter|lt|l|stuks?|st)\b", t)
+    if not m:
+        return None
+    n, u = int(m.group(1) or 1) * float(m.group(2)), m.group(3)
+    if u in ("kg", "kilo"):
+        return "g", round(n * 1000)
+    if u in ("gram", "gr", "g"):
+        return "g", round(n)
+    if u in ("liter", "lt", "l", "ml", "cl"):
+        return "ml", round(n * {"ml": 1, "cl": 10}.get(u, 1000))
+    return "st", round(n)
+
+
 def add_catalogus(stores, rows, status):
     """Voegt het zelf verzamelde assortiment toe (zie catalogus.py): betere prijzen en ontbrekende producten."""
     os.makedirs(os.path.join(OUT, "catalogus"), exist_ok=True)
     sidx = {s["id"]: i for i, s in enumerate(stores)}
+    stale = []   # producten uit de open data die we niet meer op de site van de winkel zien
     for store in CAT_STORES:
         data = previous(f"catalogus/{store}.json")
         if not data:
@@ -92,7 +109,12 @@ def add_catalogus(stores, rows, status):
             k = key_of(store, r[4])
             if k:
                 by_key[k] = i
-            by_name.setdefault(_nm(r[1]), i)
+            by_name.setdefault(_nm(r[1]), []).append(i)
+        names = {}
+        for it in items:
+            names[_nm(it.get("n"))] = names.get(_nm(it.get("n")), 0) + 1
+        used = set()   # elke regel krijgt hooguit van één product de prijs
+        item_keys = {key_of(store, it.get("u") or "") for it in items} - {""}
         upd = new = 0
         for it in items:
             price = it.get("p") or 0
@@ -100,13 +122,18 @@ def add_catalogus(stores, rows, status):
                 continue
             k = key_of(store, it.get("u") or "")
             i = by_key.get(k) if k else None
-            if i is None:
-                i = by_name.get(_nm(it["n"]))
+            if i is None:   # geen artikelnummer: zelfde naam mag alleen als ook de inhoud klopt
+                nm, size = _nm(it["n"]), _maat(it.get("z") or it["n"])
+                same = [j for j in by_name.get(nm, []) if j not in used and key_of(store, rows[j][4]) not in item_keys]
+                i = next((j for j in same if size and _maat(rows[j][3] or rows[j][1]) == size), None)
+                if i is None and len(same) == 1 and names[nm] == 1 and not (size and _maat(rows[same[0]][3] or rows[same[0]][1])):
+                    i = same[0]   # inhoud onbekend, maar er is maar één product met deze naam
             code = text = ""
             if it.get("now") and it["now"] < price:
                 code = f"f{it['now']:.2f}"
                 text = it.get("l") or f"Nu € {it['now']:.2f}".replace(".", ",")
             if i is not None:
+                used.add(i)
                 r = rows[i]
                 r[2] = price
                 r[6], r[7] = unit_price(price, r[3] or it.get("z") or "")
@@ -118,10 +145,14 @@ def add_catalogus(stores, rows, status):
             else:
                 up, unit = unit_price(price, it.get("z") or "")
                 rows.append([si, it["n"], price, it.get("z") or "", it.get("u") or "", 0, up, unit, code, text, "", it.get("i") or "", ""])
-                by_name[_nm(it["n"])] = len(rows) - 1
+                used.add(len(rows) - 1)
                 new += 1
+        base = [i for i, r in enumerate(rows) if r[0] == si and i not in used]
+        if len(items) >= 1000 and len(items) >= 0.4 * (len(base) + upd):   # alleen als ons eigen assortiment redelijk volledig is
+            stale += [rows[i] for i in base]
         status[f"assortiment {store}"] = f"{len(items)} producten van de eigen site ({upd} prijzen bijgewerkt, {new} nieuw) · {data.get('note', '')} · {data.get('date', '')}"
         log(f"assortiment {store}: {upd} bijgewerkt, {new} nieuw")
+    return stale
 
 
 def scrape(selected):
@@ -272,13 +303,18 @@ def main(argv):
             status_cat["aldi"] = f"assortiment: fout {type(e).__name__}: {e}"
         log(f"aldi assortiment: {status_cat.get('aldi')}")
     found, status = scrape(selected)
+    stale = []
     try:
-        add_catalogus(stores, rows, status)
+        stale = add_catalogus(stores, rows, status)
     except Exception as e:
         status["assortiment"] = f"fout: {type(e).__name__}: {e}"
     for s, note in status_cat.items():
         status[s] = f"{status.get(s, '')} · {note}".strip(" ·")
     merge(stores, rows, found)
+    for r in stale:
+        if not r[8] and not r[9]:   # staat hij in de aanbiedingen, dan bestaat hij nog
+            r.append(1)             # 14e veld: prijs is mogelijk oud
+    status["mogelijk oude prijzen"] = f"{sum(1 for r in rows if len(r) > 13)} producten"
     for shop in ("kruidvat", "trekpleister"):
         if shop not in selected:
             continue

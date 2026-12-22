@@ -65,7 +65,7 @@ def problems_catalogus():
         before = len(old.get("items") or {})
         if "gestopt" in note:
             out.append(f"{store}: {note}")
-        elif n == 0:
+        elif n == 0 and before:   # al eerder leeg (zoals Ekoplaza)? dan niet elke nacht opnieuw mailen
             out.append(f"{store}: geen producten gevonden ({note})")
         elif before >= 100 and n < before * 0.6:
             out.append(f"{store}: aantal producten gedaald van {before} naar {n}")
