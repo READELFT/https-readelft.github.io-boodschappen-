@@ -137,7 +137,7 @@ def test_catalogus_leaves_and_items():
 def test_catalogus_zelfde_naam_andere_maat(monkeypatch, tmp_path):
     import scraper.run as R
     items = [{"n": "Caprisun orange", "z": "10 Stuks", "p": 5.49, "u": "https://spar/a/"},
-             {"n": "Caprisun orange", "z": "200 ml", "p": 0.75, "u": "https://spar/b/"},
+             {"n": "Caprisun orange", "z": "200 Milliliter", "p": 0.75, "u": "https://spar/b/"},
              {"n": "Cola", "z": "1,5 Liter", "p": 2.5, "u": "https://spar/c/"},
              {"n": "Losse krop sla", "z": "", "p": 1.1, "u": "https://spar/d/"}]
     monkeypatch.setattr(R, "OUT", str(tmp_path))
@@ -158,3 +158,41 @@ def test_catalogus_oude_prijzen(monkeypatch, tmp_path):
     monkeypatch.setattr(R, "previous", lambda n: {"items": items})
     rows = [[0, n, 1.0, "1 kg", "x", 0, 0, "", "", "", "", "", ""] for n in ("Product 5", "Bestaat niet meer")]
     assert [r[1] for r in R.add_catalogus([{"id": "spar", "n": "Spar", "u": ""}], rows, {})] == ["Bestaat niet meer"]
+
+
+def test_catalogus_artikelnummer_gaat_voor_naam(monkeypatch, tmp_path):
+    import scraper.run as R
+    assert R.key_of("spar", "https://www.spar.nl/caprisun-orange-3051471/") == R.key_of("spar", "caprisun-orange-3051471/") == "3051471"
+    assert R.key_of("vomar", "baby-kind/x/x/149024") == R.key_of("vomar", "https://www.vomar.nl/producten/baby-kind/a/b/149024") == "149024"
+    it = {"n": "12m06 Olvarit Pompoen Kip Pasta", "z": "250 g", "p": 2.0, "u": "https://www.vomar.nl/producten/baby-kind/a/b/149024"}
+    monkeypatch.setattr(R, "OUT", str(tmp_path))
+    monkeypatch.setattr(R, "CAT_STORES", {"vomar": {}})
+    monkeypatch.setattr(R, "previous", lambda n: {"items": {"a": it}})
+    rows = [[0, "12m06 olvarit pompoen kip past", 1.0, "", "baby-kind/x/x/149024", 0, 0, "", "", "", "", "", ""]]
+    R.add_catalogus([{"id": "vomar", "n": "Vomar", "u": ""}], rows, {})
+    assert [(r[1], r[2]) for r in rows] == [("12m06 Olvarit Pompoen Kip Pasta", 2.0)]
+
+
+def test_compact():
+    import scraper.run as R
+    st = [{"id": "spar", "u": "https://www.spar.nl/"}, {"id": "aldi", "u": ""}]
+    a = [0, "Cola", 1.8900000000000001, "1 l", "https://www.spar.nl/cola-1/", 0, 1.89, "l", "", "", "", "", ""]
+    b = [1, "Sap", 1.0, "", "https://www.aldi.nl/x", 0, 0, "", "", "", "", "https://p/a.png?width=1440&height=1440&fit=bounds&canvas=1440%2C1440", ""]
+    c = [0, "Oud", 1.0, "", "oud-2/", 0, 0, "", "", "", "", "", "", 1]
+    x, y, z = R.compact(st, [a, b, c])
+    assert x == [0, "Cola", 1.89, "1 l", "cola-1/", 0, 1.89, "l"]
+    assert y[11] == "https://p/a.png?width=240&height=240&fit=bounds&canvas=240%2C240"
+    assert z[13] == 1 and a[4].startswith("https")   # het origineel blijft heel
+
+
+def test_prijzen_per_winkel(tmp_path):
+    import json
+    import scraper.run as R
+    st = [{"id": "ah", "n": "AH", "u": ""}, {"id": "toko-x", "n": "Toko X", "u": ""}, {"id": "leeg", "n": "Leeg", "u": ""}]
+    rows = [[0, f"Product {k}", 1.5, "1 l", str(k), 0, 1.5, "l", "", "", "", "", ""] for k in range(100)] + [[1, "Ketjap", 2.0, "", "a", 0, 0, "", "", "", "", "", ""]]
+    idx = R.write_split(st, rows, "2026-12-23", str(tmp_path), part_max=1500)
+    assert len(idx[0]["f"]) > 1 and idx[1]["f"] == ["prijzen/toko-x-1.json"] and idx[2]["f"] == []
+    back = [r for f in idx[0]["f"] for r in json.load(open(tmp_path / f, encoding="utf-8"))]
+    assert [r[1] for r in back] == [f"Product {k}" for k in range(100)]
+    assert all((tmp_path / f).stat().st_size <= 1500 + 2 for f in idx[0]["f"])
+    assert json.load(open(tmp_path / "prijzen/index.json"))["date"] == "2026-12-23"
