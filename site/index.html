@@ -144,6 +144,10 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 </style>
 <main class="wrap">
 <section class="view on" id="v-zoek" aria-labelledby="hz">
+ <div class="box" id="bq" hidden><p><b style="font-size:1.15rem">Waar doe je boodschappen?</b><br><span class="mut">Dan zie je alleen winkels bij jou in de buurt. Dat is sneller en scheelt internet.</span></p>
+  <form id="bqf" class="prow" autocomplete="off"><input id="bqi" type="text" placeholder="Bijv. 1012 JS of Delft" aria-label="Postcode of woonplaats"><button class="btn" type="submit">Zoek</button></form>
+  <div class="prow" style="margin-top:.6rem;flex-wrap:wrap"><button class="btn line" type="button" id="bqg" style="flex:1 1 auto">Gebruik mijn locatie</button><button class="btn line" type="button" id="bqs" style="flex:1 1 auto">Overslaan</button></div>
+  <div id="bqm" aria-live="polite"></div></div>
  <h2 id="hz">Wat wil je kopen?</h2>
  <form class="sbox" id="f" autocomplete="off"><input id="q" type="search" enterkeyhint="search" placeholder="Bijv. turks brood" aria-label="Wat wil je kopen?"><button id="qx" type="button" aria-label="Wissen" hidden>×</button></form>
  <button class="btn line" type="button" id="bcb" style="margin-top:.7rem;width:100%"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>Barcode scannen of intypen</button>
@@ -196,7 +200,8 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .box p{margin:.2rem 0 .7rem}
 .sc{display:flex;gap:.5rem;flex-wrap:wrap}
 .prow{display:flex;gap:.5rem}
-#pc{flex:1;min-height:3.2rem;border-radius:14px;border:3px solid var(--pri);padding:0 1rem;font-size:1.1rem;background:var(--bg)}
+#pc,#bqi{min-width:0}#bq{margin:0 0 1.2rem}
+#pc,#bqi{flex:1;min-height:3.2rem;border-radius:14px;border:3px solid var(--pri);padding:0 1rem;font-size:1.1rem;background:var(--bg)}
 .radl{display:block;margin:1rem 0 .3rem;font-weight:600}
 #rad{width:100%;height:2.6rem;accent-color:var(--pri)}
 .nl{list-style:none;padding:0;margin:.8rem 0 0}
@@ -321,7 +326,12 @@ let st={items:[],off:["gall","amazing"],own:{},big:false},view="zoek",dealN=20,c
 const R=i=>D.rows[i];
 function parse(line){const m=line.trim().match(/^(\d+)\s*(?:x|×|st(?:uks?)?\.?)?\s+(.+)$/i);return m?{q:Math.min(99,+m[1]||1),t:m[2].trim()}:{q:1,t:line.trim()}}
 const on=s=>!st.off.includes(stores[s].id);
-const sel=()=>stores.map((_,s)=>s).filter(on);
+// Prijzen staan per winkel in een eigen bestand. ready = de prijzen van deze winkel zijn binnen.
+const BIG=["ah","jumbo","lidl","aldi","plus","dirk"];   // staan aan als iemand geen buurt kiest
+let hold=false;   // wacht met downloaden tot de vraag naar de buurt is beantwoord of iemand iets zoekt
+const ready=s=>!D||!D.files||!D.files[stores[s].id]||D.rdy.has(stores[s].id);
+const sel=()=>stores.map((_,s)=>s).filter(s=>on(s)&&ready(s));
+const todo=()=>!D||!D.files?[]:stores.filter((s,i)=>on(i)&&!ready(i)&&(D.fail[s.id]||0)<3);
 const cache=new Map();
 // Woorden die hetzelfde betekenen in productnamen (bijv. "puur" staat er vaak als "pure" of "donker 70%")
 const SYN={puur:["pure","donker","dark","noir","70","72","85","90"],pure:["puur","donker","dark","noir"],donker:["puur","pure","dark"],
@@ -371,7 +381,7 @@ function offer(t,s){const sid=stores[s].id,it=itemOf(t);
  const dd=o?(o.d||""):(r[8]||"");return{i,img:r[11]||"",p:o?o.p:r[2],d:dd,txt:o?"":(r[9]||""),until:o?"":(r[10]||""),n:r[1],z:r[3],was:o?0:r[5],own:!!o,key,url:/^https?:/.test(r[4])?r[4]:(stores[s].u?stores[s].u+r[4]:""),up:r[6]&&!o&&!dd?`${fm(r[6])} per ${r[7]}`:""}}
 
 function save(){if(typeof syncSoon=="function")syncSoon();try{localStorage.setItem("bv3",JSON.stringify(st))}catch(e){}}
-function go(v){document.body.dataset.v=v;if(v!=view){ev("tabblad",{tab:v});if(v=="winkel"&&D&&st.items.length){try{const tt=totals();if(tt.length)ev("goedkoopst",{winkel:stores[tt[0].s]?.n||"",producten:st.items.length})}catch(e){}}}view=v;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id=="v-"+v));document.querySelectorAll("nav button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.v==v));document.querySelector(`nav [data-v="${v}"]`).setAttribute("aria-current","page");window.scrollTo({top:0});renderAll()}
+function go(v){if(v!="zoek")release();document.body.dataset.v=v;if(v!=view){ev("tabblad",{tab:v});if(v=="winkel"&&D&&st.items.length){try{const tt=totals();if(tt.length)ev("goedkoopst",{winkel:stores[tt[0].s]?.n||"",producten:st.items.length})}catch(e){}}}view=v;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id=="v-"+v));document.querySelectorAll("nav button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.v==v));document.querySelector(`nav [data-v="${v}"]`).setAttribute("aria-current","page");window.scrollTo({top:0});renderAll()}
 
 // ---- In de buurt ----
 let W8=null,w8busy=false;
@@ -380,14 +390,19 @@ const km=(a,b,c,d)=>{const R=6371,x=Math.sin(rad(c-a)/2)**2+Math.cos(rad(a))*Mat
 const fkm=d=>d<1?Math.round(d*1000/50)*50+" m":(d<10?d.toFixed(1).replace(".",","):Math.round(d))+" km";
 async function loadW8(){if(W8||w8busy)return W8;w8busy=true;try{const r=await fetch("winkels.json");if(r.ok)W8=await r.json()}catch(e){}w8busy=false;return W8}
 function nearest(){if(!st.loc||!W8)return null;const best={};for(const w of W8.w){const d=km(st.loc.lat,st.loc.lon,w[1],w[2]);if(!best[w[0]]||d<best[w[0]].d)best[w[0]]={d,w}}return best}
+function nearMsg(h){$("near").innerHTML=h;$("bqm").innerHTML=h}
 function applyNear(){const nb=nearest();if(!nb)return;st.off=stores.filter(s=>!(nb[s.id]&&nb[s.id].d<=st.rad)).map(s=>s.id);save()}
-async function setLoc(loc){ev("buurt-ingesteld",{straal:st.rad||5});st.loc=loc;st.rad=st.rad||5;await loadW8();if(!W8){$("near").innerHTML='<p class="mut">De lijst met filialen is er nog niet. Die komt bij de volgende run van de scraper.</p>';save();renderAll();return}applyNear();renderAll()}
-async function findPlace(q){q=q.trim();if(!q)return;$("near").innerHTML='<p class="mut">Zoeken…</p>';
+async function setLoc(loc){ev("buurt-ingesteld",{straal:st.rad||5});st.loc=loc;st.rad=st.rad||5;await loadW8();if(!W8){nearMsg('<p class="mut">De lijst met filialen is er nog niet. Die komt bij de volgende run van de scraper.</p>');release();save();renderAll();return}await idxReady;
+ // Weinig winkels dichtbij (dorp)? Dan zoeken we vanzelf wat verder.
+ const nb=nearest(),cnt=()=>stores.filter(s=>!["gall","amazing","action"].includes(s.id)&&nb[s.id]&&nb[s.id].d<=st.rad).length;
+ while(cnt()<3&&st.rad<25)st.rad++;
+ if(cnt())applyNear();$("bqm").innerHTML="";release();save();renderAll()}
+async function findPlace(q){q=q.trim();if(!q)return;nearMsg('<p class="mut">Zoeken…</p>');
  try{const pc=q.replace(/\s+/g,"").toUpperCase();const isPc=/^\d{4}[A-Z]{0,2}$/.test(pc);
   const url="https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?rows=1&fl=centroide_ll,weergavenaam&fq="+encodeURIComponent(isPc?"type:postcode OR type:woonplaats":"type:woonplaats OR type:postcode OR type:adres")+"&q="+encodeURIComponent(isPc?pc:q);
   const j=await (await fetch(url)).json();const d=j.response.docs[0];if(!d)throw 0;
   const m=d.centroide_ll.match(/POINT\(([\d.]+) ([\d.]+)\)/);await setLoc({lat:+m[2],lon:+m[1],label:d.weergavenaam})}
- catch(e){$("near").innerHTML='<p style="color:var(--acc);font-weight:600">Die plek kon ik niet vinden. Probeer je postcode, bijvoorbeeld 1012 JS.</p>'}}
+ catch(e){nearMsg('<p style="color:var(--acc);font-weight:600">Die plek kon ik niet vinden. Probeer je postcode, bijvoorbeeld 1012 JS.</p>')}}
 function renderNear(){const N=$("near"),nb=nearest();$("radw").hidden=!st.loc;
  $("where").textContent=st.loc?`${st.loc.label=="Mijn locatie"?"Bij mijn locatie":"In de buurt van "+st.loc.label.split(",").pop().trim()} · ${st.rad} km`:"Stel je buurt in";
  if(!st.loc){N.innerHTML="";return}$("rad").value=st.rad;$("radv").textContent=st.rad+" km";
@@ -419,14 +434,14 @@ function renderZoek(){const v=$("q").value.trim();$("qx").hidden=!v;const RS=$("
  if(bc&&norm(v)!=norm(bc.name)&&!norm(bc.name).includes(norm(v)))bc=null;
  if(bc)$("bcinfo").innerHTML=`<div class="card" style="margin-top:.8rem;grid-template-columns:3.6rem minmax(0,1fr)">${picHTML(bc.img,bc.name)}<span class="s">Gevonden via barcode</span><span class="n"><b>${E(bc.name)}</b> <span class="mut">${E(bc.qty)}</span><br><span class="mut" style="font-size:.8rem">${bc.src?"Barcode gevonden bij "+E(bc.src):"Productinfo: Open Food Facts"} · ${E(bc.code)}</span></span></div>`;else if(!/opzoeken|kennen we|lukt nu niet/.test($("bcinfo").textContent))$("bcinfo").innerHTML="";
  if(v.length<2){RS.innerHTML=`<ol class="steps"><li><b>1</b>Typ wat je wilt kopen</li><li><b>2</b>Tik op “Op mijn lijstje”</li><li><b>3</b>Tik onderaan op “Goedkoopst”</li></ol>`;cur="";return}
- if(!D){RS.innerHTML='<p class="empty">Even geduld, de prijzen worden geladen…</p>';return}
+ release();if(!D||(todo().length&&!sel().length)){RS.innerHTML='<p class="empty">Even geduld, de prijzen worden geladen…</p>';return}
  const p=parse(v);p.t=toDutch(p.t);cur=p.t;const it=itemOf(p.t),q=it?it.q:p.q;
  const ss=sel().filter(s=>s!=ALDI||true);const os=ss.map(s=>({s,o:offer(p.t,s)})).filter(x=>x.o);
  if(!os.length&&!ss.includes(ALDI)){RS.innerHTML=`<p class="empty">Niets gevonden voor “${E(p.t)}”. Probeer het anders te schrijven, bijvoorbeeld “brood” in plaats van “broodje”.</p>`;return}
  os.sort((a,b)=>cost(a.o.p,a.o.d,q)-cost(b.o.p,b.o.d,q));const m=os.length?cost(os[0].o.p,os[0].o.d,q):0;
  const aldi=ss.includes(ALDI)&&!os.some(x=>x.s==ALDI)?cardHTML(p.t,ALDI,q,false):"";
  RS.innerHTML=`<div class="rh"><h2>${E(p.t)}</h2>${it?`<div class="onlist"><span class="tag t-good" style="font-size:.95rem">✓ Op je lijstje</span><div class="qty"><button type="button" data-qa="-" aria-label="Minder">−</button><span>${it.q}</span><button type="button" data-qa="+" aria-label="Meer">+</button></div></div>`:`<button class="btn acc" type="button" id="addq">+ Op mijn lijstje</button>`}</div>
- <div class="cards">${os.map(x=>cardHTML(p.t,x.s,q,cost(x.o.p,x.o.d,q)==m)).join("")}${aldi}</div>`}
+ <div class="cards">${os.map(x=>cardHTML(p.t,x.s,q,cost(x.o.p,x.o.d,q)==m)).join("")}${aldi}</div>${todo().length?'<p class="empty" style="padding:.8rem 0">Nog winkels aan het laden…</p>':""}`}
 
 function itemBest(it){if(it.w){const s=stores.findIndex(x=>x.id==it.w);if(s>=0&&sel().includes(s)){const o=offer(it.t,s);if(o)return{c:cost(o.p,o.d,it.q),s,o,w:1}}}let best=null;for(const s of sel()){const o=offer(it.t,s);if(!o)continue;const c=cost(o.p,o.d,it.q);if(!best||c<best.c)best={c,s,o}}return best}
 function renderLijst(){const L=$("list"),its=st.items;
@@ -440,7 +455,7 @@ function renderLijst(){const L=$("list"),its=st.items;
 function totals(){return sel().map(s=>{let t=0,miss=0,deal=0;for(const it of st.items){const o=offer(it.t,s);if(!o){miss++;continue}const c=cost(o.p,o.d,it.q);t+=c;if(o.d)deal+=o.p*it.q-c;if(o.was)deal+=(o.was-o.p)*it.q}return{s,t,miss,deal}}).sort((a,b)=>a.miss-b.miss||a.t-b.t)}
 function renderWinkel(){const W=$("win");renderNear();
  $("sc").innerHTML=stores.map((s,i)=>`<button type="button" data-st="${s.id}" aria-pressed="${on(i)}"><span class="dot" style="background:${COL[s.id]||"#888"}"></span>${E(s.n)}</button>`).join("");
- if(!D){W.innerHTML='<p class="empty">Even geduld, de prijzen worden geladen…</p>';$("nw").textContent="Goedkoopst";return}
+ if(!D||(st.items.length&&todo().length)){W.innerHTML='<p class="empty">Even geduld, de prijzen worden geladen…</p>';$("nw").textContent="Goedkoopst";return}
  if(!st.items.length){W.innerHTML='<p class="empty">Zet eerst iets op je lijstje. Dan zie je hier waar je het goedkoopst uit bent.</p>';$("nw").textContent="Goedkoopst";return}
  const tt=totals();if(!tt.length){W.innerHTML='<p class="empty">Zet hieronder minstens één supermarkt aan.</p>';return}
  const b=tt[0],mx=Math.max(...tt.map(x=>x.t)),comp=tt.filter(x=>!x.miss),worst=comp.length?Math.max(...comp.map(x=>x.t)):b.t;
@@ -471,9 +486,9 @@ function renderFolders(){const nb=nearest();
   $("fl").innerHTML=(near.length?`<h3 class="fh">Bij jou in de buurt</h3><div class="fl">${near.map(card).join("")}</div>`:"")+`<h3 class="fh">${near.length?"Verder weg":"Alle supermarkten"}</h3><div class="fl">${rest.map(card).join("")}</div>`}
  else $("fl").innerHTML=`<div class="fl">${list.sort((a,b)=>a.s.n.localeCompare(b.s.n)).map(card).join("")}</div><p class="mut" style="font-size:.9rem">Tip: stel bij <b>Goedkoopst</b> je buurt in, dan staan de supermarkten bij jou in de buurt bovenaan.</p>`}
 const DESK=matchMedia("(min-width:1000px)");try{new ResizeObserver(()=>document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px")).observe(document.querySelector("header"))}catch(e){}DESK.addEventListener?.("change",()=>renderAll());
-function renderAll(){if(view=="folders"){if(D)renderFolders();else $("fl").innerHTML='<p class="empty">Even geduld…</p>'}$("where").textContent=st.loc?`${st.loc.label=="Mijn locatie"?"Bij mijn locatie":"In de buurt van "+st.loc.label.split(",").pop().trim()} · ${st.rad} km`:"Stel je buurt in";if(view=="zoek")renderZoek();if(view=="lijst"||(view=="zoek"&&DESK.matches))renderLijst();if(view=="winkel")renderWinkel();if(view=="acties")renderActies();
+function renderAll(){$("bq").hidden=!!(st.loc||st.bv);ensure();if(view=="folders"){if(D)renderFolders();else $("fl").innerHTML='<p class="empty">Even geduld…</p>'}$("where").textContent=st.loc?`${st.loc.label=="Mijn locatie"?"Bij mijn locatie":"In de buurt van "+st.loc.label.split(",").pop().trim()} · ${st.rad} km`:"Stel je buurt in";if(view=="zoek")renderZoek();if(view=="lijst"||(view=="zoek"&&DESK.matches))renderLijst();if(view=="winkel")renderWinkel();if(view=="acties")renderActies();
  $("cnt").hidden=!st.items.length;$("cnt").textContent=st.items.length;
- if(D&&st.items.length&&view!="winkel"){const tt=totals();$("nw").textContent=tt.length?fm(tt[0].t):"Goedkoopst"}else if(!st.items.length)$("nw").textContent="Goedkoopst"}
+ if(D&&st.items.length&&!todo().length&&view!="winkel"){const tt=totals();$("nw").textContent=tt.length?fm(tt[0].t):"Goedkoopst"}else if(!st.items.length)$("nw").textContent="Goedkoopst"}
 
 function add(q,t,pk){t=t.trim();if(!t)return;ev("op-lijstje",{product:norm(t).slice(0,40)});const ex=itemOf(t);
  if(ex){ex.q=Math.min(99,ex.q+q);if(pk)ex.pick={...ex.pick,...pk}}else st.items.push({q,t,pick:pk||{},done:false});save();renderAll()}
@@ -579,9 +594,12 @@ document.querySelector("nav").addEventListener("click",e=>{const b=e.target.clos
 $("size").onclick=()=>{st.big=!st.big;document.documentElement.classList.toggle("big",st.big);$("size").setAttribute("aria-pressed",st.big);save()};
 
 $("pf").addEventListener("submit",e=>{e.preventDefault();findPlace($("pc").value);$("pc").blur()});
-$("geo").onclick=()=>{if(!navigator.geolocation){$("near").innerHTML='<p class="mut">Je locatie delen werkt hier niet. Vul je postcode in.</p>';return}
- $("near").innerHTML='<p class="mut">Locatie opvragen…</p>';
- navigator.geolocation.getCurrentPosition(p=>setLoc({lat:p.coords.latitude,lon:p.coords.longitude,label:"Mijn locatie"}),()=>{$("near").innerHTML='<p class="mut">Je locatie kon niet worden opgehaald (of je gaf geen toestemming). Vul je postcode in.</p>'},{timeout:15000,maximumAge:600000})};
+const askGeo=()=>{if(!navigator.geolocation){nearMsg('<p class="mut">Je locatie delen werkt hier niet. Vul je postcode in.</p>');return}
+ nearMsg('<p class="mut">Locatie opvragen…</p>');
+ navigator.geolocation.getCurrentPosition(p=>setLoc({lat:p.coords.latitude,lon:p.coords.longitude,label:"Mijn locatie"}),()=>{nearMsg('<p class="mut">Je locatie kon niet worden opgehaald (of je gaf geen toestemming). Vul je postcode in.</p>')},{timeout:15000,maximumAge:600000})};
+$("geo").onclick=$("bqg").onclick=askGeo;
+$("bqf").addEventListener("submit",e=>{e.preventDefault();findPlace($("bqi").value);$("bqi").blur()});
+$("bqs").onclick=()=>{st.bv=1;save();release();renderAll();$("q").focus()};
 $("rad").addEventListener("input",()=>{st.rad=+$("rad").value;applyNear();renderAll()});
 $("where").onclick=()=>{go("winkel");setTimeout(()=>$("buurt").scrollIntoView({behavior:"smooth"}),50)};
 // ---- Talen ----
@@ -672,6 +690,11 @@ const TX=[
 ["geen filiaal bekend","no shop known","bilinen şube yok","لا يوجد فرع معروف","brak znanego sklepu","немає відомого магазину"],
 ["Dichtstbijzijnde filiaal","Nearest shop","En yakın şube","أقرب فرع","Najbliższy sklep","Найближчий магазин"],
 ["Filialen: © OpenStreetMap-bijdragers","Shops: © OpenStreetMap contributors","Şubeler: © OpenStreetMap katkıcıları","الفروع: © مساهمو OpenStreetMap","Sklepy: © współtwórcy OpenStreetMap","Магазини: © учасники OpenStreetMap"],
+["Waar doe je boodschappen?","Where do you do your shopping?","Alışverişini nerede yapıyorsun?","أين تتسوّق؟","Gdzie robisz zakupy?","Де ви робите покупки?"],
+["Dan zie je alleen winkels bij jou in de buurt. Dat is sneller en scheelt internet.","Then you only see shops near you. That is faster and uses less data.","Böylece sadece yakınındaki mağazaları görürsün. Daha hızlıdır ve daha az internet harcar.","عندها ترى المتاجر القريبة منك فقط. هذا أسرع ويوفّر بيانات الإنترنت.","Wtedy widzisz tylko sklepy w pobliżu. Jest szybciej i zużywa mniej internetu.","Тоді ви бачите лише магазини поруч. Це швидше й заощаджує інтернет."],
+["Overslaan","Skip","Atla","تخطٍّ","Pomiń","Пропустити"],
+["Nog winkels aan het laden…","Still loading shops…","Mağazalar yükleniyor…","ما زالت المتاجر قيد التحميل…","Wczytywanie kolejnych sklepów…","Ще завантажуються магазини…"],
+["Kies je buurt of zoek meteen een product.","Choose your area or search for a product right away.","Bölgeni seç veya hemen bir ürün ara.","اختر منطقتك أو ابحث عن منتج مباشرة.","Wybierz okolicę lub od razu wyszukaj produkt.","Оберіть район або одразу шукайте товар."],
 ["Zoeken…","Searching…","Aranıyor…","جارٍ البحث…","Szukam…","Пошук…"],
 ["Locatie opvragen…","Getting location…","Konum alınıyor…","جارٍ تحديد الموقع…","Pobieranie lokalizacji…","Визначення місця…"],
 ["Die plek kon ik niet vinden. Probeer je postcode, bijvoorbeeld 1012 JS.","I couldn't find that place. Try your postcode, e.g. 1012 JS.","Bu yeri bulamadım. Posta kodunu dene, örn. 1012 JS.","لم أجد هذا المكان. جرّب رمزك البريدي، مثلاً 1012 JS.","Nie znalazłem tego miejsca. Spróbuj kodu pocztowego, np. 1012 JS.","Не вдалося знайти це місце. Спробуйте індекс, напр. 1012 JS."],
@@ -792,6 +815,7 @@ const TP=[
 [/^Daarvan (€ [\d,]+) door aanbiedingen\.$/,"Of that, $1 comes from offers.","Bunun $1 kadarı kampanyalardan.","منها $1 بفضل العروض.","Z tego $1 dzięki promocjom.","З них $1 завдяки акціям."],
 [/^Als je alles koopt waar het het goedkoopst is \((.+)\), betaal je (€ [\d,]+)\.$/,"If you buy everything where it's cheapest ($1), you pay $2.","Her şeyi en ucuz yerden alırsan ($1), $2 ödersin.","إذا اشتريت كل شيء من حيث هو أرخص ($1)، تدفع $2.","Kupując wszystko tam, gdzie najtaniej ($1), zapłacisz $2.","Якщо купувати все там, де найдешевше ($1), заплатите $2."],
 [/^Van (\d+) dingen? weten we de Aldi-prijs nog niet\. Vul ze in, dan rekent de app Aldi ook mee\.$/,"We don't know the Aldi price of $1 item(s) yet. Enter them and the app will include Aldi.","$1 ürünün Aldi fiyatını henüz bilmiyoruz. Girersen uygulama Aldi'yi de hesaba katar.","لا نعرف بعد سعر ألدي لـ $1 من العناصر. أدخلها ليحسب التطبيق ألدي أيضًا.","Nie znamy jeszcze ceny Aldi dla $1 rzeczy. Wpisz je, a aplikacja uwzględni Aldi.","Ми ще не знаємо ціни Aldi для $1 товар(ів). Введіть їх, і додаток врахує Aldi."],
+[/^Prijzen laden: (\d+) van (\d+) winkels$/,"Loading prices: $1 of $2 shops","Fiyatlar yükleniyor: $1 / $2 mağaza","تحميل الأسعار: $1 من $2 متاجر","Ładowanie cen: $1 z $2 sklepów","Завантаження цін: $1 з $2 магазинів"],
 [/^Echte prijzen van (.+)$/,"Real prices from $1","$1 tarihli gerçek fiyatlar","أسعار حقيقية بتاريخ $1","Prawdziwe ceny z $1","Реальні ціни від $1"],
 [/^(\d+) supermarkten$/,"$1 supermarkets","$1 market","$1 متجرًا","$1 sklepów","$1 супермаркетів"],
 [/^In de buurt van (.+)$/,"Near $1","$1 yakını","بالقرب من $1","W pobliżu $1","Поруч з $1"],
@@ -975,27 +999,50 @@ function initAccount(){if(!SB_ON){$("acct").hidden=true;return}
    if(/error_description/.test(location.hash)){toast("Deze link werkt niet meer. Vraag een nieuwe aan.");history.replaceState(null,"",location.pathname)}}).catch(()=>{})}
 $("acct").onclick=()=>openAccount();
 
-async function load(){
- try{const res=await fetch("prices.json");const tot=+res.headers.get("content-length")||0;const rd=res.body.getReader();const ch=[];let got=0;
-  for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$("lt").textContent=Math.round(got/1048576*10)/10+" MB";$("lb").style.width=tot?(got/tot*100)+"%":Math.min(95,got/92000)+"%"}
-  const buf=new Uint8Array(got);let o=0;for(const c of ch){buf.set(c,o);o+=c.length}
-  D=JSON.parse(new TextDecoder().decode(buf))}
- catch(e){$("load").textContent="De prijzen konden niet laden. Herlaad de pagina.";return}
- stores=D.stores.map(s=>({id:s.id,n:s.n,u:s.u}));if(!stores.some(s=>s.id=="aldi"))stores.push({id:"aldi",n:"Aldi",u:""});
- stores.sort((a,b)=>a.n.localeCompare(b.n));ALDI=stores.findIndex(s=>s.id=="aldi");
- const remap=new Map(D.stores.map((s,i)=>[i,stores.findIndex(x=>x.id==s.id)]));for(const r of D.rows)r[0]=remap.get(r[0]);
- const HB=/^ (wahid|lezziz|efendi|mekkafood|mekka food|isla delice|al amin|sahin|kasap|selamlique) /;T=D.rows.map(r=>{let t=" "+norm(r[1])+" ";if(HB.test(t)||t.includes(" halal "))t+=(t.includes(" halal ")?"":"halal ")+"helal ";return t});D.byLink=new Map(D.rows.map((r,i)=>[r[0]+"|"+r[4],i]));D.byEan=new Map();D.rows.forEach((r,i)=>{if(r[12]){D.byEan.set(String(r[12]),i);D.byEan.set(String(r[12]).replace(/^0+/,""),i)}});
- const sv=i=>{const r=R(i);if(r[5])return 1-r[2]/r[5];const g=grp(r[8]);return r[8]?1-cost(r[2],r[8],g)/(r[2]*g):0};D.deals=D.rows.map((r,i)=>i).filter(i=>R(i)[5]||R(i)[8]||R(i)[9]).sort((a,b)=>sv(b)-sv(a));
+let idxOk,idxReady=new Promise(r=>idxOk=r);
+const HB=/^ (wahid|lezziz|efendi|mekkafood|mekka food|isla delice|al amin|sahin|kasap|selamlique) /;
+const sv=r=>{if(r[5])return 1-r[2]/r[5];const g=grp(r[8]);return r[8]?1-cost(r[2],r[8],g)/(r[2]*g):0};
+function release(){if(!hold)return;hold=false;loadText();ensure()}
+// Voegt de producten van één winkel toe. Bestaande volgnummers veranderen nooit, dus open vensters blijven kloppen.
+function addRows(rows,s){for(const r of rows){if(s!==undefined)r[0]=s;const i=D.rows.length;D.rows.push(r);
+  let t=" "+norm(r[1])+" ";if(HB.test(t)||t.includes(" halal "))t+=(t.includes(" halal ")?"":"halal ")+"helal ";T.push(t);
+  D.byLink.set(r[0]+"|"+r[4],i);if(r[12]){D.byEan.set(String(r[12]),i);D.byEan.set(String(r[12]).replace(/^0+/,""),i)}
+  if(r[5]||r[8]||r[9]){D.dv.set(i,sv(r));D.deals.push(i)}}
+ D.deals.sort((a,b)=>D.dv.get(b)-D.dv.get(a));cache.clear()}
+function loadText(){if(!D)return;const want=stores.filter((s,i)=>on(i)&&(!D.files||D.files[s.id])),left=todo().length,ok=want.length-want.filter(s=>D.files&&!D.rdy.has(s.id)).length;
+ if(hold){$("load").textContent="Kies je buurt of zoek meteen een product.";return}
+ if(left){$("load").innerHTML=`<span>Prijzen laden: ${ok} van ${want.length} winkels</span><div class="t"><i style="width:${Math.max(6,ok/want.length*100)}%"></i></div>`;return}
+ if(want.length&&!ok){$("load").textContent="De prijzen konden niet laden. Herlaad de pagina.";return}
  const dt=new Date(D.date+"T12:00:00").toLocaleDateString("nl-NL",{day:"numeric",month:"long"});
- $("load").textContent=`Echte prijzen van ${dt} · ${stores.length} supermarkten`;
- if($("stat"))$("stat").textContent="Laatst bijgewerkt: "+dt;
- renderAll()}
+ $("load").textContent=`Echte prijzen van ${dt} · ${ok} supermarkten`}
+function ensure(){if(!D||!D.files||hold)return;
+ const w=todo().filter(s=>!D.busy.has(s.id)).sort((a,b)=>D.files[a.id].b-D.files[b.id].b);
+ while(w.length&&D.busy.size<3)loadStore(w.shift().id);loadText()}
+async function loadStore(id){D.busy.add(id);
+ try{const parts=await Promise.all(D.files[id].f.map(async f=>{const r=await fetch(f);if(!r.ok)throw 0;return r.json()}));
+  const s=stores.findIndex(x=>x.id==id);for(const p of parts)addRows(p,s);D.rdy.add(id);D.busy.delete(id);renderAll()}
+ catch(e){D.fail[id]=(D.fail[id]||0)+1;setTimeout(()=>{D.busy.delete(id);renderAll()},D.fail[id]<3?1500*D.fail[id]:0)}}
+function setStores(list){stores=list.map(s=>({id:s.id,n:s.n,u:s.u}));if(!stores.some(s=>s.id=="aldi"))stores.push({id:"aldi",n:"Aldi",u:""});
+ stores.sort((a,b)=>a.n.localeCompare(b.n));ALDI=stores.findIndex(s=>s.id=="aldi");
+ // Nieuwe bezoeker: alleen de grote winkels aan. Komt er later een winkel bij, dan staat die eerst uit.
+ const ids=stores.map(s=>s.id);if(st.nw){st.off=ids.filter(x=>!BIG.includes(x));delete st.nw}
+ else if(st.kn)for(const x of ids)if(!st.kn.includes(x)&&!BIG.includes(x)&&!st.off.includes(x))st.off.push(x);
+ st.kn=ids}
+async function load(){const leeg={rows:[],byLink:new Map(),byEan:new Map(),deals:[],dv:new Map(),rdy:new Set(),busy:new Set(),fail:{}};T=[];
+ try{const x=await (await fetch("prijzen/index.json",{cache:"no-cache"})).json();if(!x.stores.some(s=>s.f.length))throw 0;
+  setStores(x.stores);D={...leeg,date:x.date,files:Object.fromEntries(x.stores.filter(s=>s.f.length).map(s=>[s.id,s]))}}
+ catch(e){   // nog geen bestanden per winkel: het oude, grote bestand
+  try{hold=false;const x=await (await fetch("prices.json")).json();setStores(x.stores);D={...leeg,date:x.date,files:null};
+   const m=x.stores.map(s=>stores.findIndex(y=>y.id==s.id));for(const r of x.rows)r[0]=m[r[0]];addRows(x.rows)}
+  catch(e){$("load").textContent="De prijzen konden niet laden. Herlaad de pagina.";return}}
+ idxOk();loadText();renderAll()}
 
 function start(d){let s=d&&d.st;
  if(!s){try{s=JSON.parse(localStorage.getItem("bv3")||"null")}catch(e){}}
  if(!s){let old=null;try{old=JSON.parse(localStorage.getItem("bv2")||"null")}catch(e){}
-  s=old&&Array.isArray(old.items)?{items:old.items,off:old.off||["gall","amazing"],own:{},big:false}:{items:[],off:["gall","amazing"],own:{},big:false,offv:4}}   // nieuwe bezoekers beginnen met een leeg lijstje
- st={lang:s.lang||"",merk:["","h","a"].includes(s.merk)?s.merk:"",offv:s.offv||1,items:Array.isArray(s.items)?s.items:[],off:Array.isArray(s.off)?s.off:[],own:s.own&&typeof s.own=="object"?s.own:{},big:!!s.big,loc:s.loc&&isFinite(s.loc.lat)?s.loc:null,rad:+s.rad||5};
+  s=old&&Array.isArray(old.items)?{items:old.items,off:old.off||["gall","amazing"],own:{},big:false}:{items:[],off:["gall","amazing"],own:{},big:false,offv:4,nw:1}}   // nieuwe bezoekers beginnen met een leeg lijstje
+ st={lang:s.lang||"",merk:["","h","a"].includes(s.merk)?s.merk:"",offv:s.offv||1,items:Array.isArray(s.items)?s.items:[],off:Array.isArray(s.off)?s.off:[],own:s.own&&typeof s.own=="object"?s.own:{},big:!!s.big,loc:s.loc&&isFinite(s.loc.lat)?s.loc:null,rad:+s.rad||5,bv:s.bv?1:0,kn:Array.isArray(s.kn)?s.kn:null,...(s.nw?{nw:1}:{})};
+ hold=!st.loc&&!st.bv&&!st.items.length&&!(d&&d.q);
  if(st.offv<2){for(const x of ["gall","amazing"])if(!st.off.includes(x))st.off.push(x);st.offv=2}  // speciaalzaken standaard uit
  if(st.offv<3){const demo="1 bananen|1 eieren|1 kipfilet|1 turks brood|2 halfvolle melk|2 spaghetti";   // het oude voorbeeldlijstje, nooit aangepast? dan leegmaken
   if(st.items.map(i=>i.q+" "+i.t).sort().join("|")==demo&&!st.items.some(i=>i.done||Object.keys(i.pick||{}).length))st.items=[];st.offv=3}
