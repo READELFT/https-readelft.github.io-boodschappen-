@@ -317,7 +317,7 @@ function cost(p,d,q){if(!d)return p*q;let m=d.match(/^(\d+)\+(\d+)$/);if(m){cons
 const grp=d=>{if(!d)return 1;const m=d.match(/^(\d+)\+(\d+)$/);if(m)return +m[1]+ +m[2];if(d=="2e"||d[0]=="v")return 2;if(d[0]=="n")return +d.slice(1).split(":")[0]||1;return 1};
 
 let D=null,T=[],stores=[],ALDI=-1;
-let st={items:[],off:["vomar","poiesz"],own:{},big:false},view="zoek",dealN=20,cur="",sheet=null,clrArm=false;
+let st={items:[],off:["gall","amazing"],own:{},big:false},view="zoek",dealN=20,cur="",sheet=null,clrArm=false;
 const R=i=>D.rows[i];
 function parse(line){const m=line.trim().match(/^(\d+)\s*(?:x|×|st(?:uks?)?\.?)?\s+(.+)$/i);return m?{q:Math.min(99,+m[1]||1),t:m[2].trim()}:{q:1,t:line.trim()}}
 const on=s=>!st.off.includes(stores[s].id);
@@ -344,7 +344,7 @@ function search(q){if(cache.has(q))return cache.get(q);
  const qs=[];for(const a of res){if(!a.length)continue;const t0=tr.get(a[0]),aa=a.filter(i=>tr.get(i)==t0),mn=Math.min(...aa.map(i=>ex.get(i)));for(const i of aa)if(ex.get(i)==mn&&R(i)[6])qs.push(R(i)[2]/R(i)[6])}
  qs.sort((a,b)=>a-b);const M=qs.length?qs[qs.length>>1]:0;
  const bk=i=>{const r=R(i);if(!M||!r[6])return 1;return Math.round(Math.abs(Math.log(r[2]/r[6]/M))/.5)};
- for(const a of res){a.sort((x,y)=>{const d=tr.get(x)-tr.get(y)||ex.get(x)-ex.get(y)||bk(x)-bk(y);if(d)return d;const X=R(x),Y=R(y);return X[6]&&Y[6]&&X[7]==Y[7]?X[6]-Y[6]:X[2]-Y[2]});a.length=Math.min(a.length,40)}
+ for(const a of res){a.sort((x,y)=>{const d=tr.get(x)-tr.get(y)||ex.get(x)-ex.get(y)||(R(x)[13]||0)-(R(y)[13]||0)||bk(x)-bk(y);if(d)return d;const X=R(x),Y=R(y);return X[6]&&Y[6]&&X[7]==Y[7]?X[6]-Y[6]:X[2]-Y[2]});a.length=Math.min(a.length,40)}
  cache.set(q,res);if(cache.size>200)cache.delete(cache.keys().next().value);return res}
 
 const itemOf=t=>st.items.find(i=>norm(i.t)==norm(t));
@@ -407,6 +407,7 @@ function cardHTML(t,s,q,best){const o=offer(t,s),sid=stores[s].id,nm=E(stores[s]
  if(o.d||o.txt)tags.push(`<span class="tag t-deal">${E(o.txt||lab(o.d))}${o.until?" · "+E(o.until):""}</span>`);
  if(o.was)tags.push(`<span class="tag t-deal">Prijs gezakt, was ${fm(o.was)}</span>`);
  if(o.i!==undefined)tags.unshift(brandTag(o.n,sid,stores[s].n));
+ if(o.i!==undefined&&!o.own&&R(o.i)[13])tags.push('<span class="tag" style="border:1px solid var(--line);color:var(--mut)">Prijs mogelijk oud</span>');
  if(o.own)tags.push('<span class="tag t-own">Door jou ingevuld</span>');
  const g=grp(o.d);if(g>1&&q%g)tags.push(`<span class="mut" style="font-size:.9rem;font-weight:700;color:var(--acc)">Tip: neem er ${q+g-q%g}, dan betaal je ${fm(cost(o.p,o.d,q+g-q%g))}</span>`);
  const it=itemOf(t);
@@ -616,6 +617,7 @@ const TX=[
 ["Goedkoopst","Cheapest","En ucuz","الأرخص","Najtaniej","Найдешевше"],
 ["Andere prijs of aanbieding?","Different price or offer?","Farklı fiyat veya kampanya?","سعر أو عرض مختلف؟","Inna cena lub promocja?","Інша ціна чи акція?"],
 ["Ander product","Other product","Başka ürün","منتج آخر","Inny produkt","Інший товар"],
+["Prijs mogelijk oud","Price may be outdated","Fiyat eski olabilir","قد يكون السعر قديمًا","Cena może być nieaktualna","Ціна може бути застарілою"],
 ["✓ Gekozen","✓ Chosen","✓ Seçildi","✓ تم الاختيار","✓ Wybrano","✓ Вибрано"],
 ["Bekijk","View","Gör","عرض","Zobacz","Переглянути"],
 ["Door jou ingevuld","Entered by you","Senin girdiğin","أدخلته أنت","Wpisane przez Ciebie","Введено вами"],
@@ -992,11 +994,12 @@ async function load(){
 function start(d){let s=d&&d.st;
  if(!s){try{s=JSON.parse(localStorage.getItem("bv3")||"null")}catch(e){}}
  if(!s){let old=null;try{old=JSON.parse(localStorage.getItem("bv2")||"null")}catch(e){}
-  s=old&&Array.isArray(old.items)?{items:old.items,off:old.off||["vomar","poiesz"],own:{},big:false}:{items:[],off:["vomar","poiesz"],own:{},big:false,offv:3}}   // nieuwe bezoekers beginnen met een leeg lijstje
+  s=old&&Array.isArray(old.items)?{items:old.items,off:old.off||["gall","amazing"],own:{},big:false}:{items:[],off:["gall","amazing"],own:{},big:false,offv:4}}   // nieuwe bezoekers beginnen met een leeg lijstje
  st={lang:s.lang||"",merk:["","h","a"].includes(s.merk)?s.merk:"",offv:s.offv||1,items:Array.isArray(s.items)?s.items:[],off:Array.isArray(s.off)?s.off:[],own:s.own&&typeof s.own=="object"?s.own:{},big:!!s.big,loc:s.loc&&isFinite(s.loc.lat)?s.loc:null,rad:+s.rad||5};
  if(st.offv<2){for(const x of ["gall","amazing"])if(!st.off.includes(x))st.off.push(x);st.offv=2}  // speciaalzaken standaard uit
  if(st.offv<3){const demo="1 bananen|1 eieren|1 kipfilet|1 turks brood|2 halfvolle melk|2 spaghetti";   // het oude voorbeeldlijstje, nooit aangepast? dan leegmaken
   if(st.items.map(i=>i.q+" "+i.t).sort().join("|")==demo&&!st.items.some(i=>i.done||Object.keys(i.pick||{}).length))st.items=[];st.offv=3}
+ if(st.offv<4){if(!st.loc){st.off=st.off.filter(x=>x!="vomar"&&x!="poiesz");if(!st.off.includes("gall")&&!st.off.includes("amazing"))st.off.push("gall","amazing")}st.offv=4}   // Vomar en Poiesz hebben nu een volledig assortiment
  if(st.loc)loadW8().then(()=>renderAll());
  LANG=st.lang||((navigator.languages||[navigator.language||"nl"]).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>LANGS.some(l=>l[0]==x))||"nl");
  trObs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title"]});
