@@ -6,6 +6,7 @@ Gebruik:  python -m scraper.run            (alle winkels)
 import json
 import os
 import re
+import shutil
 import sys
 from datetime import date
 
@@ -40,6 +41,9 @@ def key_of(store, link):
         return m.group(1) if m else ""
     if store in ("dirk", "hoogvliet"):
         return link.strip("/").split("/")[-1]
+    if store in ("spar", "vomar", "poiesz"):   # artikelnummer achteraan de link
+        m = re.search(r"(\d{4,})/?$", link)
+        return m.group(1) if m else ""
     return ""
 
 
@@ -71,16 +75,16 @@ def _nm(s):
 def _maat(s):
     """Inhoud als vergelijkbare waarde: '1,5 liter', 'Per 1500 ml' en '150 cl' worden gelijk. Onbekend = None."""
     t = (s or "").lower().replace(",", ".")
-    m = re.search(r"(?:(\d+)\s*x\s*)?(\d+(?:\.\d+)?)\s*(kg|kilo|gram|gr|g|ml|cl|liter|lt|l|stuks?|st)\b", t)
+    m = re.search(r"(?:(\d+)\s*x\s*)?(\d+(?:\.\d+)?)\s*(kilogram|kg|kilo|gram|gr|g|milliliter|ml|centiliter|cl|deciliter|dl|liter|ltr|lt|l|stuks?|st)\b", t)
     if not m:
         return None
     n, u = int(m.group(1) or 1) * float(m.group(2)), m.group(3)
-    if u in ("kg", "kilo"):
+    if u in ("kg", "kilo", "kilogram"):
         return "g", round(n * 1000)
     if u in ("gram", "gr", "g"):
         return "g", round(n)
-    if u in ("liter", "lt", "l", "ml", "cl"):
-        return "ml", round(n * {"ml": 1, "cl": 10}.get(u, 1000))
+    if u in ("liter", "ltr", "lt", "l", "ml", "milliliter", "cl", "centiliter", "dl", "deciliter"):
+        return "ml", round(n * {"ml": 1, "milliliter": 1, "cl": 10, "centiliter": 10, "dl": 100, "deciliter": 100}.get(u, 1000))
     return "st", round(n)
 
 
@@ -135,6 +139,10 @@ def add_catalogus(stores, rows, status):
             if i is not None:
                 used.add(i)
                 r = rows[i]
+                if store == "dekamarkt" and it.get("u"):   # de oude DekaMarkt-links geven "artikel niet gevonden"
+                    r[4] = it["u"]
+                if store == "vomar" and len(it["n"]) > len(r[1]):   # in de open data zijn deze namen afgekapt
+                    r[1] = it["n"]
                 r[2] = price
                 r[6], r[7] = unit_price(price, r[3] or it.get("z") or "")
                 if not r[11] and it.get("i"):
@@ -231,6 +239,65 @@ def merge(stores, rows, found):
             rows.append([si, p["title"], normal, p["size"], p["url"], 0, up, unit, p["code"], p["text"], p["until"], p["img"], ""])
             extra += 1
     log(f"Aanbiedingen gekoppeld aan producten: {linked}, los toegevoegd: {extra}")
+
+
+def compact(stores, rows):
+    """Maakt prices.json kleiner. Cloudflare Pages weigert bestanden boven 25 MiB, en bezoekers met weinig
+    databundel downloaden dit bestand op hun telefoon. De app leest ontbrekende velden achteraan als leeg."""
+    out = []
+    for r in rows:
+        r = list(r)
+        base = stores[r[0]].get("u") or ""
+        if base and r[4].startswith(base) and len(r[4]) > len(base):
+            r[4] = r[4][len(base):]   # de app zet het begin van de link er zelf weer voor
+        r[2] = round(r[2], 2)
+        if r[11]:   # Aldi levert foto's van 1440 pixels breed; wij tonen ze klein
+            r[11] = r[11].replace("width=1440", "width=240").replace("height=1440", "height=240").replace("canvas=1440%2C1440", "canvas=240%2C240")
+        while r[-1] == "":
+            r.pop()
+        out.append(r)
+    return out
+
+
+PART_MAX = 20 * 1048576    # zo groot mag één bestand worden; Cloudflare weigert boven 25 MiB
+
+
+def write_split(stores, rows, today, out=None, part_max=PART_MAX):
+    """Schrijft de prijzen per winkel weg in site/prijzen/. Een te grote winkel wordt in delen geknipt.
+    De app leest eerst index.json en haalt daarna alleen de winkels op die iemand aan heeft staan.
+    De datum staat alleen in index.json: zo blijft een winkel zonder wijzigingen exact gelijk en
+    hoeft de telefoon die niet opnieuw te downloaden."""
+    folder = os.path.join(out or OUT, "prijzen")
+    shutil.rmtree(folder, ignore_errors=True)
+    os.makedirs(folder)
+    per = {}
+    for r in compact(stores, rows):
+        per.setdefault(r[0], []).append(json.dumps([0] + r[1:], ensure_ascii=False, separators=(",", ":")))
+    index = []
+    for si, st in enumerate(stores):
+        lines, parts, cur, size = per.get(si, []), [], [], 0
+        for x in lines:
+            n = len(x.encode()) + 2
+            if cur and size + n > part_max:
+                parts.append(cur)
+                cur, size = [], 0
+            cur.append(x)
+            size += n
+        if cur:
+            parts.append(cur)
+        name = re.sub(r"[^a-z0-9]+", "-", st["id"].lower())
+        files, total = [], 0
+        for k, part in enumerate(parts, 1):
+            f = f"prijzen/{name}-{k}.json"
+            data = ("[" + ",\n".join(part) + "]").encode()
+            with open(os.path.join(out or OUT, f), "wb") as fh:
+                fh.write(data)
+            files.append(f)
+            total += len(data)
+        index.append({"id": st["id"], "n": st["n"], "u": st.get("u") or "", "c": len(lines), "b": total, "f": files})
+    with open(os.path.join(folder, "index.json"), "w", encoding="utf-8") as fh:
+        json.dump({"date": today, "stores": index}, fh, ensure_ascii=False, separators=(",", ":"))
+    return index
 
 
 def discount(price, code):
@@ -335,8 +402,16 @@ def main(argv):
     except Exception as e:
         status["winkels"] = f"fout: {e}"
     today = date.today().isoformat()
-    with open(os.path.join(OUT, "prices.json"), "w", encoding="utf-8") as f:
-        json.dump({"date": today, "stores": stores, "rows": rows}, f, ensure_ascii=False, separators=(",", ":"))
+    index = write_split(stores, rows, today)
+    # Het oude, grote bestand blijft als reserve, zolang het onder de grens van Cloudflare past.
+    big = os.path.join(OUT, "prices.json")
+    with open(big, "w", encoding="utf-8") as f:
+        json.dump({"date": today, "stores": stores, "rows": compact(stores, rows)}, f, ensure_ascii=False, separators=(",", ":"))
+    if os.path.getsize(big) > 24 * 1048576:
+        os.remove(big)
+        log("prices.json is te groot voor Cloudflare en wordt niet meer gemaakt; de app gebruikt de bestanden per winkel.")
+    top = max(index, key=lambda x: x["b"])
+    status["bestanden per winkel"] = f"{sum(len(x['f']) for x in index)} bestanden, grootste winkel {top['n']} ({top['b'] / 1048576:.1f} MiB)"
     counts = {}
     for r in rows:
         k = stores[r[0]]["id"]
