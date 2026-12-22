@@ -132,3 +132,29 @@ def test_catalogus_leaves_and_items():
     it = to_item({"text": "BELBAKE | Cheesecake | 2.63 | 365 g", "href": "h"}, "p")
     assert it["n"] == "Belbake Cheesecake"
     assert to_item({"text": "2 | 29 | Bio+ Biologische eieren s/m/l | 6 stuks", "href": "h"}, "p")["p"] == 2.29
+
+
+def test_catalogus_zelfde_naam_andere_maat(monkeypatch, tmp_path):
+    import scraper.run as R
+    items = [{"n": "Caprisun orange", "z": "10 Stuks", "p": 5.49, "u": "https://spar/a/"},
+             {"n": "Caprisun orange", "z": "200 ml", "p": 0.75, "u": "https://spar/b/"},
+             {"n": "Cola", "z": "1,5 Liter", "p": 2.5, "u": "https://spar/c/"},
+             {"n": "Losse krop sla", "z": "", "p": 1.1, "u": "https://spar/d/"}]
+    monkeypatch.setattr(R, "OUT", str(tmp_path))
+    monkeypatch.setattr(R, "CAT_STORES", {"spar": {}})
+    monkeypatch.setattr(R, "previous", lambda n: {"items": {i["u"]: i for i in items}})
+    mk = lambda n, p, z: [0, n, p, z, "x", 0, 0, "", "", "", "", "", ""]
+    rows = [mk("Caprisun orange", 0.69, "200 ml"), mk("Cola", 2.0, "1500 ml"), mk("Losse krop sla", 1.0, "")]
+    R.add_catalogus([{"id": "spar", "n": "Spar", "u": ""}], rows, {})
+    assert sorted((r[1], r[3], r[2]) for r in rows) == [("Caprisun orange", "10 Stuks", 5.49), ("Caprisun orange", "200 ml", 0.75),
+                                                       ("Cola", "1500 ml", 2.5), ("Losse krop sla", "", 1.1)]
+
+
+def test_catalogus_oude_prijzen(monkeypatch, tmp_path):
+    import scraper.run as R
+    items = {str(k): {"n": f"Product {k}", "z": "1 kg", "p": 2.0, "u": f"https://spar/{k}/"} for k in range(1200)}
+    monkeypatch.setattr(R, "OUT", str(tmp_path))
+    monkeypatch.setattr(R, "CAT_STORES", {"spar": {}})
+    monkeypatch.setattr(R, "previous", lambda n: {"items": items})
+    rows = [[0, n, 1.0, "1 kg", "x", 0, 0, "", "", "", "", "", ""] for n in ("Product 5", "Bestaat niet meer")]
+    assert [r[1] for r in R.add_catalogus([{"id": "spar", "n": "Spar", "u": ""}], rows, {})] == ["Bestaat niet meer"]
