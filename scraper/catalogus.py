@@ -132,7 +132,8 @@ STORES = {
     "hoogvliet": {"afdelingen": hoogvliet_afdelingen, "lezer": L.hoogvliet, "volgende": "{url}/q/page/{n}"},
     "lidl": {"afdelingen": lidl_afdelingen, "lezer": L.lidl, "onder": L.lidl_onderverdeling},
     "plus": {"afdelingen": plus_afdelingen, "deel": 2, "kaarten": {"tile": "a[href*='/product/']", "name": "h3", "link": r"/product/"}},
-    "action": {"afdelingen": lambda h: [f"https://www.action.com/nl-nl/c/{x}/" for x in L.ACTION], "lezer": L.action, "volgende": "{url}?page={n}"},
+    "action": {"afdelingen": lambda h: [f"https://www.action.com/nl-nl/c/{x}/" for x in L.ACTION], "lezer": L.action, "volgende": "{url}?page={n}",
+               "proef": False},   # losse productpagina's weigert Action (403). Die hebben we niet nodig, dus die laten we met rust
     "ekoplaza": {"afdelingen": twee_lagen("https://www.ekoplaza.nl/nl/categorieen", r"^https://www\.ekoplaza\.nl/nl/categorieen/[^/?#]+$",
                                           r"^https://www\.ekoplaza\.nl/nl/categorieen/[^/?#]+/[^/?#]+$"), "kaarten": {"anchor": "main article"}},
 }
@@ -700,7 +701,7 @@ def run_store(store, minutes=MINUTES, om_de=0):
                         log(f"poiesz: folder niet gelezen ({e})")
                 if gedaan:
                     blok = {"n": max(0, blok["n"] - 1), "t": blok["t"]}
-                    st["proef"] = steekproef(h, store, st, begin)
+                    st["proef"] = steekproef(h, store, st, begin) if cfg.get("proef", True) else {}
                     if BARCODES.get(store) and end - time.time() > 600:
                         log(f"{store}: {barcodes(h, store, st, end - 120)} nieuwe barcodes")
             except Blocked as e:

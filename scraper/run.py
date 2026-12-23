@@ -431,8 +431,14 @@ def vasthouden(stores, rows, afd, status, vandaag=None):
     return uit
 
 
-def netjes(rows):
-    """Prijs per kilo of liter ook als de inhoud alleen in de naam staat."""
+ROMMEL = re.compile(r"statiegeld|emballage|\bdisplay\b|test ?artikel|testsie|voucher|\bcoupon|kras ?(?:& ?win|actie)|spaarkaart|^[\[(]x[\])]|^\+ ?refill|"
+                    r"heffing sup|plakkaat|poster\b|^\d+\.\d+\.\d+$", re.I)
+
+
+def netjes(rows, stores=()):
+    """Interne regels van winkels eruit ('Mars display 0.01', 'Test artikel'), en de prijs per kilo of liter ook als de inhoud alleen in de naam staat."""
+    lidl = next((i for i, s in enumerate(stores) if s["id"] == "lidl"), None)   # alleen in de open data van Lidl staan zulke regels
+    rows[:] = [r for r in rows if r[2] >= 0.05 and not (r[0] == lidl and ROMMEL.search(r[1]))]
     for r in rows:
         if not r[3]:
             z = maat_uit_naam(r[1])
@@ -445,7 +451,7 @@ def laatste_controle(stores, rows, stale, afd, status, twijfel=(), oud=()):
     """Acties narekenen, prijswacht, opruimen, dubbele eruit, afdelingen en merkjes. Gaat hier iets mis, dan gaan de prijzen gewoon door.
     Merkjes (14e veld): 1 = prijs mogelijk oud, komt lager in de lijst · 2 = ook mogelijk oud, maar telt gewoon mee (Albert Heijn)."""
     try:
-        netjes(rows)
+        netjes(rows, stores)
         weg = kwaliteit.acties(stores, rows)
         status["acties nagerekend"] = f"{sum(1 for r in rows if r[8])} goed, {len(weg)} weggehaald" + (": " + "; ".join(weg[:10]) if weg else "")
     except Exception as e:

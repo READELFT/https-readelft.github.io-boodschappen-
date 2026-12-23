@@ -35,7 +35,7 @@ def parse_aldi_tiles(page):
             continue
         brand = _one(r'class="[^"]*brand-name"[^>]*>(.*?)</p>', chunk)
         was = money(_one(r'tag__cross-price".*?<span>(.*?)</span>', chunk))
-        promo = _one(r'data-testid="tag-promo-label"[^>]*>(.*?)</span>', chunk)
+        promo = _one(r'data-testid="[^"]*tag-promo-label"[^>]*>(.*?)</span>', chunk)   # in de browser staat er nog een nummer voor
         n = re.match(r"^(\d+)\s*voor$", promo, re.I)   # '2 VOOR' 3.00: beide prijzen zijn voor het hele setje
         size = _one(r'tag__marker--salesunit"[^>]*>(.*?)</span>', chunk).replace("Inhoud:", "").strip()
         m = re.search(r'href="(https://www\.aldi\.nl/product/[^"]+)"', chunk)
@@ -94,14 +94,14 @@ def aldi_catalog(max_pages=400):
     import time
     from playwright.sync_api import sync_playwright
     start = ALDI + "/producten.html"
-    todo, seen, items, folder = [start], set(), {}, []
+    todo, seen, items, folder, reden = [start], set(), {}, [], ""
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         ctx = b.new_context(locale="nl-NL", viewport={"width": 1280, "height": 1000})
         tab = ctx.new_page()
         try:
             _crawl(tab, todo, seen, items, max_pages, time)
-            folder = _folder(tab)
+            folder, reden = _folder(tab)
         finally:
             b.close()
     n = 0
@@ -119,19 +119,36 @@ def aldi_catalog(max_pages=400):
         items[k] = it
         n += 1
     log(f"aldi: {len(items)} producten uit {len(seen)} pagina's, {n} aanbiedingen")
-    return list(items.values()), f"{n} aanbiedingen · {len(items)} producten uit het assortiment ({len(seen)} pagina's)"
+    return list(items.values()), f"{n} aanbiedingen" + (f" (gestopt: {reden})" if reden else "") + f" · {len(items)} producten uit het assortiment ({len(seen)} pagina's)"
 
 
 def _folder(tab):
-    url = ALDI + "/aanbiedingen.html"
+    """De aanbiedingen van deze week, en als het niet lukt: waarom niet. We lezen de pagina zoals de browser hem heeft;
+    de kale broncode opvragen lukt bij Aldi niet altijd."""
+    import time
+    url, reden = ALDI + "/aanbiedingen.html", ""
     if not allowed(url):
-        return []
-    try:
-        r = tab.goto(url, wait_until="domcontentloaded", timeout=60000)
-        return aldi_acties(r.text()) if r is not None and r.ok else []
-    except Exception as e:
-        log(f"aldi: aanbiedingen niet gelezen ({str(e).splitlines()[0][:80]})")
-        return []
+        return [], "mag niet van robots.txt"
+    for poging in range(3):
+        if poging:
+            time.sleep(10 * poging)
+        try:
+            r = tab.goto(url, wait_until="domcontentloaded", timeout=60000)
+            if r is not None and r.status in (401, 403, 429):
+                return [], f"{url} gaf status {r.status}"
+            if r is not None and r.status >= 400:
+                reden = f"status {r.status}"
+                continue
+            for _ in range(5):   # soms komen de kaartjes een tel later
+                tab.wait_for_timeout(1000)
+                uit = aldi_acties(tab.content())
+                if uit:
+                    return uit, ""
+            reden = "geen aanbiedingen op de pagina gevonden"
+        except Exception as e:
+            reden = (str(e) or type(e).__name__).splitlines()[0][:80]
+        log(f"aldi: aanbiedingen niet gelezen ({reden})")
+    return [], reden
 
 
 def _crawl(tab, todo, seen, items, max_pages, time):
