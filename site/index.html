@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Spaarmand – waar zijn je boodschappen het goedkoopst?</title>
 <meta name="description" content="Spaarmand vergelijkt supermarktprijzen en aanbiedingen. Typ je boodschappen en zie meteen waar je het goedkoopst uit bent.">
 <meta name="theme-color" content="#1f5fbf">
@@ -57,14 +57,14 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
  body{padding-bottom:2rem}
  .wrap{max-width:1240px}
  body{padding-inline-start:15.5rem}
- body>header{margin-inline-start:-15.5rem;padding-inline-start:15.5rem}
+ #rol>header{margin-inline-start:-15.5rem;padding-inline-start:15.5rem}
  html body nav{top:var(--hh,9rem);bottom:0;left:0;right:auto;width:15.5rem;border-top:0;border-inline-end:2px solid var(--line);padding:0}
  html[dir=rtl] body nav{left:auto;right:0}
  html body nav .wrap{display:flex;flex-direction:column;gap:.35rem;padding:1.2rem .8rem;max-width:none;margin:0}
  html body nav button{flex-direction:row;justify-content:flex-start;gap:.8rem;min-height:3.4rem;padding:0 1rem;font-size:1.02rem;text-align:start}
  html body nav button svg{width:1.5rem;height:1.5rem;flex:none}
  html body nav button:hover:not([aria-current]){background:var(--card)}
- header{padding:1.1rem 0 1.2rem}
+ header{padding:calc(1.1rem + env(safe-area-inset-top)) 0 1.2rem}
  header h1{font-size:2.3rem}
  main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 25rem;column-gap:2.4rem;align-items:start}
  .view{grid-column:1/-1;grid-row:1}
@@ -97,7 +97,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #mw .in{max-width:30rem;min-height:100%;margin:0 auto;display:flex;flex-direction:column}
 #mw .pad{padding:1rem 1.3rem calc(1.2rem + env(safe-area-inset-bottom));flex:1;display:flex;flex-direction:column}
 #mw h2,#mw .num{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;line-height:1.03;margin:0}
-#mw .num{white-space:nowrap}#mw .row>button,#mw .row>.num{flex:none}#mw h2{font-size:2.5rem}#mw h2.xl{font-size:3.2rem}
+#mw .num{white-space:nowrap}#mw .row>.pm,#mw .row>.num{flex:none}#mw h2{font-size:2.5rem}#mw h2.xl{font-size:3.2rem}
 #mw .row{display:flex;justify-content:space-between;align-items:center;gap:.7rem}
 #mw .gap{flex:1;min-height:1rem}
 #mw .hero{background:var(--hero);color:#fff;padding:1.1rem 1.3rem 1.3rem}
@@ -145,6 +145,7 @@ header h1{font-size:clamp(1.6rem,5vw,2.2rem)}
 #load .t{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:4px;max-width:320px;overflow:hidden}
 #load i{display:block;height:100%;width:0;background:#fff;transition:width .2s}
 </style>
+<div id="rol">
 <header>
  <div class="wrap">
   <div><div class="brand"><img src="icon.svg" alt="" width="30" height="30"><span>Spaarmand</span></div><h1>Waar is het goedkoopst?</h1><div id="load">Prijzen laden… <span id="lt"></span><div class="t"><i id="lb"></i></div></div><button id="where" type="button">Stel je buurt in</button></div>
@@ -301,6 +302,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
  <p class="mut"><a href="privacy.html">Privacyverklaring</a></p>
 </footer>
 </main>
+</div>
 
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);z-index:9;padding-bottom:env(safe-area-inset-bottom)}
@@ -314,6 +316,15 @@ nav .cnt{position:absolute;top:.3rem;inset-inline-end:calc(50% - 1.9rem);backgro
 #ov.on{display:flex}
 #sh{background:var(--bg);width:min(100%,560px);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:1.3rem 1.2rem 1.6rem;animation:fade .2s}
 @media(min-width:600px){#ov{align-items:center}#sh{border-radius:22px}}
+/* Telefoon: alleen het middenstuk schuift. De pagina zelf staat stil, dus de balk onderaan kan niet meebewegen. */
+@media (max-width:999.98px){
+ html{height:100%;overflow:hidden;background:var(--bg)}
+ body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:var(--hero);padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+ #rol{flex:1 1 0;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--bg)}
+ nav{position:relative;flex:none;padding-bottom:max(0px,calc(env(safe-area-inset-bottom) - .5rem))}
+ #mw{top:env(safe-area-inset-top)}
+ #sh{padding-bottom:calc(1.6rem + env(safe-area-inset-bottom))}
+}
 #sh h3{margin:0 0 .3rem;font-size:1.35rem}
 #sh input.af{width:100%;min-height:3.6rem;border-radius:14px;border:3px solid var(--pri);padding:0 1rem;font-size:1.2rem;background:var(--bg);color:var(--ink)}
 #sh .chk{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-weight:600;margin-top:1.1rem}
@@ -438,7 +449,7 @@ function offer(t,s){const sid=stores[s].id,it=itemOf(t);
  const dd=o?(o.d||""):(r[8]||"");return{i,img:r[11]||"",p:o?o.p:r[2],d:dd,txt:o?"":(r[9]||""),until:o?"":(r[10]||""),n:r[1],z:r[3],was:o?0:r[5],own:!!o,key,url:/^https?:/.test(r[4])?r[4]:(stores[s].u?stores[s].u+r[4]:""),up:r[6]&&!o&&!dd?`${fm(r[6])} per ${r[7]}`:""}}
 
 function save(){if(typeof syncSoon=="function")syncSoon();try{localStorage.setItem("bv3",JSON.stringify(st))}catch(e){}}
-function go(v){if(v!="zoek")release();document.body.dataset.v=v;if(v!=view){ev("tabblad",{tab:v});if(v=="winkel"&&D&&st.items.length){try{const tt=totals();if(tt.length)ev("goedkoopst",{winkel:stores[tt[0].s]?.n||"",producten:st.items.length})}catch(e){}}}view=v;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id=="v-"+v));document.querySelectorAll("nav button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.v==v));document.querySelector(`nav [data-v="${v}"]`).setAttribute("aria-current","page");window.scrollTo({top:0});renderAll()}
+function go(v){if(v!="zoek")release();document.body.dataset.v=v;if(v!=view){ev("tabblad",{tab:v});if(v=="winkel"&&D&&st.items.length){try{const tt=totals();if(tt.length)ev("goedkoopst",{winkel:stores[tt[0].s]?.n||"",producten:st.items.length})}catch(e){}}}view=v;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id=="v-"+v));document.querySelectorAll("nav button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.v==v));document.querySelector(`nav [data-v="${v}"]`).setAttribute("aria-current","page");$("rol").scrollTop=0;window.scrollTo({top:0});renderAll()}
 
 // ---- In de buurt ----
 let W8=null,w8busy=false;
@@ -658,6 +669,8 @@ $("geo").onclick=$("bqg").onclick=askGeo;
 $("bqf").addEventListener("submit",e=>{e.preventDefault();findPlace($("bqi").value);$("bqi").blur()});
 $("bqs").onclick=()=>{st.bv=1;save();release();renderAll();$("q").focus()};
 $("rad").addEventListener("input",()=>{st.rad=+$("rad").value;applyNear();renderAll()});
+// iPhone schuift de pagina soms op voor het toetsenbord en zet hem niet terug
+document.addEventListener("focusout",()=>setTimeout(()=>{if(!DESK.matches&&window.scrollY&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName))window.scrollTo(0,0)},120));
 $("where").onclick=()=>{go("winkel");setTimeout(()=>$("buurt").scrollIntoView({behavior:"smooth"}),50)};
 // ---- Talen ----
 // Teksten worden in het Nederlands gemaakt en daarna op het scherm vertaald. Productnamen blijven zoals de winkel ze noemt.
