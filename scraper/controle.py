@@ -13,6 +13,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 
 import requests
 
@@ -21,7 +22,7 @@ from .common import log, previous
 SITE = os.path.join(os.path.dirname(__file__), "..", "site")
 TO = os.environ.get("CONTROLE_AAN", "info@spaarmand.nl")
 FROM = os.environ.get("CONTROLE_VAN", "Spaarmand controle <noreply@spaarmand.nl>")
-BAD_WORDS = ("fout", "overgeslagen", "gestopt", "gaf status", "niet toe")
+BAD_WORDS = ("fout", "overgeslagen", "gestopt", "gaf status", "niet toe", "dagen niet gelezen")
 IGNORE = ("geen aanbiedingen online", "alleen folder")   # vaste meldingen, geen probleem
 
 
@@ -40,6 +41,8 @@ def problems_prices(new, old):
     bad = lambda t: any(w in str(t).lower() for w in BAD_WORDS) and not any(w in str(t).lower() for w in IGNORE)
     old_s = (old or {}).get("stores") or {}
     for store, text in (new.get("stores") or {}).items():
+        if store.startswith("assortiment"):   # daar kijkt problems_catalogus elke nacht al naar
+            continue
         if bad(text) and not bad(old_s.get(store, "")):   # alleen nieuwe problemen, geen dagelijkse herhaling
             out.append(f"{store}: {text}")
     now_c, old_c = new.get("producten") or {}, (old or {}).get("producten") or {}
@@ -55,21 +58,31 @@ def problems_prices(new, old):
     return out
 
 
-def problems_catalogus():
-    out = []
+def problems_catalogus(nu=None):
+    """Wat ging er vannacht mis bij het lezen van de winkels? Eén gemiste nacht is niet erg: dan houden we de prijzen van gisteren.
+    Daarom pas een mail na drie dagen, en daarna één keer per week."""
+    nu, out = nu or time.time(), []
     for path in sorted(glob.glob(os.path.join(SITE, "catalogus", "*.json"))):
         store = os.path.basename(path)[:-5]
         d = _load(path) or {}
-        note = str(d.get("note", ""))
-        n = len(d.get("items") or {})
+        note, items = str(d.get("note", "")), d.get("items") or {}
         old = previous(f"catalogus/{store}.json") or {}
-        before = len(old.get("items") or {})
-        if "gestopt" in note:
-            out.append(f"{store}: {note}")
-        elif n == 0 and before:   # al eerder leeg (zoals Ekoplaza)? dan niet elke nacht opnieuw mailen
-            out.append(f"{store}: geen producten gevonden ({note})")
-        elif before >= 100 and n < before * 0.6:
-            out.append(f"{store}: aantal producten gedaald van {before} naar {n}")
+        n, before = len(items), len(old.get("items") or {})
+        if n == 0:
+            if before:   # al eerder leeg (zoals Ekoplaza)? dan niet elke nacht opnieuw mailen
+                out.append(f"{store}: geen producten gevonden ({note})")
+            continue
+        if before >= 100 and n < before * 0.6:
+            out.append(f"{store}: aantal producten gedaald van {before} naar {n} ({note})")
+        dagen = (nu - max(x.get("t") or 0 for x in items.values())) / 86400
+        if dagen >= 3 and int(dagen) % 7 == 3:
+            out.append(f"{store}: al {int(dagen)} dagen niet gelezen ({note})")
+        proef, k, ok = d.get("proef") or {}, d.get("kwaliteit") or {}, old.get("kwaliteit") or {}
+        if proef.get("d") == d.get("date") and proef.get("fout", 0) >= 3 and proef["fout"] > 0.2 * (proef["fout"] + proef.get("goed", 0)):
+            vb = "; ".join(f"{a}: wij {b:.2f}, winkel {c:.2f}" for a, b, c in (proef.get("vb") or [])[:4])
+            out.append(f"{store}: {proef['fout']} van de {proef['fout'] + proef.get('goed', 0)} nagekeken prijzen klopten niet ({vb})")
+        if ok.get("volledig") and k and not k.get("volledig") and dagen < 3:
+            out.append(f"{store}: niet meer compleet ({note})")
     return out
 
 

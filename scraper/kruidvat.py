@@ -11,9 +11,7 @@ import os
 import re
 from datetime import date
 
-import requests
-
-from .common import Blocked, _session, allowed, get, log, money, parse_deal, previous, promo
+from .common import Blocked, _session, allowed, get, log, money, parse_deal, previous
 
 # Kruidvat en Trekpleister draaien op hetzelfde systeem. Per winkel: website en de weekdag waarop we alles ophalen.
 SHOPS = {"kruidvat": ("https://www.kruidvat.nl", 0), "trekpleister": ("https://www.trekpleister.nl", 1)}

@@ -1,10 +1,12 @@
 """Per supermarkt: haal de aanbiedingen van deze week op van de openbare aanbiedingenpagina's."""
 import json
 import re
+import time
 from datetime import date
-from urllib.parse import quote
+from urllib.parse import urlparse
 
-from .common import Blocked, get, log, money, nuxt_data, parse_deal, promo, walk
+from . import lezers as L
+from .common import Blocked, actie_tekst, allowed, get, log, money, parse_deal, prijs_en_actie, promo, rsc_text, wachttijd
 
 MAANDEN = "jan feb mrt apr mei jun jul aug sep okt nov dec".split()
 
@@ -18,73 +20,46 @@ def tm(iso):
         return ""
 
 
-# ---------------- Jumbo ----------------
-def jumbo(max_pages=300):
-    jumbo.note = ""
-    out, seen, total, empty = [], set(), None, 0
-    for page in range(max_pages):
-        if total is not None and page * 24 >= total:
-            break
-        url = "https://www.jumbo.com/producten/alle-aanbiedingen/" + (f"?offSet={page * 24}" if page else "")
-        try:
-            root = nuxt_data(get(url))
-        except Blocked as e:  # Jumbo wil even niet meer: bewaar wat we hebben en stop netjes
-            jumbo.note = f"gestopt bij pagina {page + 1}: {e}"
-            break
-        if root is None:
-            empty += 1
-            log("jumbo: geen productgegevens op", url)
-            if empty >= 3:  # drie keer achter elkaar niets: dan stoppen we netjes
-                jumbo.note = f"gestopt bij pagina {page + 1}: Jumbo gaf geen productgegevens meer"
-                break
+def van_lezer(store, items, los="Aanbieding"):
+    """Van de producten van een lezer (zie lezers.py) naar aanbiedingen. los = tekst als de winkel geen oude prijs noemt."""
+    out = []
+    for x in items:
+        prijs, code = prijs_en_actie(x["p"], x.get("now") or 0, x.get("l"))
+        if not code and not los:
             continue
-        if total is None:  # het totaal staat in de kop van de zoekresultaten
-            for o in walk(root, lambda d: d.get("__typename") == "SearchResultPageHeader" and isinstance(d.get("count"), int)):
-                total = o["count"]
-                break
-        new = 0
-        for p in walk(root, lambda d: d.get("sku") and isinstance(d.get("price"), dict) and d.get("title")):
-            if p["sku"] in seen:
-                continue
-            seen.add(p["sku"])
-            new += 1
-            pr = p["price"]
-            was = (pr.get("price") or 0) / 100
-            now = (pr.get("promoPrice") or 0) / 100
-            promos = p.get("promotions") or []
-            if not promos:
-                continue
-            pm = promos[0]
-            text = " ".join(t.get("text", "") for t in (pm.get("tags") or []) if t)
-            until = ((pm.get("durationTexts") or {}).get("shortTitle") or "")
-            until = "t/m " + until.split("t/m", 1)[1].strip() if "t/m" in until else until
-            # Jumbo geeft zelf de actieprijs per stuk: die is exacter dan zelf narekenen
-            code = f"f{now:.2f}" if now and now < was else parse_deal(text, now, was)
-            out.append(promo("jumbo", p["title"], code, text or "Aanbieding", until, key=p["sku"], now=now, was=was,
-                             size=p.get("subtitle") or "", url="https://www.jumbo.com" + (p.get("link") or ""),
-                             img=p.get("image") or ""))
-        log(f"jumbo: pagina {page + 1}, {len(seen)} van {total or '?'} producten")
-        # De volgorde kan tussen pagina's verschuiven, dus een pagina zonder nieuwe producten is geen reden om te stoppen.
-        empty = empty + 1 if not new else 0
-        if empty >= 3:
-            jumbo.note = f"gestopt bij pagina {page + 1}: geen nieuwe producten meer"
-            break
-    if total and not jumbo.note:
-        jumbo.note = f"{len(seen)} van {total} bekeken"
+        out.append(promo(store, x["n"], code, actie_tekst(code, x.get("l"), prijs) if code else los, x.get("tm"), key=x["k"], was=prijs,
+                         size=x.get("z"), url=x.get("u"), img=x.get("i"), vast=True, afd=x.get("c"), ean=x.get("e")))
     return out
 
 
-# ---------------- Albert Heijn ----------------
-def _rsc_text(html):
-    parts = []
-    for m in re.finditer(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', html):
+# ---------------- Jumbo ----------------
+def jumbo(max_pages=400):
+    """Alleen nodig als ons eigen assortiment van Jumbo niet van vannacht is: daar staan alle acties al in."""
+    jumbo.note = ""
+    items, totaal, leeg = {}, None, 0
+    for n in range(max_pages):
+        if totaal is not None and n * 24 >= totaal:
+            break
+        url = "https://www.jumbo.com/producten/alle-aanbiedingen/" + (f"?offSet={n * 24}" if n else "")
         try:
-            parts.append(json.loads(m.group(1)))
-        except json.JSONDecodeError:
-            pass
-    return "".join(parts)
+            p = L.jumbo(get(url))
+        except Blocked as e:  # Jumbo wil even niet meer: bewaar wat we hebben en stop netjes
+            jumbo.note = f"gestopt bij pagina {n + 1}: {e}"
+            break
+        nieuw = [x for x in p.items if x["k"] not in items] if p else []
+        items.update((x["k"], x) for x in nieuw)
+        totaal = p.totaal if p and p.totaal else totaal
+        # De volgorde kan tussen pagina's verschuiven, dus één pagina zonder nieuwe producten is geen reden om te stoppen.
+        leeg = 0 if nieuw else leeg + 1
+        if leeg >= 3:
+            jumbo.note = f"gestopt bij pagina {n + 1}: geen nieuwe producten meer"
+            break
+    if totaal and not jumbo.note:
+        jumbo.note = f"{len(items)} van {totaal} bekeken"
+    return van_lezer("jumbo", items.values(), "")
 
 
+# ---------------- Albert Heijn ----------------
 def _json_after(text, marker):
     i = text.find(marker)
     if i < 0:
@@ -113,7 +88,7 @@ def _json_after(text, marker):
 
 def ah(max_groups=400):
     html = get("https://www.ah.nl/bonus")
-    cats = _json_after(_rsc_text(html), '"bonusCategories":[')
+    cats = _json_after(rsc_text(html), '"bonusCategories":[')
     if not cats:
         log("ah: bonusoverzicht niet gevonden")
         return []
@@ -159,25 +134,65 @@ def ah(max_groups=400):
     return out
 
 
-# ---------------- Dirk ----------------
+# ---------------- Winkels waar alles precies in de broncode staat ----------------
 def dirk():
-    root = nuxt_data(get("https://www.dirk.nl/aanbiedingen"))
-    data = (root or {}).get("data") or {}
-    groups = data.get("offers-currentOffers") or []
-    out = []
-    for g in groups:
-        for o in g.get("offers") or []:
-            until = tm(o.get("disclaimerEndDate"))
-            text = o.get("bannerText") or ""
-            for p in o.get("products") or o.get("articles") or []:
-                info = p.get("productInformation") or {}
-                now, was = money(p.get("offerPrice")), money(p.get("normalPrice"))
-                code = parse_deal(text, now, was) or (f"f{now:.2f}" if now and was and now < was else "")
-                label = text or (f"Nu {now:.2f}".replace(".", ",") if now else "Aanbieding")
-                img = "https://web-fileserver.dirk.nl/" + quote(info["image"], safe="") + "?width=190" if info.get("image") else ""
-                out.append(promo("dirk", info.get("headerText") or o.get("description"), code, label, until,
-                                 key=p.get("productId"), now=now, was=was, size=info.get("packaging") or "", img=img))
-    return out
+    return van_lezer("dirk", L.detail_acties(get("https://www.dirk.nl/aanbiedingen"), "dirk.nl") or [])
+
+
+def dekamarkt(haal):
+    return van_lezer("dekamarkt", L.detail_acties(haal("https://www.dekamarkt.nl/aanbiedingen"), "dekamarkt.nl") or [])
+
+
+def amazing(haal):
+    return van_lezer("amazing", L.amazing(haal("https://amazingoriental.com/aanbiedingen/")))
+
+
+def gall(haal):
+    """De actiepagina laat er 24 zien en vervolgpagina's mogen niet van hun robots.txt. De pagina's per soort drank mogen wel."""
+    uit, rij = {}, ["https://www.gall.nl/acties/"]
+    for n, url in enumerate(rij):   # na de eerste pagina wordt de rij langer
+        try:
+            html = haal(url)
+        except Blocked:
+            if not uit:
+                raise
+            break
+        if n == 0:
+            rij += L.gall_soorten(html)
+        for x in L.gall(html):
+            uit.setdefault(x["k"], x)
+    return van_lezer("gall", uit.values(), "")
+
+
+BRON = {"dekamarkt": dekamarkt, "amazing": amazing, "gall": gall}
+
+
+def bron_van(page):
+    """Geeft een functie die de broncode van een adres ophaalt, rustig en zonder foto's, reclame en scripts te laden."""
+    page.route("**/*", lambda r: r.fallback() if r.request.resource_type == "document" else r.abort())
+    al = []
+
+    def haal(url):
+        if not allowed(url):
+            raise Blocked(f"robots.txt staat {url} niet toe")
+        for poging in (1, 2):
+            if al:
+                time.sleep(wachttijd(urlparse(url).netloc) * poging)
+            al.append(url)
+            try:
+                r = page.goto(url, wait_until="domcontentloaded", timeout=90000)
+            except Exception as e:
+                log(f"  {url}: {str(e).splitlines()[0][:80]}")
+                continue
+            if r is not None and r.status in (401, 403, 429):
+                raise Blocked(f"{url} gaf status {r.status}")
+            if r is not None and r.status < 400:
+                try:
+                    return r.text()
+                except Exception:   # een enkele keer is het antwoord al weg; de browser heeft de pagina dan nog wel
+                    return page.content()
+        return ""
+    return haal
 
 
 # ---------------- Winkels waar we de zichtbare kaarten lezen (met een echte browser) ----------------
@@ -229,25 +244,22 @@ CARD_STORES = {
     "dekamarkt": {"urls": ["https://www.dekamarkt.nl/aanbiedingen"]},
     "hoogvliet": {"urls": ["https://www.hoogvliet.com/aanbiedingen"]},
     "plus": {"urls": ["https://www.plus.nl/aanbiedingen"]},
-    "aldi": {"urls": ["https://www.aldi.nl/aanbiedingen.html"]},
     "ekoplaza": {"anchor": "main article", "pages": 25, "urls": ["https://www.ekoplaza.nl/nl/aanbiedingen"]},
     "amazing": {"urls": ["https://amazingoriental.com/aanbiedingen/"]},
     "gall": {"urls": ["https://www.gall.nl/acties/"]},
     "action": {"anchor": "a[href*='/p/']", "regular": True, "pages": 30,
-               "urls": ["https://www.action.com/nl-nl/weekactie/"] + [ACTION + c for c in (
-                   "eten--drinken/", "persoonlijke-verzorging/", "huishouden/schoonmaakmiddelen/",
-                   "huishouden/afwas---wasmiddelen/", "huishouden/toilet---keukenpapier/", "huisdieren/")]},
+               "urls": [ACTION + c for c in ("eten--drinken/", "huishouden/schoonmaakmiddelen/", "huishouden/wasmiddelen/", "huishouden/toilet---keukenpapier/",
+                                             "persoonlijke-verzorging/", "huisdieren/dierenvoeding/")]},   # reserve: normaal leest catalogus.py Action
 }
 
 DEAL_RE = re.compile(r"(\d+\s*\+\s*\d+\s*gratis|2e\s*(voor\s*de\s*)?halve\s*prijs|2e\s*gratis|\d+\s*voor\s*€?\s*\d+([.,]\d{1,2})?|\d{1,2}\s*%\s*korting|-\s*\d{1,2}\s*%|-\s*\d{1,3}\s*cent|^voor\s*€?\s*\d)", re.I)
 PRICE_RE = re.compile(r"^(?:normaal\s*)?€?\s*\d{1,3}[.,]\d{2}(\s*-\s*€?\s*\d{1,3}[.,]\d{2})?$", re.I)
-SIZE_RE = re.compile(r"^(per\s|ca\.?\s)?[\d.,]+\s*(x\s*[\d.,]+\s*)?(g|gr|gram|kg|kilo|ml|cl|l|liter|stuks?|st)\b", re.I)
+SIZE_RE = re.compile(r"^(per\s|ca\.?\s)?[\d.,]+\s*(x\s*[\d.,]+\s*)?(g|gr|gram|kg|kilo|kilogram|ml|milliliter|cl|centiliter|l|ltr|liter|stuks?|st)\b", re.I)
 
 
 def parse_card(text):
     t = re.sub(r"(\d{1,3})\.\s*\|\s*(\d{2})(?!\d)", r"\1.\2", text)  # "2. | 09" -> "2.09"
     t = re.sub(r"(?:(?<=\|)|^)\s*(\d{1,3})\s*\|\s*(\d{2})\s*(?=\||$)", r" \1.\2 ", t)  # "1 | 33" -> "1.33"
-    t = re.sub(r"(?:(?<=\|)|^)\s*(\d{1,3})\.\s*(?=\|)", r" \1.00 ", t)  # "59. |" -> "59.00"
     segs = [s.strip() for s in t.split("|") if s.strip()]
     prices, label, size, title = [], "", "", ""
     for s in segs:
@@ -278,7 +290,6 @@ def parse_card(text):
 
 
 def _load(page, url, anchor):
-    from .common import allowed
     if not allowed(url):
         raise Blocked(f"robots.txt staat {url} niet toe")
     resp = page.goto(url, wait_until="domcontentloaded", timeout=60000)
@@ -296,7 +307,21 @@ def _load(page, url, anchor):
     return page.evaluate(CARD_JS, anchor)
 
 
+# Voor de naam staat soms nog een prijs of actie: 'Per Zak 6.99 Nalys Toiletpapier', '25% Korting Hertog Jan'
+VOORAF = re.compile(r"^(\d+\s*%\s*korting|(per|nu)\s+(stuk|pak|zak|fles|krat|bak|doos|kuipje|kilo|net|schaal|set|\d+\s*\w+)|\d+[.,]\d{2})\s+", re.I)
+
+
 def card_store(page, store):
+    if store in BRON:
+        try:
+            out = BRON[store](bron_van(page))
+        except (ValueError, KeyError, TypeError, AttributeError) as e:
+            log(f"{store}: broncode niet te lezen ({e}), verder met de kaartjes")
+            out = []
+        if out:
+            card_store.notes[store] = ""
+            return out
+        page.unroute("**/*")
     cfg = CARD_STORES[store]
     anchor, regular = cfg.get("anchor"), cfg.get("regular", False)
     cards, hrefs, diag = [], set(), []
@@ -311,19 +336,21 @@ def card_store(page, store):
             for c in new:
                 hrefs.add(c.get("href") or c["text"])
             cards.extend(new)
-            if not new or "weekactie" in url:
+            if not new:
                 break
             page.wait_for_timeout(1500)
     out, seen = [], set()
     for c in cards:
         r = parse_card(c["text"])
-        if not r:
+        if not r or re.search(r"\balleen online\b", c["text"], re.I):   # geldt niet in de winkel
             continue
         title, label, size, now, was = r
-        if (title, now) in seen:
+        while VOORAF.match(title):
+            title = VOORAF.sub("", title, count=1)
+        if (title, now) in seen or len(title) < 3:
             continue
         seen.add((title, now))
-        code = parse_deal(label, now, was)
+        code = parse_deal(label, now, was) if not re.search(r"\bonline\b", label or "", re.I) else ""
         label = re.sub(r"\s*OP\s*=\s*OP\s*", " ", label or "", flags=re.I).strip()
         m = re.search(r"(\d+)\s*voor", label, re.I)
         if m and was:  # bij "2 voor 3,50" staan beide prijzen meestal voor het hele setje
@@ -339,10 +366,10 @@ def card_store(page, store):
             m2 = re.search(r"-(\d{5,})\.html", href)
             key = m2.group(1) if m2 else ""
         elif store == "hoogvliet":
-            m2 = re.search(r"/product/([^/?#]+)", href)
+            m2 = re.search(r"/product/[^/?#]*?-(\d{6,})(?:[/?#]|$)", href)
             key = m2.group(1) if m2 else ""
         weekactie = regular and "weekactie" in (c.get("text") or "").lower()
-        text = label or (f"Nu {now:.2f}".replace(".", ",") if was else ("Weekactie" if weekactie else ("" if regular else "Aanbieding")))
+        text = actie_tekst(code, label, was or now) if code else ("Weekactie" if weekactie else ("" if regular else "Aanbieding"))
         out.append(promo(store, title, code, text, "", key=key, now=now, was=was, size=size, url=href, img=c.get("img") or ""))
     card_store.notes[store] = "" if out else "; ".join(diag)
     return out
@@ -363,8 +390,9 @@ def card_stores(stores):
                 res[s] = card_store(page, s)
                 log(f"{s}: {len(res[s])} aanbiedingen")
             except Exception as e:  # één winkel die faalt mag de rest niet stoppen
-                log(f"{s}: overgeslagen ({e})")
-                card_store.notes[s] = f"{type(e).__name__}: {str(e).splitlines()[0][:160]}"
+                fout = (str(e) or type(e).__name__).splitlines()[0][:160]
+                log(f"{s}: overgeslagen ({fout})")
+                card_store.notes[s] = f"{type(e).__name__}: {fout}"
             finally:
                 page.close()
         b.close()

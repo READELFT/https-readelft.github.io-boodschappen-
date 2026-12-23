@@ -6,12 +6,14 @@
 """
 import json
 import os
+import re
 import time
 from datetime import date
 
 import requests
 
-from .common import log, money, parse_deal, previous, promo
+from .afdeling import van_ah
+from .common import actie_tekst, log, money, prijs_en_actie, previous, promo
 from .stores import tm
 
 ACTOR = "ratatoskr~albert-heijn-scraper"
@@ -51,6 +53,32 @@ def _from_previous_site(_site_url=""):
     return previous(CACHE_NAME)
 
 
+def schapprijs(it):
+    """De gewone prijs in het schap. Bij een korting staat die in wasPrice; bij '2 voor 5.00' en '1+1 gratis' in price.
+    Staat er alleen 'BONUS', dan weten we de gewone prijs niet: 0."""
+    was, prijs = money(it.get("wasPrice")), money(it.get("price"))
+    if was:
+        return was
+    return 0.0 if re.fullmatch(r"\s*bonus\s*", it.get("promotionLabel") or "", re.I) else prijs
+
+
+def _actie(it):
+    """(gewone prijs, actiecode, tekst). Let op: quantityPrice is de prijs per stuk, niet voor het hele setje."""
+    label, prijs, was = (it.get("promotionLabel") or "").strip(), money(it.get("price")), money(it.get("wasPrice"))
+    normaal = schapprijs(it) or prijs
+    m = re.match(r"^(\d+)\s*gram\s*voor\s*(\d+[.,]\d{2})$", label, re.I)
+    if m:   # '100 GRAM VOOR 1.99' op een schaaltje van ca. 110 g
+        g = re.search(r"([\d.,]+)\s*(kg|g)\b", it.get("packSize") or "")
+        gewicht = float(g.group(1).replace(",", ".")) * (1000 if g.group(2) == "kg" else 1) if g else 0
+        nu = round(money(m.group(2)) * gewicht / int(m.group(1)), 2) if gewicht else 0
+        return normaal, f"f{nu:.2f}" if 0 < nu < normaal else "", label.lower().replace(".", ",")
+    normaal, code = prijs_en_actie(normaal, prijs if was else 0, label)
+    qf, qp = int(it.get("quantityFrom") or 0), float(it.get("quantityPrice") or 0)
+    if not code and qf > 1 and 0 < qp < normaal and not re.search("online", label, re.I):
+        code = f"n{qf}:{qf * qp:.2f}"
+    return normaal, code, actie_tekst(code, label, normaal) if code else ("" if re.search("online", label, re.I) else "Bonus")
+
+
 def _to_promos(items):
     today = date.today().isoformat()
     out = []
@@ -58,23 +86,27 @@ def _to_promos(items):
         start, end = str(it.get("promotionStart") or "")[:10], str(it.get("promotionEnd") or "")[:10]
         if (start and start > today) or (end and end < today):
             continue  # actie loopt (nog) niet
-        price, was = money(it.get("price")), money(it.get("wasPrice"))
-        label = it.get("promotionLabel") or ""
-        qf, qp = it.get("quantityFrom"), money(it.get("quantityPrice"))
-        if qf and int(qf) > 1 and qp:
-            code = f"n{int(qf)}:{qp:.2f}"
-        else:
-            # Is de bonusprijs bekend, dan is die exacter dan zelf narekenen
-            code = f"f{price:.2f}" if was and price < was else parse_deal(label, 0, 0)
+        normaal, code, tekst = _actie(it)
         pid = str(it.get("productId") or "")
         img = it.get("image") or it.get("imageUrl") or ""
         if not img and it.get("images"):
             first = it["images"][0]
             img = first.get("url", "") if isinstance(first, dict) else str(first)
-        out.append(promo("ah", it.get("name"), code, label or "Bonus", tm(end) if end else "",
-                         key=f"wi{pid}" if pid else "", now=price if was else 0, was=was or price,
-                         size=it.get("packSize") or "", url=it.get("url") or "", img=img))
+        out.append(promo("ah", it.get("name"), code, tekst, tm(end) if end else "", key=f"wi{pid}" if pid else "", was=normaal,
+                         size=it.get("packSize") or "", url=it.get("url") or "", img=img, vast=bool(schapprijs(it))))
     return out
+
+
+def ah_geheugen(lijst, oud):
+    """Onthoudt de schapprijzen die we in de Bonuslijst zien. Elke week staan er andere producten in, dus zo worden steeds meer
+    prijzen van AH vers. {wi-nummer: [naam, prijs, inhoud, link, foto, afdeling, datum]}"""
+    nieuw = dict(oud or {})
+    for it in (lijst or {}).get("items") or []:
+        prijs, m = schapprijs(it), re.search(r"/product/((wi\d+)/[^/?#]*)", it.get("url") or "")
+        if prijs > 0 and m and it.get("name"):
+            nieuw[m.group(2)] = [it["name"], prijs, it.get("packSize") or "", m.group(1), it.get("image") or "", van_ah(it.get("category"), it.get("subcategory")),
+                                 lijst.get("fetched") or date.today().isoformat()]
+    return nieuw
 
 
 def ah_bonus(out_dir):

@@ -16,8 +16,12 @@ import urllib.request
 
 SITE = os.environ.get("SITE_MAP") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 LIVE = (os.environ.get("SITE_URL") or "https://spaarmand.nl https://spaarmand.pages.dev").replace(",", " ").split()
-VAST = ["prices.json", "status.json", "top100.json", "deals.json", "ah_bonus.json", "kruidvat.json", "trekpleister.json", "winkels.json"]
-CATALOGUS = ["jumbo", "plus", "dirk", "dekamarkt", "hoogvliet", "spar", "vomar", "poiesz", "ekoplaza", "lidl"]
+VAST = ["prices.json", "status.json", "top100.json", "deals.json", "ah_bonus.json", "kruidvat.json", "trekpleister.json", "winkels.json",
+        "prijswacht.json", "oud.json", "bron.json", "ah_prijzen.json"]
+CATALOGUS = ["jumbo", "plus", "dirk", "dekamarkt", "hoogvliet", "spar", "vomar", "poiesz", "ekoplaza", "lidl", "action"]
+
+
+onzeker = set()   # bestanden waarvan we niet weten of ze bestaan, omdat de site niet goed antwoordde
 
 
 def get(base, name):
@@ -40,7 +44,17 @@ def get(base, name):
         except (OSError, ValueError):
             pass
         time.sleep(2 * (poging + 1))
+    onzeker.add(name)
     return None
+
+
+def winkels():
+    """De winkels die nu op de site staan (voor de prijsgeschiedenis)."""
+    try:
+        with open(os.path.join(SITE, "prijzen", "index.json"), encoding="utf-8") as f:
+            return [s["id"] for s in json.load(f)["stores"]]
+    except (OSError, ValueError, KeyError):
+        return []
 
 
 def put(name, data):
@@ -74,6 +88,7 @@ def prijzen():
             put(f, data)
         if ok:
             put("prijzen/index.json", idx)
+            onzeker.clear()
             print(f"prijzen van {len(files)} winkelbestanden opgehaald van {base}")
             return True
         shutil.rmtree(os.path.join(SITE, "prijzen"), ignore_errors=True)
@@ -81,7 +96,8 @@ def prijzen():
 
 
 def main():
-    for name in VAST + [f"catalogus/{c}.json" for c in CATALOGUS]:
+    prijzen()
+    for name in VAST + [f"catalogus/{c}.json" for c in CATALOGUS] + [f"historie/{w}.json" for w in winkels()]:
         if has(name):
             print(f"{name}: staat er al")
             continue
@@ -89,11 +105,15 @@ def main():
             data = get(base, name)
             if data:
                 put(name, data)
+                onzeker.discard(name)
                 print(f"{name} opgehaald van {base}")
                 break
         else:
             print(f"{name}: niet gevonden")
-    if not prijzen() and not has("prices.json"):
+    if onzeker:   # liever de vorige versie online laten dan gegevens kwijtraken
+        print("De site gaf geen goed antwoord voor: " + ", ".join(sorted(onzeker)) + ". Probeer het over een paar minuten nog een keer.")
+        return 1
+    if not has("prijzen/index.json") and not has("prices.json"):
         print("Geen prijzen gevonden: start eerst de workflow 'Prijzen en aanbiedingen bijwerken'.")
         return 1
     return 0
