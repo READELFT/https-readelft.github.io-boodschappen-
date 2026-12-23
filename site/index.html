@@ -25,6 +25,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--hero:#16447f}}
 :root.big{font-size:22px}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.45 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:6.2rem}
 h1,h2{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;line-height:1.05;margin:0}
 h2{font-size:clamp(1.7rem,5vw,2.2rem);margin:0 0 .6rem}
@@ -539,7 +540,7 @@ const distOf=sid=>{const nb=nearest();return nb&&nb[sid]?fkm(nb[sid].d):""};
 const kaartNodig=(sid,tx)=>sid=="ah"?"Bonuskaart nodig":/lidl plus/i.test(tx||"")?"Lidl Plus nodig":/klantenkaart/i.test(tx||"")?"Klantenkaart nodig":"";
 const kaartTag=(sid,tx)=>{const k=kaartNodig(sid,tx);return k?`<span class="tag" style="border:1.5px solid var(--line)">${k}</span>`:""};
 function cardHTML(t,s,q,best){const o=offer(t,s),sid=stores[s].id,nm=E(stores[s].n),dot=`<span class="dot" style="background:${COL[sid]||"#888"}"></span>`;
- if(!o)return s==ALDI?`<div class="card none">${picHTML("",t)}<span class="s">${dot}${nm}</span><span class="p">Prijs onbekend</span><span class="n mut">Aldi zet geen prijzen online. Weet jij de prijs?</span><div class="a"><button class="link" type="button" data-edit="${s}" data-t="${E(t)}">Aldi-prijs invullen</button></div></div>`:"";
+ if(!o)return s==ALDI?`<div class="card none">${picHTML("",t)}<span class="s">${dot}${nm}</span><span class="p">Prijs onbekend</span><span class="n mut">Dit vonden we niet bij Aldi. Weet jij de prijs?</span><div class="a"><button class="link" type="button" data-edit="${s}" data-t="${E(t)}">Aldi-prijs invullen</button></div></div>`:"";
  const c=cost(o.p,o.d,q),tags=[];
  if(best)tags.push('<span class="tag t-good">Goedkoopst</span>');
  if(o.d||o.txt)tags.push(`<span class="tag t-deal">${E(o.txt||lab(o.d))}${o.until?" · "+E(o.until):""}</span>`);if(!o.own&&(o.d||o.txt))tags.push(kaartTag(sid,o.txt));
@@ -550,7 +551,7 @@ function cardHTML(t,s,q,best){const o=offer(t,s),sid=stores[s].id,nm=E(stores[s]
  const g=grp(o.d);if(g>1&&q%g)tags.push(`<span class="mut" style="font-size:.9rem;font-weight:700;color:var(--acc)">Tip: neem er ${q+g-q%g}, dan betaal je ${fm(cost(o.p,o.d,q+g-q%g))}</span>`);
  const it=itemOf(t);
  const dk=distOf(sid),ch=chosenOf(t),hi=ch?ch==sid:best;if(ch==sid)tags.unshift('<span class="tag t-good">✓ Gekozen</span>');return `<div class="card cp${hi?" best":""}" data-sel="${s}" data-t="${E(t)}" aria-pressed="${ch==sid}" title="Kies deze winkel">${picHTML(o.img,o.n||t)}<span class="s">${dot}${nm}${dk?`<span class="km">${dk}</span>`:""}</span><span class="p eur">${fm(c)}</span><span class="n">${E(o.n)} <span class="mut">${E(o.z)}</span>${q>1?`<br><span class="mut">${q} stuks${o.d?"":`, ${fm(o.p)} per stuk`}</span>`:""}${o.up?`<br><span class="mut" style="font-size:.85rem">${o.up}</span>`:""}</span>${tags.length?`<div class="x">${tags.join("")}</div>`:""}
- <div class="a"><button class="link" type="button" ${s==ALDI?"data-edit":"data-kn"}="${s}" data-t="${E(t)}">${s==ALDI?"Prijs aanpassen":"Klopt deze prijs niet?"}</button>${s!=ALDI&&search(t)[s].length>1?`<button class="link" type="button" data-pick="${s}" data-t="${E(t)}">Ander product</button>`:""}${o.url?`<a href="${E(o.url)}" target="_blank" rel="noopener">Bekijk</a>`:""}</div></div>`}
+ <div class="a"><button class="link" type="button" ${o.i===undefined?"data-edit":"data-kn"}="${s}" data-t="${E(t)}">${o.i===undefined?"Prijs aanpassen":"Klopt deze prijs niet?"}</button>${o.i!==undefined&&search(t)[s].length>1?`<button class="link" type="button" data-pick="${s}" data-t="${E(t)}">Ander product</button>`:""}${o.url?`<a href="${E(o.url)}" target="_blank" rel="noopener">Bekijk</a>`:""}</div></div>`}
 
 // ---- Voorbeeldlijstjes ----
 const DEMO=[["week","🧺","Voor één week",["halfvolle melk","volkoren brood","eieren","kaas","aardappelen","kipfilet","tomaten","bananen","spaghetti","koffie","toiletpapier"]],
@@ -646,7 +647,7 @@ function renderActies(){const DG=$("dg"),K=$("dkop");$("dm").hidden=true;if(!D){
  const mijn=[];if(!q.length&&!actS)for(const it of st.items){let b=null;for(const k of aan){if(!hier(k)||!ready(k))continue;const o=offer(it.t,k);if(!o||o.i===undefined||o.own||!D.dv.has(o.i))continue;const c=cost(o.p,o.d,grp(o.d))/grp(o.d);if(!b||c<b.c)b={i:o.i,c}}if(b&&!mijn.includes(b.i))mijn.push(b.i)}
  const mijnH=mijn.length?`<h3 class="ah">Van je lijstje, nu in de actie</h3><div class="cards">${mijn.slice(0,6).map(i=>dealCard(i)).join("")}</div>`:"";
  if(!open&&!q.length){K.innerHTML="";const tel=new Map();for(const i of D.deals)tel.set(R(i)[0],(tel.get(R(i)[0])||0)+1);
-  const t=aan.filter(k=>k!=ALDI&&(tel.get(k)||!ready(k))).sort((a,b)=>(tel.get(b)||0)-(tel.get(a)||0)),leeg=aan.filter(k=>!t.includes(k)&&FOLDERS[stores[k].id]);
+  const t=aan.filter(k=>tel.get(k)||!ready(k)).sort((a,b)=>(tel.get(b)||0)-(tel.get(a)||0)),leeg=aan.filter(k=>!t.includes(k)&&FOLDERS[stores[k].id]);
   DG.innerHTML=`<h3 class="ah" style="margin-top:.4rem">Kies je supermarkt</h3><div class="wt">${t.map(k=>`<button type="button" class="wk" data-ak="${stores[k].id}">${logoHTML(stores[k].id)}<b>${E(stores[k].n)}</b><small>${ready(k)?`<span>${tel.get(k)==1?"1 actie":tel.get(k)+" acties"}</span>`:"laden…"}</small></button>`).join("")}${t.length>1?`<button type="button" class="wk" data-ak="alle"><span class="lg" aria-hidden="true" style="background:var(--pri);color:var(--onpri)">+</span><b>Alle winkels</b><small>door elkaar</small></button>`:""}${leeg.map(k=>`<a class="wk" href="${FOLDERS[stores[k].id]}" target="_blank" rel="noopener">${logoHTML(stores[k].id)}<b>${E(stores[k].n)}</b><small>Bekijk de folder</small></a>`).join("")}</div>
   <p class="mut" style="margin:.8rem 0 0;font-size:.95rem">Staat je winkel er niet bij? <button class="link" type="button" data-go="winkel">Kies andere winkels</button></p>${mijnH}`;return}
  const a=D.deals.filter(past),per=new Map();if(!q.length)for(const i of a){const k=soortOf(i);per.has(k)?per.get(k).push(i):per.set(k,[i])}
@@ -1160,7 +1161,7 @@ const TX=[
 ["Bekijk","View","Gör","عرض","Zobacz","Переглянути"],
 ["Door jou ingevuld","Entered by you","Senin girdiğin","أدخلته أنت","Wpisane przez Ciebie","Введено вами"],
 ["Prijs onbekend","Price unknown","Fiyat bilinmiyor","السعر غير معروف","Cena nieznana","Ціна невідома"],
-["Aldi zet geen prijzen online. Weet jij de prijs?","Aldi doesn't put prices online. Do you know the price?","Aldi fiyatları internete koymuyor. Fiyatı biliyor musun?","ألدي لا تنشر الأسعار على الإنترنت. هل تعرف السعر؟","Aldi nie publikuje cen online. Znasz cenę?","Aldi не публікує ціни онлайн. Знаєте ціну?"],
+["Dit vonden we niet bij Aldi. Weet jij de prijs?", "We did not find this at Aldi. Do you know the price?", "Bunu Aldi'de bulamadık. Fiyatı biliyor musun?", "لم نجد هذا في ألدي. هل تعرف السعر؟", "Nie znaleźliśmy tego w Aldi. Znasz cenę?", "Ми не знайшли цього в Aldi. Знаєш ціну?"],
 ["Aldi-prijs invullen","Enter Aldi price","Aldi fiyatını gir","أدخل سعر ألدي","Wpisz cenę Aldi","Ввести ціну Aldi"],
 ["Prijs aanpassen","Change price","Fiyatı değiştir","غيّر السعر","Zmień cenę","Змінити ціну"],
 ["Gevonden via barcode","Found by barcode","Barkodla bulundu","تم العثور عليه بالباركود","Znaleziono po kodzie","Знайдено за штрихкодом"],
