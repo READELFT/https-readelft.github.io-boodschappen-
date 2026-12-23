@@ -1,8 +1,10 @@
 """Tests met echte teksten zoals ze op de sites stonden (december 2026). Draai met: python -m pytest tests"""
 import json
+import re
 from datetime import date, datetime, timedelta, timezone
 
 from scraper import run as R
+from scraper import zelfde
 from scraper.common import nuxt_data, parse_deal, rsc_text, unit_price
 from scraper.stores import _json_after, parse_card
 
@@ -1006,3 +1008,144 @@ def test_rommel_eruit():
 def test_action_zonder_productpaginas():
     from scraper import catalogus as C
     assert C.STORES["action"]["proef"] is False and all(c.get("proef", True) for n, c in C.STORES.items() if n != "action")
+
+
+# ---------------- zelfde product bij meer winkels ----------------
+def _groepen(*regels):
+    """regels: 'winkel | naam | maat | prijs [| barcode]' -> welke regels samen één product zijn, bijvoorbeeld [{0, 1, 2}, {3, 4}]"""
+    p = []
+    for x in regels:
+        w, naam, maat, prijs, *ean = [d.strip() for d in x.split("|")]
+        p.append((w, naam, maat, float(prijs), ean[0] if ean else ""))
+    uit = zelfde.zelfde(p, merken="unox calve heineken snickers milner dalphin gordons liefmans pepsi healthy knorr honig smaakt grolsch olvarit gwoon axe bonduelle lipton kleenex zwitsal lays amstel robijn bio+ o.b. dove aperol ariel nestle sisi".split())
+    per = {}
+    for i, g in uit.items():
+        per.setdefault(g, set()).add(i)
+    return sorted(per.values(), key=min)
+
+
+def test_zelfde_product_andere_schrijfwijze():
+    assert _groepen("dirk | Unox Knaks mager | 400 g | 2.89", "jumbo | Unox Magere Knaks 400 g | 400 g | 2.99", "spar | Unox magere knaks | 400 Gram | 3.39", "plus | Unox Magere party knaks 34st | Per 400 g | 2.99") == [{0, 1, 2}]
+    assert _groepen("dirk | Healthy People Blauwe bosbes - framboos | 1 liter | 2.99", "plus | Healthy People Blauwe bosbes-framboos sap | Per 1000 ml | 3.29") == [{0, 1}]
+    # maatjes, kruiden en vulwoorden
+    assert _groepen("ah | Honig Kruidenmix voor bami speciaal | 37 g | 1.89", "plus | Honig Mix voor bami speciaal | Per 37 g | 1.89", "dirk | Honig Bami speciaal | 37 g | 1.85") == [{0, 1, 2}]
+    assert _groepen("ah | Knorr Champignon roomsaus | 300 ml | 2.99", "dekamarkt | Knorr Champignonroomsaus | 300 ml | 2.99", "vomar | Knorr Tomaten roomsaus | 300 ml | 2.99") == [{0, 1}]
+    assert _groepen("jumbo | Olvarit 12+ Maanden Spinazie Kip 250 g | 250 g | 1.79", "plus | Olvarit 12+mnd Spinazie Kip | Per 250 g | 1.85", "ah | Olvarit Spinazie kip 8m+ | 250 g | 1.75") == [{0, 1}]
+    assert _groepen("ah | Dove Men+care clean comfort douchegel | 250 ml | 3.29", "dirk | Dove Douchegel men care clean comfort | 250 ml | 2.99") == [{0, 1}]
+    assert _groepen("ah | o.b. ProComfort tampons super plus | 16 stuks | 3.19", "dekamarkt | O.B. Tampons pro comfort super plus | 16 stuks | 3.15", "poiesz | O.B. Tampons pro comfort super+ | 16 Stuks | 3.99") == [{0, 1, 2}]
+    # in een andere volgorde komt er hetzelfde uit, met hetzelfde nummer
+    p = [("dirk", "Unox Knaks mager", "400 g", 2.89, ""), ("jumbo", "Unox Magere Knaks 400 g", "400 g", 2.99, ""), ("spar", "Unox magere knaks", "400 Gram", 3.39, "")]
+    a, b = zelfde.zelfde(p, merken={"unox"}), zelfde.zelfde(p[::-1], merken={"unox"})
+    assert len(set(a.values()) | set(b.values())) == 1 and re.fullmatch(r"[0-9a-z]{6}", a[0])
+
+
+def test_bijna_hetzelfde_is_niet_hetzelfde():
+    for a, b in (("ah | Snickers ijs 5-pack | 5 stuks | 4.49", "spar | Snickers 5-pack | 5 stuks | 3.19"),
+                 ("ah | Gordon's Pink gin 0% | 0,7 l | 18.49", "plus | Gordon's Pink gin | Per 700 ml | 20.59"),
+                 ("spar | Liefmans fruitbier 0.0% | 250 ml | 1.69", "dirk | Liefmans Fruitbier | 250 ml | 1.75"),
+                 ("plus | Dalphin Mineraalwater met koolzuur | Per 9000 ml | 1.65", "hoogvliet | Dalphin Mineraalwater koolzuurvrij | 9 liter | 1.59"),
+                 ("ah | Healthy People Appel | 1 l | 2.99", "jumbo | Healthy People Sinaasappel 1 L | 1 L | 2.99"),
+                 ("ah | Smaakt Amandelen ongezoet | 200 g | 2.99", "jumbo | Smaakt Amandelen ongezouten | 200 g | 2.99"),
+                 ("dirk | G'woon Hondenvoer pate kip | 300 g | 0.85", "vomar | G'woon Kattenvoer Pate Kip | 300 gram | 0.79"),
+                 ("dirk | AXE Deospray dark temptation | 150 ml | 5.89", "jumbo | AXE Anti-Transpirant Spray Dark Temptation 150 ml | 150 ml | 7.49"),
+                 ("hoogvliet | Zwitsal Billendoekjes Sensitive | 57 stuks | 3.42", "ah | Zwitsal Sensitive billendoekjes 2-pack | 2 x 57 stuks | 6.29"),
+                 ("hoogvliet | Bio+ Biologische appel | 1 kilo | 3.98", "spar | Bio+ Bio appelsap | 1 Liter | 2.99"),
+                 ("dirk | O.B. Tampons pro comfort super | 16 Stuks | 2.99", "poiesz | O.B. Tampons pro comfort super+ | 16 Stuks | 3.49"),
+                 ("spar | Aperol | 200 Milliliter | 3.69", "lidl | Aperol | 0.2 L | 11.99"),
+                 ("ah | AH Halfvolle melk | 1 l | 0.99", "jumbo | Jumbo Halfvolle Melk 1 L | 1 L | 0.99"),
+                 ("ah | Komkommer | per stuk | 0.89", "jumbo | Komkommer | per stuk | 0.99"),
+                 ("ah | Lay's Naturel of paprika | 225 g | 2.09", "jumbo | Lay's Naturel 225 g | 225 g | 2.09")):
+        assert _groepen(a, b) == [], (a, b)
+
+
+def test_fles_of_multipack():
+    # 1 liter en 4 x 250 ml zijn even veel, maar niet hetzelfde. Plus zegt het niet: dan kijken we naar de prijs.
+    assert _groepen("jumbo | Pepsi Zero Sugar 1 L | 1 liter | 2.39", "dirk | Pepsi Zero 4x25 cl | 1 liter | 3.45", "plus | Pepsi Zero sugar | Per 1000 ml | 2.45", "spar | Pepsi zero | 1 Liter | 3.59",
+                    "vomar | Pepsi Zero 4x250ml Blik | 1000 ml | 3.39") == [{0, 2}, {1, 3, 4}]
+    assert _groepen("ah | Heineken Pilsener | 6 x 0,33 l | 6.65", "dirk | Heineken Pilsener 6x33 cl | 1,98 liter | 5.99", "plus | Heineken Premium pilsener bier blik | Per 1980 ml | 6.65", "plus | Heineken Premium pilsener coolcan blik | Per 1980 ml | 8.99",
+                    "jumbo | Heineken Premium Pilsener 0.0 Bier Blik 6 x 330ml | 6 x 330 ml | 6.19", "vomar | Heineken 0% 6x330ml Blik | 1980 ml | 5.59") == [{0, 1, 2}, {4, 5}]
+    assert zelfde.inhoud("Vivera Kaasschnitzel 2 Stuks 150 g", "150 g") == ("g", 150, 1)   # samen 150 gram, niet twee keer
+    assert zelfde.inhoud("Lipton Ice Tea Green 4 x 250 ml", "250 ml") == ("l", 1000, 4)
+    assert zelfde.inhoud("Spa Intense 6x500ml", "3 liter") == ("l", 3000, 6)
+    assert zelfde.inhoud("Fanta Cassis 4- pack", "1 liter") == ("l", 1000, 4)
+    assert zelfde.inhoud("Rio Mare Tonijnmoot 2-pack", "240 g") == ("g", 240, 2)
+    assert zelfde.inhoud("Swirl Pedaalemmerzakken", "2 x 20 stuks") == ("st", 40, 1)
+    assert zelfde.inhoud("Komkommer", "per stuk") is None
+    assert zelfde.inhoud("Grolsch Radler Blik 4 x 6 x 330ML", "6 x 330 ml") == ("l", 7920, 24)
+    assert zelfde.inhoud("Heineken Pilsener Blik 7+1 x 330ml", "330 ml") == ("l", 2640, 8)
+    assert zelfde.inhoud("Pampers maat 4+ 20 stuks", "") == ("st", 20, 1)
+
+
+def test_een_winkel_verkoopt_ze_allebei():
+    # Dekamarkt heeft gewone pindakaas én 100% pindakaas: dan is dat verschil dus belangrijk
+    assert _groepen("dekamarkt | Calvé Pindakaas | 350 g | 3.29", "dekamarkt | Calvé 100% pindakaas | 350 g | 4.45", "dirk | Calvé Pindakaas | 350 g | 3.29", "plus | Calvé 100% pindakaas | Per 350 g | 4.49", "lidl | Calvé pindakaas | 350 g | 1.99") == [{0, 2, 4}, {1, 3}]
+    # "Milner belegen" kan 30+ én 35+ zijn: dan gokken we niet
+    assert _groepen("ah | Milner Belegen 30+ plakken | 150 g | 3.29", "dirk | Milner Belegen 35+ plakken | 150 g | 2.99", "hoogvliet | Milner Belegen Plakken | 150 gram | 2.99", "jumbo | Milner Belegen 35+ plakken 150 g | 150 g | 3.09") == [{1, 3}]
+    # Bij Bonduelle zijn 'extra fijn' en gewoon twee producten
+    assert _groepen("ah | Bonduelle Tuinboontjes extra fijn | 265 g | 1.39", "ah | Bonduelle Tuinboontjes | 265 g | 1.29", "dirk | Bonduelle Tuinboontjes extra fijn | 265 g | 1.35") == [{0, 2}]
+
+
+def test_barcode_beslist():
+    a, b, c = "8712100000010", "8712100000027", "5000112546415"
+    # zelfde barcode, heel andere naam
+    assert _groepen(f"jumbo | Grolsch Premium Pilsner Beugel 45 cl | 450 ml | 1.39 | {a}", f"action | Grolsch beugelfles | 45 cl | 1.19 | {a}") == [{0, 1}]
+    # andere barcode: dan is 'bijna gelijk' niet genoeg
+    assert _groepen(f"jumbo | Robijn Wasmiddel Color | 1 l | 7.49 | {a}", f"action | Robijn Color original | 1 l | 6.99 | {b}") == []
+    assert _groepen("jumbo | Robijn Wasmiddel Color | 1 l | 7.49", "action | Robijn Color original | 1 l | 6.99") == [{0, 1}]
+    # een merk dat we niet kennen, maar wel dezelfde code
+    assert _groepen(f"jumbo | Onbekendmerk Zeep | 100 g | 1.49 | {c}", f"action | Zeep van Onbekendmerk | 100 g | 0.99 | {c}") == [{0, 1}]
+
+
+def test_nummer_in_de_rij():
+    stores = [{"id": "dirk"}, {"id": "jumbo"}, {"id": "spar"}]
+    rows = [[0, "Unox Knaks mager", 2.89, "400 g", "a", 0, 0, "", "", "", "", "", ""],
+            [1, "Unox Magere Knaks 400 g", 1.50, "400 g", "b", 2.99, 0, "", "p50", "50% korting", "2026-12-29", "", "", "", "v"],   # halve prijs: de gewone prijs telt
+            [2, "Unox magere knaks", 3.39, "400 Gram", "c", 0, 0, "", "", "", "", "", "", 1, "v"],
+            [2, "Losse komkommer", 0.99, "per stuk", "d", 0, 0, "", "", "", "", "", ""]] + [[k, f"Unox Product{n} smaak{n}", 2, "300 g", f"x{k}{n}", 0, 0, "", "", "", "", "", ""] for k in range(3) for n in range(4)]
+    oud = [list(r) for r in rows]
+    regel = zelfde.zet(stores, rows)
+    assert all(len(r) == 16 for r in rows) and rows[0][15] and rows[0][15] == rows[1][15] == rows[2][15] and rows[3][15] == ""
+    assert all(r[:len(o)] == o for r, o in zip(rows, oud))   # verder verandert er niets
+    assert regel.startswith("5 producten herkend bij meer winkels (0 bij vier of meer), samen 15 van de 16 regels")
+    kort = R.compact([{"id": s["id"], "u": ""} for s in stores], rows)
+    assert kort[0][15] == rows[0][15] and len(kort[3]) == 7   # lege velden achteraan gaan niet mee
+
+
+def test_oude_actieprijzen_eruit():
+    """Lidl had de pindakaas weken geleden voor 1,99. Dat willen we niemand meer als goedkoopste laten zien."""
+    def rij(w, prijs, merkje, nr="abc123"):
+        return [w, "Calvé pindakaas", prijs, "350 g", "x", 0, 0, "", "", "", "", "", "", merkje, "", nr]
+    oud, nu = rij(0, 1.99, 1), [rij(1, 3.49, ""), rij(2, 3.29, ""), rij(3, 3.35, 2)]
+    assert zelfde.oude_acties([oud] + nu) == [oud]
+    assert zelfde.oude_acties([rij(0, 1.99, "")] + nu) == []          # deze prijs is van vandaag: dan is hij echt zo goedkoop
+    assert zelfde.oude_acties([rij(0, 2.79, 1)] + nu) == []           # een beetje goedkoper kan best
+    assert zelfde.oude_acties([oud, nu[0], nu[2]]) == []              # maar één winkel om mee te vergelijken: te weinig
+    assert zelfde.oude_acties([rij(0, 1.99, 1, "")] + nu) == []       # niet herkend, dan weten we het ook niet
+
+
+def test_wasmiddel_in_wasbeurten_of_liters():
+    # Albert Heijn schrijft wasbeurten, DekaMarkt liters: DekaMarkt zegt hoeveel wasbeurten er in die fles zitten
+    assert _groepen("ah | Robijn Klein & krachtig color wasmiddel | 22 wasbeurten | 17.99", "dekamarkt | Robijn Vloeibaar wasmiddel k&k color 22 wasbeurten | 665 ml | 16.49", "jumbo | Robijn Klein & Krachtig Wasmiddel Color 665 ML | 665 ml | 19.59") == [{0, 1, 2}]
+    # 19 en 24 wasbeurten uit dezelfde fles: oude en nieuwe versie, dat is niet hetzelfde
+    assert _groepen("plus | Robijn Klein & krachtig black velvet 19sc | Per 665 ml | 11.19", "jumbo | Robijn Klein & Krachtig Wasmiddel Black Velvet 24 wasbeurten | 665 ml | 14.59") == []
+    # zonder andere winkel weten we het niet
+    assert _groepen("ah | Robijn Klein & krachtig color wasmiddel | 22 wasbeurten | 17.99", "jumbo | Robijn Klein & Krachtig Wasmiddel Color 665 ML | 665 ml | 19.59") == []
+    # capsules: elke winkel een eigen naam. 'Pods+' is een duurdere soort dan 'pods'
+    assert _groepen("ah | Ariel 3-in-1 pods color wasmiddelcapsules | 15 wasbeurten | 12.99", "dirk | Ariel All-in-1 pods color | 15 Stuks | 11.19", "vomar | Ariel pods color 15st | 15 stuks | 11.19", "vomar | Ariel pods+ color 15st | 15 stuks | 15.99",
+                    "jumbo | Ariel All-in-1 Pods Wasmiddel Kleur, 15 Wasbeurten |  | 12.39") == [{0, 1, 2, 4}]
+    assert _groepen("ah | Ariel 4in1 pods+ black wasmiddelcapsules | 15 wasbeurten | 15.99", "jumbo | Ariel 4in1 Pods Zwart Wasmiddel 15 Capsules |  | 15.99") == [{0, 1}]
+
+
+def test_andere_schrijfwijze_van_de_maat():
+    for naam, maat, uit in (("Alfa Bier", "50 Centiliter", ("l", 500, 1)), ("Dreft Citroen", "520 Mililiters", ("l", 520, 1)), ("Ariel Color", "0.9 Liters", ("l", 900, 1)), ("Ariel Waspoeder", "1.25 KGrams", ("g", 1250, 1)),
+                            ("Cheetos Chips", "185 GRM", ("g", 185, 1)), ("Gourmet Kroketjes", "6 stuks, 240 g", ("g", 240, 1))):
+        assert zelfde.inhoud(naam, maat) == uit
+    assert _groepen("plus | Nestlé 6+ Yogolino toetje aardbei | Per 400 g | 3.29", "dirk | Nestlé Yogolino 6+ maanden aardbei | 400 g | 2.99", "vomar | Nestle 12m Yogolino Aardbei | 400 gram | 3.29") == [{0, 1}]
+    assert _groepen("hoogvliet | Sisi Sinas zero | 1.5 liter | 2.44", "spar | SiSi Frisdrank orange 0% suiker | 1.5 Liter | 3.09", "dirk | Sisi Sinas | 1,5 liter | 2.29") == [{0, 1}]
+
+
+def test_prijs_per_kilo_of_liter():
+    for prijs, maat, uit in ((2, "500 g", (4, "kg")), (3, "6 x 0,5 l", (1, "l")), (1.98, "Per 330 ml", (6, "l")), (4, "ca. 2 kg", (2, "kg")), (1, "50 cl", (2, "l")),
+                             (2.4, "6 stuks, 240 g", (10, "kg")), (3, "2 stuks, 300 ml", (10, "l")), (4.44, "185 GRM", (24, "kg")), (4.44, "185 Mililiters", (24, "l")), (9, "0.9 Liters", (10, "l")),
+                             (12, "1.25 KGrams", (9.6, "kg")), (30, "6 x 2 x 500 g \u2022 Zonder doos", (5, "kg")), (1, "per stuk", (0, "")), (1, "4 pers | 40 min", (0, "")), (1, "2 x 20 stuks", (0, "")), (1, "20 cups", (0, "")), (1, "", (0, ""))):
+        assert unit_price(prijs, maat) == uit, maat
