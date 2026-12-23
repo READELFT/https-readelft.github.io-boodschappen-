@@ -11,6 +11,7 @@ Gebruik:  python -m scraper.controle                (na de prijzenrun)
 import glob
 import json
 import os
+import subprocess
 import sys
 
 import requests
@@ -72,6 +73,34 @@ def problems_catalogus():
     return out
 
 
+def maak_top100():
+    """Laat de zoekcode van de app de meest gekochte boodschappen opzoeken (scraper/top100.mjs, met Node)."""
+    try:
+        r = subprocess.run(["node", os.path.join(os.path.dirname(__file__), "top100.mjs"), SITE],
+                           capture_output=True, text=True, timeout=300)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        log(f"Top 100: controle kon niet draaien ({e})")
+        return False
+    log("Top 100 boodschappen:\n" + (r.stdout or r.stderr)[-3000:])
+    return r.returncode == 0
+
+
+def problems_top100(new, old):
+    """Alleen nieuwe fouten sinds de vorige run, zodat er niet elke dag dezelfde mail komt."""
+    if not new or not old:
+        return []
+    out = []
+    before = {(w, q) for w, q, _ in old.get("fout", [])}
+    fresh = [f"{w}: bij '{q}' komt nu '{n}' als eerste" for w, q, n in new.get("fout", []) if (w, q) not in before]
+    if len(fresh) >= 3:
+        out += fresh[:15]
+    for store, o in (old.get("winkels") or {}).items():
+        n = (new.get("winkels") or {}).get(store)
+        if n and o["goed"] >= 40 and n["goed"] < o["goed"] - 10:
+            out.append(f"{store}: van de {new.get('woorden')} gewone boodschappen vindt de app er nog {n['goed']} (eerst {o['goed']})")
+    return out
+
+
 def send(subject, lines):
     run = os.environ.get("RUN_URL", "")
     body = "Hallo,\n\nDe automatische controle van Spaarmand zag het volgende:\n\n" + \
@@ -104,6 +133,10 @@ def main(argv):
             log("Assortiment: alles in orde, geen mail nodig.")
         return
     found = problems_prices(_load(os.path.join(SITE, "status.json")), previous("status.json"))
+    if maak_top100():
+        found += problems_top100(_load(os.path.join(SITE, "top100.json")), previous("top100.json"))
+    else:
+        found.append("De controle van de gewone boodschappen kon niet draaien.")
     if found:
         send("Spaarmand: let op bij de prijzen", found)
     else:
