@@ -939,3 +939,70 @@ def test_vasthouden(monkeypatch):
     uit, _, rows, _, status = proef(4, 3)   # drie producten gelezen is ook niet goed; na vier dagen weten we niet of de actie zonder einddatum nog loopt
     assert uit == {"aldi": dag(4)} and len(rows) == 35 and [r[8] for r in rows[1:5]] == ["f0.39", "", "", ""] and "al 4 dagen niet gelezen" in status["aldi"]
     assert proef(1, 30)[0] == {} and proef(9, 0)[0] == {}   # genoeg gelezen, of te lang geleden
+
+
+def _aldi(naam, nr, nu, was="", label="", voor=""):
+    """Een kaartje van Aldi. voor = wat de browser voor de namen zet ('product-tile-grid-product-tile-9-')."""
+    return (f'<div class="product-tile" data-testid="x"><h2 class="heading product-tile__content__upper__product-name" data-testid="{voor}product-name">{naam}</h2>'
+            + (f'<div class="tag__promo"><span class="tag__label label" title="{label}" data-testid="{voor}tag-promo-label">{label}</span></div>' if label else "")
+            + f'<span class="tag__label tag__label--price" data-testid="{voor}tag-current-price-amount">{nu}</span>'
+            + (f'<div class="tag__cross-price"><span class="tag__label strike-price"><span>{was}</span></span></div>' if was else "")
+            + f'<span class="tag__marker tag__marker--salesunit">10 stuks</span><a href="https://www.aldi.nl/product/x-{nr}.html">x</a></div>')
+
+
+def test_aldi_label_in_de_browser():
+    """'2 VOOR 3.00' werd één zak van 3,70 voor 3,00, omdat het label in de browser anders heet."""
+    from scraper.catalog import parse_aldi_tiles
+    for voor in ("", "product-tile-grid-product-tile-9-"):
+        it = parse_aldi_tiles(_aldi("Schnittbroodjes", "1221046", "3.00", "3.70", "2 VOOR", voor))[0]
+        assert (it["price"], it["code"], it["text"], it["was"]) == (1.85, "n2:3.00", "2 voor 3,00", 0.0), voor
+
+
+def test_aldi_folder_lukt_niet_meteen(monkeypatch):
+    from scraper import catalog as A
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    monkeypatch.setattr(A, "allowed", lambda u: True)
+    vol = "<h2>Weekacties</h2>" + _aldi("Kaas", "1200001", "1.49", "1.73", "-13%")
+
+    class Tab:
+        def __init__(self, *beurten):
+            self.beurten, self.nu, self.keer = list(beurten), "", 0
+
+        def goto(self, url, **k):
+            self.keer += 1
+            b = self.beurten.pop(0)
+            if isinstance(b, Exception):
+                raise b
+            self.nu = b[1]
+            return type("R", (), {"status": b[0], "ok": b[0] < 400})()
+
+        def wait_for_timeout(self, ms):
+            pass
+
+        def content(self):
+            return self.nu
+
+    t = Tab((200, vol))
+    uit, reden = A._folder(t)
+    assert [x["name"] for x, _ in uit] == ["Kaas"] and reden == "" and t.keer == 1
+    uit, reden = A._folder(Tab(Exception("net::ERR_TIMED_OUT\nlang verhaal"), (503, ""), (200, vol)))
+    assert len(uit) == 1 and reden == ""
+    assert A._folder(Tab((200, "leeg"), (200, "leeg"), (200, "leeg"))) == ([], "geen aanbiedingen op de pagina gevonden")
+    t = Tab((403, ""))
+    uit, reden = A._folder(t)
+    assert uit == [] and "403" in reden and t.keer == 1   # een weigering proberen we niet nog eens
+
+
+def test_rommel_eruit():
+    stores = [{"id": "lidl"}, {"id": "dirk"}]
+    rij = lambda si, naam, prijs: [si, naam, prijs, "", "x", 0, 0, "", "", "", "", "", ""]
+    rows = [rij(0, "Mars display", 1.0), rij(0, "Test artikel BP", 0.01), rij(0, "Statiegeld Gerardus FL", 0.1), rij(0, "Pils losse fles", 0.32), rij(0, "11.12.2026", 1.0), rij(0, "Vanillesuiker 8 g", 0.19),
+            rij(1, "Fruittella dummy", 1.0), rij(1, "Pritt poster buddies", 3.0), rij(1, "Stickerjacht", 0.01)]
+    R.netjes(rows, stores)
+    assert [r[1] for r in rows] == ["Pils losse fles", "Vanillesuiker 8 g", "Fruittella dummy", "Pritt poster buddies"]
+    assert rows[1][3] == "8 g"
+
+
+def test_action_zonder_productpaginas():
+    from scraper import catalogus as C
+    assert C.STORES["action"]["proef"] is False and all(c.get("proef", True) for n, c in C.STORES.items() if n != "action")
