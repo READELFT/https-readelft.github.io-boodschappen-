@@ -322,7 +322,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);z-index:9;padding-bottom:env(safe-area-inset-bottom)}
-nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.2rem;padding-top:.35rem;padding-bottom:.35rem}
+nav .wrap{display:flex;gap:.15rem;padding-top:.35rem;padding-bottom:.35rem}
 nav button{background:none;border:0;border-radius:14px;min-height:4.6rem;padding:0 .1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;font-size:.82rem;font-weight:700;color:var(--mut);position:relative;line-height:1.1}
 nav button svg{width:1.7rem;height:1.7rem}
 nav button[aria-current=page]{background:var(--pri);color:var(--onpri)}
@@ -337,10 +337,13 @@ nav .cnt{position:absolute;top:.3rem;inset-inline-end:calc(50% - 1.9rem);backgro
  html{height:100%;overflow:hidden;background:var(--bg)}
  body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:var(--hero);padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
  #rol{flex:1 1 0;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--bg)}
+ nav .wrap{padding-left:5px;padding-right:5px;gap:1px}
+ nav button{flex:1 1 auto;min-width:min-content;padding:0 5px;font-size:clamp(11px,3.15vw,.82rem);white-space:nowrap}
  nav{position:relative;flex:none;padding-bottom:max(0px,calc(env(safe-area-inset-bottom) - .5rem))}
  #mw{top:env(safe-area-inset-top)}
  #sh{padding-bottom:calc(1.6rem + env(safe-area-inset-bottom))}
 }
+@media (max-width:339.98px){nav button{padding:0 2px;font-size:10.5px}}
 #sh h3{margin:0 0 .3rem;font-size:1.35rem}
 #sh input.af{width:100%;min-height:3.6rem;border-radius:14px;border:3px solid var(--pri);padding:0 1rem;font-size:1.2rem;background:var(--bg);color:var(--ink)}
 #sh .chk{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-weight:600;margin-top:1.1rem}
