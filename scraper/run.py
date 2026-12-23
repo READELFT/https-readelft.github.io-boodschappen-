@@ -24,9 +24,9 @@ from .apify_ah import ah_bonus, ah_geheugen
 from . import locations
 from .kruidvat import kruidvat
 from .catalog import aldi_catalog
-from . import historie, kwaliteit
+from . import historie, kwaliteit, zelfde
 from .afdeling import Rader, van_pad
-from .common import Blocked, Onbereikbaar, actie_tekst, log, maat_uit_naam, prijs_en_actie, unit_price, previous
+from .common import Blocked, Onbereikbaar, actie_tekst, barcode, log, maat_uit_naam, prijs_en_actie, unit_price, previous
 from .catalogus import STORES as CAT_STORES, goede_naam, run_store
 from .lezers import dag_van
 
@@ -500,6 +500,44 @@ def compact(stores, rows):
     return out
 
 
+def barcodes_erbij(rows):
+    """Jumbo en Action zetten de barcode in de naam van de foto. Zo kennen we er duizenden, ook van producten die vannacht niet gelezen zijn."""
+    for r in rows:
+        if not r[12] and r[11]:
+            r[12] = barcode(r[11].split("?")[0].rsplit("/", 1)[-1])
+    codes = [str(r[12]).lstrip("0") for r in rows if r[12]]
+    return f"{len(set(codes))} verschillende, bij {len(codes)} producten"
+
+
+def schrijf_codes(stores, rijen, folder):
+    """Kleine bestanden voor de scanner van de app: barcode -> [groep, naam, inhoud, foto, {winkel: [prijs, actiecode]}].
+    Zo vindt de app een product ook als iemand de winkel waarvan we de barcode kennen niet aan heeft staan.
+    Alle codes met dezelfde twee cijfers vóór het laatste cijfer staan bij elkaar: per scan is dan maar één klein bestand nodig."""
+    def veld(r, k):
+        return r[k] if len(r) > k else ""
+    groep, per_code, bak = {}, {}, {}
+    for r in rijen:
+        if veld(r, 15):
+            groep.setdefault(r[15], []).append(r)
+        if veld(r, 12):
+            per_code.setdefault(str(r[12]).lstrip("0"), []).append(r)
+    for code, zelf in per_code.items():
+        nr = max((veld(r, 15) for r in zelf), key=lambda g: len(groep.get(g, [])))
+        alle = groep.get(nr, []) + [r for r in zelf if veld(r, 15) != nr or not nr]
+        kort = min((r for r in alle if " " in r[1]), key=lambda r: (len(r[1]), r[1]), default=zelf[0])   # de kortste naam vindt de meeste andere winkels
+        prijs = {}
+        for r in sorted(alle, key=lambda r: (veld(r, 13) == 1, r[2])):
+            prijs.setdefault(stores[r[0]]["id"], [r[2]] + ([r[8]] if veld(r, 8) else []))
+        bak.setdefault(code[-3:-1], {})[code] = [nr, kort[1], kort[3] or next((r[3] for r in alle if r[3]), ""),
+                                                 next((r[11] for r in zelf + alle if veld(r, 11)), ""), prijs]
+    if bak:
+        os.makedirs(os.path.join(folder, "codes"))
+    for k, d in bak.items():
+        with open(os.path.join(folder, "codes", f"{k}.json"), "w", encoding="utf-8") as f:
+            json.dump(dict(sorted(d.items())), f, ensure_ascii=False, separators=(",", ":"))
+    return len(per_code)
+
+
 PART_MAX = 20 * 1048576    # zo groot mag één bestand worden; Cloudflare weigert boven 25 MiB
 
 
@@ -511,8 +549,13 @@ def write_split(stores, rows, today, out=None, part_max=PART_MAX, datum=None):
     folder = os.path.join(out or OUT, "prijzen")
     shutil.rmtree(folder, ignore_errors=True)
     os.makedirs(folder)
-    per = {}
-    for r in compact(stores, rows):
+    per, rijen = {}, compact(stores, rows)
+    try:
+        codes = schrijf_codes(stores, rijen, folder)
+    except Exception as e:   # zonder deze bestanden zoekt de scanner op naam; de prijzen gaan voor
+        log(f"codes voor de scanner: fout {type(e).__name__}: {e}")
+        codes = 0
+    for r in rijen:
         per.setdefault(r[0], []).append(json.dumps([0] + r[1:], ensure_ascii=False, separators=(",", ":")))
     index = []
     for si, st in enumerate(stores):
@@ -540,7 +583,7 @@ def write_split(stores, rows, today, out=None, part_max=PART_MAX, datum=None):
         if d and d != today:
             index[-1]["d"] = d
     with open(os.path.join(folder, "index.json"), "w", encoding="utf-8") as fh:
-        json.dump({"date": today, "stores": index}, fh, ensure_ascii=False, separators=(",", ":"))
+        json.dump({"date": today, "stores": index, "codes": codes}, fh, ensure_ascii=False, separators=(",", ":"))
     return index
 
 
@@ -679,6 +722,19 @@ def main(argv):
         status["prijsgeschiedenis"] = f"fout: {type(e).__name__}: {e}"
     for s in (set(CAT_STORES) | {"aldi"}) - eigen:   # andere winkels houden hun geschiedenis ook als ze vandaag niet gelezen zijn
         bewaard(f"historie/{s}.json")
+    try:
+        status["barcodes"] = barcodes_erbij(rows)
+    except Exception as e:
+        status["barcodes"] = f"fout: {type(e).__name__}: {e}"
+    try:
+        status["zelfde product"] = zelfde.zet(stores, rows)
+        weg = zelfde.oude_acties(rows)
+        ids = {id(r) for r in weg}
+        rows[:] = [r for r in rows if id(r) not in ids]
+        status["oude actieprijzen"] = f"{len(weg)} weggehaald" + (": " + "; ".join(f"{stores[r[0]]['id']} {r[1]} {r[2]:.2f}" for r in weg[:12]) if weg else "")
+    except Exception as e:   # dan zoekt de app op woorden, zoals vroeger
+        status["zelfde product"] = f"fout: {type(e).__name__}: {e}"
+    log(f"zelfde product: {status['zelfde product']}")
     try:
         status["winkels"] = locations.update(OUT)
     except Exception as e:

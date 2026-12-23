@@ -55,6 +55,10 @@ def problems_prices(new, old):
         after = now_d.get(store, 0)
         if before >= 20 and after < before * 0.4:
             out.append(f"{store}: aantal aanbiedingen gedaald van {before} naar {after}")
+    for sleutel, wat in (("zelfde product", "producten bij meer winkels herkend"), ("barcodes", "barcodes bekend")):
+        nu, eerst = ((str((x or {}).get("stores", {}).get(sleutel, "")).split() or ["0"])[0] for x in (new, old))
+        if nu.isdigit() and eerst.isdigit() and int(nu) < int(eerst) * 0.6:
+            out.append(f"{sleutel}: nog maar {nu} {wat} (eerst {eerst})")
     return out
 
 

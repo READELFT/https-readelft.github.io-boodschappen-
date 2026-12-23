@@ -482,25 +482,25 @@ def _groepeer(leden, zwak):
     prijs = {k: _midden([x[2] for x in v]) for k, v in soort.items()}
     codes = {k: {x[4] for x in v if x[4]} for k, v in soort.items()}
     eenheid = {k: {x[5] for x in v} for k, v in soort.items()}
-    ja = {k: set() for k in sleutels}
+    lijkt = {k: set() for k in sleutels}   # de namen passen bij elkaar
     for n, k in enumerate(sleutels):
-        for m in sleutels[n + 1:]:
-            if codes[k] and codes[m]:   # twee barcodes: die weten het beter dan wij
-                goed = bool(codes[k] & codes[m])
-            else:   # 1 kilo 'appel' en 1 liter 'appelsap' is niet hetzelfde
-                goed = past(k, m, zwak, prijs[k], prijs[m]) and (eenheid[k] & eenheid[m] or _drank(k.woorden) == _drank(m.woorden))
-            if goed:
-                ja[k].add(m)
-                ja[m].add(k)
+        for m in sleutels[n + 1:]:   # 1 kilo 'appel' en 1 liter 'appelsap' is niet hetzelfde
+            if codes[k] & codes[m] or past(k, m, zwak, prijs[k], prijs[m]) and (eenheid[k] & eenheid[m] or _drank(k.woorden) == _drank(m.woorden)):
+                lijkt[k].add(m)
+                lijkt[m].add(k)
+    ja = {k: {m for m in v if not (codes[k] and codes[m]) or codes[k] & codes[m]} for k, v in lijkt.items()}   # twee barcodes: die weten het beter dan wij
 
     def dubbel(k, m):   # staat hetzelfde product twee keer bij één winkel?
         return codes[k] & codes[m] or (k.woorden == m.woorden and k.verpakking == m.verpakking and k.proc == m.proc and max(prijs[k], prijs[m]) / min(prijs[k], prijs[m]) < 1.1)
+
+    def klopt(x, y, g, h):   # past het product met dezelfde barcode erbij, dan is het ook goed
+        return y in ja[x] or any(y in ja[z] and codes[z] & codes[x] for z in g) or any(x in ja[z] and codes[z] & codes[y] for z in h)
 
     # Verkoopt één winkel twee varianten die bijna gelijk heten, dan maakt dat ene verschil hier dus wél uit: het percentage, het vulwoord of de verpakking.
     # Gaat het om een gewoon omschrijvend woord ('reep', 'bier'), dan geldt dat alleen bij dat ene product; bij andere woorden ('original', 'premium') bij alles van dit merk.
     telt, telt_hier, telt_ook = set(), set(), set()
     for k in sleutels:
-        for m in ja[k]:
+        for m in lijkt[k]:
             if winkels[k] & winkels[m] and not dubbel(k, m):
                 if k.proc != m.proc:
                     telt_ook |= {(k.woorden, "proc"), (m.woorden, "proc")}
@@ -523,11 +523,11 @@ def _groepeer(leden, zwak):
             continue
         if any((x.woorden, wat) in telt_ook and getattr(k, wat) != getattr(m, wat) for wat in ("verpakking", "proc") for x in (k, m)):
             continue
-        if any(y not in ja[x] or winkels[x] & winkels[y] and not dubbel(x, y) for x in g for y in h):   # past niet bij iedereen in de groep: dan weten we het niet zeker
+        if any(not klopt(x, y, g, h) or winkels[x] & winkels[y] and not dubbel(x, y) for x in g for y in h):   # past niet bij iedereen in de groep: dan weten we het niet zeker
             continue
         # Past k net zo goed bij iets dat niet bij m past ("Milner belegen" bij 30+ én bij 15+)? Dan is het gokken.
         samen = set(g) | set(h)
-        if any(z not in ja[ander] and _net_zo_goed(x, z, ander) for x, ander in ((k, m), (m, k)) for z in ja[x] - samen):
+        if any(z not in lijkt[ander] and not codes[x] & codes[z] and _net_zo_goed(x, z, ander) for x, ander in ((k, m), (m, k)) for z in lijkt[x] - samen):
             continue
         g.extend(h)
         for x in h:
@@ -619,22 +619,24 @@ def zelfde(producten, merken=None):
 
 def _barcodes(producten, uit, bezet):
     """Zelfde barcode is altijd hetzelfde product, ook als we het merk niet kennen of de naam heel anders is."""
-    per = collections.defaultdict(list)
+    per, groep = collections.defaultdict(list), collections.defaultdict(list)
     for i, p in enumerate(producten):
         if p[4] and p[3]:
             per[str(p[4]).lstrip("0")].append(i)
-    nieuw = 0
+    for i, nr in uit.items():
+        groep[nr].append(i)
     for code, rijen in per.items():
         if len({producten[i][0] for i in rijen}) < 2:
             continue
-        groepen = collections.Counter(uit[i] for i in rijen if i in uit)
-        if len(groepen) > 1:   # twee groepen die hetzelfde blijken: alles bij de grootste, zolang geen winkel er dan twee verschillende producten in heeft
-            continue
-        nr = next(iter(groepen), "") or _nummer(f"barcode {code}", bezet)
-        for i in rijen:
-            nieuw += i not in uit
+        nrs = sorted({uit[i] for i in rijen if i in uit}, key=lambda nr: (-len(groep[nr]), nr))
+        nr = nrs[0] if nrs else _nummer(f"barcode {code}", bezet)
+        for ander in nrs[1:]:   # twee groepen die hetzelfde blijken: samen, zolang geen winkel er dan twee verschillende producten in heeft
+            if not {producten[i][0] for i in groep[nr]} & {producten[i][0] for i in groep[ander]}:
+                groep[nr] += groep.pop(ander)
+        if len(nrs) < 2:
+            groep[nr] += [i for i in rijen if i not in uit]
+        for i in groep[nr]:
             uit[i] = nr
-    return nieuw
 
 
 def _nummer(sleutel, bezet):
@@ -672,7 +674,8 @@ def zet(stores, rows):
     for r in rows:
         r.extend([""] * (16 - len(r)))
     # De gewone prijs telt, niet de actieprijs: anders lijkt een halve prijs op een andere verpakking
-    p = [(stores[r[0]]["id"], r[1], r[3], max(r[2] or 0, r[5] or 0), r[12]) for r in rows]
+    # Korte codes die met een 2 beginnen maakt een winkel zelf (vooral Lidl): die zeggen niets over een andere winkel
+    p = [(stores[r[0]]["id"], r[1], r[3], max(r[2] or 0, r[5] or 0), "" if len(str(r[12])) == 8 and str(r[12])[0] == "2" else r[12]) for r in rows]
     uit = zelfde(p)
     winkels, codes = collections.defaultdict(set), collections.defaultdict(set)
     for i, r in enumerate(rows):

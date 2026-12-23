@@ -293,15 +293,19 @@ def actie_tekst(code, label="", prijs=0):
     return f"Nu € {_komma(float(code[1:]))}"
 
 
+EENHEID = r"(kg|kilo|kilogram|kgrams?|g|gr|grm|grams?|l|ltr|liters?|ml|mill?iliters?|cl|centiliters?)\b"
+
+
 def unit_price(price, size):
     """Prijs per kg of liter, als de verpakking dat toelaat."""
     t = re.sub(r"^(per|ca\.?|circa)\s+", "", (size or "").lower().replace(",", ".").strip())
+    t = re.sub(r"^\d+\s*(?:stuks?|st|plakken|plakjes|porties|kopjes|zakjes)\.\s+(?=[\d.]+\s*[a-z])", "", t)   # Aldi: '6 stuks, 240 g' is samen 240 gram
     try:
-        m = re.match(r"^(\d+)\s*x\s*([\d.]+)\s*(kg|kilo|kilogram|g|gr|gram|l|liter|ml|milliliter|cl|centiliter)\b", t)
+        m = re.match(r"^(\d+)\s*x\s*(?:(\d+)\s*x\s*)?([\d.]+)\s*" + EENHEID, t)
         if m:
-            q, u = int(m.group(1)) * float(m.group(2)), m.group(3)
+            q, u = int(m.group(1)) * int(m.group(2) or 1) * float(m.group(3)), m.group(4)
         else:
-            m = re.match(r"^([\d.]+)\s*(kg|kilo|kilogram|g|gr|gram|l|liter|ml|milliliter|cl|centiliter)\b", t)
+            m = re.match(r"^([\d.]+)\s*" + EENHEID, t)
             if not m:
                 return 0, ""
             q, u = float(m.group(1)), m.group(2)
@@ -309,13 +313,13 @@ def unit_price(price, size):
         return 0, ""
     if q <= 0:
         return 0, ""
-    if u in ("g", "gr", "gram"):
-        q, u = q / 1000, "kg"
-    elif u in ("kg", "kilo", "kilogram"):
+    if u.startswith("k"):
         u = "kg"
-    elif u in ("ml", "milliliter"):
+    elif u.startswith("g"):
+        q, u = q / 1000, "kg"
+    elif u.startswith("m"):
         q, u = q / 1000, "l"
-    elif u in ("cl", "centiliter"):
+    elif u.startswith("c"):
         q, u = q / 100, "l"
     else:
         u = "l"
@@ -337,16 +341,18 @@ def maat_uit_naam(naam):
 
 
 def geldige_ean(c):
-    """Een echte barcode (EAN-13 met kloppend controlecijfer), anders ''. EAN-8 mag ook."""
+    """Een echte barcode met kloppend controlecijfer (13 cijfers, of een korte van 8), anders ''."""
     c = re.sub(r"\D", "", str(c or ""))
     if len(c) == 14 and c[0] == "0":
         c = c[1:]
+    if len(c) == 13 and c.startswith("00000"):   # een korte code met nullen ervoor
+        c = c[5:]
     if len(c) == 12:
         c = "0" + c
     if len(c) not in (8, 13) or not int(c or 0):
         return ""
-    if len(c) == 13 and (c[0] == "2" or c.startswith("000")):   # 2... = eigen weegcodes van de winkel, die zijn niet uniek
-        return ""
+    if len(c) == 13 and (c[0] == "2" or c.startswith("000") or "14" <= c[:2] <= "19"):
+        return ""   # 2... = eigen weegcodes van de winkel, die zijn niet uniek; 14 t/m 19 bestaat niet en is meestal een tijdstempel
     som = sum(int(x) * (3 if i % 2 else 1) for i, x in enumerate(reversed(c)))
     return c if som % 10 == 0 else ""
 
@@ -354,8 +360,8 @@ def geldige_ean(c):
 def barcode(tekst):
     """Zoekt een echte barcode in een tekst zoals de naam van een foto."""
     for m in re.finditer(r"(?<!\d)0?(\d{13})(?!\d)", tekst or ""):
-        c = m.group(1)
-        if not c.startswith("17") and geldige_ean(c):   # 17... is bijna altijd een tijdstempel
+        c = geldige_ean(m.group(1))
+        if c:
             return c
     return ""
 

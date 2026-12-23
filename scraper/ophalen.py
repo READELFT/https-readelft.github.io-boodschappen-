@@ -87,6 +87,11 @@ def prijzen():
                 break
             put(f, data)
         if ok:
+            if json.loads(idx).get("codes"):   # voor de scanner; mist er een, dan zoekt de app op een andere manier
+                for n in range(100):
+                    data = get(base, f"prijzen/codes/{n:02d}.json")
+                    if data:
+                        put(f"prijzen/codes/{n:02d}.json", data)
             put("prijzen/index.json", idx)
             onzeker.clear()
             print(f"prijzen van {len(files)} winkelbestanden opgehaald van {base}")

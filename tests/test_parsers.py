@@ -819,9 +819,12 @@ def test_mail_over_het_assortiment(monkeypatch, tmp_path):
 
 
 def test_barcode_en_inhoud():
-    from scraper.common import barcode, maat_uit_naam
+    from scraper.common import barcode, geldige_ean, maat_uit_naam
     assert barcode("17012024_1705457125984_1705457129528_437945_FLS_08710716030254_1.png") == "8710716030254"
     assert barcode("17082026_1786973808361_1786973816582_2333577000000_1.png") == "" and barcode("151912PAK-1692280406025.png") == ""
+    assert barcode("1691596489035_1.png") == "" and geldige_ean("1691596489035") == ""   # het controlecijfer klopt, maar het is een tijdstempel
+    assert barcode("17082026_00000080938385_1.png") == "80938385" and geldige_ean("80938385") == "80938385"   # een korte code met nullen ervoor
+    assert geldige_ean("041500888125") == "0041500888125" and geldige_ean("8710398502507") == ""
     assert maat_uit_naam("Zaanse Mayonaise 750 ml") == "750 ml" and maat_uit_naam("Fanta 24 x 330 ml") == "24 x 330 ml"
     assert maat_uit_naam("Campina melk 1,5 L") == "1,5 liter" and maat_uit_naam("Maat 5 luiers") == ""
 
@@ -1017,7 +1020,7 @@ def _groepen(*regels):
     for x in regels:
         w, naam, maat, prijs, *ean = [d.strip() for d in x.split("|")]
         p.append((w, naam, maat, float(prijs), ean[0] if ean else ""))
-    uit = zelfde.zelfde(p, merken="unox calve heineken snickers milner dalphin gordons liefmans pepsi healthy knorr honig smaakt grolsch olvarit gwoon axe bonduelle lipton kleenex zwitsal lays amstel robijn bio+ o.b. dove aperol ariel nestle sisi".split())
+    uit = zelfde.zelfde(p, merken="unox calve heineken snickers milner dalphin gordons liefmans pepsi healthy knorr honig smaakt grolsch olvarit gwoon axe bonduelle lipton kleenex zwitsal lays amstel robijn bio+ o.b. dove aperol ariel nestle sisi verkade skittles".split())
     per = {}
     for i, g in uit.items():
         per.setdefault(g, set()).add(i)
@@ -1094,6 +1097,55 @@ def test_barcode_beslist():
     assert _groepen("jumbo | Robijn Wasmiddel Color | 1 l | 7.49", "action | Robijn Color original | 1 l | 6.99") == [{0, 1}]
     # een merk dat we niet kennen, maar wel dezelfde code
     assert _groepen(f"jumbo | Onbekendmerk Zeep | 100 g | 1.49 | {c}", f"action | Zeep van Onbekendmerk | 100 g | 0.99 | {c}") == [{0, 1}]
+
+
+def test_veel_barcodes_maken_de_herkenning_niet_slechter():
+    a, b, c, d = "8710412042599", "8710412042575", "8710398502292", "4009900482967"
+    # Jumbo verkoopt twee soorten met elk een eigen barcode. De andere winkels horen nog steeds bij de goede soort.
+    assert _groepen("ah | Verkade Nobo sprits melkchocolade | 150 g | 2.35", f"jumbo | Verkade Nobo Sprits melkchocolade koekjes 150 g | 150 g | 2.35 | {a}", "ah | Verkade Nobo sprits naturel | 150 g | 1.79",
+                    f"jumbo | Verkade Nobo Sprits Naturel koekjes 150 g | 150 g | 1.89 | {b}", "dirk | Verkade Nobo sprits naturel | 150 g | 1.84") == [{0, 1}, {2, 3, 4}]
+    # Action noemt de smaak niet. Door de barcode weten we het toch, en dan horen de twee groepen bij elkaar.
+    assert _groepen("ah | Lay's Mama mia's cheese & paprika | 125 g | 2.49", f"jumbo | Lay's Mama Mia's Paprika Kaas Chips 125 gr | 125 Gram | 2.49 | {c}", f"action | Lay's Mama Mia's | 125 g | 1.49 | {c}",
+                    "dirk | Lay's Mama mia's | 125 g | 2.34") == [{0, 1, 2, 3}]
+    # Jumbo heeft een lange naam; Action heeft dezelfde barcode en heet bijna net als bij Dirk
+    assert _groepen(f"jumbo | Skittles Taste the Rainbow Fruits 152 g | 152 g | 2.49 | {d}", f"action | Skittles Fruits | 152 g | 1.55 | {d}", "dirk | Skittles Fruits | 152 g | 2.39") == [{0, 1, 2}]
+
+
+def test_mail_als_herkenning_of_barcodes_inzakken():
+    from scraper import controle
+    st = lambda a, b: {"stores": {"zelfde product": f"{a} producten herkend bij meer winkels", "barcodes": f"{b} verschillende, bij 9 producten"}}
+    assert controle.problems_prices(st(13900, 16100), st(13979, 16415)) == []
+    assert controle.problems_prices(st(13900, 300), st(13979, 16415)) == ["barcodes: nog maar 300 barcodes bekend (eerst 16415)"]
+    assert len(controle.problems_prices(st(5000, 300), st(13979, 16415))) == 2 and controle.problems_prices(st(5000, 300), {}) == []
+
+
+def test_barcodes_voor_de_scanner(tmp_path):
+    from scraper import ophalen as O
+    stores = [{"id": "dirk", "n": "Dirk", "u": ""}, {"id": "jumbo", "n": "Jumbo", "u": "https://www.jumbo.com/producten/"}, {"id": "lidl", "n": "Lidl", "u": ""}, {"id": "aldi", "n": "Aldi", "u": ""}]
+    foto = "https://www.jumbo.com/dam-images/fit-in/360x360/Products/17082026_1786973808361_1786973816582_08710398502506_1.png"
+    rows = [[0, "Unox Knaks mager", 2.19, "400 g", "a", 0, 0, "", "1+1", "1+1 gratis", "", "", ""], [1, "Unox Magere Knaks 400 g", 2.49, "400 g", "https://www.jumbo.com/producten/b", 0, 0, "", "", "", "", foto, ""],
+            [1, "Jumbo Zeep 1 L", 1.5, "1 L", "https://www.jumbo.com/producten/c", 0, 0, "", "", "", "", "https://x/1691596489035_1.png", ""],
+            [2, "Hagelslag", 1.09, "400 g", "d", 0, 0, "", "", "", "", "", "20304058"], [3, "Hagel", 1.05, "400 g", "e", 0, 0, "", "", "", "", "", "20304058"]]
+    rows += [[k, f"Unox Product{n} smaak{n}", 2, "300 g", f"x{k}{n}", 0, 0, "", "", "", "", "", ""] for k in range(3) for n in range(4)]
+    assert R.barcodes_erbij(rows) == "2 verschillende, bij 3 producten" and rows[1][12] == "8710398502506" and rows[2][12] == ""
+    zelfde.zet(stores, rows)
+    assert rows[0][15] and rows[0][15] == rows[1][15]
+    assert rows[3][15] == rows[4][15] == ""   # codes van 8 cijfers die met een 2 beginnen maakt elke winkel zelf
+    R.write_split(stores, rows, "2026-12-24", str(tmp_path))
+    idx = json.loads((tmp_path / "prijzen" / "index.json").read_text())
+    assert idx["codes"] == 2 and sorted(x.name for x in (tmp_path / "prijzen" / "codes").iterdir()) == ["05.json", "50.json"]
+    d = json.loads((tmp_path / "prijzen" / "codes" / "50.json").read_text())
+    assert d == {"8710398502506": [rows[0][15], "Unox Knaks mager", "400 g", foto, {"dirk": [2.19, "1+1"], "jumbo": [2.49]}]}
+    # zonder barcodes komt die map er niet, en de app blijft dan gewoon werken
+    R.write_split(stores, [r[:12] + [""] + r[13:] for r in rows], "2026-12-24", str(tmp_path / "leeg"))
+    assert json.loads((tmp_path / "leeg" / "prijzen" / "index.json").read_text())["codes"] == 0 and not (tmp_path / "leeg" / "prijzen" / "codes").exists()
+    # Zetten we alleen een nieuwe versie van de app online, dan gaan deze bestanden mee
+    oud, O.SITE = O.SITE, str(tmp_path / "nieuw")
+    get, O.get = O.get, lambda base, naam: (tmp_path / naam).read_bytes() if (tmp_path / naam).exists() else None
+    try:
+        assert O.prijzen() and json.loads((tmp_path / "nieuw" / "prijzen" / "codes" / "50.json").read_text()) == d
+    finally:
+        O.SITE, O.get = oud, get
 
 
 def test_nummer_in_de_rij():
