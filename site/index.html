@@ -149,7 +149,7 @@ header h1{font-size:clamp(1.6rem,5vw,2.2rem)}
 <header>
  <div class="wrap">
   <div><div class="brand"><img src="icon.svg" alt="" width="30" height="30"><span>Spaarmand</span></div><h1>Waar is het goedkoopst?</h1><div id="load">Prijzen laden… <span id="lt"></span><div class="t"><i id="lb"></i></div></div><button id="where" type="button">Stel je buurt in</button></div>
-  <div style="display:flex;gap:.4rem;flex:none"><button id="acct" class="hb" type="button" aria-label="Account"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button><button id="lng" class="hb" type="button" aria-label="Taal">NL</button><button id="size" class="hb" type="button" aria-pressed="false" aria-label="Grotere letters">A<span style="font-size:1.3em">A</span></button></div>
+  <div id="hbs"><button id="inst" class="hb" type="button" aria-label="Zet Spaarmand op je beginscherm" title="Zet Spaarmand op je beginscherm" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7.5 9.8 12 14.3l4.5-4.5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></button><button id="acct" class="hb" type="button" aria-label="Account"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button><button id="lng" class="hb" type="button" aria-label="Taal">NL</button><button id="size" class="hb" type="button" aria-pressed="false" aria-label="Grotere letters">A<span style="font-size:1.3em">A</span></button></div>
  </div>
 </header>
 
@@ -332,6 +332,14 @@ nav .cnt{position:absolute;top:.3rem;inset-inline-end:calc(50% - 1.9rem);backgro
 #sh .chk input{width:1.6rem;height:1.6rem;accent-color:var(--pri);flex:none}
 #sh .chk a{color:var(--pri);font-weight:700}
 .aerr{color:var(--acc);font-weight:700;margin:.8rem 0 0;min-height:1em}
+#hbs{display:flex;gap:.4rem;flex:none}#inst:not([hidden]){display:grid;place-items:center}
+@media (max-width:599.98px){
+ header .wrap{display:block;position:relative}
+ #hbs{position:absolute;top:-4px;inset-inline-end:clamp(14px,3vw,28px);gap:6px}
+ #hbs .hb{width:44px;min-width:44px;min-height:44px;height:44px;padding:0;font-size:16px}
+ header .brand{min-height:36px;margin-bottom:.7rem;font-size:19px;gap:7px;width:calc(100% - 202px)}header .brand img{flex:none}header .brand span{overflow:hidden}
+}
+@media (max-width:379.98px){header .brand{font-size:17px}}@media (max-width:349.98px){header .brand span{display:none}}
 #acct{display:grid;place-items:center;position:relative}
 #acct.in::after{content:"";position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:#2ea86b;border:2px solid #fff}
 #toast{width:max-content;position:fixed;left:50%;top:max(1rem,env(safe-area-inset-top));transform:translate(-50%,-1rem);background:#16243a;color:#fff;padding:.9rem 1.2rem;border-radius:14px;font-weight:700;z-index:30;opacity:0;pointer-events:none;transition:.25s;max-width:min(92vw,460px);text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.25)}
@@ -715,6 +723,19 @@ $("sh").addEventListener("click",async e=>{if(!sheet||sheet.type!="bon")return;c
  if(t.closest("#bterug")&&bon&&bon.vorig){st.uit=bon.vorig.uit;st.own=bon.vorig.own;if(st.shop)delete st.shop.uit;bon=null;save();closeSheet();renderAll();toast("De bon is weggehaald.");return}
  if(t.closest("#blijst")){const sid=bon.winkel;for(const r of bon.regels){const n=bonWoord(r);if(!n)continue;const h=itemOf(n);if(h)h.q=Math.max(h.q,r.kg?1:r.q);else st.items.push({q:r.kg?1:Math.min(99,r.q),t:n,pick:r.zeker?{[sid]:R(r.i)[4]}:{},done:false})}
   save();closeSheet();renderAll();toast("Het lijstje staat erop.")}});
+// ---- Als app op het beginscherm ----
+let instE=null;
+const alsApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+function instKnop(){$("inst").hidden=alsApp()||(DESK.matches&&!instE)}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();instE=e;instKnop()});
+addEventListener("appinstalled",()=>{instE=null;$("inst").hidden=true;ev("app-geinstalleerd");toast("Spaarmand staat op je beginscherm.")});
+$("inst").onclick=async()=>{ev("beginscherm-knop",{manier:instE?"direct":IOS?"iphone":"uitleg"});
+ if(instE){const e=instE;instE=null;try{await e.prompt();const k=await e.userChoice;if(k&&k.outcome=="accepted")$("inst").hidden=true}catch(x){}return}
+ const ua=navigator.userAgent,inApp=/FBAN|FBAV|Instagram|Line\/|Snapchat|TikTok|musical_ly|LinkedInApp|; wv\)/i.test(ua),anders=IOS&&/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/i.test(ua);
+ const st1=inApp?[IOS?"Open spaarmand.nl eerst in Safari.":"Open spaarmand.nl eerst in Chrome.","Tik daar weer op deze knop."]
+  :IOS?[anders?"Tik op Deel, dat is het vierkantje met de pijl omhoog.":"Tik op Deel, dat is het vierkantje met de pijl omhoog. Zie je dat niet? Tik dan eerst op de drie puntjes.","Schuif omlaag en tik op “Zet op beginscherm”.","Tik op “Voeg toe”."]
+  :["Tik op het menu van je browser. Dat zijn drie puntjes of streepjes.","Tik op “Toevoegen aan startscherm” of “App installeren”.","Tik op “Toevoegen” of “Installeren”."];
+ sheet={type:"inst"};$("sh").innerHTML=`<h3 id="sht">Zet Spaarmand op je beginscherm</h3><p class="mut" style="margin:0 0 .8rem">Dan open je Spaarmand als een gewone app.</p><ol style="list-style:none;margin:0;padding:0;display:grid;gap:.6rem">${st1.map((x,k)=>`<li style="display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:.8rem;align-items:center;background:var(--card);border-radius:14px;padding:.8rem"><b aria-hidden="true" style="width:2.4rem;height:2.4rem;border-radius:50%;background:var(--pri);color:var(--onpri);display:grid;place-items:center">${k+1}</b><span>${x}</span></li>`).join("")}</ol>${IOS&&st.items.length&&!inApp?`<p class="mut" style="margin:.9rem 0 0;font-size:.92rem">Je lijstje gaat misschien niet mee naar de app. Log in, dan staat het op allebei.</p>`:""}<div class="shb"><button class="btn" type="button" id="ecan">Begrepen</button></div>`;$("ov").classList.add("on")};
 // ---- Barcode ----
 let bc=null,cam=null;
 function stopCam(){try{cam?.reader?.reset()}catch(e){}try{cam?.stream?.getTracks().forEach(t=>t.stop())}catch(e){}if(cam)cam.on=false;cam=null}
@@ -817,6 +838,21 @@ const LANGS=[["nl","Nederlands"],["en","English"],["tr","Türkçe"],["ar","ال�
 const LI={en:0,tr:1,ar:2,pl:3,uk:4};
 // [Nederlands, English, Türkçe, العربية, Polski, Українська]
 const TX=[
+["Zet Spaarmand op je beginscherm","Put Spaarmand on your home screen","Spaarmand'ı ana ekranına ekle","ضع Spaarmand على شاشتك الرئيسية","Dodaj Spaarmand do ekranu głównego","Додай Spaarmand на головний екран"],
+["Dan open je Spaarmand als een gewone app.","Then Spaarmand opens like a normal app.","Böylece Spaarmand normal bir uygulama gibi açılır.","عندها يفتح Spaarmand كتطبيق عادي.","Wtedy Spaarmand otwiera się jak zwykła aplikacja.","Тоді Spaarmand відкривається як звичайний додаток."],
+["Spaarmand staat op je beginscherm.","Spaarmand is on your home screen.","Spaarmand ana ekranında.","أصبح Spaarmand على شاشتك الرئيسية.","Spaarmand jest na ekranie głównym.","Spaarmand на твоєму головному екрані."],
+["Open spaarmand.nl eerst in Safari.","First open spaarmand.nl in Safari.","Önce spaarmand.nl'yi Safari'de aç.","افتح spaarmand.nl أولًا في Safari.","Najpierw otwórz spaarmand.nl w Safari.","Спочатку відкрий spaarmand.nl у Safari."],
+["Open spaarmand.nl eerst in Chrome.","First open spaarmand.nl in Chrome.","Önce spaarmand.nl'yi Chrome'da aç.","افتح spaarmand.nl أولًا في Chrome.","Najpierw otwórz spaarmand.nl w Chrome.","Спочатку відкрий spaarmand.nl у Chrome."],
+["Tik daar weer op deze knop.","Tap this button again there.","Orada bu düğmeye tekrar dokun.","ثم اضغط على هذا الزر مرة أخرى هناك.","Tam ponownie dotknij tego przycisku.","Там знову натисни цю кнопку."],
+["Tik op Deel, dat is het vierkantje met de pijl omhoog.","Tap Share, the square with the arrow pointing up.","Paylaş'a dokun: yukarı oklu kare.","اضغط على مشاركة، وهو المربع مع السهم للأعلى.","Dotknij Udostępnij: kwadrat ze strzałką w górę.","Натисни «Поділитися»: квадрат зі стрілкою вгору."],
+["Tik op Deel, dat is het vierkantje met de pijl omhoog. Zie je dat niet? Tik dan eerst op de drie puntjes.","Tap Share, the square with the arrow pointing up. Don't see it? Tap the three dots first.","Paylaş'a dokun: yukarı oklu kare. Görmüyor musun? Önce üç noktaya dokun.","اضغط على مشاركة، وهو المربع مع السهم للأعلى. لا تراه؟ اضغط أولًا على النقاط الثلاث.","Dotknij Udostępnij: kwadrat ze strzałką w górę. Nie widzisz go? Najpierw dotknij trzech kropek.","Натисни «Поділитися»: квадрат зі стрілкою вгору. Не бачиш? Спочатку натисни три крапки."],
+["Schuif omlaag en tik op “Zet op beginscherm”.","Scroll down and tap “Add to Home Screen”.","Aşağı kaydır ve “Ana Ekrana Ekle”ye dokun.","مرر لأسفل واضغط على “إضافة إلى الشاشة الرئيسية”.","Przewiń w dół i dotknij „Do ekranu początkowego”.","Прокрути вниз і натисни «На початковий екран»."],
+["Tik op “Voeg toe”.","Tap “Add”.","“Ekle”ye dokun.","اضغط على “إضافة”.","Dotknij „Dodaj”.","Натисни «Додати»."],
+["Tik op het menu van je browser. Dat zijn drie puntjes of streepjes.","Tap your browser's menu: three dots or lines.","Tarayıcının menüsüne dokun: üç nokta veya çizgi.","اضغط على قائمة المتصفح: ثلاث نقاط أو خطوط.","Dotknij menu przeglądarki: trzy kropki lub kreski.","Натисни меню браузера: три крапки або риски."],
+["Tik op “Toevoegen aan startscherm” of “App installeren”.","Tap “Add to home screen” or “Install app”.","“Ana ekrana ekle” veya “Uygulamayı yükle”ye dokun.","اضغط على “إضافة إلى الشاشة الرئيسية” أو “تثبيت التطبيق”.","Dotknij „Dodaj do ekranu głównego” lub „Zainstaluj aplikację”.","Натисни «Додати на головний екран» або «Установити додаток»."],
+["Tik op “Toevoegen” of “Installeren”.","Tap “Add” or “Install”.","“Ekle” veya “Yükle”ye dokun.","اضغط على “إضافة” أو “تثبيت”.","Dotknij „Dodaj” lub „Zainstaluj”.","Натисни «Додати» або «Установити»."],
+["Je lijstje gaat misschien niet mee naar de app. Log in, dan staat het op allebei.","Your list may not move to the app. Log in to have it in both.","Listen uygulamaya geçmeyebilir. Giriş yaparsan ikisinde de olur.","قد لا تنتقل قائمتك إلى التطبيق. سجّل الدخول لتظهر في الاثنين.","Lista może nie przejść do aplikacji. Zaloguj się, a będzie w obu miejscach.","Список може не перейти в додаток. Увійди, і він буде в обох."],
+["Begrepen","Got it","Anladım","فهمت","Rozumiem","Зрозуміло"],
 ["Budget deze week","Budget this week","Bu haftaki bütçe","ميزانية هذا الأسبوع","Budżet na ten tydzień","Бюджет на цей тиждень"],
 ["Budget deze maand","Budget this month","Bu ayki bütçe","ميزانية هذا الشهر","Budżet na ten miesiąc","Бюджет на цей місяць"],
 ["Aanpassen","Change","Değiştir","تعديل","Zmień","Змінити"],
@@ -1525,7 +1561,7 @@ function start(d){let s=d&&d.st;
  document.documentElement.classList.toggle("big",st.big);$("size").setAttribute("aria-pressed",st.big);
  window.claude?.hot?.snapshot?.(()=>({st,q:$("q").value,view}));
  if(d&&d.q)$("q").value=d.q;
- renderAll();if(d&&d.view&&d.view!="zoek")go(d.view);load();toonGekregen()}
+ renderAll();if(d&&d.view&&d.view!="zoek")go(d.view);load();toonGekregen();instKnop();DESK.addEventListener?.("change",instKnop)}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
