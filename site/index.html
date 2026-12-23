@@ -219,6 +219,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
  <h2 id="hl">Mijn lijstje</h2>
  <ul class="list" id="list"></ul>
  <div id="lgo"></div>
+ <div class="box" id="bud" style="margin:1.2rem 0"></div>
  <div class="bar2"><button class="btn line" type="button" id="deel">Deel mijn lijstje</button><button class="btn line" type="button" id="pt">Lijstje plakken</button><button class="btn line" type="button" id="cp">Kopiëren</button><button class="btn line" type="button" id="clr">Alles wissen</button></div>
  <div id="paste" hidden style="margin-top:1rem"><textarea id="ta" rows="6" style="width:100%;padding:.9rem;border-radius:14px;border:2px solid var(--ink);background:var(--bg);font-size:1.05rem" placeholder="Eén ding per regel, bijv.&#10;2 halfvolle melk&#10;eieren&#10;turks brood" aria-label="Plak je lijstje"></textarea><button class="btn" type="button" id="pa" style="margin-top:.5rem">Zet op mijn lijstje</button></div>
 </section>
@@ -521,7 +522,7 @@ function renderZoek(){const v=$("q").value.trim();$("qx").hidden=!v;const RS=$("
  <div class="cards">${os.map(x=>cardHTML(p.t,x.s,q,cost(x.o.p,x.o.d,q)==m)).join("")}${aldi}</div>${todo().length?'<p class="empty" style="padding:.8rem 0">Nog winkels aan het laden…</p>':""}`}
 
 function itemBest(it){if(it.w){const s=stores.findIndex(x=>x.id==it.w);if(s>=0&&sel().includes(s)){const o=offer(it.t,s);if(o)return{c:cost(o.p,o.d,it.q),s,o,w:1}}}let best=null;for(const s of sel()){const o=offer(it.t,s);if(!o)continue;const c=cost(o.p,o.d,it.q);if(!best||c<best.c)best={c,s,o}}return best}
-function renderLijst(){const L=$("list"),its=st.items;
+function renderLijst(){renderBud();const L=$("list"),its=st.items;
  $("cnt").hidden=!its.length;$("cnt").textContent=its.length;
  if(!its.length){L.innerHTML='<li class="empty">Je lijstje is nog leeg. Tik onderaan op “Zoeken” om iets toe te voegen.</li>';$("lgo").innerHTML="";return}
  L.innerHTML=its.map((it,k)=>{const b=D?itemBest(it):null;
@@ -615,6 +616,105 @@ addEventListener("hashchange",()=>{leesLink();toonGekregen()});
 function openAldiAll(){const miss=st.items.filter(it=>!st.own["aldi|"+norm(it.t)]);sheet={type:"aldi"};
  $("sh").innerHTML=`<h3 id="sht">Aldi-prijzen invullen</h3><p class="mut" style="margin:0">Laat leeg wat je niet weet.</p>${miss.map((it,k)=>`<label for="al${k}">${E(it.t)}</label><input id="al${k}" type="text" inputmode="decimal" placeholder="Prijs voor 1 stuk" data-al="${E(it.t)}">`).join("")}<div class="shb"><button class="btn" type="button" id="asave">Opslaan</button><button class="btn line" type="button" id="ecan">Annuleren</button></div>`;
  $("ov").classList.add("on")}
+// ---- Budget (per week of per maand) en bonnetjes ----
+const dagKey=n=>{const d=new Date();d.setDate(d.getDate()+n);return isoDag(d)};
+const isoDag=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const maandDag=(j,m,k)=>new Date(j,m,Math.min(k,new Date(j,m+1,0).getDate()));
+function perStart(){const n=new Date();n.setHours(0,0,0,0);const k=st.wk?st.wk.dag:"";
+ if(st.wk&&st.wk.per=="m"){const g=+k||1,d=maandDag(n.getFullYear(),n.getMonth(),g);return d>n?maandDag(n.getFullYear(),n.getMonth()-1,g):d}
+ const g=k===""||k===undefined?1:+k;n.setDate(n.getDate()-(n.getDay()-g+7)%7);return n}
+function geldDag(){if(st.wk.per!="m")return new Date(2026,0,4+ +st.wk.dag).toLocaleDateString(LANG,{weekday:"long"});const s=perStart();return maandDag(s.getFullYear(),s.getMonth()+1,+st.wk.dag||1).toLocaleDateString(LANG,{day:"numeric",month:"long"})}
+const inPer=()=>{const a=isoDag(perStart());return st.uit.filter(x=>x.d>=a)};
+const geldUit=()=>Math.round(inPer().reduce((a,x)=>a+x.t,0)*100)/100;
+const euro=b=>"€ "+(b%1?b.toFixed(2).replace(".",","):b);
+const geldRest=()=>st.wk?st.wk.b-geldUit():0;
+// e=1: geschat bedrag na het winkelen; een echte bon van dezelfde winkel en dag komt daarvoor in de plaats
+function boek(w,t,e,d){d=d||dagKey(0);if(!e)st.uit=st.uit.filter(x=>!(x.e&&x.d==d&&norm(x.w)==norm(w)));const x={d,w:String(w||"").slice(0,40),t:Math.round(t*100)/100,...(e?{e:1}:{})};st.uit.push(x);save();return x}
+function renderBud(){const B=$("bud");if(!B)return;const u=st.wk?geldUit():0,r=geldRest(),m=st.wk&&st.wk.per=="m";
+ B.innerHTML=st.wk?`<div style="display:flex;justify-content:space-between;gap:.6rem;align-items:baseline"><b>${m?"Budget deze maand":"Budget deze week"}</b><button class="link" type="button" data-bud="open">Aanpassen</button></div>
+ <div class="big" style="${r<-.004?"color:var(--acc)":""}">${r<-.004?`${fm(-r)} te veel`:`Nog ${fm(r)}`}</div><div style="height:.8rem;border-radius:99px;background:var(--line);overflow:hidden;margin:.6rem 0" aria-hidden="true"><i style="display:block;height:100%;border-radius:99px;width:${Math.min(100,u/st.wk.b*100)}%;background:${r<-.004?"var(--acc)":"var(--good)"}"></i></div>
+ <p class="mut" style="margin:0 0 .8rem"><span>${fm(u)} van ${euro(st.wk.b)} uitgegeven</span></p>`:`<p><b>Houd je budget bij</b><br><span class="mut">Kies een bedrag per week of per maand. Scan je bon en zie wat je nog over hebt.</span></p>`;
+ B.innerHTML+=`<div style="display:flex;flex-wrap:wrap;gap:.6rem"><button class="btn" type="button" data-bud="bon">Scan je bon</button>${st.wk?"":'<button class="btn line" type="button" data-bud="open">Budget instellen</button>'}</div>`}
+$("bud").addEventListener("click",e=>{const b=e.target.closest("[data-bud]");if(b)(b.dataset.bud=="bon"?openBon:openBud)()});
+let budP="w";
+function openBud(per){budP=typeof per=="string"?per:st.wk&&st.wk.per||"w";sheet={type:"bud"};const m=budP=="m",zelfde=st.wk&&(st.wk.per||"w")==budP,dag=zelfde?st.wk.dag:"",l=inPer().slice().reverse();
+ $("sh").innerHTML=`<h3 id="sht">Je budget voor boodschappen</h3><div class="opts">${[["w","Per week"],["m","Per maand"]].map(([k,n])=>`<button type="button" data-per="${k}" aria-pressed="${k==budP}">${n}</button>`).join("")}</div>
+ <label for="bb">Hoeveel euro?</label><input id="bb" type="text" inputmode="decimal" placeholder="${m?"Bijv. 400":"Bijv. 80"}" value="${zelfde?String(st.wk.b).replace(".",","):""}">
+ <label for="bd">Wanneer begint je budget opnieuw?</label><select id="bd" data-nt style="width:100%;min-height:3.2rem;border-radius:14px;border:2px solid var(--line);padding:0 .9rem;background:var(--bg);color:var(--ink);font:inherit">${(m?Array.from({length:31},(_,k)=>k+1):[1,2,3,4,5,6,0]).map(k=>`<option value="${k}" ${String(dag===""||dag===undefined?1:dag)==String(k)?"selected":""}>${m?k:new Date(2026,0,4+k).toLocaleDateString(LANG,{weekday:"long"})}</option>`).join("")}</select>
+ <p class="err" id="berr" role="alert" style="color:var(--acc);font-weight:700"></p><div class="shb"><button class="btn" type="button" id="bsave">Opslaan</button><button class="btn line" type="button" id="ecan">Sluiten</button></div>
+ ${st.wk?`<h3 style="margin-top:1.6rem">Al uitgegeven</h3>${l.length?`<ul style="list-style:none;padding:0;margin:.3rem 0">${l.map(x=>`<li style="display:flex;gap:.6rem;align-items:center;border-bottom:1px solid var(--line);padding:.3rem 0"><span style="flex:1" data-nt>${E(x.w||"–")} · ${new Date(x.d+"T12:00").toLocaleDateString(LANG,{day:"numeric",month:"short"})}</span><b class="eur">${fm(x.t)}</b><button class="link" type="button" data-uitweg="${st.uit.indexOf(x)}">Weghalen</button></li>`).join("")}</ul>`:'<p class="mut">Nog niets.</p>'}
+ <form id="uf" class="prow" style="margin-top:.6rem"><input id="ub" type="text" inputmode="decimal" placeholder="Bijv. 12,50" aria-label="Bedrag toevoegen" style="flex:1"><button class="btn line" type="submit">Toevoegen</button></form><button class="link" type="button" id="bdel" style="margin-top:.8rem">Budget weghalen</button>`:""}<p class="mut" style="margin:.8rem 0 0;font-size:.92rem">Dit blijft op je eigen telefoon.</p>`;
+ $("ov").classList.add("on")}
+$("sh").addEventListener("submit",e=>{if(e.target.id!="uf")return;e.preventDefault();const v=num($("ub").value);if(!v)return;boek("",v);openBud();renderAll()});
+$("sh").addEventListener("click",e=>{if(!sheet||sheet.type!="bud")return;const t=e.target,p=t.closest("[data-per]");if(p){openBud(p.dataset.per);return}
+ const w=t.closest("[data-uitweg]");if(w){st.uit.splice(+w.dataset.uitweg,1);save();openBud();renderAll();return}
+ if(t.closest("#bdel")){st.wk=0;save();closeSheet();renderAll();return}
+ if(t.closest("#bsave")){const b=num($("bb").value);if(!b||b>5000){$("berr").textContent="Vul een bedrag in.";$("bb").focus();return}
+  st.wk={b,dag:+$("bd").value,...(budP=="m"?{per:"m"}:{})};ev("budget",{per:budP=="m"?"maand":"week"});save();closeSheet();renderAll();toast("Je budget is opgeslagen.")}});
+
+// Bon scannen: het lezen gebeurt in bon/bon.js, op het toestel zelf
+let bon=null;
+function openBon(){sheet={type:"bon"};bon=null;
+ $("sh").innerHTML=`<h3 id="sht">Scan je bon</h3><p class="mut" style="margin:0 0 .8rem">Leg de bon plat en zorg voor goed licht. Zet de hele bon op de foto. Een schermafbeelding van een digitale bon werkt ook, en vaak beter.</p>
+ <label class="btn" for="bf" style="display:flex;width:100%;margin:0;cursor:pointer;color:var(--onpri)">Maak of kies een foto</label><input id="bf" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0">
+ <p class="mut" style="margin:.8rem 0 0;font-size:.92rem">De foto blijft op je telefoon. Wij krijgen hem niet te zien.</p><div class="shb"><button class="btn line" type="button" id="bhand">Bedrag zelf invullen</button><button class="btn line" type="button" id="ecan">Sluiten</button></div>`;
+ $("ov").classList.add("on")}
+const bonLaad=()=>window.Bon?Promise.resolve():new Promise((ok,nee)=>{const s=document.createElement("script");s.src="bon/bon.js";s.onload=()=>window.Bon?ok():nee(Error("laden"));s.onerror=()=>nee(Error("laden"));document.head.appendChild(s)});
+$("sh").addEventListener("change",async e=>{if(e.target.id!="bf"||!e.target.files[0])return;const f=e.target.files[0],mij=sheet={type:"bon"};
+ $("sh").innerHTML=`<h3 id="sht">Je bon wordt gelezen</h3><p id="bst" class="mut" role="status">Even geduld. De eerste keer duurt dit wat langer.</p><div style="height:.9rem;border-radius:99px;background:var(--line);overflow:hidden"><i id="bpr" style="display:block;height:100%;width:3%;background:var(--pri);border-radius:99px;transition:width .3s"></i></div><div class="shb"><button class="btn line" type="button" id="ecan">Stoppen</button></div>`;
+ let b=null,mis="";try{await bonLaad();b=await Bon.lees(f,(w,p)=>{const x=$("bpr");if(x&&sheet===mij)x.style.width=(w=="laden"?3+p*12:15+p*85)+"%"})}catch(x){mis=x&&x.message=="laden"||!navigator.onLine?"laden":"lezen"}
+ if(sheet!==mij)return;
+ if(!b||!b.totaal){ev("bon-gescand",{gelukt:"nee",winkel:b&&b.naam||""});bonMis(mis);return}
+ await bonZoek(b);if(sheet!==mij)return;bon=b;
+ ev("bon-gescand",{gelukt:b.klopt?"ja":"deels",winkel:b.naam,regels:b.regels.length});
+ if(b.klopt&&b.winkel&&!bonDubbel(b))bonVerwerk();toonBon()});
+function bonMis(w){$("sh").innerHTML=`<h3 id="sht">Dat lukte niet</h3><p>${w=="laden"?"Het leesprogramma kon niet laden. Kijk of je internet hebt.":"De bon is niet goed te lezen. Probeer een nieuwe foto: dichterbij, recht van boven en met meer licht."}</p><div class="shb"><button class="btn" type="button" id="bweer">Opnieuw</button><button class="btn line" type="button" id="bhand">Bedrag zelf invullen</button></div>`}
+const bonDubbel=b=>st.uit.some(x=>!x.e&&x.d==bonDag(b)&&Math.abs(x.t-b.totaal)<.005&&norm(x.w)==norm(b.naam));
+const bonDag=b=>b.datum&&b.datum<=dagKey(0)&&b.datum>dagKey(-60)?b.datum:dagKey(0);
+// Zoek bij elke regel het product uit de app. Op bonnen staan namen vaak afgekort ("HALFV MELK").
+async function bonZoek(b){const s=stores.findIndex(x=>x.id==b.winkel);b.s=s;if(s<0||!D)return;
+ if(!ready(s)){if(!D.busy.has(b.winkel))loadStore(b.winkel);for(let k=0;k<60&&!ready(s);k++)await new Promise(r=>setTimeout(r,250))}
+ if(!ready(s))return;
+ const eigen=new Set();for(const it of st.items){const o=offer(it.t,s);if(o&&o.i!==undefined)eigen.add(o.i)}
+ const rij=[];for(let i=0;i<D.rows.length;i++)if(D.rows[i][0]==s)rij.push([i,T[i].trim().split(" ")]);
+ const afk=(a,w)=>{let i=0;for(const c of w)if(c==a[i])i++;return i==a.length};
+ for(const r of b.regels){const a=norm(r.n).split(" ").filter(x=>x.length>1&&!/^\d+$/.test(x)&&!["st","stuks","gr","gram","kg","ml","cl","ltr","liter"].includes(x)),len=a.reduce((n,x)=>n+x.length,0);if(!len)continue;
+  const vreemd=!AFW.test(norm(r.n)),K=[];for(const[i,w]of rij){let p=0,raak=0;const op=new Set();for(const x of a){let m=0,z=-1;for(let k=0;k<w.length;k++){const y=w[k];let v=0;if(y==x)v=1;else if(x.length>2&&y.startsWith(x))v=.93;else if(y.length>4&&y.length>x.length*.6&&x.startsWith(y))v=.75;else if(x.length>2&&x[0]==y[0]&&afk(x,y))v=.6;if(v>m){m=v;z=k;if(v==1)break}}if(m){raak++;op.add(z)}p+=m*x.length}
+   if(!raak)continue;p/=len;if(p<.55)continue;const extra=w.filter((y,k)=>!op.has(k)&&y.length>2&&!STOP.has(y)&&!/\d/.test(y)&&!["voordeelverpakking","per","pak","helal"].includes(y)).length;
+   p-=.04*extra;if(vreemd&&AFW.test(T[i]))p-=.3;K.push({i,p,extra,alles:raak==a.length,q:D.rows[i][2]})}
+  if(!K.length)continue;const gelijk=k=>Math.abs(k.q-r.p)<.005,sc=k=>k.p+(gelijk(k)&&k.extra<3?.2:0)+(eigen.has(k.i)?.05:0)-(r.p/k.q>1.8||r.p/k.q<.55?.3:0);K.sort((x,y)=>sc(y)-sc(x));const b1=K[0];if(sc(b1)<.7)continue;r.i=b1.i;
+  // Zeker: alle woorden kloppen, bijna niets extra in de naam, en geen ander product dat er net zo op lijkt (zoals een ander formaat)
+  r.zeker=b1.alles&&(gelijk(b1)?b1.extra<=2:b1.extra==0&&r.p/b1.q>.8&&r.p/b1.q<1.25&&!K.some(k=>k!==b1&&k.alles&&k.extra<=b1.extra&&k.p>b1.p-.05&&Math.abs(k.q-b1.q)>.004))}}
+// Neem de prijs over als hij anders is dan in de app. Niet bij kilo's en niet als er korting op zat.
+const bonNieuw=r=>{if(r.i===undefined||!r.zeker||r.kg||r.k)return false;const x=R(r.i),v=r.p/x[2];return Math.abs(x[2]-r.p)>.004&&v>.8&&v<1.25&&!x[8]};
+function bonVerwerk(){const b=bon,sid=b.winkel,vorig={uit:st.uit.slice(),own:{...st.own}};
+ boek(b.naam||"Bon",b.totaal,0,bonDag(b));if(st.shop)st.shop.uit=1;
+ let n=0;for(const r of b.regels)if(bonNieuw(r)){const x=R(r.i);r.oud=x[2];st.own[sid+"|"+x[4]]={p:r.p,d:"",n:x[1],e:dagKey(14)};n++}
+ b.over=n;b.vorig=vorig;save();renderAll()}
+function toonBon(){const b=bon;if(!b)return;sheet={type:"bon"};const gedaan=!!b.vorig,her=b.regels.filter(r=>r.zeker).length,lijst=b.regels.some(bonWoord),dub=!gedaan&&bonDubbel(b);
+ $("sh").innerHTML=`<h3 id="sht">${gedaan?"Je bon is verwerkt":"Kijk je bon na"}</h3>
+ ${gedaan?`<div class="big">${fm(b.totaal)}</div><p style="margin:.3rem 0 .8rem"><b data-nt>${E(b.naam||"")}</b></p>${st.wk?`<p class="box" style="margin:0 0 .8rem"><b>${geldRest()<-.004?`${fm(-geldRest())} te veel`:`Nog ${fm(geldRest())}`}</b><br><span class="mut">${st.wk.per=="m"?"Budget deze maand":"Budget deze week"}</span></p>`:`<p class="box" style="margin:0 0 .8rem"><button class="link" type="button" id="bbud">Budget instellen</button></p>`}${her?`<p>${b.over==1?"1 prijs aangepast in de app":b.over?`${b.over} prijzen aangepast in de app`:"De prijzen die we herkennen, kloppen met de app"}</p>`:""}`
+ :`<p class="mut" style="margin:0 0 .6rem">${dub?"Deze bon heb je al gescand.":b.klopt?"Kies de winkel. Dan kunnen we de prijzen vergelijken.":"Niet alles was goed te lezen. Verbeter wat niet klopt."}</p>
+ <label for="bw">Winkel</label><select id="bw" data-nt style="width:100%;min-height:3.2rem;border-radius:14px;border:2px solid var(--line);padding:0 .9rem;background:var(--bg);color:var(--ink);font:inherit"><option value="">…</option>${stores.map(x=>`<option value="${x.id}" ${x.id==b.winkel?"selected":""}>${E(x.n)}</option>`).join("")}</select>
+ <label for="bt">Totaal betaald</label><input id="bt" type="text" inputmode="decimal" value="${b.totaal.toFixed(2).replace(".",",")}">`}
+ ${b.regels.length?`<details ${gedaan?"":"open"} style="margin-top:1rem"><summary style="font-weight:700;min-height:2.6rem;cursor:pointer">${b.regels.length==1?"1 product":b.regels.length+" producten"}</summary><ul style="list-style:none;padding:0;margin:0">${b.regels.map((r,k)=>{const x=r.zeker?R(r.i):null,v=r.oud??(x&&x[2]);return `<li style="border-bottom:1px solid var(--line);padding:.55rem 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem .7rem;align-items:center"><span data-nt><b>${r.q>1?r.q+"× ":""}${E(x?x[1]:r.n)}</b></span>${gedaan?`<b class="eur">${fm(r.p)}</b>`:`<input type="text" inputmode="decimal" data-bp="${k}" aria-label="${E(r.n)}" value="${r.p.toFixed(2).replace(".",",")}" style="width:5.4rem;min-height:2.6rem;text-align:end;margin:0">`}
+  <small style="grid-column:1/-1;color:${x&&!r.kg&&Math.abs(v-r.p)>.004?"var(--acc)":"var(--mut)"}">${!x?"Niet zeker welk product dit is":r.kg?"Prijs per gewicht":Math.abs(v-r.p)<.005?"Zelfde prijs als in de app":`In de app: ${fm(v)}`}</small></li>`}).join("")}</ul></details>`:""}
+ <div class="shb">${gedaan?`<button class="btn" type="button" id="ecan">Klaar</button>${lijst?'<button class="btn line" type="button" id="blijst">Zet deze producten op mijn lijstje</button>':""}<button class="btn line" type="button" id="bterug">Ongedaan maken</button>`:`<button class="btn" type="button" id="bok">Klopt, verwerk mijn bon</button><button class="btn line" type="button" id="bweer">Opnieuw</button><button class="btn line" type="button" id="ecan">Sluiten</button>`}</div>`;
+ $("sh").scrollTop=0;$("ov").classList.add("on")}
+// Korte naam voor op het lijstje: "AH Houdbare halfvolle melk 1 l" wordt "halfvolle melk", zodat andere winkels het ook vinden
+const bonWoord=r=>r.zeker?bonKort(R(r.i)[1]):bonKort(r.n,1)||(r.i!==undefined?bonKort(R(r.i)[1],1):"");
+function bonKort(n,streng){const t=norm(n),w=t.split(" ");if(!AFW.test(t)){for(const k of ["halfvolle melk","volle melk","volkoren brood","bruin brood","wit brood","bruine bonen"])if(t.includes(k))return k;
+  for(const x of w)if(BAS[x]&&!BAS[x][2].test(t))return x;for(const x of w)if(x.length>2&&GANG.some(g=>g.includes(x)))return x}
+ if(streng)return "";return w.filter(x=>!STOP.has(x)&&!/^\d/.test(x)).slice(0,3).join(" ")||t.slice(0,40)}
+$("sh").addEventListener("click",async e=>{if(!sheet||sheet.type!="bon")return;const t=e.target;
+ if(t.closest("#bweer")){openBon();return}if(t.closest("#bbud")){openBud();return}
+ if(t.closest("#bhand")){bon={winkel:"",naam:"",datum:"",regels:[],totaal:0,klopt:false,hand:1};toonBon();$("sht").textContent="Bedrag zelf invullen";const m=$("sh").querySelector("p");if(m)m.remove();$("bt").value="";$("bweer").remove();$("bok").textContent="Opslaan";return}
+ if(t.closest("#bok")){const v=num($("bt").value);if(!v||v>5000){$("bt").focus();$("bt").style.borderColor="var(--acc)";return}
+  bon.totaal=v;document.querySelectorAll("[data-bp]").forEach(i=>{const r=bon.regels[+i.dataset.bp],p=num(i.value);if(p&&p!=r.p){r.p=p;r.t=p*r.q}});
+  const id=$("bw").value,x=stores.find(y=>y.id==id);bon.winkel=id;if(x)bon.naam=x.n;bon.regels.forEach(r=>{delete r.i;delete r.zeker});t.closest("#bok").disabled=true;await bonZoek(bon);bonVerwerk();toonBon();return}
+ if(t.closest("#bterug")&&bon&&bon.vorig){st.uit=bon.vorig.uit;st.own=bon.vorig.own;if(st.shop)delete st.shop.uit;bon=null;save();closeSheet();renderAll();toast("De bon is weggehaald.");return}
+ if(t.closest("#blijst")){const sid=bon.winkel;for(const r of bon.regels){const n=bonWoord(r);if(!n)continue;const h=itemOf(n);if(h)h.q=Math.max(h.q,r.kg?1:r.q);else st.items.push({q:r.kg?1:Math.min(99,r.q),t:n,pick:r.zeker?{[sid]:R(r.i)[4]}:{},done:false})}
+  save();closeSheet();renderAll();toast("Het lijstje staat erop.")}});
 // ---- Barcode ----
 let bc=null,cam=null;
 function stopCam(){try{cam?.reader?.reset()}catch(e){}try{cam?.stream?.getTracks().forEach(t=>t.stop())}catch(e){}if(cam)cam.on=false;cam=null}
@@ -717,6 +817,55 @@ const LANGS=[["nl","Nederlands"],["en","English"],["tr","Türkçe"],["ar","ال�
 const LI={en:0,tr:1,ar:2,pl:3,uk:4};
 // [Nederlands, English, Türkçe, العربية, Polski, Українська]
 const TX=[
+["Budget deze week","Budget this week","Bu haftaki bütçe","ميزانية هذا الأسبوع","Budżet na ten tydzień","Бюджет на цей тиждень"],
+["Budget deze maand","Budget this month","Bu ayki bütçe","ميزانية هذا الشهر","Budżet na ten miesiąc","Бюджет на цей місяць"],
+["Aanpassen","Change","Değiştir","تعديل","Zmień","Змінити"],
+["Houd je budget bij","Track your budget","Bütçeni takip et","تابع ميزانيتك","Pilnuj swojego budżetu","Стеж за своїм бюджетом"],
+["Kies een bedrag per week of per maand. Scan je bon en zie wat je nog over hebt.","Choose an amount per week or month. Scan your receipt and see what you have left.","Haftalık veya aylık bir tutar seç. Fişini tara ve ne kadar kaldığını gör.","اختر مبلغًا للأسبوع أو للشهر. امسح إيصالك وشاهد ما تبقى لديك.","Wybierz kwotę na tydzień lub miesiąc. Zeskanuj paragon i zobacz, ile ci zostało.","Вибери суму на тиждень або місяць. Відскануй чек і побач, скільки залишилося."],
+["Scan je bon","Scan your receipt","Fişini tara","امسح إيصالك","Zeskanuj paragon","Сканувати чек"],
+["Budget instellen","Set a budget","Bütçe belirle","حدد ميزانية","Ustaw budżet","Встановити бюджет"],
+["Je budget voor boodschappen","Your grocery budget","Market bütçen","ميزانيتك للمشتريات","Twój budżet na zakupy","Твій бюджет на продукти"],
+["Per week","Per week","Haftalık","أسبوعيًا","Na tydzień","На тиждень"],
+["Per maand","Per month","Aylık","شهريًا","Na miesiąc","На місяць"],
+["Hoeveel euro?","How many euros?","Kaç euro?","كم يورو؟","Ile euro?","Скільки євро?"],
+["Bijv. 400","E.g. 400","Örn. 400","مثلًا 400","Np. 400","Напр. 400"],
+["Bijv. 80","E.g. 80","Örn. 80","مثلًا 80","Np. 80","Напр. 80"],
+["Bijv. 12,50","E.g. 12.50","Örn. 12,50","مثلًا 12,50","Np. 12,50","Напр. 12,50"],
+["Wanneer begint je budget opnieuw?","When does your budget start again?","Bütçen ne zaman yeniden başlıyor?","متى تبدأ ميزانيتك من جديد؟","Kiedy budżet zaczyna się od nowa?","Коли бюджет починається знову?"],
+["Al uitgegeven","Already spent","Harcanan","تم إنفاقه","Już wydane","Вже витрачено"],
+["Nog niets.","Nothing yet.","Henüz yok.","لا شيء بعد.","Jeszcze nic.","Ще нічого."],
+["Toevoegen","Add","Ekle","إضافة","Dodaj","Додати"],
+["Bedrag toevoegen","Add an amount","Tutar ekle","إضافة مبلغ","Dodaj kwotę","Додати суму"],
+["Budget weghalen","Remove budget","Bütçeyi kaldır","إزالة الميزانية","Usuń budżet","Видалити бюджет"],
+["Vul een bedrag in.","Enter an amount.","Bir tutar gir.","أدخل مبلغًا.","Wpisz kwotę.","Введи суму."],
+["Je budget is opgeslagen.","Your budget is saved.","Bütçen kaydedildi.","تم حفظ ميزانيتك.","Budżet zapisany.","Бюджет збережено."],
+["Leg de bon plat en zorg voor goed licht. Zet de hele bon op de foto. Een schermafbeelding van een digitale bon werkt ook, en vaak beter.","Lay the receipt flat in good light. Get the whole receipt in the photo. A screenshot of a digital receipt also works, often better.","Fişi iyi ışıkta düz bir yere koy. Fişin tamamı fotoğrafta olsun. Dijital fişin ekran görüntüsü de olur, çoğu zaman daha iyi çalışır.","ضع الإيصال بشكل مسطح في إضاءة جيدة. صوّر الإيصال كاملًا. لقطة شاشة لإيصال رقمي تصلح أيضًا، وغالبًا أفضل.","Połóż paragon płasko w dobrym świetle. Zrób zdjęcie całego paragonu. Zrzut ekranu cyfrowego paragonu też działa, często lepiej.","Поклади чек рівно при гарному світлі. Сфотографуй увесь чек. Знімок екрана електронного чека теж підходить, часто навіть краще."],
+["Maak of kies een foto","Take or choose a photo","Fotoğraf çek veya seç","التقط صورة أو اخترها","Zrób lub wybierz zdjęcie","Зроби або вибери фото"],
+["De foto blijft op je telefoon. Wij krijgen hem niet te zien.","The photo stays on your phone. We never see it.","Fotoğraf telefonunda kalır. Biz görmeyiz.","تبقى الصورة على هاتفك. نحن لا نراها.","Zdjęcie zostaje na twoim telefonie. My go nie widzimy.","Фото залишається на твоєму телефоні. Ми його не бачимо."],
+["Bedrag zelf invullen","Enter the amount yourself","Tutarı kendin gir","أدخل المبلغ بنفسك","Wpisz kwotę samodzielnie","Ввести суму самостійно"],
+["Je bon wordt gelezen","Reading your receipt","Fişin okunuyor","جارٍ قراءة إيصالك","Czytamy paragon","Читаємо чек"],
+["Even geduld. De eerste keer duurt dit wat langer.","Please wait. The first time takes a little longer.","Lütfen bekle. İlk seferde biraz daha uzun sürer.","يرجى الانتظار. المرة الأولى تستغرق وقتًا أطول.","Chwila cierpliwości. Za pierwszym razem trwa to dłużej.","Зачекай. Перший раз триває трохи довше."],
+["Stoppen","Stop","Durdur","إيقاف","Zatrzymaj","Зупинити"],
+["Dat lukte niet","That did not work","Olmadı","لم ينجح ذلك","Nie udało się","Не вдалося"],
+["Het leesprogramma kon niet laden. Kijk of je internet hebt.","The reader could not load. Check your internet.","Okuma programı yüklenemedi. İnternetini kontrol et.","تعذر تحميل برنامج القراءة. تحقق من الإنترنت.","Nie udało się wczytać programu. Sprawdź internet.","Не вдалося завантажити програму. Перевір інтернет."],
+["De bon is niet goed te lezen. Probeer een nieuwe foto: dichterbij, recht van boven en met meer licht.","The receipt is hard to read. Try a new photo: closer, straight from above and with more light.","Fiş iyi okunmuyor. Yeni bir fotoğraf dene: daha yakından, tam üstten ve daha çok ışıkla.","لا يمكن قراءة الإيصال جيدًا. جرّب صورة جديدة: أقرب، من الأعلى مباشرة وبإضاءة أكثر.","Paragon jest nieczytelny. Spróbuj nowego zdjęcia: bliżej, prosto z góry i przy lepszym świetle.","Чек погано читається. Спробуй нове фото: ближче, прямо зверху і з кращим світлом."],
+["Opnieuw","Try again","Yeniden","مرة أخرى","Ponownie","Знову"],
+["Je bon is verwerkt","Your receipt is processed","Fişin işlendi","تمت معالجة إيصالك","Paragon przetworzony","Чек оброблено"],
+["Kijk je bon na","Check your receipt","Fişini kontrol et","راجع إيصالك","Sprawdź paragon","Перевір чек"],
+["1 prijs aangepast in de app","1 price updated in the app","Uygulamada 1 fiyat güncellendi","تم تعديل سعر واحد في التطبيق","Zmieniono 1 cenę w aplikacji","Оновлено 1 ціну в додатку"],
+["De prijzen die we herkennen, kloppen met de app","The prices we recognise match the app","Tanıdığımız fiyatlar uygulamayla aynı","الأسعار التي تعرفنا عليها مطابقة للتطبيق","Rozpoznane ceny zgadzają się z aplikacją","Розпізнані ціни збігаються з додатком"],
+["Deze bon heb je al gescand.","You already scanned this receipt.","Bu fişi zaten taradın.","لقد مسحت هذا الإيصال من قبل.","Ten paragon został już zeskanowany.","Цей чек уже відскановано."],
+["Kies de winkel. Dan kunnen we de prijzen vergelijken.","Choose the shop. Then we can compare the prices.","Mağazayı seç. Böylece fiyatları karşılaştırabiliriz.","اختر المتجر. عندها يمكننا مقارنة الأسعار.","Wybierz sklep. Wtedy porównamy ceny.","Вибери магазин. Тоді ми порівняємо ціни."],
+["Niet alles was goed te lezen. Verbeter wat niet klopt.","Not everything could be read. Correct what is wrong.","Her şey iyi okunamadı. Yanlış olanı düzelt.","لم نتمكن من قراءة كل شيء. صحّح الأخطاء.","Nie wszystko dało się odczytać. Popraw błędy.","Не все вдалося прочитати. Виправ помилки."],
+["Winkel","Shop","Mağaza","المتجر","Sklep","Магазин"],
+["Totaal betaald","Total paid","Ödenen toplam","المبلغ المدفوع","Zapłacono razem","Усього сплачено"],
+["Niet zeker welk product dit is","Not sure which product this is","Hangi ürün olduğu kesin değil","غير متأكد من المنتج","Nie wiadomo, który to produkt","Не впевнені, який це товар"],
+["Prijs per gewicht","Price by weight","Ağırlığa göre fiyat","السعر حسب الوزن","Cena za wagę","Ціна за вагу"],
+["Zelfde prijs als in de app","Same price as in the app","Uygulamadakiyle aynı fiyat","نفس السعر في التطبيق","Taka sama cena jak w aplikacji","Така сама ціна, як у додатку"],
+["Zet deze producten op mijn lijstje","Put these products on my list","Bu ürünleri listeme ekle","أضف هذه المنتجات إلى قائمتي","Dodaj te produkty do mojej listy","Додати ці товари до мого списку"],
+["Ongedaan maken","Undo","Geri al","تراجع","Cofnij","Скасувати"],
+["Klopt, verwerk mijn bon","Correct, process my receipt","Doğru, fişimi işle","صحيح، عالج إيصالي","Zgadza się, przetwórz paragon","Правильно, обробити чек"],
+["De bon is weggehaald.","The receipt was removed.","Fiş kaldırıldı.","تمت إزالة الإيصال.","Paragon usunięty.","Чек видалено."],
 ["Makkelijke modus", "Easy mode", "Kolay mod", "الوضع السهل", "Tryb prosty", "Простий режим"],
 ["Grote knoppen, weinig tekst en voorlezen.", "Big buttons, little text and read aloud.", "Büyük düğmeler, az yazı ve sesli okuma.", "أزرار كبيرة ونص قليل وقراءة بصوت عالٍ.", "Duże przyciski, mało tekstu i czytanie na głos.", "Великі кнопки, мало тексту та читання вголос."],
 ["Mijn week", "My week", "Haftam", "أسبوعي", "Mój tydzień", "Мій тиждень"],
@@ -974,9 +1123,14 @@ const TX=[
 ];
 // Zinnen met een getal of naam erin: [patroon, Engels, Turks, Arabisch, Pools, Oekraïens]
 const TP=[
+[/^Nog (€ -?[\d,.]+)$/,"$1 left","$1 kaldı","بقي $1","Zostało $1","Залишилось $1"],
+[/^(€ [\d,.]+) van (€ [\d,.]+) uitgegeven$/,"$1 of $2 spent","$2 içinden $1 harcandı","تم إنفاق $1 من $2","Wydano $1 z $2","Витрачено $1 з $2"],
+[/^Al uitgegeven: (€ [\d,.]+)$/,"Already spent: $1","Harcanan: $1","تم إنفاق: $1","Już wydane: $1","Вже витрачено: $1"],
+[/^(\d+) prijzen aangepast in de app$/,"$1 prices updated in the app","Uygulamada $1 fiyat güncellendi","تم تعديل $1 أسعار في التطبيق","Zmieniono ceny w aplikacji: $1","Оновлено цін у додатку: $1"],
+[/^In de app: (€ [\d,.]+)$/,"In the app: $1","Uygulamada: $1","في التطبيق: $1","W aplikacji: $1","У додатку: $1"],
 [/^Je houdt (€ [\d,.]+) over$/,"You have $1 left","$1 kalıyor","يتبقى لك $1","Zostaje ci $1","У вас залишиться $1"],
 [/^(€ [\d,.]+) te veel$/,"$1 too much","$1 fazla","زيادة $1","$1 za dużo","$1 забагато"],
-[/^van (€ \d+)$/,"of $1","$1 içinden","من $1","z $1","з $1"],
+[/^van (€ [\d,.]+)$/,"of $1","$1 içinden","من $1","z $1","з $1"],
 [/^(\d+) producten$/,"$1 products","$1 ürün","$1 منتجات","Produkty: $1","Товарів: $1"],
 [/^(\d+) van (\d+)$/,"$1 of $2","$1 / $2","$1 من $2","$1 z $2","$1 з $2"],
 [/^Neem (\d+)$/,"Take $1","$1 tane al","خذ $1","Weź $1","Візьміть $1"],
@@ -1279,7 +1433,7 @@ function mwSay(){if(zeg){mwStil();return}
  let n=0;try{n=+localStorage.getItem("stiltip")||0;localStorage.setItem("stiltip",n+1)}catch(e){}
  if(IOS&&n<3)toast("Hoor je niets? Zet de stille modus uit en het geluid harder.");
  z.t=setTimeout(()=>{if(zeg===z&&!z.aan&&!S.speaking){mwStil();toast("Voorlezen lukt nu niet. Probeer het nog eens.")}},4000)}
-const geldRegel=t=>st.wk?(t>st.wk.b+.004?`<span>${fm(t-st.wk.b)} te veel</span>`:`<span>Je houdt ${fm(st.wk.b-t)} over</span>`):"";
+const geldRegel=t=>st.wk?(t>geldRest()+.004?`<span>${fm(t-geldRest())} te veel</span>`:`<span>Je houdt ${fm(geldRest()-t)} over</span>`):"";
 function renderMW(){const M=$("mw"),aan=!!st.mw;M.hidden=!aan;for(const q of ["header","main","nav"])document.querySelector(q).inert=aan;document.documentElement.style.overflow=aan?"hidden":"";if(!aan)return;
  if(!mw.s)mw.s=st.shop?"winkel":mwAuto();
  if(mw.s=="buurt"&&(st.loc||st.bv))mw.s=mwAuto();
@@ -1293,29 +1447,29 @@ function renderMW(){const M=$("mw"),aan=!!st.mw;M.hidden=!aan;for(const q of ["h
   <button type="button" class="alt" data-m1="geo">Gebruik mijn locatie</button><div id="mwm" aria-live="polite"></div><div class="gap"></div><button type="button" class="txt" data-m1="bv">Overslaan</button></div>`;
  else if(mw.s=="geld"){const b=mw.b??st.wk?.b??40;mw.b=b;const nu=mw.dag??st.wk?.dag??"";
   h=`<div class="pad"><div class="row">${st.wk===null?'<button type="button" class="chip" data-m1="dicht">Alle functies</button>':mwTerug("week")}${mwLees}</div><h2 data-say style="margin-top:1.4rem">Hoeveel geld heb je deze week?</h2><p class="mut" data-say style="margin:.5rem 0 0">Voor je boodschappen.</p>
-  <div class="row" style="margin:2rem 0"><button type="button" class="pm g" data-m1="min" aria-label="5 euro minder">−</button><div class="num" data-say aria-live="polite" style="font-size:min(4.6rem,13vw);color:var(--pri)">€ ${b}</div><button type="button" class="pm g" data-m1="plus" aria-label="5 euro meer">+</button></div>
+  <div class="row" style="margin:2rem 0"><button type="button" class="pm g" data-m1="min" aria-label="5 euro minder">−</button><div class="num" data-say aria-live="polite" style="font-size:min(4.6rem,13vw);color:var(--pri)">${euro(b)}</div><button type="button" class="pm g" data-m1="plus" aria-label="5 euro meer">+</button></div>
   <b>Wanneer krijg je weer geld?</b><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:.7rem 0 1.4rem">${[1,2,3,4,5,6,0].map(k=>{const n=new Date(2026,0,4+k);return `<button type="button" class="chip" data-nt data-dag="${k}" aria-pressed="${nu===k}" aria-label="${n.toLocaleDateString(LANG,{weekday:"long"})}" style="justify-content:center;padding:0;min-height:3.4rem;${nu===k?"background:var(--pri);color:var(--onpri)":""}">${n.toLocaleDateString(LANG,{weekday:"short"}).replace(".","")}</button>`}).join("")}</div>
   <div class="gap"></div><p class="mut" style="text-align:center;margin:.4rem 0 .8rem">Dit blijft op je eigen telefoon.</p><button type="button" class="go" data-m1="bewaar">Bewaar</button><button type="button" class="txt" data-m1="geengeld" style="margin-top:.4rem">Overslaan</button></div>`}
- else if(mw.s=="lijst"){const w=wacht?null:mwWeek(),te=w&&st.wk&&w.t>st.wk.b+.004,vb=["melk","brood","eieren","kaas","bananen","kipfilet","spaghetti","koffie","tomaten","aardappelen"].filter(x=>!itemOf(x));
+ else if(mw.s=="lijst"){const w=wacht?null:mwWeek(),te=w&&st.wk&&w.t>geldRest()+.004,vb=["melk","brood","eieren","kaas","bananen","kipfilet","spaghetti","koffie","tomaten","aardappelen"].filter(x=>!itemOf(x));
   h=`<div class="pad"><div class="row"><button type="button" class="chip" data-m1="dicht">Alle functies</button>${mwLees}</div><h2 data-say style="margin-top:1.2rem">Je lijstje</h2><p class="mut" data-say style="margin:.3rem 0 .9rem">${st.items.length?"Klopt je lijstje?":"Wat wil je kopen?"}</p>
   <form id="mwl" class="row"><input class="inp" id="mwi" type="text" autocomplete="off" enterkeyhint="done" placeholder="Voeg iets toe" aria-label="Voeg iets toe"><button type="submit" class="pm" style="width:3.6rem;height:3.6rem;border-radius:1.1rem;background:var(--pri);color:var(--onpri)" aria-label="Voeg iets toe">+</button></form>
   ${st.items.length<8?`<div class="kies">${vb.slice(0,6).map(x=>`<button type="button" class="chip" data-mvb="${x}"><span aria-hidden="true">${emo(x)}</span><span>${x}</span></button>`).join("")}</div>`:""}
   <div>${st.items.map((it,k)=>{const o=w?offer(it.t,w.s):null;return `<div class="rij">${picHTML(o?o.img:"",it.t,"mws")}<div><b data-say>${E(it.t)}</b><br><span class="mut">${wacht?"…":o?fm(cost(o.p,o.d,it.q)):"Niet in deze winkel"}</span></div><button type="button" class="pm" data-mq="-" data-k="${k}" aria-label="Minder">−</button><b>${it.q}</b><button type="button" class="pm" data-mq="+" data-k="${k}" aria-label="Meer">+</button></div>`}).join("")}</div></div>
   ${st.items.length?`<div class="voet${te?" te":""}"><div class="row"><b>${wacht?"Prijzen laden…":w?geldRegel(w.t):""}</b><span class="num" style="font-size:2rem">${w?fm(w.t):""}</span></div><button type="button" data-m1="${te?"ruil":"week"}">${te?"Help me kiezen":"Klaar"}</button></div>`:""}`}
- else if(mw.s=="week"){const w=wacht?null:mwWeek(),te=w&&st.wk&&w.t>st.wk.b+.004,kop=`<div class="row"><b>Mijn week</b>${mwLees}</div>`;
+ else if(mw.s=="week"){const w=wacht?null:mwWeek(),te=w&&st.wk&&w.t>geldRest()+.004,kop=`<div class="row"><b>Mijn week</b>${mwLees}</div>`;
   if(wacht)h=`<div class="hero">${kop}<p style="margin:2rem 0">Even geduld, de prijzen worden geladen…</p></div>`;
   else if(!w)h=`<div class="hero">${kop}<p style="margin:2rem 0">Geen winkel gevonden voor dit lijstje.</p></div><div class="pad"><button type="button" class="go" data-m1="lijst">Lijstje aanpassen</button><button type="button" class="alt" data-m1="dicht">Alle functies</button></div>`;
   else h=`<div class="hero${te?" te":""}">${kop}<p data-say style="margin:1rem 0 0;font-size:1.15rem">Ga deze week naar</p><h2 class="win" data-say data-nt>${E(stores[w.s].n)}</h2>${distOf(stores[w.s].id)?`<span data-nt>${distOf(stores[w.s].id)}</span>`:""}
    <div class="row" style="margin-top:1rem"><span data-say>Je lijstje kost</span><span class="num" data-say style="font-size:2rem">${fm(w.t)}</span></div>
-   ${st.wk?`<div class="balk" aria-hidden="true"><i style="width:${Math.min(100,w.t/st.wk.b*100)}%"></i></div><div class="row"><b data-say>${geldRegel(w.t)}</b><button type="button" class="txt" data-m1="geld">van € ${st.wk.b}</button></div>${st.wk.dag!==""&&st.wk.dag!==undefined?`<p style="margin:.2rem 0 0"><span>Weer geld op</span> <b data-nt>${new Date(2026,0,4+st.wk.dag).toLocaleDateString(LANG,{weekday:"long"})}</b></p>`:""}`:`<button type="button" class="txt" data-m1="geld">Vul je weekgeld in</button>`}</div>
+   ${st.wk?`<div class="balk" aria-hidden="true"><i style="width:${Math.min(100,(w.t+geldUit())/st.wk.b*100)}%"></i></div><div class="row"><b data-say>${geldRegel(w.t)}</b><button type="button" class="txt" data-m1="geld">van ${euro(st.wk.b)}</button></div>${geldUit()>0?`<p style="margin:.2rem 0 0" data-say>Al uitgegeven: ${fm(geldUit())}</p>`:""}${st.wk.dag!==""&&st.wk.dag!==undefined?`<p style="margin:.2rem 0 0"><span>Weer geld op</span> <b data-nt>${geldDag()}</b></p>`:""}`:`<button type="button" class="txt" data-m1="geld">Vul je weekgeld in</button>`}</div>
   <div class="pad">${te?`<button type="button" class="go" data-m1="ruil">Help me kiezen</button><button type="button" class="alt" data-m1="start">Toch winkelen</button>`:`<button type="button" class="go" data-m1="start">Start met winkelen</button>`}
    <div class="row" style="margin-top:.9rem"><b>${st.items.length==1?"1 product":st.items.length+" producten"}</b><button type="button" class="txt" data-m1="lijst">Lijstje aanpassen</button></div>
    <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem" aria-hidden="true">${w.g.slice(0,10).map(x=>picHTML(x.o.img,x.it.t,"mws").replace('class="mws"','class="mws" style="width:100%"')).join("")}</div>
    ${w.mist.length?`<p style="margin:.9rem 0 0"><b>Deze winkel heeft niet:</b> <span data-nt>${w.mist.map(x=>E(x.t)).join(", ")}</span></p>`:""}
-   <div class="gap"></div><p class="mut" style="font-size:.9rem;margin:.8rem 0 .2rem">Prijzen kunnen in de winkel anders zijn.</p><div class="row"><button type="button" class="txt" data-m1="dicht">Alle functies</button><button type="button" class="txt" data-m1="deel">Deel mijn lijstje</button></div></div>`}
+   <div class="gap"></div><p class="mut" style="font-size:.9rem;margin:.8rem 0 .2rem">Prijzen kunnen in de winkel anders zijn.</p><div class="row"><button type="button" class="txt" data-m1="dicht">Alle functies</button><button type="button" class="txt" data-m1="deel">Deel mijn lijstje</button></div><button type="button" class="alt" data-m1="scan">Scan je bon</button></div>`}
  else if(mw.s=="ruil"){const w=wacht?null:mwWeek();
   if(!w){h=`<div class="pad"><p>Even geduld, de prijzen worden geladen…</p></div>`}
-  else{const te=st.wk&&w.t>st.wk.b+.004,r=te?mwRuil(w):null;mw.r=r;
+  else{const te=st.wk&&w.t>geldRest()+.004,r=te?mwRuil(w):null;mw.r=r;
   h=`<div class="hero${te?" te":""}"><div class="row">${mwTerug("week")}${mwLees}</div><p data-say style="margin:1rem 0 0">${te?"Dit past net niet":"Nu past het"}</p><h2 class="xl" data-say>${geldRegel(w.t)}</h2></div><div class="pad">`;
   if(!te)h+=`<p style="font-size:1.2rem" data-say>Goed gedaan. Je lijstje past bij je geld.</p><div class="gap"></div><button type="button" class="go" data-m1="start">Start met winkelen</button><button type="button" class="alt" data-m1="week">Mijn week</button>`;
   else if(r){const a=r.x.o,b=R(r.j),q=r.x.it.q;h+=`<h2 data-say style="font-size:1.8rem;margin-bottom:.9rem">Wil je dit ruilen?</h2><div class="prod">${picHTML(a.img,a.n,"mws")}<div data-say data-nt><b>${E(a.n)}</b><br><span class="mut">${E(a.z)}</span><br><span class="num" style="font-size:1.6rem">${fm(r.x.c)}</span></div></div><div aria-hidden="true" style="text-align:center;font-size:1.8rem;color:var(--good);font-weight:700">↓</div>
@@ -1331,8 +1485,8 @@ function renderMW(){const M=$("mw"),aan=!!st.mw;M.hidden=!aan;for(const q of ["h
   h=`<div class="pad"><div class="row">${mwTerug("winkel")}${mwLees}</div><h2 data-say style="margin-top:1.4rem">Geen probleem.</h2>${x.a?`<p data-say style="font-size:1.2rem">Dit kan ook:</p><div class="prod">${picHTML(x.a.img,x.a.n,"mws")}<div data-say data-nt><b>${E(x.a.n)}</b><br><span class="mut">${E(x.a.z)}</span><br><span class="num" style="font-size:1.8rem">${x.q>1?x.q+"× = ":""}${fm(x.a.c)}</span></div></div><p class="mut">Allergie? Lees altijd de verpakking.</p>`:`<p data-say style="font-size:1.2rem">Vraag een medewerker of sla het over.</p>`}<div class="gap"></div>
   ${x.a?'<button type="button" class="go" data-m1="ander">Ik neem dit</button>':'<button type="button" class="go" data-m1="heb">Ik heb het</button>'}<button type="button" class="alt" data-m1="over">Sla over</button></div>`}
  else if(mw.s=="klaar"){const t=mandje();
-  h=`<div class="pad klaar"><div class="row">${mw.bon?"<span></span>":mwTerug()}${mwLees}</div><div aria-hidden="true" style="font-size:5rem;line-height:1;margin-top:1.4rem">✓</div><h2 class="xl" data-say>Klaar. Ga naar de kassa.</h2><p data-say style="margin:1.4rem 0 0;font-size:1.15rem">Reken op ongeveer</p><div class="num" data-say style="font-size:4rem">${fm(t)}</div><b data-say style="font-size:1.2rem">${geldRegel(t)}</b>
-  ${st.shop.mist.length?`<p><b>Deze winkel heeft niet:</b> <span data-nt>${st.shop.mist.map(E).join(", ")}</span></p>`:""}<div class="gap"></div>${mw.bon?'<p><b>Bedankt. Zo worden de prijzen beter.</b></p><button type="button" class="go" data-m1="einde">Naar Mijn week</button>':'<p style="margin:.6rem 0"><b>Klopt dit met je bon?</b></p><div class="row"><button type="button" class="go" data-m1="bonja">Ja</button><button type="button" class="alt" data-m1="bonnee" style="margin:0;min-height:4.6rem;font-size:1.35rem">Nee</button></div><button type="button" class="txt" data-m1="einde" style="color:#fff;margin-top:.5rem">Overslaan</button>'}</div>`}
+  h=`<div class="pad klaar"><div class="row">${mw.bon?"<span></span>":mwTerug()}${mwLees}</div><div aria-hidden="true" style="font-size:5rem;line-height:1;margin-top:1.4rem">✓</div><h2 class="xl" data-say>Klaar. Ga naar de kassa.</h2><p data-say style="margin:1.4rem 0 0;font-size:1.15rem">Reken op ongeveer</p><div class="num" data-say style="font-size:4rem">${fm(t)}</div><b data-say style="font-size:1.2rem">${geldRegel(st.shop.uit?0:t)}</b>
+  ${st.shop.mist.length?`<p><b>Deze winkel heeft niet:</b> <span data-nt>${st.shop.mist.map(E).join(", ")}</span></p>`:""}<div class="gap"></div>${mw.bon?'<p><b>Bedankt. Zo worden de prijzen beter.</b></p>${st.shop.uit?"":`<button type="button" class="alt" data-m1="scan" style="margin:0 0 .6rem">Scan je bon</button>`}<button type="button" class="go" data-m1="einde">Naar Mijn week</button>':'<p style="margin:.6rem 0"><b>Klopt dit met je bon?</b></p><div class="row"><button type="button" class="go" data-m1="bonja">Ja</button><button type="button" class="alt" data-m1="bonnee" style="margin:0;min-height:4.6rem;font-size:1.35rem">Nee</button></div><button type="button" class="txt" data-m1="einde" style="color:#fff;margin-top:.5rem">Overslaan</button>'}</div>`}
  M.innerHTML=`<div class="in">${h}</div>`}
 function mwVerder(h){const S=st.shop;S.r[S.i].h=h;if(S.i<S.r.length-1){S.i++;save();mwGo("winkel",true)}else{S.klaar=1;save();mw.bon=0;mwGo("klaar",true)}}
 $("mw").addEventListener("submit",e=>{e.preventDefault();const v=$("mwi").value.trim();if(!v)return;
@@ -1345,11 +1499,11 @@ $("mw").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)re
  const doe={lees:mwSay,dicht:mwDicht,geo:askGeo,bv(){st.bv=1;save();release();mwGo(mwAuto())},
   min(){mw.b=Math.max(5,mw.b-5);renderMW()},plus(){mw.b=Math.min(500,mw.b+5);renderMW()},
   bewaar(){st.wk={b:mw.b,dag:mw.dag??st.wk?.dag??""};mw.nee.clear();save();mwGo(mwAuto())},geengeld(){st.wk=0;save();mwGo(mwAuto())},
-  geld(){mw.b=mw.dag=undefined;mwGo("geld")},lijst(){mwGo("lijst")},week(){mwGo("week")},ruil(){mw.nee.clear();mwGo("ruil")},start:mwStart,deel:deelLijst,
+  geld(){if(st.wk&&st.wk.per=="m"){openBud();return}mw.b=mw.dag=undefined;mwGo("geld")},scan:openBon,lijst(){mwGo("lijst")},week(){mwGo("week")},ruil(){mw.nee.clear();mwGo("ruil")},start:mwStart,deel:deelLijst,
   ruilja(){const r=mw.r;if(!r)return;r.x.it.pick={...r.x.it.pick,[stores[R(r.j)[0]].id]:R(r.j)[4]};save();renderAll();mwGo("ruil",true)},ruilnee(){if(mw.r)mw.nee.add(norm(mw.r.x.it.t));mwGo("ruil",true)},
   heb(){mwVerder(1)},ander(){mwVerder(2)},over(){mwVerder(3)},niet(){mwGo("niet",true)},winkel(){mwGo("winkel",true)},
   terug(){if(mw.s=="klaar"){S.klaar=0}else if(S.i)S.i--;S.r[S.i].h=0;save();mwGo("winkel",true)},stop(){delete st.shop;save();mwGo("week",true)},
-  bonja(){ev("bon",{klopt:"ja",winkel:S.n});mw.bon=1;renderMW()},bonnee(){ev("bon",{klopt:"nee",winkel:S.n});mw.bon=1;renderMW()},einde(){delete st.shop;save();mwGo("week",true)}}[d.m1];if(doe)doe()});
+  bonja(){ev("bon",{klopt:"ja",winkel:S.n});if(!S.uit){boek(S.n,mandje(),1);S.uit=1;save()}mw.bon=1;renderMW()},bonnee(){ev("bon",{klopt:"nee",winkel:S.n});mw.bon=1;renderMW()},einde(){delete st.shop;save();mwGo("week",true)}}[d.m1];if(doe)doe()});
 $("mwk").onclick=mwOpen;
 addEventListener("popstate",e=>{if(st.mw){const s=e.state&&e.state.mw;if(st.shop)renderMW();else if(s&&!["winkel","niet","klaar"].includes(s))mwGo(s,true);else mwGo(mwAuto(),true)}});
 
@@ -1357,7 +1511,8 @@ function start(d){let s=d&&d.st;
  if(!s){try{s=JSON.parse(localStorage.getItem("bv3")||"null")}catch(e){}}
  if(!s){let old=null;try{old=JSON.parse(localStorage.getItem("bv2")||"null")}catch(e){}
   s=old&&Array.isArray(old.items)?{items:old.items,off:old.off||["gall","amazing"],own:{},big:false}:{items:[],off:["gall","amazing"],own:{},big:false,offv:4,nw:1}}   // nieuwe bezoekers beginnen met een leeg lijstje
- st={lang:s.lang||"",merk:["","h","a"].includes(s.merk)?s.merk:"",offv:s.offv||1,items:Array.isArray(s.items)?s.items:[],off:Array.isArray(s.off)?s.off:[],own:s.own&&typeof s.own=="object"?s.own:{},big:!!s.big,loc:s.loc&&isFinite(s.loc.lat)?s.loc:null,rad:+s.rad||5,bv:s.bv?1:0,mw:s.mw?1:0,wk:s.wk&&s.wk.b>0?s.wk:s.wk===0?0:null,...(s.shop&&Array.isArray(s.shop.r)&&s.shop.r[s.shop.i]?{shop:s.shop}:{}),kn:Array.isArray(s.kn)?s.kn:null,...(s.nw?{nw:1}:{})};
+ st={lang:s.lang||"",merk:["","h","a"].includes(s.merk)?s.merk:"",offv:s.offv||1,items:Array.isArray(s.items)?s.items:[],off:Array.isArray(s.off)?s.off:[],own:s.own&&typeof s.own=="object"?s.own:{},big:!!s.big,loc:s.loc&&isFinite(s.loc.lat)?s.loc:null,rad:+s.rad||5,bv:s.bv?1:0,mw:s.mw?1:0,wk:s.wk&&s.wk.b>0?s.wk:s.wk===0?0:null,uit:Array.isArray(s.uit)?s.uit.filter(x=>x&&x.d>dagKey(-100)&&isFinite(x.t)).slice(-300):[],...(s.shop&&Array.isArray(s.shop.r)&&s.shop.r[s.shop.i]?{shop:s.shop}:{}),kn:Array.isArray(s.kn)?s.kn:null,...(s.nw?{nw:1}:{})};
+ for(const[k,o]of Object.entries(st.own))if(o&&o.e&&o.e<dagKey(0))delete st.own[k];   // prijzen van een bon gelden 2 weken
  hold=!st.loc&&!st.bv&&!st.items.length&&!(d&&d.q);if(st.shop&&st.shop.klaar)mw.s="klaar";
  if(st.offv<2){for(const x of ["gall","amazing"])if(!st.off.includes(x))st.off.push(x);st.offv=2}  // speciaalzaken standaard uit
  if(st.offv<3){const demo="1 bananen|1 eieren|1 kipfilet|1 turks brood|2 halfvolle melk|2 spaghetti";   // het oude voorbeeldlijstje, nooit aangepast? dan leegmaken
