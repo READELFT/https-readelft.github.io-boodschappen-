@@ -1,11 +1,14 @@
 name: App snel publiceren
 
-# Zet een nieuwe versie van de app (de map site) binnen een minuut online,
+# Zet een nieuwe versie van de app (de mappen site en functions) binnen een minuut online,
 # met de prijzen die al op spaarmand.nl staan. Prijzen ophalen doet de andere workflow.
 on:
   push:
+    branches: [main]   # andere takken (proeven) komen nooit op spaarmand.nl
     paths:
       - "site/**"
+      - "functions/**"
+      - "wrangler.toml"
   workflow_dispatch:
 
 permissions:

@@ -76,7 +76,7 @@ jobs:
         # Deze taak draait uren na de start; zonder deze stap zou een oude versie van de app online komen.
         run: |
           git fetch --depth=1 origin "${{ github.ref_name }}"
-          git checkout FETCH_HEAD -- site
+          git checkout FETCH_HEAD -- site functions wrangler.toml
 
       - uses: actions/download-artifact@v4
         with:

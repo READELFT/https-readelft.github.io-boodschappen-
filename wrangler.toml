@@ -1,0 +1,7 @@
+# Instellingen voor Cloudflare Pages. De map functions/ hoort bij de site; AI is de gratis Workers AI van Cloudflare.
+name = "spaarmand"
+pages_build_output_dir = "site"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"

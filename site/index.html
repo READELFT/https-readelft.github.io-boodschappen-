@@ -188,7 +188,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .card .a a{color:var(--mut);font-size:.9rem;min-height:2.4rem;display:inline-flex;align-items:center}
 .card.none .p{font-size:1rem;color:var(--mut);font-weight:600}
 .onlist{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-#camw{position:relative;margin-top:.6rem;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:4/3}#camw[hidden],#lamp[hidden],#fotow[hidden]{display:none!important}
+#camw{position:relative;margin-top:.6rem;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:4/3}#camw[hidden],#lamp[hidden]{display:none!important}
 #camw video{width:100%;height:100%;object-fit:cover;display:block}
 #camw .kad{position:absolute;inset:20% 8%;border:4px solid #fff;border-radius:16px;box-shadow:0 0 0 99rem rgba(0,0,0,.34)}
 #camw .kad::after{content:"";position:absolute;left:4%;right:4%;top:50%;height:3px;border-radius:3px;background:#ff5a4f;animation:lijn 2.4s ease-in-out infinite}
@@ -197,7 +197,10 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 #lamp{position:absolute;inset-inline-end:.7rem;bottom:.7rem;display:flex;align-items:center;gap:.35rem;min-height:2.8rem;padding:0 .9rem;border:0;border-radius:99px;background:rgba(0,0,0,.62);color:#fff;font-weight:700;font-size:1rem}#lamp[aria-pressed=true]{background:#ffd95a;color:#222}
 #camm{margin:.6rem 0 0;font-weight:600;min-height:1.4em}#sh #bci{font-size:1.2rem}
 #bcf{position:absolute;opacity:0;width:1px!important;height:1px;min-height:0!important;padding:0}
-#fotow{margin-top:.6rem}#sh #fotow label{display:flex;margin:0;cursor:pointer}
+#fotow{margin-top:.5rem}#sh #fotow label{display:flex;justify-content:center;align-items:center;min-height:2.6rem;margin:0;cursor:pointer;text-align:center}#sh #fotow input:focus-visible+*,#sh #fotow:focus-within label{outline:3px solid var(--pri);outline-offset:2px;border-radius:10px}
+#ftg{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;margin-top:.7rem;min-height:3.6rem;padding-top:.55rem;padding-bottom:.55rem}#ftg[hidden]{display:none}#ftg span{display:block;line-height:1.25;text-align:start}#ftg small{display:block;font-size:.92rem;font-weight:600;opacity:.92}#ftw{margin:.1rem 0 .6rem;font-size:.92rem;text-align:center}#ftw:empty{display:none}#fth{margin:-.3rem 0 .8rem}
+.bar .s{min-width:0;overflow-wrap:anywhere}@media(max-width:350px){.big .bar{grid-template-columns:minmax(0,1fr) 0 auto;gap:.3rem}}
+.ftb{display:block;max-width:100%;max-height:min(30vh,15rem);margin:.7rem auto;border-radius:14px}
 .bcl{height:.6rem;border-radius:99px;background:var(--line);overflow:hidden;margin:1rem 0}.bcl i{display:block;width:40%;height:100%;border-radius:99px;background:var(--pri);animation:bcl 1.1s linear infinite}@keyframes bcl{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
 @media (prefers-reduced-motion:reduce){#camw .kad::after{animation:none}.bcl i{animation:none;width:100%}}
 .gesc{display:flex;gap:.9rem;align-items:center;margin:.6rem 0 1rem}.gesc .pic{flex:none;width:5rem;height:5rem;font-size:2.8rem}.gesc>div{min-width:0;overflow-wrap:anywhere}.gesc b{font-size:1.15rem;line-height:1.25}
@@ -213,7 +216,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
  <button type="button" id="mwk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.6 10.2a1 1 0 0 1-1 .8H6.6a1 1 0 0 1-1-.8zM8 9c0-6 8-6 8 0M9 14l2.2 2L15 12.5"/></svg><span><b>Makkelijke modus</b><span class="mut">Grote knoppen, weinig tekst en voorlezen.</span></span></button>
  <h2 id="hz">Wat wil je kopen?</h2>
  <form class="sbox" id="f" autocomplete="off"><input id="q" type="search" enterkeyhint="search" placeholder="Bijv. turks brood" aria-label="Wat wil je kopen?"><button id="qx" type="button" aria-label="Wissen" hidden>×</button></form>
- <button class="btn line" type="button" id="bcb" style="margin-top:.7rem;width:100%"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M16 8v8"/></svg><span>Scan een product</span></button>
+ <button class="btn line" type="button" id="bcb" style="margin-top:.7rem;width:100%"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3M7 8v8M10 8v8M13 8v8M16 8v8"/></svg><span>Scan of maak een foto</span></button>
  <div id="bcinfo"></div>
  <div class="chips" id="sugg"></div>
  <div class="mf" id="mf" role="group" aria-label="Welk merk wil je vergelijken?"><span>Merk:</span><button type="button" data-m="">Alles</button><button type="button" data-m="h">Alleen huismerk</button><button type="button" data-m="a">Alleen A-merk</button></div>
@@ -446,7 +449,7 @@ const cache=new Map();
 const SYN={puur:["pure","donker","dark","noir","70","72","85","90"],pure:["puur","donker","dark","noir"],donker:["puur","pure","dark"],
  limonade:["limonadesiroop","siroop"],melk:["milk","lait"],kip:["chicken","poulet","tavuk"],rund:["beef","runder"],varken:["varkens","pork"],aardbei:["strawberry","aardbeien"],
  sinaasappel:["sinaasappelen","sinaasappels","orange","jus"],appel:["appels","apple"],appels:["appel","elstar","jonagold","goudreinet"],sinaasappels:["sinaasappelen","sinaasappel"],wortels:["wortel","wortelen","worteltjes","winterpeen","bospeen","peen"],peren:["peer"],jonge:["jong"],citroenen:["citroen"],mandarijnen:["mandarijn"],ui:["uien"],friet:["frites","patat"],patat:["friet","frites"],luiers:["luierbroekjes"],tomaat:["tomaten"],ei:["eieren"],koffie:["snelfilter","snelfiltermaling","snelfilterkoffie"],eieren:["ei"],
- halal:["helal"],helal:["halal"],vega:["vegetarisch","vegan","plantaardig"],vegan:["plantaardig","vega"]};
+ rode:["rood"],rood:["rode"],gele:["geel"],geel:["gele"],groene:["groen"],groen:["groene"],bietjes:["bieten"],bieten:["bietjes"],spruitjes:["spruiten"],spruiten:["spruitjes"],peultjes:["peulen"],peulen:["peultjes"],halal:["helal"],helal:["halal"],vega:["vegetarisch","vegan","plantaardig"],vegan:["plantaardig","vega"]};
 // Woorden die laten zien dat het zoekwoord alleen een smaak of ingrediënt is ("AH Kaas smaak flips" is geen kaas)
 const AFW=/\b(?:(?:\w*(?:chips|flips|koek|koeken|koekjes|wafels?|crackers?|biscuits?|salade|saus|dressing|soep|bouillon|bouillonblokjes|pudding|snoep|snoepjes|repen|reep|bonbons?|worst|worstjes|worsten|ragout|kroketten?|snacks?|sticks?|sap|limonade|siroop|pizza|lasagne|quiche|broodjes?|taart|cake|muffins?|donuts?|popcorn|ijs|ijsjes|vla|toetje|zeep|shampoo|puree|ketchup|kruiden|kruidenmix|pasteitjes?|drink|likeur|noodles|bitterballen|pannenkoek(?:en|jes)?|hagelslag|spread|servetten))|smaak|mousse|creamer|poffertjes|pate|catisfactions|delicups|\w*apparaat|\w*apparaten|\w*machine|\w*molen|\w*maker|\w*zetter|\w*snijder|\w*schiller|\w*pers|\w*houder|\w*dispenser|\w*trommel|\w*bakje|\w*beker|\w*mok|\w*pan|\w*mand|\w*rek|speelgoed|knuffel|kussen|adult|toilet\w*|luchtverfrisser|\w*reiniger\w*|tafellaken|gummies|gedemineraliseerd|marmelade|knijp\w*|pouch|lays?|lay s|pringles|doritos|salvos|dumbbells|katreepjes|\w*brokken|brokjes|nuggets?|schnitzels?|burgers?|cordon\w*|kauw\w*|katten\w*|honden\w*|kat|hond|kitten|puppy|whiskas|felix|pedigree|sheba|purina|red band|haribo|katja|venco|suikerbruintjes|toffees?|zoutjes|borrel\w*|kant en klaar|maaltijd\w*|vulling|gevuld\w*|mix|geur\w*|douche\w*|plantaardig\w*|vegan\w*|vega\w*|lacto\w*|gluten\w*|zonder|suikervrij\w*|0 suiker)\b/;
 // Gewone boodschappen: [woorden die goed passen, normale verpakking in kg of liter, woorden die niet passen, 1 = moet echt goed passen]
@@ -475,6 +478,14 @@ const AFD={melk:"zd","halfvolle melk":"zd","volle melk":"zd",kaas:"zv",boter:"zk
 for(const w of "aardappelen tomaten uien paprika wortels citroen sinaasappels mandarijnen peren appel bananen champignons sla".split(" "))AFD[w]="g";
 const afdOk=(w,r)=>{const c=r[14],g=AFD[w];if(!c||c=="e")return true;if(c>="A"&&c<="Z")return !"YR".includes(c);if(g)return[...c].some(x=>g.includes(x));return[...c].some(x=>!"hpnry".includes(x))};
 const NAT=new Set(["halfvolle melk","volle melk","melk","cola","yoghurt","yogurt","wasmiddel","shampoo","ijs","vla","appelsap","tandpasta","water"]);   // wordt per liter verkocht
+// Groente, fruit en verse kruiden die hierboven geen eigen regel hebben. Ligt iets op een andere afdeling, dan is het iets anders (knoflookbrood, afwasmiddel granaatappel); uit de diepvries, uit blik of bewerkt mag, maar vers gaat voor.
+const GROEN=new Set(("elstar|jonagold|limoen|limoenen|grapefruit|kiwi|mango|ananas|avocado|watermeloen|meloen|aardbeien|frambozen|bramen|bessen|blauwe bessen|bosbessen|druiven|witte druiven|blauwe druiven|perziken|nectarines|pruimen|abrikozen|kersen|granaatappel|passievrucht|papaja|vijgen|dragonfruit|lychees|kaki|pomelo|"+
+ "knoflook|gember|rode uien|sjalotten|bosui|prei|winterpeen|bospeen|zoete aardappel|zoete aardappelen|trostomaten|cherrytomaten|cherry tomaten|snoeptomaten|paddenstoelen|komkommer|rode paprika|gele paprika|groene paprika|courgette|aubergine|broccoli|bloemkool|spruitjes|spruiten|witlof|andijvie|spinazie|boerenkool|rode kool|witte kool|spitskool|chinese kool|paksoi|ijsbergsla|rucola|veldsla|kastanjechampignons|"+
+ "sperziebonen|snijbonen|peultjes|peulen|doperwten|asperges|radijs|bleekselderij|knolselderij|venkel|bieten|bietjes|pompoen|pastinaak|artisjok|rode peper|pepers|munt|basilicum|peterselie|koriander|dille|bieslook|tuinkers|tauge|okra").split("|")),
+ // een andere vorm van hetzelfde (uit de diepvries, op siroop, gesneden), en echt iets anders (jam, saus, brood)
+ VORM=/(?:^| )\w*(?:gegrilde?|geroosterde?|gedroogde?|siroop|blik|partjes|halve|harten|stukjes|blokjes|mix|gehakte)(?= )/,
+ BEWERKT=/(?:^| )(?:\w*(?:gebakken|gemarineerde?|jam|confiture|chutney|compote|sap|smaak|puree|saus|soep|tapenade|olie|poeder|frites?|friet|schotel|taart|vlaai|gebak|pasta|baguette|brood|broodje|dressing|pesto|spread|gratin|radler|bier|cider|cakejes?|smoothie|yoghurt|kwark|bavarois|sorbet|gummy|snoep|mints|hachee|noedels|tortilla|chocolade|choco|groenten|dessert)|dip|ijs|ijsje|ijsjes|sorbetijs|roomijs|waterijs|pirulo)(?= )/,
+ VERSW=new Set("verse vers bio biologisch biologische eetrijp eetrijpe ready to eat los losse rood rode wit witte geel gele groen groene blauw blauwe zoet zoete pitloos pitloze hollandse nederlandse spaanse oranje klein kleine groot grote mini krul pot bosje bos zakje schaal gewassen ongewassen solo gesneden fijngesneden grof stuk stuks verpakt snack me zespri chiquita sanlucar freshona bakje netje".split(" "));
 for(const[a,b]of Object.entries({halfvollemelk:"melk",ei:"eieren",tomaat:"tomaten",appels:"appel",aardappel:"aardappelen",aardappels:"aardappelen",ui:"uien",sinaasappel:"sinaasappels",mandarijn:"mandarijnen",peer:"peren",wortel:"wortels",citroenen:"citroen",chocolade:"chocola",witbrood:"wit brood",wc:"toiletpapier",yogurt:"yoghurt"}))BAS[a]=BAS[b];
 // ---- Typfouten ----
 // Woorden die mensen vaak typen; daar zoeken we eerst een gelijkend woord in
@@ -508,7 +519,12 @@ function search(q,zeker){if(!zeker&&!cache.has(q)){const g=goed(q);if(g!==q){con
   if(m<9)by[D.rows[i][0]][miss?3:m].push(i)}
  const tr=new Map(),af=!AFW.test(nq),bs=BAS[nq]||(w.length==1?BAS[w[0]]:null),mis=new Set(),bw=BAS[nq]?nq:w[0],bn=Object.keys(AFD).find(k=>BAS[k]===bs)||bw;
  // hoe lager, hoe beter: naam past niet echt = strafpunten, typisch voor dit product = pluspunt
- const straf=(i,k)=>{const t=T[i];let p=k;if(af&&AFW.test(t)){p+=2;if(bs)mis.add(i)}if(w.length==1&&t.includes(" met "+w[0]))p+=2;if(bs){if(!afdOk(bn,R(i))||bs[2].test(t)||(R(i)[7]=="l"&&!NAT.has(w[0])&&!NAT.has(nq))){p+=2;mis.add(i)}else if(bs[0].test(t))p-=1;else if(bs[3]){p+=2;mis.add(i)}}return p};
+ const vg=!bs&&GROEN.has(w.join(" ")),straf=(i,k)=>{const t=T[i];let p=k;if(af&&AFW.test(t)){p+=2;if(bs)mis.add(i)}if(w.length==1&&t.includes(" met "+w[0]))p+=2;if(bs){if(!afdOk(bn,R(i))||bs[2].test(t)||(R(i)[7]=="l"&&!NAT.has(w[0])&&!NAT.has(nq))){p+=2;mis.add(i)}else if(bs[0].test(t))p-=1;else if(bs[3]){p+=2;mis.add(i)}}
+  else if(vg){const c=R(i)[14]||"",vast=c&&c!="e"&&c==c.toLowerCase(),g=/g/i.test(c);
+   if(vast&&!g&&![...c].every(x=>"ik".includes(x))){p+=2;mis.add(i)}
+   else{let raar=0;if(vast&&!g)p+=1;if(VORM.test(t))p+=1;if(t.includes(" met "))p+=2;if(BEWERKT.test(t)){p+=2;raar=1}
+    if(!g&&!vast&&t.trim().split(" ").some(x=>x.length>1&&!/^\d/.test(x)&&!STOP.has(x)&&!VERSW.has(x)&&!w.some(v=>fit(" "+x+" ",v)<9&&(fit(" "+x+" ",v)<2||x.endsWith(v))))){p+=2;if(c&&!/[gikey]/i.test(c))raar=1}
+    if(raar||k>1&&!g&&!t.trim().split(" ").some(x=>w.some(v=>x.endsWith(v))))mis.add(i)}}return p};
  // eieren en toiletpapier: reken per ei of per rol
  const PS={eieren:10,ei:10,toiletpapier:8,wc:8}[w[0]],tel=i=>{const m=(R(i)[1]+" "+(R(i)[3]||"")).match(/(\d+)\s*(?:st\b|stuks?\b|rol|x\b)/i);return m&&+m[1]>1&&+m[1]<61?+m[1]:0};
  const gz=new Map(),gr=i=>{const r=R(i);if(bs&&PS){const n=tel(i);return n?Math.min(4,Math.round(Math.abs(Math.log(n/PS))/.45)):2}return bs&&bs[1]?(r[6]?Math.min(4,Math.round(Math.abs(Math.log(r[2]/r[6]/bs[1]))/.45)):2):0};
@@ -654,7 +670,7 @@ function renderZoek(){precies=1;try{tekenZoek()}finally{precies=0}}
 function tekenZoek(){const v=$("q").value.trim();$("qx").hidden=!v;$("mf").hidden=v.length<2&&!st.merk;$("sugg").hidden=v.length>1||!st.items.length;const RS=$("res");
  document.querySelectorAll("#mf [data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==(st.merk||"")));
  if(bc&&norm(v)!=bc.k&&sheet?.type!="bc")bc=null;
- $("bcinfo").innerHTML=bc?`<div class="gscan"><span class="tag t-good">✓ Gescand</span>${bc.mis?'<button class="link" type="button" data-bcmis>Niet het goede product?</button>':""}</div>`:"";$("bcb").querySelector("span").textContent=bc?"Volgende scannen":"Scan een product";
+ $("bcinfo").innerHTML=bc?`<div class="gscan"><span class="tag t-good">${bc.foto?"✓ Herkend op je foto":"✓ Gescand"}</span>${bc.mis?'<button class="link" type="button" data-bcmis>Niet het goede product?</button>':""}</div>`:"";$("bcb").querySelector("span").textContent=bc?"Volgende scannen":"Scan of maak een foto";
  if(v.length<2){RS.innerHTML=startHTML();cur="";return}
  release();if(!D||(todo().length&&!sel().length)){RS.innerHTML='<p class="empty">Even geduld, de prijzen worden geladen…</p>';return}
  const p=bc?{q:1,t:bc.t}:parse(v);if(!bc)p.t=toDutch(p.t);const getypt=p.t;if(!bc)p.t=goed(p.t);cur=p.t;const it=itemOf(p.t),q=it?it.q:p.q;
@@ -979,7 +995,7 @@ const EIS=[["glutenvrij","gluten"],["lactosevrij","lactose"],["suikervrij","zero
 const SMAAKW=new Set("amandel hazelnoot pinda cashewnoten walnoten pistache halfvolle magere volle puur melk wit geraspte aardbei framboos kers bes bosvruchten sinaasappel appel banaan citroen limoen perzik mango ananas kokos druiven rozijnen dadels vanille karamel kaneel honing munt gember basilicum kaas ui knoflook paprika olijf spinazie champignons kip rund varken zalm tonijn garnalen ham volkoren zeezout peper mosterd mayonaise ongezouten gezouten ongezoet pittig mild gerookt gepeld cappuccino espresso latte decaf mini maxi junior kids".split(" ").map(stamW)),
  smaakVan=(w,h)=>[...new Set([w,...h].map(stamW).filter(x=>SMAAKW.has(x)))];
 // p = {namen:[...], merk:"", maat:""} -> [{i,g,s,m,z}] het best passende eerst; s = 0..1, m = 2: we kennen het merk, 1: huismerk, 0: geen van beide, z = mag dit "zeker" heten?
-function zoekNaam(p){const N=T.length,{df,voor,heel}=wtel();
+function zoekNaam(p,hoeveel=8){const N=T.length,{df,voor,heel}=wtel();
  const merken=[...new Set(String(p.merk||"").split(",").map(norm).filter(x=>x.length>1))],eigen=merken.map(huisVan).find(Boolean)||"",heeft=m=>{for(const t of T)if(t.includes(" "+m+" "))return 1;return 0},mw=merken.filter(m=>!huisVan(m)&&heeft(m));
  const schoon=n=>norm(String(n).replace(/(\d+)(?:[.,]\d+)?\s*%/g," $1procent ")),namen=p.namen.map(n=>schoon(n).split(" ").filter(w=>w&&!STOPW.has(w)&&!/^\d+(?:g|gr|ml|cl|l|kg|x)?$/.test(w)));
  // de fabrikant staat vaak als merk ("Mondelez"), en het echte merk in de naam ("Tuc"). Kennen we het merk al, dan is het gewoon een woord ("Royal mix" van Alesto)
@@ -1010,8 +1026,8 @@ function zoekNaam(p){const N=T.length,{df,voor,heel}=wtel();
    perc=[...R(i)[1].matchAll(/(\d+)\s*%/g)].map(x=>+x[1]);
   let s=.5*rc+.5*c;if(pct.length){const q=perc.filter(x=>x>0);if(q.length)s=q.some(x=>pct.includes(x))?Math.min(1,s+.12):s*.6}
   s*=f*(merkOk?1:.8)*(anders||ander2?.8:1)*(smaak?1:.85)*(gewoon&&si>=0&&AFW.test(T[i])?.6:1)*(si>=0&&!mw.length&&brandOf(R(i)[1],eigen).k=="a"?.6:1);if(merkOk&&f==1&&s<.3)s=.3+s/10;if(s<.25)continue;
-  const g=nrG(i)||R(i)[0]+T[i],o=uit.get(g);if(!o||s>o.s)uit.set(g,{i,g:nrG(i),s,f,m:!merkOk?0:mw.length?2:1,z:merkOk&&f==1&&!anders&&!ander2&&smaak&&c>=.7&&rc>=.75&&(pct.length>0||!perc.some(x=>x>=30))})}
- return[...uit.values()].sort((x,y)=>y.s-x.s||(y.g?winkelsG(y.g).length:1)-(x.g?winkelsG(x.g).length:1)).slice(0,8)}
+  const n=merkOk&&!anders&&!ander2&&smaak&&c>=.7&&rc>=.75&&(pct.some(x=>x>=30)?perc.some(x=>pct.includes(x)):pct.length>0||!perc.some(x=>x>=30)),g=nrG(i)||R(i)[0]+T[i],o=uit.get(g);if(!o||s>o.s)uit.set(g,{i,g:nrG(i),s,f,m:!merkOk?0:mw.length?2:1,z:n&&f==1,n,e:n&&ts.every(t=>raak(t)>=.7)})}
+ return[...uit.values()].sort((x,y)=>y.s-x.s||(y.g?winkelsG(y.g).length:1)-(x.g?winkelsG(x.g).length:1)).slice(0,hoeveel)}
 // Weten we het zeker? Huismerken lijken vaak op elkaar, daar zijn we strenger.
 const isZeker=(l,merk)=>{const a=l[0],b=l[1];if(!a||!a.z)return false;const h=String(merk||"").split(",").some(m=>huisVan(norm(m)));return a.s>=(h?.9:.72)&&(!b||a.s-b.s>=(h?.15:.06))};
 // Bij twee winkels precies dezelfde woorden (of dezelfde naam) en inhoud: dat is hetzelfde product, ook als we ze nog niet aan elkaar gekoppeld hadden. rij = die extra rijen
@@ -1054,7 +1070,7 @@ const RONDE=[[0,960,2,.5],[45,800,0,.75],[22,1080,2,1],[0,960,0,.5],[-22,960,2,1
 async function leesBeeld(v,b,h,n){await lezer();const k=4/3,sw=b/h>k?h*k:b,sh=b/h>k?h:b/k;return await poging(v,b,h,sw,sh,[0,960,0,1])||await poging(v,b,h,sw,sh,RONDE[n%RONDE.length])}
 // Een foto mag langer duren: die bekijken we op veel manieren. Pas als twee pogingen hetzelfde zeggen, geloven we het.
 const FOTO=[[0,1600,0,1],[0,1100,0,1],[0,1300,2,.5],[45,1600,0,1],[0,1300,0,.5],[22,1600,2,1],[-22,1600,2,1],[45,1200,2,.6],[0,1100,2,1],[22,1200,2,.5],[-22,1200,2,.5],[0,1200,2,.33],[0,2400,0,1],[0,2400,2,.7]];
-async function leesFoto(f){let b;try{b=await createImageBitmap(f)}catch(e){b=new Image();b.src=URL.createObjectURL(f);await b.decode()}
+async function leesFoto(f){let b;try{b=await createImageBitmap(f)}catch(e){b=await beeldVan(f)}
  const w=b.width,h=b.height,tel={},det=await detector();if(det)try{for(const x of await det.detect(b)){const c=eanVan(x.rawValue);if(c)return c}}catch(e){}
  await lezer();let een="";for(const p of FOTO){const c=await poging(b,w,h,w,h,p);if(c){tel[c]=(tel[c]||0)+1;if(tel[c]>1)return c;een=een||c}await rust()}
  return een.length==13?een:""}
@@ -1062,27 +1078,29 @@ function stopCam(){const c=cam;cam=null;if(!c)return;c.on=false;clearTimeout(c.t
 function openBarcode(){sheet={type:"bc"};
  $("sh").innerHTML=`<h3 id="sht">Scan een product</h3><div id="camw"><video id="vid" playsinline muted autoplay></video><i class="kad" aria-hidden="true"></i><button type="button" id="lamp" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 14h6l-1 8 8-12h-6z"/></svg><span>Lampje</span></button></div>
  <p id="camm" role="status">Camera starten…</p>
- <div id="fotow" hidden><label class="btn line" for="bcf">Maak een foto van de code</label><input id="bcf" type="file" accept="image/*" capture="environment"></div>
+ <button class="btn" type="button" id="ftg" hidden>${FOTOI}<span><small>Geen streepjescode?</small> <span>Maak een foto</span></span></button>
+ <div id="fotow"><label class="link" for="bcf" id="bcfl">Of kies een foto die je al hebt</label><input id="bcf" type="file" accept="image/*"></div><p class="mut" id="ftw">${fotoWaar()}</p>
  <label for="bci">Of typ de cijfers onder de streepjes</label><div class="prow"><input id="bci" type="text" inputmode="numeric" autocomplete="off" placeholder="8710400000000"><button class="btn" type="button" id="bcgo">Zoek</button></div><p class="aerr" id="bcerr" role="alert" hidden></p>
  <div class="shb"><button class="btn line" type="button" id="ecan">Sluiten</button></div>`;
  $("ov").classList.add("on");$("sh").scrollTop=0;startCam()}
-const camZeg=t=>{const m=$("camm");if(m)m.textContent=t},fotoKnop=()=>{const f=$("fotow");if(f)f.hidden=false};
-async function startCam(){const mis=t=>{stopCam();const w=$("camw");if(w)w.hidden=true;camZeg(t);fotoKnop()};
- if(!navigator.mediaDevices?.getUserMedia)return mis("De camera werkt hier niet. Maak een foto van de code of typ de cijfers.");
+const camZeg=t=>{const m=$("camm");if(m)m.textContent=t};
+// Zonder camera wordt "kies een foto" de grote knop
+async function startCam(){const mis=t=>{stopCam();const w=$("camw"),l=$("bcfl");if(w)w.hidden=true;if($("ftg"))$("ftg").hidden=true;if(l){l.className="btn";l.textContent="Maak of kies een foto"}camZeg(t)};
+ if(!navigator.mediaDevices?.getUserMedia)return mis("De camera werkt hier niet. Maak een foto of typ de cijfers.");
  // Bij het volgende product staat de camera nog aan. Dan hoeft iemand niet opnieuw toestemming te geven.
  const oud=cam?.stream?.getVideoTracks()[0]?.readyState=="live"?cam.stream:null;if(cam){clearTimeout(cam.tip);clearTimeout(cam.uit);cam.on=false}
  const c=cam={on:true,zien:{},stream:oud,lamp:!!(oud&&cam.lamp)},kan=detector(),laden=kan.then(d=>d||lezer());laden.catch(()=>{});
  try{c.stream=c.stream||await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}}})}
- catch(e){if(cam===c)mis("De camera werkt niet. Geef toestemming voor de camera, of maak een foto van de code.");return}
+ catch(e){if(cam===c)mis("De camera werkt niet. Geef toestemming voor de camera, of maak een foto.");return}
  const V=$("vid");if(cam!==c||!V){c.stream.getTracks().forEach(t=>t.stop());return}
- V.srcObject=c.stream;try{await V.play()}catch(e){}
+ V.srcObject=c.stream;try{await V.play()}catch(e){}if(cam===c&&$("ftg"))$("ftg").hidden=false;
  // Nieuwe telefoons zien van heel dichtbij niet scherp. Met 2x zoom houd je hem vanzelf iets verder weg.
  const tr=c.stream.getVideoTracks()[0];let k={};try{k=tr.getCapabilities?.()||{}}catch(e){}
  if(!oud){const adv=[];if(k.focusMode?.includes?.("continuous"))adv.push({focusMode:"continuous"});if(k.zoom?.max>k.zoom?.min)adv.push({zoom:Math.min(k.zoom.max,2*Math.max(1,k.zoom.min))});if(adv.length)try{await tr.applyConstraints({advanced:adv})}catch(e){}}
  if(cam!==c)return;if(k.torch&&$("lamp")){$("lamp").hidden=false;$("lamp").setAttribute("aria-pressed",c.lamp)}
- camZeg("Scanner laden…");const det=await kan;if(!det)try{await laden}catch(e){if(cam===c)mis("De scanner kon niet laden. Kijk of je internet hebt, of typ de cijfers.");return}
+ camZeg("Scanner laden…");const det=await kan;if(!det)try{await laden}catch(e){if(cam===c)camZeg("De scanner kon niet laden. Kijk of je internet hebt, of typ de cijfers.");return}
  if(cam!==c)return;camZeg("Houd de streepjescode in het kader.");
- c.tip=setTimeout(()=>{if(cam!==c||!c.on)return;camZeg("Lukt het niet? Ga iets verder weg en houd je telefoon stil.");fotoKnop();if(det)lezer().catch(()=>{})},6000);   // Android: na zes tellen kijkt onze eigen lezer ook mee
+ c.tip=setTimeout(()=>{if(cam!==c||!c.on)return;camZeg("Lukt het niet? Ga iets verder weg en houd je telefoon stil.");if(det)lezer().catch(()=>{})},6000);   // Android: na zes tellen kijkt onze eigen lezer ook mee
  let n=0;const kijk=async()=>{if(cam!==c||!c.on)return;const v=$("vid");
   if(v&&v.readyState>1&&v.videoWidth){let r=[];try{r=det&&!(n%2&&window.ZXingWASM)?(await det.detect(v)).map(x=>eanVan(x.rawValue)):[await leesBeeld(v,v.videoWidth,v.videoHeight,n)]}catch(e){}
    if(cam!==c||!c.on)return;n++;
@@ -1138,45 +1156,131 @@ function korteNaam(i,rij=[]){const g=nrG(i),l=[...new Set([i,...rij,...(g?winkel
 function toonGescand(i,o){const g=nrG(i),r=R(i),rij=new Set([i,...(o.rij||[])]);let t=korteNaam(i,o.rij);
  // Staat er al iets anders met dezelfde naam op het lijstje (een ander formaat), dan komt de inhoud erbij
  const it=itemOf(t);if(it){const h=Object.entries(it.pick||{}).map(([id,l])=>{const s=stores.findIndex(x=>x.id==id);return s<0?undefined:rijVan(s,l)}).filter(j=>j!==undefined);if(h.length&&!h.some(j=>rij.has(j)||g&&nrG(j)==g))t+=" "+maatT(r[3])}
- bc={code:o.code,t,k:norm(t),i,rij,maat:t.endsWith(maatT(r[3]))?"":maatT(r[3]),opties:o.opties,p:o.p,mis:o.mis||o.opties};
+ bc={code:o.code,t,k:norm(t),i,rij,maat:t.endsWith(maatT(r[3]))?"":maatT(r[3]),opties:o.opties,p:o.p,mis:o.mis||o.opties,foto:o.p?.foto};
  const pk={...picksVan(i)};for(const j of o.rij||[])pk[stores[R(j)[0]].id]=R(j)[4];tmpPick[bc.k]=pk;
  if(!st.mw){if(view!="zoek")go("zoek");$("q").value=t;renderZoek()}
  sheet={type:"bc"};tekenGescand()}
-function tekenGescand(){precies=1;let l;try{l=sel().map(s=>({s,o:offer(bc.t,s)})).filter(x=>x.o&&x.o.x==1).map(x=>({s:x.s,o:x.o,t:cost(x.o.p,x.o.d,1),oud:x.o.oud})).sort((a,b)=>a.t-b.t)}finally{precies=0}
- const a=l[0],it=itemOf(bc.t),img=l.map(x=>x.o.img).find(Boolean)||bc.p?.img||"",acties=l.filter(x=>x.o.d&&x.o.d[0]!="f").slice(0,4);
- bcRaam(`<h3 id="sht">Gevonden</h3><div class="gesc">${picHTML(img,bc.t)}<div><b data-nt>${E(bc.t)}</b><br><bdi class="mut" data-nt>${E(bc.maat)}</bdi></div></div>
+function tekenGescand(){precies=1;let l;try{l=sel().map(s=>({s,o:offer(bc.t,s)})).filter(x=>x.o&&(bc.soort||x.o.x==1)).map(x=>({s:x.s,o:x.o,t:cost(x.o.p,x.o.d,1),oud:x.o.oud})).sort((a,b)=>a.t-b.t)}finally{precies=0}
+ const a=l[0],it=itemOf(bc.t),img=bc.soort&&bc.p?.img||l.map(x=>x.o.img).find(Boolean)||bc.p?.img||"",acties=l.filter(x=>x.o.d&&x.o.d[0]!="f").slice(0,4);
+ bcRaam(`<h3 id="sht">Gevonden</h3><div class="gesc">${picHTML(img,bc.t)}<div><b data-nt>${E(bc.soort?bc.t[0].toUpperCase()+bc.t.slice(1):bc.t)}</b><br><bdi class="mut" data-nt>${E(bc.maat)}</bdi></div></div>${bc.foto?`<p class="mut" id="fth"><span>${bc.soort==2?"Dit merk vinden we niet bij jouw winkels. Dit lijkt erop.":"Herkend op je foto. Kijk of het klopt."}</span>${bc.soort&&!st.mw?" <span>Per winkel zie je de goedkoopste.</span>":""}</p>`:""}
  ${!a?"":st.mw?`<p class="gk1"><span>${`Goedkoopst bij ${E(stores[a.s].n)}`}</span> <b class="eur">${fm(a.t)}</b></p>`:strepen(l,a,"Deze prijs is mogelijk oud. Het kan iets duurder zijn.")+(acties.length?`<p class="mut" style="margin:.6rem 0 0;font-size:.95rem">${acties.map(x=>`<span><b data-nt>${E(stores[x.s].n)}</b>: <span>${E(lab(x.o.d))}</span></span>`).join(" · ")}</p>`:"")}
  <div class="shb">${it?`<div class="onlist" style="flex:1 1 100%"><span class="tag t-good" style="font-size:1rem">✓ Op je lijstje</span><div class="qty"><button type="button" data-bcq="-" aria-label="Minder">−</button><span>${it.q}</span><button type="button" data-bcq="+" aria-label="Meer">+</button></div></div>`:`<button class="btn acc" type="button" id="bcop" style="flex:1 1 100%">Zet op mijn lijstje</button>`}${bcWeer("Volgende scannen",it?"":" line")}<button class="btn line" type="button" id="ecan">${st.mw?"Klaar":"Bekijk alle winkels"}</button></div>${bc.mis?`<button class="link" type="button" id="bcmis">Niet het goede product?</button>`:""}`)}
 // Een lijstje om uit te kiezen, met foto
 const bkHTML=l=>`<div class="bks">${l.map((x,n)=>{const r=R(x.i),w=x.g?winkelsG(x.g):[r[0]],j=x.g?w.map(s=>bijG(x.g,s)):[x.i];
  return`<button type="button" class="bk" data-bk="${n}">${picHTML(j.map(i=>R(i)[11]).find(Boolean)||"",r[1])}<span><b data-nt>${E(zonderMaat(r[1])||r[1])}</b><small data-nt><bdi>${E(maatT(r[3]))}</bdi></small></span><span class="eur"><b>${fm(Math.min(...j.map(i=>R(i)[2])))}</b><small>${w.length==1?`<span data-nt>${E(stores[w[0]].n)}</span>`:w.length+" winkels"}</small></span></button>`}).join("")}</div>`;
 function bcKies(o){sheet={type:"bc",kies:o};const{opties:l,p}=o,el=p?.elders;
- bcRaam(`<h3 id="sht">${el?"Jouw winkels verkopen dit niet":l.length?"Welk product is het?":"Niet gevonden"}</h3>${p?`<div class="gesc">${picHTML(p.img,p.naam)}<div>${el?"":'<span class="mut">Je scande:</span><br>'}<b data-nt>${E(p.naam)}</b> <bdi class="mut" data-nt>${E(p.maat)}</bdi></div></div>`:""}
+ bcRaam(`<h3 id="sht">${el?"Jouw winkels verkopen dit niet":l.length?"Welk product is het?":"Niet gevonden"}</h3>${p?`<div class="gesc">${picHTML(p.img,p.naam)}<div>${el||!p.naam?"":`<span class="mut">${p.foto?"We denken:":"Je scande:"}</span><br>`}<b data-nt>${E(p.naam)}</b> <bdi class="mut" data-nt>${E(p.maat)}</bdi></div></div>`:""}
  ${el?.length?`<p style="margin:.2rem 0 .8rem"><span>Wel te koop bij:</span> ${el.slice(0,5).map(x=>`<b data-nt>${E(stores[x.s].n)} ${fm(x.p)}</b>`).join(", ")}</p>`:""}
  ${l.length?(el?'<h4 class="bkh">Dit lijkt erop:</h4>':"")+bkHTML(l):el?"":"<p>We vinden dit product niet bij jouw winkels.</p>"}
- <div class="shb">${l.length&&!el?'<button class="btn line" type="button" id="bcgeen">Geen van deze</button>':""}${!l.length?(st.mw?"":`<button class="btn" type="button" id="bczoek">Zoek zelf op naam</button>`)+(p?`<button class="btn line" type="button" id="bctoch">Zet toch op mijn lijstje</button>`:""):""}${el?.length?'<button class="btn line" type="button" data-buurt="kies">Zelf winkels kiezen</button>':""}${bcWeer()}<button class="btn line" type="button" id="ecan">Sluiten</button></div>`)}
+ <div class="shb">${l.length&&!el?'<button class="btn line" type="button" id="bcgeen">Geen van deze</button>':""}${!l.length?(st.mw?"":`<button class="btn" type="button" id="bczoek">Zoek zelf op naam</button>`)+(p?.naam?`<button class="btn line" type="button" id="bctoch">Zet toch op mijn lijstje</button>`:""):""}${el?.length?'<button class="btn line" type="button" data-buurt="kies">Zelf winkels kiezen</button>':""}${bcWeer()}<button class="btn line" type="button" id="ecan">Sluiten</button></div>`)}
 function bcNiet(w,{code}){sheet={type:"bc",weer:code};
  bcRaam(`<h3 id="sht">${w=="net"?"Dat lukte niet":w=="weeg"?"Dit is een code van de winkel zelf":"Deze barcode kennen we nog niet"}</h3><p>${w=="net"?"Opzoeken lukt nu niet. Controleer je internet en probeer het nog eens.":w=="weeg"?"Die staat op vers vlees, vis of kaas. Zoek het product op naam.":"Zoek het product op naam."}</p>
  <form id="bcn" class="prow"><input id="bcni" type="text" autocomplete="off" enterkeyhint="search" placeholder="Bijv. turks brood" aria-label="Naam van het product"><button class="btn" type="submit">${st.mw?"Voeg toe":"Zoek"}</button></form>
  <div class="shb">${w=="net"?'<button class="btn" type="button" id="bcnog">Opnieuw</button>':""}${bcWeer("Opnieuw scannen")}<button class="btn line" type="button" id="ecan">Sluiten</button></div>`)}
 // "Niet het goede product?": vergeet de keuze en laat opnieuw kiezen
-function nietGoed(){const o=bc,k=kaleCode(o.code);if(st.codes){delete st.codes[k];save()}if(o.opties)bcKies({code:o.code,opties:o.opties,p:o.p});else zoekCode(o.code)}
+function nietGoed(){const o=bc,k=kaleCode(o.code);if(st.codes){delete st.codes[k];save()}if(o.opties?.length)bcKies({code:o.code,opties:o.opties,p:o.p});else if(o.foto)fotoNiet("",o.t);else zoekCode(o.code)}
 $("sh").addEventListener("submit",e=>{if(e.target.id!="bcn")return;e.preventDefault();const v=$("bcni").value.trim();if(!v){$("bcni").focus();return}closeSheet();if(st.mw){add(1,toDutch(v));toast("Het staat op je lijstje.")}else{$("q").value=v;renderZoek()}});
-$("sh").addEventListener("change",async e=>{if(e.target.id!="bcf"||!e.target.files[0])return;const f=e.target.files[0],S=sheet;S.foto=1;stopCam();$("camw").hidden=true;$("bcerr").hidden=true;camZeg("Foto bekijken…");let c="";try{c=await leesFoto(f)}catch(x){}
- if(sheet!==S)return;S.foto=0;if(c){zoekCode(c);return}e.target.value="";$("bcerr").hidden=false;$("bcerr").textContent="Geen streepjescode gevonden op de foto. Probeer het nog eens, met genoeg licht.";$("camw").hidden=false;startCam()});
+$("sh").addEventListener("change",async e=>{if(e.target.id!="bcf"||!e.target.files[0])return;const f=e.target.files[0],S=sheet;S.foto=1;stopCam();$("camw").hidden=$("ftg").hidden=$("bcerr").hidden=true;camZeg("Foto bekijken…");
+ let cv=null;try{cv=await bestandFoto(f)}catch(x){}if(sheet!==S)return;S.foto=0;if(cv){fotoStart(cv,leesFoto(f).catch(()=>""));return}
+ e.target.value="";$("bcerr").hidden=false;$("bcerr").textContent="Deze foto kunnen we niet openen. Probeer een andere.";$("camw").hidden=false;startCam()});
 $("sh").addEventListener("click",e=>{if(!sheet||sheet.type!="bc")return;const t=e.target;
  if(t.closest("#lamp")){const b=$("lamp"),aan=b.getAttribute("aria-pressed")!="true";cam?.stream?.getVideoTracks()[0].applyConstraints({advanced:[{torch:aan}]}).then(()=>{b.setAttribute("aria-pressed",aan);if(cam)cam.lamp=aan}).catch(()=>{b.hidden=true});return}
  if(t.closest("#bcgo")){const v=$("bci").value,c=eanVan(v),f=$("bcerr");if(c){if(cam){cam.on=false;stopCam()}zoekCode(c)}else{f.hidden=false;f.textContent=v.replace(/\D/g,"").length<8?"Typ alle cijfers die onder de streepjes staan.":"Deze cijfers kloppen niet helemaal. Kijk nog eens goed.";$("bci").focus()}return}
+ if(t.closest("#ftg")){const c=camFoto();if(c)fotoStart(c);return}
+ if(t.closest("#ftai")){st.fk="ai";save();fotoAI(sheet);return}
+ if(t.closest("#fttel")){if(!st.fk){st.fk="tel";save()}fotoTel(sheet);return}
+ if(t.closest("#ftok")){sheet.ok=1;fotoTel(sheet);return}
+ if(t.closest("#ftwis")){st.fk=st.fk=="tel"?"ai":"tel";save();$("ftw").innerHTML=fotoWaar();return}
  if(t.closest("#bcweer")){openBarcode();return}if(t.closest("#bcnog")){zoekCode(sheet.weer);return}
  if(t.closest("#bcop")){add(1,bc.t,{...tmpPick[bc.k]});tekenGescand();return}
  const q=t.closest("[data-bcq]");if(q){const it=itemOf(bc.t);if(it){if(q.dataset.bcq=="+")it.q=Math.min(99,it.q+1);else if(--it.q<1)st.items=st.items.filter(x=>x!==it);save();renderAll()}tekenGescand();return}
  if(t.closest("#bcmis")){nietGoed();return}if(t.closest("[data-buurt]")){closeSheet();return}
  const b=t.closest("[data-bk]");if(b){const o=sheet.kies,x=o.opties[+b.dataset.bk],r=R(x.i),k=kaleCode(o.code);
-  if(!o.p?.elders){st.codes=Object.fromEntries([...Object.entries(st.codes||{}).filter(y=>y[0]!=k).slice(-199),[k,[x.g,stores[r[0]].id,r[4]]]]);ev("barcode-keuze",{code:o.code,product:r[1].slice(0,60)})}
+  if(o.p?.foto)fotoUit("zelf-gekozen");else if(!o.p?.elders){st.codes=Object.fromEntries([...Object.entries(st.codes||{}).filter(y=>y[0]!=k).slice(-199),[k,[x.g,stores[r[0]].id,r[4]]]]);ev("barcode-keuze",{code:o.code,product:r[1].slice(0,60)})}
   toonGescand(x.i,{code:o.code,opties:o.opties,p:o.p});return}
  if(t.closest("#bcgeen")){const o=sheet.kies;bcKies({...o,opties:[]});return}
  if(t.closest("#bctoch")){add(1,zonderMaat(sheet.kies.p.naam),{});closeSheet();toast("Het staat op je lijstje.");return}
  if(t.closest("#bczoek")){const p=sheet.kies.p;closeSheet();$("q").value=p?zonderMaat(p.naam):"";renderZoek();$("q").focus()}});
+// -- Een foto van het product, zonder streepjescode --
+// Eerst kijkt een AI op internet wat het is (functions/api/foto.js). Is die voor vandaag op, of wil iemand geen foto versturen, dan leest de telefoon zelf de tekst op de verpakking (foto/lezer.js).
+const FOTOI='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>';
+// Een stuk van een beeld op een eigen doek, hooguit z beeldpunten lang
+function knip(bron,x,y,b,h,z){const k=Math.min(1,z/Math.max(b,h)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(b*k));c.height=Math.max(1,Math.round(h*k));const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality="high";g.drawImage(bron,x,y,b,h,0,0,c.width,c.height);return c}
+// Wat iemand in het kader ziet, met boven en onder iets meer: flessen en pakken zijn vaak hoog
+function camFoto(){const v=$("vid"),b=v?.videoWidth,h=v?.videoHeight;if(!cam||!b||v.readyState<2)return null;const k=4/3,w=Math.min(b,(b/h>k?h*k:b)*1.1),q=Math.min(h,(b/h>k?h:b/k)*1.35);return knip(v,(b-w)/2,(h-q)/2,w,q,1280)}
+const beeldVan=f=>new Promise((ja,nee)=>{const i=new Image();i.onload=()=>ja(i);i.onerror=()=>nee(Error("beeld"));i.src=URL.createObjectURL(f)});
+async function bestandFoto(f){const i=await beeldVan(f);try{return knip(i,0,0,i.naturalWidth,i.naturalHeight,1280)}finally{URL.revokeObjectURL(i.src)}}
+const fotoKop=(t,S)=>`<h3 id="sht">${t}</h3><img class="ftb" src="${S.mini}" alt="">`,fotoUit=hoe=>ev("foto",{hoe});
+// st.fk: "ai" = foto's mogen naar de AI, "tel" = de telefoon leest zelf, leeg = nog niet gevraagd. code = staat er toch een streepjescode op? Dan weten we het precies.
+function fotoStart(cv,code){stopCam();const S=sheet={type:"bc",cv,code,mini:knip(cv,0,0,cv.width,cv.height,480).toDataURL("image/jpeg",.72)};code?.then(c=>{if(c&&sheet===S)zoekCode(c)});
+ if(st.fk=="tel")fotoTel(S);else if(st.fk=="ai")fotoAI(S);else fotoVraag(S)}
+function fotoVraag(S){bcRaam(`${fotoKop("Foto herkennen",S)}<p>Een slimme computer op internet (AI) kijkt welk product dit is. Je foto wordt daar niet bewaard.</p><p class="mut">Zorg dat er geen mensen op de foto staan.</p>
+ <div class="shb"><button class="btn acc" type="button" id="ftai" style="flex:1 1 100%">Herken mijn foto</button><button class="btn line" type="button" id="fttel">Liever niet versturen</button><button class="btn line" type="button" id="ecan">Sluiten</button></div>`)}
+function fotoBezig(S,t){if(S.bezig&&$("bcz")){$("bcz").textContent=t;return}S.bezig=1;bcRaam(`${fotoKop("Even kijken…",S)}<p id="bcz" role="status">${t}</p><div class="bcl" aria-hidden="true"><i></i></div><div class="shb"><button class="btn line" type="button" id="ecan">Sluiten</button></div>`)}
+// Stuurt de foto naar onze eigen server. Met een lijst erbij: welke van deze producten is het?
+async function aiVraag(foto,lijst){const f=new FormData(),a=new AbortController(),t=setTimeout(()=>a.abort(),lijst?9000:16000);f.append("foto",foto,"foto.jpg");if(lijst)f.append("lijst",JSON.stringify(lijst));
+ try{const r=await fetch("api/foto",{method:"POST",body:f,signal:a.signal}),j=await r.json();return r.ok?j:{fout:j.fout||"ai"}}catch(e){return{fout:navigator.onLine===false||e instanceof TypeError?"net":"ai"}}finally{clearTimeout(t)}}
+let aiOp=0;   // is de AI op voor vandaag, dan vragen we het een half uur niet meer
+async function fotoAI(S){const n=S.n=(S.n||0)+1,weg=()=>sheet!==S||S.n!=n;S.bezig=0;if(Date.now()-aiOp<18e5){fotoFout(S,"op");return}
+ fotoBezig(S,"De AI kijkt naar je foto…");const klaar=prijzenKlaar(S);S.jpg=S.jpg||await new Promise(r=>knip(S.cv,0,0,S.cv.width,S.cv.height,768).toBlob(r,"image/jpeg",.78));
+ const a=await aiVraag(S.jpg);if(weg())return;
+ if(S.code&&await Promise.race([S.code,rust(2500)])||weg())return;   // staat er toch een streepjescode op, dan is fotoStart daar al mee bezig
+ if(a.fout){if(a.fout=="op")aiOp=Date.now();fotoUit("ai-"+a.fout);fotoFout(S,a.fout);return}
+ const naam=[a.merk&&!norm(a.naam).includes(norm(a.merk))?a.merk:"",a.naam||a.soort].filter(Boolean).join(" ").trim();if(!naam){fotoUit("ai-leeg");fotoNiet("leeg");return}
+ if(!await klaar){if(!weg())fotoFout(S,"net");return}if(weg())return;
+ const p={namen:[...new Set([naam,a.naam,a.tekst].filter(Boolean))],merk:a.merk,maat:a.inhoud,naam,img:S.mini,foto:1},l=a.merk?zoekNaam(p,20):[];
+ // Los fruit, brood, of een merk dat onze winkels niet hebben: dan telt het soort product
+ if(!l.length||!l[0].m){const t=fotoSoort(a);if(t){fotoUit("ai-soort");toonSoort(t,{p,opties:l.slice(0,5)});return}if(!l.length){fotoUit("ai-niet");bcKies({code:"",opties:[],p});return}}
+ const toon=(gl,hoe,rest)=>{gl=zelfdeErbij(gl,l);const b=welkeMaat(gl,a.inhoud);fotoUit(hoe);toonGescand(b.i,{code:"",rij:ookDit(b,gl),opties:[...new Set([b,...rest])].slice(0,8),p})},z=fotoZeker(l,a.merk);
+ if(z){toon(z,"ai-zeker",l);return}
+ // Twijfel: dan kiest de AI uit onze eigen producten
+ fotoBezig(S,"Prijzen zoeken…");const w=await aiVraag(S.jpg,l.map(x=>{const r=R(x.i),z=maatT(r[3]);return(zonderMaat(r[1])||r[1])+(z?` (${z})`:"")}));if(weg())return;
+ const van=x=>(x||[]).map(k=>l[k-1]).filter(Boolean),nr=van(w.nr),rest=[...new Set([...nr,...van(w.lijkt),...l])];
+ if(nr.length){toon(nr,"ai-gekozen",rest);return}
+ fotoUit("ai-keuze");bcKies({code:"",opties:rest.slice(0,5),p})}
+// Op een foto staat de inhoud vaak niet. Klopt de naam helemaal en is er niets anders dat er ook op lijkt, dan hoeven we niet te twijfelen. Geeft alle maten van dat product.
+function fotoZeker(l,merk){const a=l[0];if(!a?.n)return null;const v=x=>x.s/x.f,h=String(merk).split(",").some(m=>huisVan(norm(m)));if(v(a)<(h?.9:.84))return null;const g=l.filter(x=>x.n&&v(x)>=v(a)-.03);return l.some(x=>!g.includes(x)&&v(x)>=v(a)-.1)?null:g}
+const winkelsX=x=>x.g?winkelsG(x.g):[R(x.i)[0]],zelfdeMaat=(a,b)=>a&&b&&Math.abs(a-b)<=.03*b;
+// De woorden die ertoe doen in een naam, zonder volgorde en inhoud. Zijn die gelijk, dan is het hetzelfde product, misschien in een andere maat. Getallen zoals 70% of "maat 4" tellen wel mee.
+const kernVan=i=>[...new Set([...T[i].split(" ").filter(w=>w.length>1&&!STOPW.has(w)&&!VULW.has(w)&&!/^\d/.test(w)).map(stamW),...(R(i)[1].toLowerCase().replace(/\d+(?:[.,]\d+)?\s*(?:[x×*]\s*(?=\d)|-?\s*(?:kg|kilo|kilogram|g|gr|gram|grm|ml|milliliter|cl|centiliter|dl|liter|ltr|l|stuks?|st|packs?|p|rol|rollen|sc|wasbeurten|porties|plakken|tabs|tabletten|capsules|zakjes|blikjes|flessen)(?![a-z]))/g," ").match(/\d+/g)||[])])].sort().join(" "),kernen=x=>x.g?winkelsG(x.g).map(s=>kernVan(bijG(x.g,s))):[kernVan(x.i)];
+// De AI wijst er vaak maar één aan. Hier komen de andere maten en winkels met dezelfde naam erbij.
+function zelfdeErbij(gl,l){const k=new Set(gl.flatMap(kernen));return[...gl,...l.filter(x=>!gl.includes(x)&&(x.e||kernen(x).some(n=>k.has(n))))]}
+// Liefst de inhoud die op de foto staat, en anders wat bij veel winkels ligt en geen grote verpakking is
+function welkeMaat(l,maat){const m=inhoudVan(maat);let k=0;return l.map((x,j)=>{const r=R(x.i),n=inhR(x.i),w=new Set(l.filter(y=>y===x||zelfdeMaat(inhR(y.i),n)).flatMap(winkelsX)).size;if(j&&l[j-1].s-x.s>.001)k++;return[x,(zelfdeMaat(n,m)?9:0)+.5*Math.min(6,w)-.3*k-(/\d ?[x×] ?\d|\d[ -]?pack|multipack|tray|voordeel/i.test(r[1]+" "+r[3])?2:0)]}).sort((x,y)=>y[1]-x[1])[0][0]}
+// Hetzelfde product met dezelfde inhoud bij een winkel die we er nog niet aan gekoppeld hadden
+function ookDit(b,l){const vol=new Set(winkelsX(b)),rij=[],m=inhR(b.i);if(!m)return rij;
+ for(const x of l){const v=R(x.i)[2]/R(b.i)[2];if(x===b||!zelfdeMaat(inhR(x.i),m)||v>1.8||v<.55)continue;for(const s of winkelsX(x))if(!vol.has(s)){vol.add(s);rij.push(x.g?bijG(x.g,s):x.i)}}return rij}
+// Het woord waarmee de meeste winkels iets hebben. De AI zegt "cherrytomaatjes", "volkorenbrood" of "kiwi's"; bij de winkels heet dat "cherry tomaten", "volkoren brood" en "kiwi".
+const FWOORD={cherrytomaatjes:"cherry tomaten",cherrytomaten:"cherry tomaten",kerstomaatjes:"cherry tomaten",kerstomaten:"cherry tomaten",rozijnenbroodje:"krentenbollen",krentenbol:"krentenbollen",snoeptomaatjes:"snoeptomaten",tomaatjes:"tomaten",radijsjes:"radijs",voorjaarsuitjes:"bosui","lente ui":"bosui","lente uitjes":"bosui",bosuitjes:"bosui",escarole:"andijvie",suikererwten:"peultjes",peulen:"peultjes",mandarijntjes:"mandarijnen","pain au chocolat":"chocoladebroodje","steak tartare":"tartaar",kropsla:"sla",aardappeltjes:"aardappelen",boontjes:"sperziebonen",peper:"rode peper",pepers:"rode peper",chilipeper:"rode peper",chilipepers:"rode peper","rode pepers":"rode peper",cichorei:"witlof",witloof:"witlof",sinaasappelen:"sinaasappels"},
+ FALG=/^(?:fruit|fruitmix|groent\w*|vlees|vis|eten|gerecht|maaltijd|snacks?|drank|hapjes|peulvruchten|kruiden|zuivel|voedsel|beleg|ontbijt|product|verpakking)$/;
+function fotoVormen(x){const n=norm(x),u=[x.toLowerCase().trim()],b=n.match(/^(volkoren|wit|bruin|tarwe|rogge|spelt|meergranen)brood$/);if(FALG.test(n))return[];if(FWOORD[n])u.unshift(FWOORD[n]);if(b)u.unshift(b[1]+" brood");if(/['’]s$/.test(u[0]))u.unshift(u[0].slice(0,-2));
+ if(/ en | & /.test(u[0]))u.push(...fotoVormen(u[0].split(/ en | & /)[0]));if(/ met /.test(u[0]))u.push(...fotoVormen(u[0].split(" met ")[0]));
+ const kort=[];if(/jes$/.test(n))kort.push(n.replace(/tjes$/,""),n.replace(/jes$/,""));if(/[a-z]{3}s$/.test(n))kort.push(n.slice(0,-1));if(/[a-z]{4}en$/.test(n))kort.push(n.slice(0,-2));
+ return[...u,...kort.filter(w=>wtel().heel(w.split(" ").pop())>2)]}   // "peul" en "sprui" zijn geen woorden
+function fotoSoort(a){const S=sel();let b="",m=0;for(const t of new Set([a.naam,a.soort].filter(Boolean).flatMap(fotoVormen))){if(t.length<2||norm(goed(t))!=norm(t))continue;   // geen "kano" als het een kiwano is
+  const n=S.filter(s=>offer(t,s)).length;if(n>=Math.max(2,S.length*.6))return t;if(n>m){m=n;b=t}}return b}
+function toonSoort(t,o){bc={code:"",t,k:norm(t),maat:"",soort:o.p.merk?2:1,foto:1,opties:o.opties,p:o.p,mis:1};if(!st.mw){if(view!="zoek")go("zoek");$("q").value=t;renderZoek()}sheet={type:"bc"};tekenGescand()}
+function fotoFout(S,f){S.bezig=0;const net=f=="net";bcRaam(`${fotoKop(net?"Geen internet":"De AI kan nu niet helpen",S)}<p>${net?"Controleer je internet en probeer het nog eens.":f=="op"?"De AI heeft vandaag genoeg foto’s bekeken. Morgen kan het weer.":"Het is druk of er is een storing."}</p><p>Je telefoon kan de foto ook zelf lezen.</p>
+ <div class="shb"><button class="btn" type="button" id="fttel" style="flex:1 1 100%">Lees op mijn telefoon</button>${f=="op"?"":'<button class="btn line" type="button" id="ftai">Opnieuw</button>'}<button class="btn line" type="button" id="ecan">Sluiten</button></div>`)}
+function fotoNiet(w,naam=""){sheet={type:"bc"};bcRaam(`<h3 id="sht">${w=="leeg"?"We zien geen product":w=="tekst"?"We kunnen geen tekst lezen":"Welk product is het?"}</h3><p>${w=="leeg"?"Maak een nieuwe foto. Houd het product dichtbij en zorg voor genoeg licht.":w=="tekst"?"Maak een nieuwe foto van de voorkant, dichtbij en met genoeg licht. Is het los fruit of groente? Typ dan de naam.":w=="oud"?"Lezen lukt niet op deze telefoon. Typ de naam van het product.":"Typ de naam van het product."}</p>
+ <form id="bcn" class="prow"><input id="bcni" type="text" autocomplete="off" enterkeyhint="search" placeholder="Bijv. turks brood" aria-label="Naam van het product" value="${E(naam)}"><button class="btn" type="submit">${st.mw?"Voeg toe":"Zoek"}</button></form>
+ <div class="shb"><button class="btn line" type="button" id="bcweer">${FOTOI}<span>Nieuwe foto</span></button><button class="btn line" type="button" id="ecan">Sluiten</button></div>`)}
+// -- De telefoon leest zelf --
+let lezerT=null;const tekstLezer=()=>lezerT=lezerT||laadJs("foto/lezer.js?v=1",()=>window.maakLezer).then(()=>maakLezer({T:()=>T,D:()=>D,norm,R,nrG,inhR,winkelsG,on,wtel,STOPW,VULW,VERT,SYN})).catch(e=>{lezerT=null;throw e});
+async function fotoTel(S){const n=S.n=(S.n||0)+1,weg=()=>sheet!==S||S.n!=n;S.bezig=0;
+ if(!st.fl&&!S.ok){bcRaam(`${fotoKop("Lezen op je telefoon",S)}<p>Je telefoon leest zelf de tekst op de verpakking. Je foto blijft op je telefoon.</p><p class="mut">De eerste keer haalt hij 5 MB op. Doe dat liever via wifi.</p>
+ <div class="shb"><button class="btn acc" type="button" id="ftok" style="flex:1 1 100%">Ga door</button><button class="btn line" type="button" id="ecan">Sluiten</button></div>`);return}
+ if(!("DecompressionStream"in window)||!window.WebAssembly){fotoUit("tel-oud");fotoNiet("oud");return}
+ fotoBezig(S,"Lezer ophalen…");const klaar=prijzenKlaar(S);let L,r;
+ try{L=await tekstLezer();await L.laad("foto/",p=>{if(!weg())fotoBezig(S,`Lezer ophalen… ${p}%`)})}catch(e){if(weg())return;fotoUit("tel-laden");if(e instanceof WebAssembly.CompileError||/no available backend/i.test(e.message))fotoNiet("oud");else fotoFout(S,"net");return}
+ if(!st.fl){st.fl=1;save()}if(weg())return;fotoBezig(S,"Je telefoon leest de tekst…");await rust(60);
+ try{r=await L.lees(S.cv)}catch(e){if(!weg()){fotoUit("tel-fout");fotoNiet("oud")}return}
+ if(weg()||S.code&&await Promise.race([S.code,rust(2500)])||weg())return;if(!r.r.length){fotoUit("tel-leeg");fotoNiet("tekst");return}
+ if(!await klaar){if(!weg())fotoFout(S,"net");return}if(weg())return;fotoBezig(S,"Prijzen zoeken…");await rust(60);
+ const l=L.zoek(r.r,{n:12}),opties=l.filter(x=>x.s>=Math.max(.35,l[0].s*.6)).slice(0,6);if(weg())return;
+ if(!opties.length){fotoUit("tel-niet");fotoNiet("tekst");return}fotoUit("tel-keuze");bcKies({code:"",opties,p:{naam:"",maat:"",img:S.mini,foto:1}})}
+// Waar gaan de foto's heen? Dat kan iemand altijd weer anders kiezen
+const fotoWaar=()=>!st.fk?"":st.fk=="tel"?'<span>Je telefoon leest foto’s zelf.</span> <button class="link" type="button" id="ftwis">Toch met AI</button>':'<span>Foto’s gaan naar een AI op internet en worden niet bewaard.</span> <button class="link" type="button" id="ftwis">Liever niet</button>';
 function closeSheet(){stopCam();$("ov").classList.remove("on");sheet=null}
 
 $("sh").addEventListener("click",e=>{const t=e.target;
@@ -1636,12 +1740,8 @@ const TX=[
 ["Houd de streepjescode in het kader.", "Hold the barcode inside the frame.", "Barkodu çerçevenin içinde tut.", "ضع الباركود داخل الإطار.", "Trzymaj kod kreskowy w ramce.", "Тримай штрихкод у рамці."],
 ["Lukt het niet? Ga iets verder weg en houd je telefoon stil.", "Not working? Move a little further away and hold your phone still.", "Olmuyor mu? Biraz uzaklaş ve telefonunu sabit tut.", "لا يعمل؟ ابتعد قليلًا وثبّت هاتفك.", "Nie działa? Odsuń się trochę i trzymaj telefon nieruchomo.", "Не виходить? Відсунься трохи далі й тримай телефон нерухомо."],
 ["Lampje", "Light", "Işık", "الضوء", "Lampka", "Ліхтарик"],
-["Maak een foto van de code", "Take a photo of the code", "Kodun fotoğrafını çek", "التقط صورة للكود", "Zrób zdjęcie kodu", "Сфотографуй код"],
 ["Foto bekijken…", "Looking at the photo…", "Fotoğrafa bakılıyor…", "جارٍ فحص الصورة…", "Sprawdzam zdjęcie…", "Переглядаю фото…"],
-["De camera werkt hier niet. Maak een foto van de code of typ de cijfers.", "The camera does not work here. Take a photo of the code or type the digits.", "Kamera burada çalışmıyor. Kodun fotoğrafını çek veya rakamları yaz.", "الكاميرا لا تعمل هنا. التقط صورة للكود أو اكتب الأرقام.", "Kamera tutaj nie działa. Zrób zdjęcie kodu albo wpisz cyfry.", "Камера тут не працює. Сфотографуй код або введи цифри."],
-["De camera werkt niet. Geef toestemming voor de camera, of maak een foto van de code.", "The camera is not working. Allow camera access, or take a photo of the code.", "Kamera çalışmıyor. Kameraya izin ver veya kodun fotoğrafını çek.", "الكاميرا لا تعمل. اسمح باستخدام الكاميرا أو التقط صورة للكود.", "Kamera nie działa. Zezwól na użycie kamery albo zrób zdjęcie kodu.", "Камера не працює. Дозволь доступ до камери або сфотографуй код."],
 ["De scanner kon niet laden. Kijk of je internet hebt, of typ de cijfers.", "The scanner could not load. Check your internet, or type the digits.", "Tarayıcı yüklenemedi. İnternetini kontrol et veya rakamları yaz.", "تعذّر تحميل الماسح. تحقق من الإنترنت أو اكتب الأرقام.", "Nie udało się załadować skanera. Sprawdź internet albo wpisz cyfry.", "Сканер не завантажився. Перевір інтернет або введи цифри."],
-["Geen streepjescode gevonden op de foto. Probeer het nog eens, met genoeg licht.", "No barcode found in the photo. Try again, with enough light.", "Fotoğrafta barkod bulunamadı. Yeterli ışıkla tekrar dene.", "لم نجد باركودًا في الصورة. حاول مرة أخرى مع إضاءة كافية.", "Na zdjęciu nie ma kodu kreskowego. Spróbuj ponownie przy dobrym świetle.", "На фото не знайдено штрихкоду. Спробуй ще раз при гарному світлі."],
 ["Typ alle cijfers die onder de streepjes staan.", "Type all the digits below the lines.", "Çizgilerin altındaki tüm rakamları yaz.", "اكتب كل الأرقام الموجودة تحت الخطوط.", "Wpisz wszystkie cyfry spod kresek.", "Введи всі цифри, що під смужками."],
 ["Deze cijfers kloppen niet helemaal. Kijk nog eens goed.", "These digits are not quite right. Please check again.", "Bu rakamlar tam doğru değil. Bir daha bak.", "هذه الأرقام ليست صحيحة تمامًا. تحقق مرة أخرى.", "Te cyfry się nie zgadzają. Sprawdź jeszcze raz.", "Ці цифри не зовсім правильні. Перевір ще раз."],
 ["Even zoeken…", "Searching…", "Aranıyor…", "جارٍ البحث…", "Szukam…", "Шукаю…"],
@@ -1667,10 +1767,56 @@ const TX=[
 ["Naam van het product", "Product name", "Ürün adı", "اسم المنتج", "Nazwa produktu", "Назва товару"],
 ["Voeg toe", "Add", "Ekle", "أضف", "Dodaj", "Додати"],
 ["✓ Gescand", "✓ Scanned", "✓ Tarandı", "✓ تم المسح", "✓ Zeskanowano", "✓ Відскановано"],
-["Scan een verpakking", "Scan a package", "Bir ambalaj tara", "امسح عبوة", "Zeskanuj opakowanie", "Відскануй упаковку"],
+["Geen streepjescode?", "No barcode?", "Barkod yok mu?", "لا يوجد باركود؟", "Nie ma kodu kreskowego?", "Немає штрихкоду?"],
+["Maak een foto", "Take a photo", "Fotoğraf çek", "التقط صورة", "Zrób zdjęcie", "Зроби фото"],
+["Of kies een foto die je al hebt", "Or choose a photo you already have", "Ya da elindeki bir fotoğrafı seç", "أو اختر صورة موجودة لديك", "Albo wybierz zdjęcie, które już masz", "Або вибери фото, яке вже маєш"],
+["Je telefoon leest foto’s zelf.", "Your phone reads photos itself.", "Telefonun fotoğrafları kendisi okur.", "هاتفك يقرأ الصور بنفسه.", "Telefon sam odczytuje zdjęcia.", "Телефон сам читає фото."],
+["Toch met AI", "Use AI after all", "Yine de yapay zekâ kullan", "استخدم الذكاء الاصطناعي بدلًا من ذلك", "Jednak użyj AI", "Все ж використати ШІ"],
+["Foto’s gaan naar een AI op internet en worden niet bewaard.", "Photos go to an AI on the internet and are not kept.", "Fotoğraflar internetteki bir yapay zekâya gider ve saklanmaz.", "تُرسل الصور إلى ذكاء اصطناعي على الإنترنت ولا تُحفظ.", "Zdjęcia trafiają do AI w internecie i nie są zapisywane.", "Фото надсилаються до ШІ в інтернеті й не зберігаються."],
+["Liever niet", "I'd rather not", "İstemiyorum", "أفضّل عدم ذلك", "Wolę nie", "Краще ні"],
+["Foto herkennen", "Recognise photo", "Fotoğrafı tanı", "التعرف على الصورة", "Rozpoznaj zdjęcie", "Розпізнати фото"],
+["Een slimme computer op internet (AI) kijkt welk product dit is. Je foto wordt daar niet bewaard.", "A smart computer on the internet (AI) looks at which product this is. Your photo is not kept there.", "İnternetteki akıllı bir bilgisayar (yapay zekâ) bunun hangi ürün olduğuna bakar. Fotoğrafın orada saklanmaz.", "ينظر حاسوب ذكي على الإنترنت (ذكاء اصطناعي) ليعرف ما هذا المنتج. لا تُحفظ صورتك هناك.", "Inteligentny komputer w internecie (AI) sprawdza, co to za produkt. Twoje zdjęcie nie jest tam zapisywane.", "Розумний комп’ютер в інтернеті (ШІ) дивиться, що це за товар. Твоє фото там не зберігається."],
+["Zorg dat er geen mensen op de foto staan.", "Make sure there are no people in the photo.", "Fotoğrafta insan olmamasına dikkat et.", "تأكد من عدم وجود أشخاص في الصورة.", "Zadbaj, żeby na zdjęciu nie było ludzi.", "Подбай, щоб на фото не було людей."],
+["Herken mijn foto", "Recognise my photo", "Fotoğrafımı tanı", "تعرّف على صورتي", "Rozpoznaj moje zdjęcie", "Розпізнай моє фото"],
+["Liever niet versturen", "I'd rather not send it", "Göndermek istemiyorum", "أفضّل عدم إرسالها", "Wolę nie wysyłać", "Краще не надсилати"],
+["Even kijken…", "Let me see…", "Bir bakalım…", "لنرَ…", "Sprawdzam…", "Дивлюся…"],
+["De AI kijkt naar je foto…", "The AI is looking at your photo…", "Yapay zekâ fotoğrafına bakıyor…", "الذكاء الاصطناعي ينظر إلى صورتك…", "AI ogląda Twoje zdjęcie…", "ШІ дивиться на твоє фото…"],
+["Prijzen zoeken…", "Finding prices…", "Fiyatlar aranıyor…", "جارٍ البحث عن الأسعار…", "Szukam cen…", "Шукаю ціни…"],
+["Herkend op je foto. Kijk of het klopt.", "Recognised from your photo. Check if it is right.", "Fotoğrafından tanındı. Doğru mu diye bak.", "تم التعرف عليه من صورتك. تأكد أنه صحيح.", "Rozpoznano na zdjęciu. Sprawdź, czy się zgadza.", "Розпізнано з фото. Перевір, чи правильно."],
+["Per winkel zie je de goedkoopste.", "You see the cheapest one in each shop.", "Her mağazadaki en ucuzunu görürsün.", "ترى الأرخص في كل متجر.", "Widzisz najtańszy w każdym sklepie.", "Ти бачиш найдешевший у кожному магазині."],
+["We denken:", "We think:", "Tahminimiz:", "نعتقد أنه:", "Naszym zdaniem:", "Ми думаємо:"],
+["We zien geen product", "We can't see a product", "Bir ürün göremiyoruz", "لا نرى أي منتج", "Nie widzimy produktu", "Ми не бачимо товару"],
+["Maak een nieuwe foto. Houd het product dichtbij en zorg voor genoeg licht.", "Take a new photo. Hold the product close and make sure there is enough light.", "Yeni bir fotoğraf çek. Ürünü yakın tut ve yeterli ışık olsun.", "التقط صورة جديدة. قرّب المنتج وتأكد من وجود ضوء كافٍ.", "Zrób nowe zdjęcie. Trzymaj produkt blisko i zadbaj o dobre światło.", "Зроби нове фото. Тримай товар близько й подбай про добре світло."],
+["We kunnen geen tekst lezen", "We can't read any text", "Yazı okuyamıyoruz", "لا يمكننا قراءة أي نص", "Nie możemy odczytać tekstu", "Ми не можемо прочитати текст"],
+["Maak een nieuwe foto van de voorkant, dichtbij en met genoeg licht. Is het los fruit of groente? Typ dan de naam.", "Take a new photo of the front, close up and with enough light. Is it loose fruit or vegetables? Then type the name.", "Ön yüzün yeni bir fotoğrafını çek, yakından ve yeterli ışıkla. Açık meyve ya da sebze mi? O zaman adını yaz.", "التقط صورة جديدة للواجهة، عن قرب وبضوء كافٍ. هل هي فاكهة أو خضروات بدون تغليف؟ اكتب الاسم إذن.", "Zrób nowe zdjęcie przodu, z bliska i przy dobrym świetle. To owoce lub warzywa luzem? Wpisz nazwę.", "Зроби нове фото передньої сторони, зблизька й за доброго світла. Це фрукти чи овочі без упаковки? Тоді напиши назву."],
+["Typ de naam van het product.", "Type the name of the product.", "Ürünün adını yaz.", "اكتب اسم المنتج.", "Wpisz nazwę produktu.", "Напиши назву товару."],
+["Lezen lukt niet op deze telefoon. Typ de naam van het product.", "Reading does not work on this phone. Type the name of the product.", "Bu telefonda okuma çalışmıyor. Ürünün adını yaz.", "القراءة لا تعمل على هذا الهاتف. اكتب اسم المنتج.", "Odczyt nie działa na tym telefonie. Wpisz nazwę produktu.", "Читання не працює на цьому телефоні. Напиши назву товару."],
+["Geen internet", "No internet", "İnternet yok", "لا يوجد إنترنت", "Brak internetu", "Немає інтернету"],
+["Controleer je internet en probeer het nog eens.", "Check your internet and try again.", "İnternetini kontrol et ve yeniden dene.", "تحقق من الإنترنت وحاول مرة أخرى.", "Sprawdź internet i spróbuj ponownie.", "Перевір інтернет і спробуй ще раз."],
+["De AI kan nu niet helpen", "The AI can't help right now", "Yapay zekâ şu an yardım edemiyor", "لا يمكن للذكاء الاصطناعي المساعدة الآن", "AI nie może teraz pomóc", "ШІ зараз не може допомогти"],
+["De AI heeft vandaag genoeg foto’s bekeken. Morgen kan het weer.", "The AI has looked at enough photos today. You can use it again tomorrow.", "Yapay zekâ bugün yeterince fotoğrafa baktı. Yarın yine olur.", "نظر الذكاء الاصطناعي إلى ما يكفي من الصور اليوم. يمكنك استخدامه غدًا مرة أخرى.", "AI obejrzała dziś już dość zdjęć. Jutro znów będzie działać.", "ШІ сьогодні вже переглянув достатньо фото. Завтра знову можна."],
+["Het is druk of er is een storing.", "It is busy or something is not working.", "Yoğunluk ya da bir arıza var.", "هناك ازدحام أو عطل.", "Jest duży ruch albo awaria.", "Забагато запитів або стався збій."],
+["Je telefoon kan de foto ook zelf lezen.", "Your phone can also read the photo itself.", "Telefonun fotoğrafı kendisi de okuyabilir.", "يمكن لهاتفك أيضًا قراءة الصورة بنفسه.", "Telefon może też sam odczytać zdjęcie.", "Телефон також може сам прочитати фото."],
+["Lees op mijn telefoon", "Read on my phone", "Telefonumda oku", "اقرأ على هاتفي", "Odczytaj na moim telefonie", "Прочитати на моєму телефоні"],
+["Lezen op je telefoon", "Reading on your phone", "Telefonunda okuma", "القراءة على هاتفك", "Odczyt na telefonie", "Читання на телефоні"],
+["Je telefoon leest zelf de tekst op de verpakking. Je foto blijft op je telefoon.", "Your phone reads the text on the package itself. Your photo stays on your phone.", "Telefonun ambalajdaki yazıyı kendisi okur. Fotoğrafın telefonunda kalır.", "يقرأ هاتفك النص على العبوة بنفسه. تبقى صورتك على هاتفك.", "Telefon sam odczytuje tekst na opakowaniu. Zdjęcie zostaje w telefonie.", "Телефон сам читає текст на упаковці. Фото залишається на телефоні."],
+["De eerste keer haalt hij 5 MB op. Doe dat liever via wifi.", "The first time it downloads 5 MB. Best over wifi.", "İlk seferde 5 MB indirir. Wifi ile yapman daha iyi.", "في المرة الأولى يُنزّل 5 ميغابايت. الأفضل عبر الواي فاي.", "Za pierwszym razem pobiera 5 MB. Najlepiej przez wifi.", "Першого разу він завантажує 5 МБ. Краще через wifi."],
+["Ga door", "Continue", "Devam et", "متابعة", "Dalej", "Далі"],
+["Lezer ophalen…", "Getting the reader…", "Okuyucu indiriliyor…", "جارٍ تنزيل القارئ…", "Pobieranie czytnika…", "Завантаження читача…"],
+["Je telefoon leest de tekst…", "Your phone is reading the text…", "Telefonun yazıyı okuyor…", "هاتفك يقرأ النص…", "Telefon odczytuje tekst…", "Телефон читає текст…"],
+["Deze foto kunnen we niet openen. Probeer een andere.", "We can't open this photo. Try another one.", "Bu fotoğrafı açamıyoruz. Başka bir tane dene.", "لا يمكننا فتح هذه الصورة. جرّب صورة أخرى.", "Nie możemy otworzyć tego zdjęcia. Spróbuj innego.", "Ми не можемо відкрити це фото. Спробуй інше."],
+["De camera werkt hier niet. Maak een foto of typ de cijfers.", "The camera does not work here. Take a photo or type the digits.", "Kamera burada çalışmıyor. Fotoğraf çek ya da rakamları yaz.", "الكاميرا لا تعمل هنا. التقط صورة أو اكتب الأرقام.", "Aparat tu nie działa. Zrób zdjęcie lub wpisz cyfry.", "Камера тут не працює. Зроби фото або введи цифри."],
+["De camera werkt niet. Geef toestemming voor de camera, of maak een foto.", "The camera is not working. Allow the camera, or take a photo.", "Kamera çalışmıyor. Kameraya izin ver ya da fotoğraf çek.", "الكاميرا لا تعمل. اسمح باستخدام الكاميرا أو التقط صورة.", "Aparat nie działa. Zezwól na użycie aparatu albo zrób zdjęcie.", "Камера не працює. Дозволь камеру або зроби фото."],
+["✓ Herkend op je foto", "✓ Recognised from your photo", "✓ Fotoğrafından tanındı", "✓ تم التعرف عليه من صورتك", "✓ Rozpoznano na zdjęciu", "✓ Розпізнано з фото"],
+["Scan of maak een foto", "Scan or take a photo", "Tara ya da fotoğraf çek", "امسح أو التقط صورة", "Zeskanuj lub zrób zdjęcie", "Скануй або зроби фото"],
+["Nieuwe foto", "New photo", "Yeni fotoğraf", "صورة جديدة", "Nowe zdjęcie", "Нове фото"],
+["Dit merk vinden we niet bij jouw winkels. Dit lijkt erop.", "We can't find this brand at your shops. This is similar.", "Bu markayı mağazalarında bulamadık. Buna benziyor.", "لا نجد هذه العلامة التجارية في متاجرك. هذا مشابه.", "Nie znajdujemy tej marki w Twoich sklepach. To jest podobne.", "Ми не знаходимо цей бренд у твоїх магазинах. Ось схоже."],
 ];
 // Zinnen met een getal of naam erin: [patroon, Engels, Turks, Arabisch, Pools, Oekraïens]
 const TP=[
+[/^([2-4]) winkels$/,"$1 shops","$1 mağaza","$1 متاجر","$1 sklepy","$1 магазини"],
+[/^([5-9]|10) winkels$/,"$1 shops","$1 mağaza","$1 متاجر","$1 sklepów","$1 магазинів"],
+[/^Lezer ophalen… (\d+)%$/,"Getting the reader… $1%","Okuyucu indiriliyor… %$1","جارٍ تنزيل القارئ… $1%","Pobieranie czytnika… $1%","Завантаження читача… $1%"],
 [/^([\d.]+) producten van (\d+) winkels\.$/,"$1 products from $2 shops.","$2 mağazadan $1 ürün.","$1 منتج من $2 متجرًا.","$1 produktów z $2 sklepów.","$1 товарів із $2 магазинів."],
 [/^Laatste keer: (.+)\.$/,"Last time: $1.","Son kontrol: $1.","آخر مرة: $1.","Ostatnio: $1.","Востаннє: $1."],
 [/^Samen betaal je (€ [\d,.]+)\.$/,"Together you pay $1.","Toplam $1 ödersin.","تدفع معًا $1.","Razem zapłacisz $1.","Разом заплатиш $1."],
@@ -2019,7 +2165,7 @@ function renderMW(){const M=$("mw"),aan=!!st.mw;M.hidden=!aan;for(const q of ["h
  else if(mw.s=="lijst"){const w=wacht?null:mwWeek(),te=w&&st.wk&&w.t>geldRest()+.004,vb=["melk","brood","eieren","kaas","bananen","kipfilet","spaghetti","koffie","tomaten","aardappelen"].filter(x=>!itemOf(x));
   h=`<div class="pad"><div class="row"><button type="button" class="chip" data-m1="dicht">Alle functies</button>${mwLees}</div><h2 data-say style="margin-top:1.2rem">Je lijstje</h2><p class="mut" data-say style="margin:.3rem 0 .9rem">${st.items.length?"Klopt je lijstje?":"Wat wil je kopen?"}</p>
   <form id="mwl" class="row"><input class="inp" id="mwi" type="text" autocomplete="off" enterkeyhint="done" placeholder="Voeg iets toe" aria-label="Voeg iets toe"><button type="submit" class="pm" style="width:3.6rem;height:3.6rem;border-radius:1.1rem;background:var(--pri);color:var(--onpri)" aria-label="Voeg iets toe">+</button></form>
-  <button type="button" class="alt" data-m1="scancode" style="display:flex;align-items:center;justify-content:center;gap:.6rem">${SCAN}<span>Scan een verpakking</span></button>
+  <button type="button" class="alt" data-m1="scancode" style="display:flex;align-items:center;justify-content:center;gap:.6rem">${SCAN}<span>Scan of maak een foto</span></button>
   ${st.items.length<8?`<div class="kies">${vb.slice(0,6).map(x=>`<button type="button" class="chip" data-mvb="${x}"><span aria-hidden="true">${emo(x)}</span><span>${x}</span></button>`).join("")}</div>`:""}
   <div>${st.items.map((it,k)=>{const o=w?offer(it.t,w.s):null;return `<div class="rij">${picHTML(o?o.img:"",it.t,"mws")}<div><b data-say>${E(it.t)}</b><br><span class="mut">${wacht?"…":o?fm(cost(o.p,o.d,it.q)):"Niet in deze winkel"}</span></div><button type="button" class="pm" data-mq="-" data-k="${k}" aria-label="Minder">−</button><b>${it.q}</b><button type="button" class="pm" data-mq="+" data-k="${k}" aria-label="Meer">+</button></div>`}).join("")}</div></div>
   ${st.items.length?`<div class="voet${te?" te":""}"><div class="row"><b>${wacht?"Prijzen laden…":w?geldRegel(w.t):""}</b><span class="num" style="font-size:2rem">${w?fm(w.t):""}</span></div><button type="button" data-m1="${te?"ruil":"week"}">${te?"Help me kiezen":"Klaar"}</button></div>`:""}`}
@@ -2078,7 +2224,7 @@ function start(d){let s=d&&d.st;
  if(!s){try{s=JSON.parse(localStorage.getItem("bv3")||"null")}catch(e){}}
  if(!s){let old=null;try{old=JSON.parse(localStorage.getItem("bv2")||"null")}catch(e){}
   s=old&&Array.isArray(old.items)?{items:old.items,off:old.off||["gall","amazing"],own:{},big:false}:{items:[],off:["gall","amazing"],own:{},big:false,offv:4,nw:1}}   // nieuwe bezoekers beginnen met een leeg lijstje
- st={lang:s.lang||"",merk:["","h","a"].includes(s.merk)?s.merk:"",offv:s.offv||1,items:Array.isArray(s.items)?s.items:[],off:Array.isArray(s.off)?s.off:[],own:s.own&&typeof s.own=="object"?s.own:{},big:!!s.big,loc:s.loc&&isFinite(s.loc.lat)?s.loc:null,rad:+s.rad||5,bv:s.bv?1:0,mw:s.mw?1:0,wk:s.wk&&s.wk.b>0?s.wk:s.wk===0?0:null,uit:Array.isArray(s.uit)?s.uit.filter(x=>x&&x.d>dagKey(-100)&&isFinite(x.t)).slice(-300):[],...(s.shop&&Array.isArray(s.shop.r)&&s.shop.r[s.shop.i]?{shop:s.shop}:{}),kn:Array.isArray(s.kn)?s.kn:null,ak:typeof s.ak=="string"?s.ak:"",...(s.nw?{nw:1}:{})};
+ st={lang:s.lang||"",merk:["","h","a"].includes(s.merk)?s.merk:"",offv:s.offv||1,items:Array.isArray(s.items)?s.items:[],off:Array.isArray(s.off)?s.off:[],own:s.own&&typeof s.own=="object"?s.own:{},big:!!s.big,loc:s.loc&&isFinite(s.loc.lat)?s.loc:null,rad:+s.rad||5,bv:s.bv?1:0,mw:s.mw?1:0,wk:s.wk&&s.wk.b>0?s.wk:s.wk===0?0:null,uit:Array.isArray(s.uit)?s.uit.filter(x=>x&&x.d>dagKey(-100)&&isFinite(x.t)).slice(-300):[],...(s.shop&&Array.isArray(s.shop.r)&&s.shop.r[s.shop.i]?{shop:s.shop}:{}),kn:Array.isArray(s.kn)?s.kn:null,ak:typeof s.ak=="string"?s.ak:"",...(s.nw?{nw:1}:{}),...(s.codes&&typeof s.codes=="object"?{codes:s.codes}:{}),...(s.fk=="ai"||s.fk=="tel"?{fk:s.fk}:{}),...(s.fl?{fl:1}:{})};
  for(const[k,o]of Object.entries(st.own))if(o&&o.e&&o.e<dagKey(0))delete st.own[k];   // prijzen van een bon gelden 2 weken
  hold=!st.loc&&!st.bv&&!st.items.length&&!(d&&d.q);if(st.shop&&st.shop.klaar)mw.s="klaar";
  if(st.offv<2){for(const x of ["gall","amazing"])if(!st.off.includes(x))st.off.push(x);st.offv=2}  // speciaalzaken standaard uit

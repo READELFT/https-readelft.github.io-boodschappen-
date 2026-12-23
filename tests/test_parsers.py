@@ -1201,3 +1201,60 @@ def test_prijs_per_kilo_of_liter():
                              (2.4, "6 stuks, 240 g", (10, "kg")), (3, "2 stuks, 300 ml", (10, "l")), (4.44, "185 GRM", (24, "kg")), (4.44, "185 Mililiters", (24, "l")), (9, "0.9 Liters", (10, "l")),
                              (12, "1.25 KGrams", (9.6, "kg")), (30, "6 x 2 x 500 g \u2022 Zonder doos", (5, "kg")), (1, "per stuk", (0, "")), (1, "4 pers | 40 min", (0, "")), (1, "2 x 20 stuks", (0, "")), (1, "20 cups", (0, "")), (1, "", (0, ""))):
         assert unit_price(prijs, maat) == uit, maat
+
+
+def test_controle_foto_maken(monkeypatch):
+    """Twee keer per dag vragen we of het herkennen van een foto het nog doet."""
+    import base64
+    from scraper import controle
+
+    class Antwoord:
+        def __init__(self, status, d):
+            self.status_code, self.d = status, d
+
+        def json(self):
+            if self.d is None:
+                raise ValueError("geen json")
+            return self.d
+
+    gezien = {}
+
+    def nep(status, d):
+        def post(url, headers=None, files=None, timeout=None):
+            gezien.update(url=url, van=headers["Origin"], foto=files["foto"])
+            return Antwoord(status, d)
+        monkeypatch.setattr(controle.requests, "post", post)
+        return controle.problems_foto()
+
+    assert nep(200, {"merk": "", "naam": "rode appel", "soort": "appels"}) == []
+    assert gezien["url"] == "https://spaarmand.nl/api/foto" and gezien["van"] == "https://spaarmand.nl"
+    foto = gezien["foto"][1]
+    assert foto[:3] == b"\xff\xd8\xff" and 500 < len(foto) < 6000 and gezien["foto"][2] == "image/jpeg"
+    assert foto == base64.b64decode(controle.PROEFFOTO)
+    assert nep(429, {"fout": "druk"}) == []                      # even druk is geen probleem
+    assert "op voor vandaag" in nep(429, {"fout": "op"})[0]
+    assert "de AI doet het niet (ai)" in nep(502, {"fout": "ai"})[0]
+    assert "geen goed antwoord" in nep(200, None)[0]             # bijvoorbeeld de startpagina, als de functie niet online staat
+
+    def stuk(*a, **k):
+        raise controle.requests.ConnectionError("weg")
+    monkeypatch.setattr(controle.requests, "post", stuk)
+    assert "geen goed antwoord" in controle.problems_foto()[0]
+
+
+def test_publiceren_neemt_de_functie_mee():
+    """Elke taak die de site online zet, moet ook de map functions en wrangler.toml van de nieuwste versie pakken. Anders verdwijnt 'Maak een foto'."""
+    import glob
+    import os
+    hier = os.path.join(os.path.dirname(__file__), "..")
+    assert os.path.exists(os.path.join(hier, "functions", "api", "foto.js"))
+    toml = open(os.path.join(hier, "wrangler.toml"), encoding="utf-8").read()
+    assert 'pages_build_output_dir = "site"' in toml and 'binding = "AI"' in toml
+    paden = glob.glob(os.path.join(hier, ".github", "workflows", "*.yml"))
+    assert len(paden) >= 3
+    for p in paden:
+        s = open(p, encoding="utf-8").read()
+        if "git checkout FETCH_HEAD" in s:
+            assert "git checkout FETCH_HEAD -- site functions wrangler.toml\n" in s, p
+    app = open(os.path.join(hier, ".github", "workflows", "app-publiceren.yml"), encoding="utf-8").read()
+    assert "branches: [main]" in app and '"functions/**"' in app   # een proeftak mag nooit op spaarmand.nl komen
