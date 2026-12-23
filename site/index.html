@@ -93,7 +93,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #ft p a{color:inherit}
 @media (min-width:1000px){#ft{grid-column:1/-1;grid-row:2}body[data-v=zoek] #ft{grid-column:1}}
 #mw{position:fixed;inset:0;z-index:15;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;font-size:1.05rem;line-height:1.35}
-#mw[hidden]{display:none}
+#mw[hidden]{display:none}#mw .chip.leest{background:var(--good)!important;color:var(--ongood)!important}
 #mw .in{max-width:30rem;min-height:100%;margin:0 auto;display:flex;flex-direction:column}
 #mw .pad{padding:1rem 1.3rem calc(1.2rem + env(safe-area-inset-bottom));flex:1;display:flex;flex-direction:column}
 #mw h2,#mw .num{font-family:"Sofia Sans Condensed",sans-serif;font-weight:800;line-height:1.03;margin:0}
@@ -219,7 +219,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
  <h2 id="hl">Mijn lijstje</h2>
  <ul class="list" id="list"></ul>
  <div id="lgo"></div>
- <div class="bar2"><button class="btn line" type="button" id="pt">Lijstje plakken</button><button class="btn line" type="button" id="cp">Kopiëren</button><button class="btn line" type="button" id="clr">Alles wissen</button></div>
+ <div class="bar2"><button class="btn line" type="button" id="deel">Deel mijn lijstje</button><button class="btn line" type="button" id="pt">Lijstje plakken</button><button class="btn line" type="button" id="cp">Kopiëren</button><button class="btn line" type="button" id="clr">Alles wissen</button></div>
  <div id="paste" hidden style="margin-top:1rem"><textarea id="ta" rows="6" style="width:100%;padding:.9rem;border-radius:14px;border:2px solid var(--ink);background:var(--bg);font-size:1.05rem" placeholder="Eén ding per regel, bijv.&#10;2 halfvolle melk&#10;eieren&#10;turks brood" aria-label="Plak je lijstje"></textarea><button class="btn" type="button" id="pa" style="margin-top:.5rem">Zet op mijn lijstje</button></div>
 </section>
 
@@ -284,7 +284,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
  <h2 id="hf">Folders</h2>
  <p class="mut" style="margin-top:-.2rem">Blader door de folder van deze week, rechtstreeks op de site van de supermarkt.</p>
  <div id="fl"></div>
- <p class="mut" style="font-size:.9rem;margin-top:1.4rem">Zie je in een folder een aanbieding die nog niet in de app staat? Zoek het product op en tik op “Andere prijs of aanbieding?”. Dan rekent de app er meteen mee.</p>
+ <p class="mut" style="font-size:.9rem;margin-top:1.4rem">Zie je in een folder een aanbieding die nog niet in de app staat? Zoek het product op en tik op “Klopt deze prijs niet?”. Dan rekent de app er meteen mee.</p>
 </section>
 <section class="view" id="v-acties" aria-labelledby="ha">
  <h2 id="ha">Aanbiedingen</h2>
@@ -333,7 +333,8 @@ nav .cnt{position:absolute;top:.3rem;inset-inline-end:calc(50% - 1.9rem);backgro
 .aerr{color:var(--acc);font-weight:700;margin:.8rem 0 0;min-height:1em}
 #acct{display:grid;place-items:center;position:relative}
 #acct.in::after{content:"";position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:#2ea86b;border:2px solid #fff}
-#toast{position:fixed;left:50%;top:max(1rem,env(safe-area-inset-top));transform:translate(-50%,-1rem);background:#16243a;color:#fff;padding:.9rem 1.2rem;border-radius:14px;font-weight:700;z-index:30;opacity:0;pointer-events:none;transition:.25s;max-width:min(92vw,460px);text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#toast{width:max-content;position:fixed;left:50%;top:max(1rem,env(safe-area-inset-top));transform:translate(-50%,-1rem);background:#16243a;color:#fff;padding:.9rem 1.2rem;border-radius:14px;font-weight:700;z-index:30;opacity:0;pointer-events:none;transition:.25s;max-width:min(92vw,460px);text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#mw:not([hidden])~#toast{top:auto;bottom:calc(1rem + env(safe-area-inset-bottom))}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #sh label{display:block;font-weight:700;margin:1rem 0 .35rem}
 #sh input[type=text]{width:100%;min-height:3.6rem;border-radius:14px;border:3px solid var(--pri);padding:0 1rem;font-size:1.4rem;background:var(--bg)}
@@ -386,23 +387,31 @@ const todo=()=>!D||!D.files?[]:stores.filter((s,i)=>on(i)&&!ready(i)&&(D.fail[s.
 const cache=new Map();
 // Woorden die hetzelfde betekenen in productnamen (bijv. "puur" staat er vaak als "pure" of "donker 70%")
 const SYN={puur:["pure","donker","dark","noir","70","72","85","90"],pure:["puur","donker","dark","noir"],donker:["puur","pure","dark"],
- melk:["milk","lait"],kip:["chicken","poulet","tavuk"],rund:["beef","runder"],varken:["varkens","pork"],aardbei:["strawberry","aardbeien"],
- sinaasappel:["sinaasappelen","orange","jus"],appel:["appels","apple"],appels:["appel"],ui:["uien"],tomaat:["tomaten"],ei:["eieren"],eieren:["ei"],
+ limonade:["limonadesiroop","siroop"],melk:["milk","lait"],kip:["chicken","poulet","tavuk"],rund:["beef","runder"],varken:["varkens","pork"],aardbei:["strawberry","aardbeien"],
+ sinaasappel:["sinaasappelen","sinaasappels","orange","jus"],appel:["appels","apple"],appels:["appel","elstar","jonagold","goudreinet"],sinaasappels:["sinaasappelen","sinaasappel"],wortels:["wortel","wortelen","worteltjes","winterpeen","bospeen","peen"],peren:["peer"],jonge:["jong"],citroenen:["citroen"],mandarijnen:["mandarijn"],ui:["uien"],tomaat:["tomaten"],ei:["eieren"],eieren:["ei"],
  halal:["helal"],helal:["halal"],vega:["vegetarisch","vegan","plantaardig"],vegan:["plantaardig","vega"]};
 // Woorden die laten zien dat het zoekwoord alleen een smaak of ingrediënt is ("AH Kaas smaak flips" is geen kaas)
-const AFW=/\b(?:(?:\w*(?:chips|flips|koek|koeken|koekjes|wafels?|crackers?|biscuits?|salade|saus|dressing|soep|bouillon|bouillonblokjes|pudding|snoep|snoepjes|repen|reep|bonbons?|worst|worstjes|worsten|ragout|kroketten?|snacks?|sticks?|sap|limonade|siroop|pizza|lasagne|quiche|broodjes?|taart|cake|muffins?|donuts?|popcorn|ijs|ijsjes|vla|toetje|zeep|shampoo|puree|ketchup|kruiden|kruidenmix|pasteitjes?|drink|likeur|noodles|bitterballen|pannenkoek(?:en|jes)?|hagelslag|spread|servetten))|smaak|mousse|creamer|poffertjes|pate|catisfactions|dumbbells|katreepjes|\w*brokken|brokjes|nuggets?|schnitzels?|burgers?|cordon\w*|kauw\w*|katten\w*|honden\w*|kat|hond|kitten|puppy|whiskas|felix|pedigree|sheba|purina|red band|haribo|katja|venco|suikerbruintjes|toffees?|zoutjes|borrel\w*|kant en klaar|maaltijd\w*|vulling|gevuld\w*|mix|geur\w*|douche\w*|plantaardig\w*|vegan\w*|vega\w*|zonder|suikervrij\w*|0 suiker)\b/;
-// Gewone boodschappen: [woorden die goed passen, normale verpakking in kg of liter, woorden die niet passen]
-const BAS={melk:[/halfvol|volle|mager/,1,/choco|koffie|kokos|amandel|haver|soja|condens|poeder|karne|cacao|geit|fles/],brood:[/volkoren|tarwe|\bwit|bruin|meergranen|casino/,.8,/koopmans|uit de pan|libanees|meel|turks|knoflook|stok|rozijn|krent|suiker|knack|crisp|kruid|mix|roggebrood|paneer/],
- kaas:[/gouds|gouda|jong|belegen|48/,.45,/smeer|geraspt|rasp|smelt|geiten|schape|fondue|witte kaas|kaas \w*mosterd|saucijs|tosti|pinda|bladerdeeg/],koffie:[/filter|snelfilter|gemalen|maling|roodmerk|aroma/,.5,/bonen|koffiefilter|oplos|gekoeld|ijskoffie|melk|creamer|cups|capsule/],
- boter:[/roomboter|ongezouten|gezouten/,.25,/choco|knoflook|kruiden|pinda|noten|vloeibaar|bak/],suiker:[/kristal|witte|diamant|van gilse/,1,/geen|laag|toegevoegd|vanille|poeder|basterd|parel|\b0\b|minder|klont|kaneel/],gehakt:[/rund|half|gemengd/,.5,/gebraden|gegrild|roast|gekruid|ballen|bal\b|brood/],
- kip:[/kipfilet|drumstick|dijfilet|hele kip/,.5,/gekookt|gerookt|gebraden|grill|roer|reepjes|plakken|vleeswaar|spies|\b1[0-9]0 g/],kipfilet:[/kipfilet\b/,.5,/gerookt|gebraden|gegrild|roast|vleeswaar|plakken|spies|naturel|reepjes|mexica|protein|meals|marin|americano|wrap|gepaneerd/],tomaten:[/tros|cherry|los/,.5,/gepeld|blokjes|gezeefd|zongedroogd|gedroogd|passata|gesneden/],
- appel:[/elstar|jonagold|goudreinet|royal|appels\b/,1.5,/appelsientje|moes|stroop|azijn|cider|flap|gedroogd|partjes|zoete|aard|sinaas|granaat/],vis:[/zalm|kabeljauw|pangasius|koolvis|tilapia/,.3,/fond|bladerdeeg|gerookt|television/],thee:[/groene|engels|zwarte|earl|rooibos|thee/,.03,/honing|ijsthee|licht|glas/],rijst:[/witte|zilvervlies|pandan|basmati|snelkook/,1,/wafel|azijn|meel|papier|pap\b|melk|mie/],
+const AFW=/\b(?:(?:\w*(?:chips|flips|koek|koeken|koekjes|wafels?|crackers?|biscuits?|salade|saus|dressing|soep|bouillon|bouillonblokjes|pudding|snoep|snoepjes|repen|reep|bonbons?|worst|worstjes|worsten|ragout|kroketten?|snacks?|sticks?|sap|limonade|siroop|pizza|lasagne|quiche|broodjes?|taart|cake|muffins?|donuts?|popcorn|ijs|ijsjes|vla|toetje|zeep|shampoo|puree|ketchup|kruiden|kruidenmix|pasteitjes?|drink|likeur|noodles|bitterballen|pannenkoek(?:en|jes)?|hagelslag|spread|servetten))|smaak|mousse|creamer|poffertjes|pate|catisfactions|delicups|adult|toilet\w*|luchtverfrisser|\w*reiniger\w*|tafellaken|gummies|gedemineraliseerd|marmelade|knijp\w*|pouch|lays?|lay s|pringles|doritos|salvos|dumbbells|katreepjes|\w*brokken|brokjes|nuggets?|schnitzels?|burgers?|cordon\w*|kauw\w*|katten\w*|honden\w*|kat|hond|kitten|puppy|whiskas|felix|pedigree|sheba|purina|red band|haribo|katja|venco|suikerbruintjes|toffees?|zoutjes|borrel\w*|kant en klaar|maaltijd\w*|vulling|gevuld\w*|mix|geur\w*|douche\w*|plantaardig\w*|vegan\w*|vega\w*|lacto\w*|gluten\w*|zonder|suikervrij\w*|0 suiker)\b/;
+// Gewone boodschappen: [woorden die goed passen, normale verpakking in kg of liter, woorden die niet passen, 1 = moet echt goed passen]
+const BAS={melk:[/halfvol|volle|mager/,1,/choco|koffie|kokos|amandel|haver|soja|condens|poeder|karne|cacao|geit|fles/],brood:[/heel|half|casino/,.8,/robuust|protein|eiwit|mais|pita|haverkorn|koopmans|uit de pan|libanees|meel|turks|knoflook|stok|rozijn|krent|suiker|knack|crisp|kruid|mix|roggebrood|paneer/],
+ kaas:[/gouds|gouda|jong|belegen|48/,.45,/gratin|smeer|geraspt|rasp|smelt|geiten|schape|fondue|witte kaas|kaas \w*mosterd|saucijs|tosti|pinda|bladerdeeg/],koffie:[/filter|snelfilter|gemalen|maling|roodmerk|aroma/,.5,/bonen|koffiefilter|oplos|gekoeld|ijskoffie|melk|creamer|cups|capsule/],
+ boter:[/roomboter|ongezouten|gezouten/,.25,/choco|knoflook|kruiden|pinda|noten|vloeibaar|bak/],suiker:[/kristal|witte|diamant|van gilse/,1,/geen|laag|toegevoegd|stoofpe|vanille|poeder|basterd|parel|\b0\b|minder|klont|kaneel/],gehakt:[/rund|half|gemengd/,.5,/gebraden|gegrild|roast|gekruid|ballen|bal\b|brood/],
+ kip:[/kipfilet|drumstick|dijfilet|hele kip/,.5,/gekookt|gerookt|gebraden|grill|roer|reepjes|plakken|vleeswaar|spies|tonight|\b1[0-9]0 g/],kipfilet:[/kipfilet\b/,.5,/gerookt|gebraden|gegrild|roast|vleeswaar|plakken|spies|naturel|reepjes|mexica|protein|meals|marin|americano|wrap|gepaneerd/],tomaten:[/tros|cherry|los/,.5,/gepeld|blokjes|gezeefd|zongedroogd|gedroogd|passata|gesneden/],
+ appel:[/elstar|jonagold|goudreinet|royal|appels\b/,1.5,/muesli|appelsientje|moes|stroop|azijn|cider|flap|gedroogd|partjes|zoete|aard|sinaas|granaat/],vis:[/zalm|kabeljauw|pangasius|koolvis|tilapia/,.3,/fond|bladerdeeg|gerookt|television/],thee:[/groene|engels|zwarte|earl|rooibos|thee/,.03,/honing|ijsthee|licht|glas/],rijst:[/witte|zilvervlies|pandan|basmati|snelkook/,1,/wafel|azijn|meel|papier|pap\b|melk|mie/],
  aardappelen:[/kruimig|vastkokend|iets/,2,/stamppot|gebakken|voorgekookt|krieltjes|schijfjes|parten|gekookt|puree/],yoghurt:[/halfvol|volle|mager/,1,/drink|aardbei|perzik|vanille|bosvrucht|kwark|muesli|noten|krokant/],toiletpapier:[/laags|rol/,0,/vochtig|houder/],eieren:[/scharrel|uitloop|\bei/,0,/choco|gekookt|paas|mie|surprise|kinder/],
- uien:[/gele|uien/,1,/gebakken|rode|zilver|amsterdamse|gesneden|ring|bos/],pasta:[/penne|spaghetti|macaroni|fusilli/,.5,/tand|verse|curry|tahin|tomat/],wasmiddel:[/wit|kleur|color/,2,/fijn|wol|zwart|baby/],chips:[/naturel|paprika/,.25,/tortilla|linzen|groente|banaan|kikker/],cola:[/regular|original|\bcola\b/,1.5,/zero|light|fles snoep/],shampoo:[/normaal|anti roos|volume|repair/,0,/baby|bebe|zwitsal|kids|hond|droog/],jam:[/aardbei|abrikoos/,.45,/kleintjes|ijs/]};
-const NAT=new Set(["melk","cola","yoghurt","yogurt","wasmiddel","shampoo","ijs"]);   // wordt per liter verkocht
-for(const[a,b]of Object.entries({halfvollemelk:"melk",ei:"eieren",tomaat:"tomaten",appels:"appel",aardappel:"aardappelen",aardappels:"aardappelen",ui:"uien",wc:"toiletpapier",yogurt:"yoghurt"}))BAS[a]=BAS[b];
+ uien:[/gele|uien/,1,/gebakken|rode|zilver|amsterdamse|gesneden|ring|bos/],pasta:[/penne|spaghetti|macaroni|fusilli/,.5,/ping|fitmeals|roerbak|stoof|chicken|carbon|knorr|bonduelle|amande|penotti|tand|verse|curry|tahin|tomat/],wasmiddel:[/wit|kleur|color/,2,/fijn|wol|zwart|baby/],chips:[/naturel|paprika/,.25,/tortilla|linzen|groente|banaan|kikker/],cola:[/regular|original|\bcola\b/,1.5,/zero|light|fles snoep/],shampoo:[/normaal|anti roos|volume|repair/,0,/baby|bebe|zwitsal|kids|hond|droog/],jam:[/aardbei|abrikoos/,.45,/kleintjes|ijs/],
+ "wit brood":[/\bwit\b.*heel|casino|boerenwit/,.8,/rozijn|protein|eiwit|stok|tijgerv|koopmans|mix|meel|turks|pita|libanees|bruin|volkoren|meergranen|glutenvrij|souq|robuust|knoflook/],"bruin brood":[/bruin\b.*heel|tarwe/,.8,/koopmans|mix|meel|turks|pita|libanees|\bwit\b|glutenvrij|knoflook/],"volkoren brood":[/heel|half|volkoren ?brood/,.8,/koopmans|knack|rogge|eiwit|proteine|spelt|mix|meel|pita|glutenvrij/],
+ vla:[/vanille|choco/,1,/vlag|vlaai|vlam|vlas|vlak|poeder/],zalm:[/zalmfilet|gerookte/,.25,/adult|senior|sushi|sashimi|tonijn|pasta/],wortels:[/bospeen|peen|winter|wortels\b/,.7,/gesneden|en ui|doperwt|erwt|julienne|mais|kitchen|sticks|blik|geraspt/],
+ sinaasappels:[/sinaasappel(?:en|s)\b/,1.5,/kwark|smaak|gummies|yog|sap(?!p)|thee|jam|drank|rooibos|doos|knijp|partjes|olvarit|brood/,1],mandarijnen:[/mandarijnen/,1,/siroop|blik|partjes/],peren:[/peren\b|conference/,1,/siroop|blik|stoofperen peren|suiker|partjes|fruitbox|stroop|thee|sap(?!p)|yog/,1],
+ sla:[/krop|ijsberg|sla\b/,0,/olie|slag|slak|slaap|slaatje|azijn|slab/],champignons:[/wit|kastanje/,.25,/blik|gesneden|gevuld/],paprika:[/paprika (?:rood|geel|groen|oranje|mix|drie)|(?:rode|gele|groene|oranje|puntige|snoep|punt) ?paprika|paprika s\b|paprikamix|^ (?:ah |plus |jumbo |bio |biologische? )*paprika $/,0,/croky|poeder|spread|smaak|gegrild|reep|gevuld|zoutjes|chips|saus/,1],
+ citroen:[/citroenen|^ (?:ah |plus |jumbo |grote |bio |biologische? |1 de beste |hoogvliet )*citroen (?:los |per stuk |\w{3} )?$/,0,/appel|gember|thee|peper|partjes/,1],bloem:[/(?:tarwe|patent)bloem|zelfrijzend|bloem 00|bloem tipo|chiavazza/,1,/pizza|laken|mix|rijste|glutenvrij/,1],zout:[/(?:keuken|zee|tafel) ?zout|jozo|fijn zout/,1,/himalaya|minder|\b0\b|light|alternatief|drop|vaatwas|tablet|stengel|pinda|chips|amandel|popcorn|noten|karamel|caramel|choco|cracker|boter|peper|\bbad|zoutj/,1],
+ honing:[/bloemen|vloeibaar|knijp/,.4,/drop|pretzel|mosterd|thee|noten|noot|pinda|cruesli|tijm/],muesli:[/fruit|naturel|noten|krokant/,.7,/bol|yog|reep|kwark/],"bruine bonen":[/bruine bonen|bonen bruine/,.5,/soep|stevige|chili|spek/],mais:[/mais\b/,.3,/crispy|geroosterd|olie|zetmeel|sticks|wafel|cracker|kitchen|meel|vogel/],
+ appelsap:[/appelsap/,1,/sinaas|peren|kers|mango/],chocola:[/reep|tablet|melk|puur/,.15,/mousse|proteine|m m|pasta|vla|drink|ijs|croissant|melk .*liter|hagel|poeder/],ijs:[/vanille|roomijs|schep/,1,/crushed|wafels|ijsblok|ijsthee|ijsberg|ijskoffie|blokjes/],water:[/bronwater|mineraalwater|water koolzuur|koolzuur\w* .*water|spa (?:blauw|rood|reine)|sourcy|chaudfontaine|^ (?:bio )?water $/,1.5,/touch|tonic|smaak|fruit|framboos|citroen|bes\b|perzik|appel|sinaas|limoen|munt|kers|mango|komkommer|doekjes/,1],
+ tonijn:[/in water|in olie|olijf|zonnebloem|stukken/,0,/delicups|creations|pets|gourmet|steak|salade|spread|wrap|pizza|kat|zalm/],koekjes:[/speculoos|biscuit|assorti|roomboter/,.25,/organix|hond|kat|kinder|baby|maizena|olvarit|hipp/],wraps:[/naturel|tarwe|original|wraps\b/,.35,/familie|seaweed|wortel|tomat|biet|kip|saus|kruiden|gluten/],tandpasta:[/fluor|fresh|white/,0,/borstel|kids|kind/]};
+const NAT=new Set(["melk","cola","yoghurt","yogurt","wasmiddel","shampoo","ijs","vla","appelsap","tandpasta","water"]);   // wordt per liter verkocht
+for(const[a,b]of Object.entries({halfvollemelk:"melk",ei:"eieren",tomaat:"tomaten",appels:"appel",aardappel:"aardappelen",aardappels:"aardappelen",ui:"uien",sinaasappel:"sinaasappels",mandarijn:"mandarijnen",peer:"peren",wortel:"wortels",citroenen:"citroen",chocolade:"chocola",witbrood:"wit brood",wc:"toiletpapier",yogurt:"yoghurt"}))BAS[a]=BAS[b];
 function search(q){if(cache.has(q))return cache.get(q);
- const w=qwords(q);const res=stores.map(()=>[]);if(!w.length||!D)return res;
+ const w=qwords(q);const res=stores.map(()=>[]);res.mis=new Set();if(!w.length||!D)return res;
  const alt=v=>[v,...(SYN[v]||[]).filter(a=>w.length>1||!/^\d/.test(a))];   // "70" alleen samen met een ander woord
  const fit=(t,v)=>{let b=9;for(const a of alt(v)){if(t.includes(" "+a+" "))return 0;if(t.includes(" "+a))b=Math.min(b,1);else if(a.length>2&&t.includes(a))b=Math.min(b,2)}return b};
  // bij 3 of meer zoekwoorden mag het meest algemene woord (bijv. "chocola") ontbreken, maar alleen als een winkel niets beters heeft
@@ -411,9 +420,9 @@ function search(q){if(cache.has(q))return cache.get(q);
  for(let i=0;i<T.length;i++){const t=T[i];let m=0,miss=0;
   for(let k=0;k<w.length;k++){const f=fit(t,w[k]);if(f<9){m=Math.max(m,f);continue}if(k==drop&&!miss){miss=1;continue}m=9;break}
   if(m<9)by[D.rows[i][0]][miss?3:m].push(i)}
- const tr=new Map(),af=!AFW.test(norm(q)),bs=w.length==1?BAS[w[0]]:null;
+ const tr=new Map(),af=!AFW.test(norm(q)),bs=BAS[norm(q)]||(w.length==1?BAS[w[0]]:null),mis=new Set();
  // hoe lager, hoe beter: naam past niet echt = strafpunten, typisch voor dit product = pluspunt
- const straf=(i,k)=>{const t=T[i];let p=k;if(af&&AFW.test(t))p+=2;if(w.length==1&&t.includes(" met "+w[0]))p+=2;if(bs){if(bs[2].test(t)||(R(i)[7]=="l"&&!NAT.has(w[0])))p+=2;else if(bs[0].test(t))p-=1}return p};
+ const straf=(i,k)=>{const t=T[i];let p=k;if(af&&AFW.test(t)){p+=2;if(bs)mis.add(i)}if(w.length==1&&t.includes(" met "+w[0]))p+=2;if(bs){if(bs[2].test(t)||(R(i)[7]=="l"&&!NAT.has(w[0]))){p+=2;mis.add(i)}else if(bs[0].test(t))p-=1;else if(bs[3]){p+=2;mis.add(i)}}return p};
  const gz=new Map(),gr=i=>{const r=R(i);return bs&&bs[1]?(r[6]?Math.min(3,Math.round(Math.abs(Math.log(r[2]/r[6]/bs[1]))/.7)):2):0};
  by.forEach((b,s)=>{b.forEach((x,k)=>x.forEach(i=>tr.set(i,straf(i,k))));const full=b[0].concat(b[1],b[2]);res[s]=full.length?full:b[3];res[s].forEach(i=>gz.set(i,gr(i)))});
  const ws=new Set(w),ex=new Map();
@@ -422,7 +431,7 @@ function search(q){if(cache.has(q))return cache.get(q);
  qs.sort((a,b)=>a-b);const M=qs.length?qs[qs.length>>1]:0;
  const bk=i=>{const r=R(i);if(!M||!r[6])return 1;return Math.round(Math.abs(Math.log(r[2]/r[6]/M))/.5)};
  for(const a of res){a.sort((x,y)=>{const d=tr.get(x)-tr.get(y)||gz.get(x)-gz.get(y)||ex.get(x)-ex.get(y)||(R(x)[13]||0)-(R(y)[13]||0)||bk(x)-bk(y);if(d)return d;const X=R(x),Y=R(y);return X[6]&&Y[6]&&X[7]==Y[7]?X[6]-Y[6]:X[2]-Y[2]});a.length=Math.min(a.length,40)}
- res.sc=new Map();for(const a of res)for(const i of a)res.sc.set(i,tr.get(i));
+ res.mis=mis;res.sc=new Map();for(const a of res)for(const i of a)res.sc.set(i,tr.get(i));
  cache.set(q,res);if(cache.size>200)cache.delete(cache.keys().next().value);return res}
 
 const itemOf=t=>st.items.find(i=>norm(i.t)==norm(t));
@@ -444,7 +453,7 @@ function pickOf(t){return itemOf(t)?.pick||tmpPick[norm(t)]}
 function offer(t,s){const sid=stores[s].id,it=itemOf(t);
  if(s==ALDI){const o=st.own["aldi|"+norm(t)];if(o)return{p:o.p,d:o.d||"",n:o.n||t,z:"",own:true,key:"aldi|"+norm(t)}}
  let i;const pk=pickOf(t)?.[sid];if(pk!==undefined){const j=D.byLink.get(s+"|"+pk);if(j!==undefined)i=j}
- if(i===undefined){const c=search(t)[s];i=st.merk?c.find(j=>brandOf(R(j)[1],sid).k==st.merk):c[0]}if(i===undefined)return null;
+ if(i===undefined){const z=search(t),c=z[s].filter(j=>!z.mis?.has(j));i=st.merk?c.find(j=>brandOf(R(j)[1],sid).k==st.merk):c[0]}if(i===undefined)return null;
  const r=R(i),key=sid+"|"+r[4],o=st.own[key];
  const dd=o?(o.d||""):(r[8]||"");return{i,img:r[11]||"",p:o?o.p:r[2],d:dd,txt:o?"":(r[9]||""),until:o?"":(r[10]||""),n:r[1],z:r[3],was:o?0:r[5],own:!!o,key,url:/^https?:/.test(r[4])?r[4]:(stores[s].u?stores[s].u+r[4]:""),up:r[6]&&!o&&!dd?`${fm(r[6])} per ${r[7]}`:""}}
 
@@ -495,7 +504,7 @@ function cardHTML(t,s,q,best){const o=offer(t,s),sid=stores[s].id,nm=E(stores[s]
  const g=grp(o.d);if(g>1&&q%g)tags.push(`<span class="mut" style="font-size:.9rem;font-weight:700;color:var(--acc)">Tip: neem er ${q+g-q%g}, dan betaal je ${fm(cost(o.p,o.d,q+g-q%g))}</span>`);
  const it=itemOf(t);
  const dk=distOf(sid),ch=chosenOf(t),hi=ch?ch==sid:best;if(ch==sid)tags.unshift('<span class="tag t-good">✓ Gekozen</span>');return `<div class="card cp${hi?" best":""}" data-sel="${s}" data-t="${E(t)}" aria-pressed="${ch==sid}" title="Kies deze winkel">${picHTML(o.img,o.n||t)}<span class="s">${dot}${nm}${dk?`<span class="km">${dk}</span>`:""}</span><span class="p eur">${fm(c)}</span><span class="n">${E(o.n)} <span class="mut">${E(o.z)}</span>${q>1?`<br><span class="mut">${q} stuks${o.d?"":`, ${fm(o.p)} per stuk`}</span>`:""}${o.up?`<br><span class="mut" style="font-size:.85rem">${o.up}</span>`:""}</span>${tags.length?`<div class="x">${tags.join("")}</div>`:""}
- <div class="a"><button class="link" type="button" data-edit="${s}" data-t="${E(t)}">${s==ALDI?"Prijs aanpassen":"Andere prijs of aanbieding?"}</button>${s!=ALDI&&search(t)[s].length>1?`<button class="link" type="button" data-pick="${s}" data-t="${E(t)}">Ander product</button>`:""}${o.url?`<a href="${E(o.url)}" target="_blank" rel="noopener">Bekijk</a>`:""}</div></div>`}
+ <div class="a"><button class="link" type="button" ${s==ALDI?"data-edit":"data-kn"}="${s}" data-t="${E(t)}">${s==ALDI?"Prijs aanpassen":"Klopt deze prijs niet?"}</button>${s!=ALDI&&search(t)[s].length>1?`<button class="link" type="button" data-pick="${s}" data-t="${E(t)}">Ander product</button>`:""}${o.url?`<a href="${E(o.url)}" target="_blank" rel="noopener">Bekijk</a>`:""}</div></div>`}
 
 function renderZoek(){const v=$("q").value.trim();$("qx").hidden=!v;const RS=$("res");
  document.querySelectorAll("#mf [data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==(st.merk||"")));
@@ -575,6 +584,34 @@ function exField(){const d=sheet.d,X=$("ex");if(!X)return;
 function openPick(s,t){const o=offer(t,s);sheet={type:"pick",s,t};
  $("sh").innerHTML=`<h3 id="sht">Kies een product bij ${E(stores[s].n)}</h3><p class="mut" style="margin:0 0 .6rem">Voor “${E(t)}”</p>${search(t)[s].map(i=>`<button class="cand" type="button" data-brand="${brandOf(R(i)[1],stores[s].id).k}" data-cand="${i}" aria-pressed="${o&&o.i==i}"><span>${E(R(i)[1])}<br><span class="mut" style="font-size:.88rem">${E(R(i)[3])}</span> ${brandTag(R(i)[1],stores[s].id,stores[s].n)}</span><span class="eur">${fm(R(i)[2])}</span></button>`).join("")}<div class="shb"><button class="btn line" type="button" id="ecan">Sluiten</button></div>`;
  $("ov").classList.add("on")}
+// "Klopt deze prijs niet?": telt anoniem mee (winkel, product en prijs), zodat we fouten kunnen vinden
+const gemeld=new Set();
+function openKn(s,t){const o=offer(t,s);if(!o)return;sheet={type:"kn",s,t};
+ $("sh").innerHTML=`<h3 id="sht">Wat klopt er niet?</h3><p class="mut" style="margin:0 0 .8rem"><span data-nt>${E(stores[s].n)}: ${E(o.n)}</span> <b class="eur">${fm(o.p)}</b></p><div style="display:grid;gap:.6rem"><button class="btn line" type="button" data-knw="prijs">De prijs of aanbieding is anders</button><button class="btn line" type="button" data-knw="product">Dit is niet het goede product</button><button class="btn line" type="button" data-knw="weg">De winkel heeft dit niet</button></div><div class="shb"><button class="btn" type="button" id="ecan">Sluiten</button></div>`;
+ $("ov").classList.add("on")}
+$("sh").addEventListener("click",e=>{const b=e.target.closest("[data-knw]");if(!b||!sheet||sheet.type!="kn")return;const{s,t}=sheet,o=offer(t,s),w=b.dataset.knw,k=w+"|"+s+"|"+norm(o?o.n:t);
+ if(o&&!gemeld.has(k)){gemeld.add(k);ev("klopt-niet",{wat:w,winkel:stores[s].n,product:String(o.n).slice(0,80),prijs:o.p,gezocht:norm(t).slice(0,40)})}
+ if(w=="prijs")openEdit(s,t);else if(w=="product"&&search(t)[s].length>1)openPick(s,t);else closeSheet();
+ toast("Bedankt! We kijken ernaar.")});
+// Lijstje delen: het hele lijstje zit in de link zelf, achter het #. Dat deel gaat niet naar een server.
+const deelLink=()=>location.origin+location.pathname+"#lijst="+encodeURIComponent(st.items.slice(0,60).map(i=>i.q+"*"+i.t.replace(/[|*\n]/g," ").slice(0,60)).join("|"));
+async function deelLijst(){if(!st.items.length){toast("Je lijstje is nog leeg.");return}
+ const url=deelLink();ev("lijst-gedeeld",{producten:st.items.length});
+ if(navigator.share){try{await navigator.share({title:"Spaarmand",text:"Mijn boodschappenlijstje",url});return}catch(e){if(e&&e.name=="AbortError")return}}
+ try{await navigator.clipboard.writeText(url);toast("De link is gekopieerd. Plak hem in een bericht.")}catch(e){prompt("Spaarmand",url)}}
+let gekregen=null;
+// Moet vóór de statistieken: het lijstje gaat meteen uit het adres, zodat het nergens wordt meegeteld
+function leesLink(){const m=location.hash.match(/^#lijst=(.+)$/);if(!m)return;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+ let x="";try{x=decodeURIComponent(m[1])}catch(e){return}
+ const l=x.split("|").slice(0,60).map(r=>{const k=r.match(/^(\d{1,2})\*(.+)$/);return k?{q:Math.max(1,+k[1]),t:k[2].replace(/\s+/g," ").trim().slice(0,60)}:null}).filter(k=>k&&k.t);if(l.length)gekregen=l}
+leesLink();
+function toonGekregen(){if(!gekregen)return;const l=gekregen;sheet={type:"deel"};
+ $("sh").innerHTML=`<h3 id="sht">Je hebt een lijstje gekregen</h3><ul style="margin:.4rem 0 1rem;padding:0;list-style:none">${l.map(i=>`<li style="padding:.5rem 0;border-bottom:1px solid var(--line)"><b>${i.q}×</b> <span data-nt>${E(i.t)}</span></li>`).join("")}</ul><div class="shb"><button class="btn" type="button" id="dja">Zet op mijn lijstje</button><button class="btn line" type="button" id="dnee">Sluiten</button></div>`;
+ $("ov").classList.add("on")}
+$("sh").addEventListener("click",e=>{if(e.target.closest("#dnee")){gekregen=null;closeSheet();return}if(!e.target.closest("#dja")||!gekregen)return;
+ const n=gekregen.length;for(const i of gekregen){const x=itemOf(i.t);if(x)x.q=Math.max(x.q,i.q);else st.items.push({q:i.q,t:i.t,pick:{},done:false})}
+ gekregen=null;ev("lijst-ontvangen",{producten:n});save();closeSheet();release();if(st.mw)mwGo("lijst");else go("lijst");toast("Het lijstje staat erop.")});
+addEventListener("hashchange",()=>{leesLink();toonGekregen()});
 function openAldiAll(){const miss=st.items.filter(it=>!st.own["aldi|"+norm(it.t)]);sheet={type:"aldi"};
  $("sh").innerHTML=`<h3 id="sht">Aldi-prijzen invullen</h3><p class="mut" style="margin:0">Laat leeg wat je niet weet.</p>${miss.map((it,k)=>`<label for="al${k}">${E(it.t)}</label><input id="al${k}" type="text" inputmode="decimal" placeholder="Prijs voor 1 stuk" data-al="${E(it.t)}">`).join("")}<div class="shb"><button class="btn" type="button" id="asave">Opslaan</button><button class="btn line" type="button" id="ecan">Annuleren</button></div>`;
  $("ov").classList.add("on")}
@@ -640,6 +677,7 @@ $("sugg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
 $("res").addEventListener("click",e=>{const t=e.target;
  if(t.closest("#addq")){const w=tmpW[norm(cur)];add(parse($("q").value).q,cur,tmpPick[norm(cur)]);const it=itemOf(cur);if(it&&w){it.w=w;save();renderAll()}return}
  const qa=t.closest("[data-qa]");if(qa){const it=itemOf(cur);if(!it)return;if(qa.dataset.qa=="+")it.q=Math.min(99,it.q+1);else if(--it.q<1)st.items=st.items.filter(x=>x!==it);save();renderAll();return}
+ const kn=t.closest("[data-kn]");if(kn){openKn(+kn.dataset.kn,kn.dataset.t);return}
  const ed=t.closest("[data-edit]");if(ed){openEdit(+ed.dataset.edit,ed.dataset.t);return}
  if(t.closest("a"))return;const pk=t.closest("[data-pick]");if(pk){openPick(+pk.dataset.pick,pk.dataset.t);return}
  const sc=t.closest("[data-sel]");if(sc&&!t.closest("button")){const tt=sc.dataset.t,id=stores[+sc.dataset.sel].id,it=itemOf(tt),nw=chosenOf(tt)==id?"":id;if(it){it.w=nw;save()}else tmpW[norm(tt)]=nw;renderAll()}});
@@ -650,6 +688,7 @@ $("list").addEventListener("change",e=>{const c=e.target.closest("[data-done]");
 $("lgo").addEventListener("click",e=>{if(e.target.closest("[data-go]"))go("winkel")});
 $("pt").onclick=()=>{$("paste").hidden=!$("paste").hidden;if(!$("paste").hidden)$("ta").focus()};
 $("pa").onclick=()=>{$("ta").value.split(/\n|,/).forEach(l=>{l=l.replace(/^[-*•\s]+/,"");if(l.trim()){const p=parse(l);add(p.q,p.t)}});$("ta").value="";$("paste").hidden=true};
+$("deel").onclick=deelLijst;
 $("cp").onclick=async()=>{const txt=st.items.map(i=>`${i.q>1?i.q+" ":""}${i.t}`).join("\n");try{await navigator.clipboard.writeText(txt);$("cp").textContent="Gekopieerd ✓"}catch(e){$("cp").textContent="Lukt hier niet"}setTimeout(()=>$("cp").textContent="Kopiëren",1800)};
 $("clr").onclick=()=>{if(!clrArm){clrArm=true;$("clr").textContent="Zeker weten? Tik nog eens";setTimeout(()=>{clrArm=false;$("clr").textContent="Alles wissen"},3500);return}clrArm=false;$("clr").textContent="Alles wissen";st.items=[];save();renderAll()};
 $("win").addEventListener("click",e=>{if(e.target.closest("#aldiall"))openAldiAll()});
@@ -681,6 +720,9 @@ const TX=[
 ["Makkelijke modus", "Easy mode", "Kolay mod", "الوضع السهل", "Tryb prosty", "Простий режим"],
 ["Grote knoppen, weinig tekst en voorlezen.", "Big buttons, little text and read aloud.", "Büyük düğmeler, az yazı ve sesli okuma.", "أزرار كبيرة ونص قليل وقراءة بصوت عالٍ.", "Duże przyciski, mało tekstu i czytanie na głos.", "Великі кнопки, мало тексту та читання вголос."],
 ["Mijn week", "My week", "Haftam", "أسبوعي", "Mój tydzień", "Мій тиждень"],
+["Dit apparaat heeft geen stem voor deze taal.", "This device has no voice for this language.", "Bu cihazda bu dil için ses yok.", "لا يوجد صوت لهذه اللغة على هذا الجهاز.", "To urządzenie nie ma głosu dla tego języka.", "На цьому пристрої немає голосу для цієї мови."],
+["Voorlezen lukt nu niet. Probeer het nog eens.", "Reading aloud does not work right now. Try again.", "Şu anda sesli okunamıyor. Tekrar dene.", "القراءة بصوت عالٍ لا تعمل الآن. حاول مرة أخرى.", "Czytanie na głos teraz nie działa. Spróbuj ponownie.", "Зараз не вдається прочитати вголос. Спробуй ще раз."],
+["Hoor je niets? Zet de stille modus uit en het geluid harder.", "Hear nothing? Turn off silent mode and turn up the volume.", "Ses yok mu? Sessiz modu kapat ve sesi aç.", "لا تسمع شيئًا؟ أوقف الوضع الصامت وارفع الصوت.", "Nic nie słychać? Wyłącz tryb cichy i zwiększ głośność.", "Нічого не чути? Вимкни беззвучний режим і збільш гучність."],
 ["Lees voor", "Read aloud", "Sesli oku", "اقرأ بصوت عالٍ", "Czytaj na głos", "Читати вголос"],
 ["Ga deze week naar", "This week, go to", "Bu hafta şuraya git:", "هذا الأسبوع اذهب إلى", "W tym tygodniu idź do", "Цього тижня йдіть до"],
 ["Je lijstje kost", "Your list costs", "Listenin tutarı", "تكلفة قائمتك", "Twoja lista kosztuje", "Ваш список коштує"],
@@ -756,7 +798,17 @@ const TX=[
 ["✓ Op mijn lijstje","✓ On my list","✓ Listemde","✓ في قائمتي","✓ Na liście","✓ У списку"],
 ["Op mijn lijstje","Add to my list","Listeme ekle","أضف إلى قائمتي","Dodaj do listy","Додати до списку"],
 ["Goedkoopst","Cheapest","En ucuz","الأرخص","Najtaniej","Найдешевше"],
-["Andere prijs of aanbieding?","Different price or offer?","Farklı fiyat veya kampanya?","سعر أو عرض مختلف؟","Inna cena lub promocja?","Інша ціна чи акція?"],
+["Klopt deze prijs niet?","Is this price wrong?","Bu fiyat yanlış mı?","هل هذا السعر غير صحيح؟","Ta cena się nie zgadza?","Ця ціна неправильна?"],
+["Wat klopt er niet?","What is wrong?","Yanlış olan ne?","ما الخطأ؟","Co się nie zgadza?","Що не так?"],
+["De prijs of aanbieding is anders","The price or offer is different","Fiyat veya kampanya farklı","السعر أو العرض مختلف","Cena lub promocja jest inna","Ціна або акція інша"],
+["Dit is niet het goede product","This is not the right product","Bu doğru ürün değil","هذا ليس المنتج الصحيح","To nie jest właściwy produkt","Це не той товар"],
+["De winkel heeft dit niet","The shop does not have this","Mağazada bu yok","هذا غير متوفر في المتجر","Sklep tego nie ma","У магазині цього немає"],
+["Bedankt! We kijken ernaar.","Thank you! We will look into it.","Teşekkürler! Kontrol edeceğiz.","شكرًا! سننظر في الأمر.","Dziękujemy! Sprawdzimy to.","Дякуємо! Ми перевіримо."],
+["Deel mijn lijstje","Share my list","Listemi paylaş","شارك قائمتي","Udostępnij moją listę","Поділитися списком"],
+["Je lijstje is nog leeg.","Your list is still empty.","Listen henüz boş.","قائمتك ما زالت فارغة.","Twoja lista jest jeszcze pusta.","Твій список ще порожній."],
+["De link is gekopieerd. Plak hem in een bericht.","The link is copied. Paste it in a message.","Bağlantı kopyalandı. Bir mesaja yapıştır.","تم نسخ الرابط. الصقه في رسالة.","Link skopiowany. Wklej go do wiadomości.","Посилання скопійовано. Встав його в повідомлення."],
+["Je hebt een lijstje gekregen","You received a list","Bir liste aldın","لقد استلمت قائمة","Otrzymano listę","Тобі надіслали список"],
+["Het lijstje staat erop.","The list has been added.","Liste eklendi.","تمت إضافة القائمة.","Lista została dodana.","Список додано."],
 ["Ander product","Other product","Başka ürün","منتج آخر","Inny produkt","Інший товар"],
 ["Prijs mogelijk oud","Price may be outdated","Fiyat eski olabilir","قد يكون السعر قديمًا","Cena może być nieaktualna","Ціна може бути застарілою"],
 ["✓ Gekozen","✓ Chosen","✓ Seçildi","✓ تم الاختيار","✓ Wybrano","✓ Вибрано"],
@@ -914,7 +966,7 @@ const TX=[
 ["Vink aan dat je akkoord gaat met de privacyverklaring.", "Tick the box to agree to the privacy statement.", "Gizlilik bildirimini kabul ettiğini işaretle.", "ضع علامة للموافقة على بيان الخصوصية.", "Zaznacz akceptację oświadczenia o prywatności.", "Позначте згоду із заявою про конфіденційність."],
 ["Er ging iets mis. Probeer het later nog eens.", "Something went wrong. Please try again later.", "Bir şeyler ters gitti. Daha sonra tekrar dene.", "حدث خطأ ما. حاول مرة أخرى لاحقًا.", "Coś poszło nie tak. Spróbuj później.", "Щось пішло не так. Спробуйте пізніше."],
 ["Echte prijzen","Real prices","Gerçek fiyatlar","أسعار حقيقية","Prawdziwe ceny","Реальні ціни"],
-["Zie je in een folder een aanbieding die nog niet in de app staat? Zoek het product op en tik op “Andere prijs of aanbieding?”. Dan rekent de app er meteen mee.","See an offer in a leaflet that isn't in the app yet? Find the product and tap “Different price or offer?”. The app will use it right away.","Broşürde uygulamada olmayan bir kampanya mı gördün? Ürünü bul ve “Farklı fiyat veya kampanya?”ya dokun. Uygulama hemen hesaba katar.","هل ترى عرضًا في النشرة غير موجود في التطبيق؟ ابحث عن المنتج واضغط على “سعر أو عرض مختلف؟”. سيحسبه التطبيق فورًا.","Widzisz w gazetce promocję, której nie ma w aplikacji? Znajdź produkt i dotknij „Inna cena lub promocja?”. Aplikacja od razu ją uwzględni.","Бачите в буклеті акцію, якої немає в додатку? Знайдіть товар і натисніть «Інша ціна чи акція?». Додаток одразу її врахує."],
+["Zie je in een folder een aanbieding die nog niet in de app staat? Zoek het product op en tik op “Klopt deze prijs niet?”. Dan rekent de app er meteen mee.","See an offer in a leaflet that isn't in the app yet? Find the product and tap “Is this price wrong?”. The app will use it right away.","Broşürde uygulamada olmayan bir kampanya mı gördün? Ürünü bul ve “Bu fiyat yanlış mı?” düğmesine dokun. Uygulama hemen hesaba katar.","هل ترى عرضًا في النشرة غير موجود في التطبيق؟ ابحث عن المنتج واضغط على “هل هذا السعر غير صحيح؟”. سيحسبه التطبيق فورًا.","Widzisz w gazetce promocję, której nie ma w aplikacji? Znajdź produkt i dotknij „Ta cena się nie zgadza?”. Aplikacja od razu ją uwzględni.","Бачите в буклеті акцію, якої немає в додатку? Знайдіть товар і натисніть «Ця ціна неправильна?». Додаток одразу її врахує."],
 ["Prijzen komen uit de webshops en aanbiedingenpagina's van de supermarkten. In de winkel kan het anders zijn.","Prices come from the supermarkets' web shops and offer pages. Prices in the shop may differ.","Fiyatlar marketlerin web mağazalarından ve kampanya sayfalarından gelir. Mağazada farklı olabilir.","الأسعار مأخوذة من المتاجر الإلكترونية وصفحات العروض. قد تختلف في المتجر.","Ceny pochodzą ze sklepów internetowych i stron promocji. W sklepie mogą się różnić.","Ціни взято з інтернет-магазинів і сторінок акцій. У магазині вони можуть відрізнятися."],
 ["De prijzen konden niet laden. Herlaad de pagina.","Prices could not be loaded. Please reload the page.","Fiyatlar yüklenemedi. Sayfayı yenile.","تعذّر تحميل الأسعار. أعد تحميل الصفحة.","Nie udało się wczytać cen. Odśwież stronę.","Не вдалося завантажити ціни. Оновіть сторінку."],
 ["Bron van de gewone prijzen:","Source of regular prices:","Normal fiyatların kaynağı:","مصدر الأسعار العادية:","Źródło zwykłych cen:","Джерело звичайних цін:"],
@@ -1131,11 +1183,14 @@ $("acct").onclick=()=>openAccount();
 
 let idxOk,idxReady=new Promise(r=>idxOk=r);
 const HB=/^ (wahid|lezziz|efendi|mekkafood|mekka food|isla delice|al amin|sahin|kasap|selamlique) /;
+// Tekst waarin we zoeken. Halal-merken krijgen "halal" erbij, en "Tijger volkoren heel" krijgt "brood" erbij.
+const zoekT=n=>{let t=" "+norm(n)+" ";if(HB.test(t)||t.includes(" halal "))t+=(t.includes(" halal ")?"":"halal ")+"helal ";if(/\b\w*(wit|bruin|volkoren|tarwe|meergranen|waldkorn|spelt)\b.* (heel|half) /.test(t)&&!/brood|vlaai|fusilli|spaghetti|pasta|rigatoni|penne|macaroni|melk|taart|cake|kip|wijn/.test(t))t+="brood ";return t};
+const NEP=r=>r[2]<=.02||/^[\[(]?x[\])]|emballage|^\+ ?refill|^\d+\.\d+\.\d+$|testsie/i.test(r[1]);   // statiegeld en testregels van winkels
 const sv=r=>{if(r[5])return 1-r[2]/r[5];const g=grp(r[8]);return r[8]?1-cost(r[2],r[8],g)/(r[2]*g):0};
 function release(){if(!hold)return;hold=false;loadText();ensure()}
 // Voegt de producten van één winkel toe. Bestaande volgnummers veranderen nooit, dus open vensters blijven kloppen.
-function addRows(rows,s){for(const r of rows){if(s!==undefined)r[0]=s;const i=D.rows.length;D.rows.push(r);
-  let t=" "+norm(r[1])+" ";if(HB.test(t)||t.includes(" halal "))t+=(t.includes(" halal ")?"":"halal ")+"helal ";T.push(t);
+function addRows(rows,s){for(const r of rows){if(NEP(r))continue;if(s!==undefined)r[0]=s;const i=D.rows.length;D.rows.push(r);
+  T.push(zoekT(r[1]));
   D.byLink.set(r[0]+"|"+r[4],i);if(r[12]){D.byEan.set(String(r[12]),i);D.byEan.set(String(r[12]).replace(/^0+/,""),i)}
   if(r[5]||r[8]||r[9]){D.dv.set(i,sv(r));D.deals.push(i)}}
  D.deals.sort((a,b)=>D.dv.get(b)-D.dv.get(a));cache.clear()}
@@ -1194,12 +1249,36 @@ function mwStart(){const w=mwWeek();if(!w||!w.g.length)return;
  save();ev("winkelen-gestart",{winkel:st.shop.n,producten:st.shop.r.length});mwGo("winkel")}
 const mandje=()=>st.shop.r.reduce((a,x)=>a+(x.h==1?x.c:x.h==2?x.a.c:0),0);
 function mwAuto(){return !st.loc&&!st.bv?"buurt":st.wk===null?"geld":!st.items.length?"lijst":"week"}
-function mwGo(s,terug){mw.s=s;mw.tip="";try{if(!terug)history.pushState({mw:s},"")}catch(e){}try{speechSynthesis.cancel()}catch(e){}renderMW();$("mw").scrollTop=0;
+function mwGo(s,terug){mw.s=s;mw.tip="";try{if(!terug)history.pushState({mw:s},"")}catch(e){}mwStil();renderMW();$("mw").scrollTop=0;
  const h=$("mw").querySelector("h2");if(h){h.tabIndex=-1;h.style.outline="none";h.focus({preventScroll:true})}}
 function mwOpen(){st.mw=1;save();ev("makkelijke-modus",{});release();mwGo(st.shop?"winkel":mwAuto())}
-function mwDicht(){st.mw=0;save();try{speechSynthesis.cancel()}catch(e){}renderMW();renderAll()}
-function mwSay(){const tx=[...$("mw").querySelectorAll("[data-say]")].map(e=>e.innerText.replace(/\s+/g," ").trim()).filter(Boolean).join(". ");
- try{if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)throw 0;const u=new SpeechSynthesisUtterance(tx);u.lang={nl:"nl-NL",en:"en-GB",tr:"tr-TR",ar:"ar-SA",pl:"pl-PL",uk:"uk-UA"}[LANG]||"nl-NL";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast("Voorlezen werkt niet op dit apparaat.")}}
+function mwDicht(){st.mw=0;save();mwStil();renderMW();renderAll()}
+// ---- Voorlezen ----
+const TAAL={nl:"nl-NL",en:"en-GB",tr:"tr-TR",ar:"ar-SA",pl:"pl-PL",uk:"uk-UA"};
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform=="MacIntel"&&navigator.maxTouchPoints>1);
+let zeg=null;   // wat er nu wordt voorgelezen; vasthouden, anders stoppen sommige browsers halverwege
+try{speechSynthesis.getVoices();speechSynthesis.addEventListener?.("voiceschanged",()=>speechSynthesis.getVoices())}catch(e){}
+function mwKnop(){const b=$("mw").querySelector('[data-m1="lees"]');if(!b)return;b.classList.toggle("leest",!!zeg);const x=b.querySelector("span");if(x)x.textContent=zeg?"Stop":"Lees voor";else b.setAttribute("aria-label",zeg?"Stop":"Lees voor")}
+function mwStil(){const z=zeg;zeg=null;if(z)clearTimeout(z.t);try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}
+ try{if(navigator.audioSession)navigator.audioSession.type="auto"}catch(e){}mwKnop()}
+function mwSay(){if(zeg){mwStil();return}
+ const S=window.speechSynthesis;if(!S||!window.SpeechSynthesisUtterance){toast("Voorlezen werkt niet op dit apparaat.");return}
+ const tx=[...$("mw").querySelectorAll("[data-say]")].map(e=>e.innerText.replace(/\s+/g," ").trim()).filter(Boolean);if(!tx.length)return;
+ const wil=TAAL[LANG]||"nl-NL",vs=S.getVoices()||[],c=v=>v.lang.replace("_","-").toLowerCase(),kan=vs.filter(v=>c(v).split("-")[0]==wil.slice(0,2));
+ if(vs.length&&!kan.length){toast("Dit apparaat heeft geen stem voor deze taal.");return}
+ const stem=kan.find(v=>c(v)==wil.toLowerCase()&&v.default)||kan.find(v=>c(v)==wil.toLowerCase())||kan[0];
+ try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}   // iPhone: ook geluid in de stille modus, waar dat kan
+ const z=zeg={t:0,aan:0,u:[]};
+ z.u=tx.map((t,k)=>{const u=new SpeechSynthesisUtterance(t);if(stem)u.voice=stem;u.lang=stem?stem.lang.replace("_","-"):wil;u.rate=.9;u.volume=1;
+  u.onstart=()=>{z.aan=1};
+  u.onend=()=>{if(zeg===z&&k==tx.length-1)mwStil()};
+  u.onerror=e=>{if(zeg===z&&!/interrupted|canceled/.test(e.error||"")){mwStil();toast("Voorlezen lukt nu niet. Probeer het nog eens.")}};return u});
+ try{if(S.speaking||S.pending)S.cancel();if(S.paused)S.resume();z.u.forEach(u=>S.speak(u))}catch(e){mwStil();toast("Voorlezen lukt nu niet. Probeer het nog eens.");return}
+ mwKnop();
+ // Of er echt geluid is kan een website niet zien. Op een iPhone is de stille modus de meest voorkomende oorzaak.
+ let n=0;try{n=+localStorage.getItem("stiltip")||0;localStorage.setItem("stiltip",n+1)}catch(e){}
+ if(IOS&&n<3)toast("Hoor je niets? Zet de stille modus uit en het geluid harder.");
+ z.t=setTimeout(()=>{if(zeg===z&&!z.aan&&!S.speaking){mwStil();toast("Voorlezen lukt nu niet. Probeer het nog eens.")}},4000)}
 const geldRegel=t=>st.wk?(t>st.wk.b+.004?`<span>${fm(t-st.wk.b)} te veel</span>`:`<span>Je houdt ${fm(st.wk.b-t)} over</span>`):"";
 function renderMW(){const M=$("mw"),aan=!!st.mw;M.hidden=!aan;for(const q of ["header","main","nav"])document.querySelector(q).inert=aan;document.documentElement.style.overflow=aan?"hidden":"";if(!aan)return;
  if(!mw.s)mw.s=st.shop?"winkel":mwAuto();
@@ -1233,7 +1312,7 @@ function renderMW(){const M=$("mw"),aan=!!st.mw;M.hidden=!aan;for(const q of ["h
    <div class="row" style="margin-top:.9rem"><b>${st.items.length==1?"1 product":st.items.length+" producten"}</b><button type="button" class="txt" data-m1="lijst">Lijstje aanpassen</button></div>
    <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem" aria-hidden="true">${w.g.slice(0,10).map(x=>picHTML(x.o.img,x.it.t,"mws").replace('class="mws"','class="mws" style="width:100%"')).join("")}</div>
    ${w.mist.length?`<p style="margin:.9rem 0 0"><b>Deze winkel heeft niet:</b> <span data-nt>${w.mist.map(x=>E(x.t)).join(", ")}</span></p>`:""}
-   <div class="gap"></div><p class="mut" style="font-size:.9rem;margin:.8rem 0 .2rem">Prijzen kunnen in de winkel anders zijn.</p><button type="button" class="txt" data-m1="dicht" style="align-self:flex-start">Alle functies</button></div>`}
+   <div class="gap"></div><p class="mut" style="font-size:.9rem;margin:.8rem 0 .2rem">Prijzen kunnen in de winkel anders zijn.</p><div class="row"><button type="button" class="txt" data-m1="dicht">Alle functies</button><button type="button" class="txt" data-m1="deel">Deel mijn lijstje</button></div></div>`}
  else if(mw.s=="ruil"){const w=wacht?null:mwWeek();
   if(!w){h=`<div class="pad"><p>Even geduld, de prijzen worden geladen…</p></div>`}
   else{const te=st.wk&&w.t>st.wk.b+.004,r=te?mwRuil(w):null;mw.r=r;
@@ -1266,7 +1345,7 @@ $("mw").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)re
  const doe={lees:mwSay,dicht:mwDicht,geo:askGeo,bv(){st.bv=1;save();release();mwGo(mwAuto())},
   min(){mw.b=Math.max(5,mw.b-5);renderMW()},plus(){mw.b=Math.min(500,mw.b+5);renderMW()},
   bewaar(){st.wk={b:mw.b,dag:mw.dag??st.wk?.dag??""};mw.nee.clear();save();mwGo(mwAuto())},geengeld(){st.wk=0;save();mwGo(mwAuto())},
-  geld(){mw.b=mw.dag=undefined;mwGo("geld")},lijst(){mwGo("lijst")},week(){mwGo("week")},ruil(){mw.nee.clear();mwGo("ruil")},start:mwStart,
+  geld(){mw.b=mw.dag=undefined;mwGo("geld")},lijst(){mwGo("lijst")},week(){mwGo("week")},ruil(){mw.nee.clear();mwGo("ruil")},start:mwStart,deel:deelLijst,
   ruilja(){const r=mw.r;if(!r)return;r.x.it.pick={...r.x.it.pick,[stores[R(r.j)[0]].id]:R(r.j)[4]};save();renderAll();mwGo("ruil",true)},ruilnee(){if(mw.r)mw.nee.add(norm(mw.r.x.it.t));mwGo("ruil",true)},
   heb(){mwVerder(1)},ander(){mwVerder(2)},over(){mwVerder(3)},niet(){mwGo("niet",true)},winkel(){mwGo("winkel",true)},
   terug(){if(mw.s=="klaar"){S.klaar=0}else if(S.i)S.i--;S.r[S.i].h=0;save();mwGo("winkel",true)},stop(){delete st.shop;save();mwGo("week",true)},
@@ -1291,7 +1370,7 @@ function start(d){let s=d&&d.st;
  document.documentElement.classList.toggle("big",st.big);$("size").setAttribute("aria-pressed",st.big);
  window.claude?.hot?.snapshot?.(()=>({st,q:$("q").value,view}));
  if(d&&d.q)$("q").value=d.q;
- renderAll();if(d&&d.view&&d.view!="zoek")go(d.view);load()}
+ renderAll();if(d&&d.view&&d.view!="zoek")go(d.view);load();toonGekregen()}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
