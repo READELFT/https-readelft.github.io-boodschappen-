@@ -86,13 +86,13 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .card.cp{cursor:pointer}.card.cp:not(.best):hover{border-color:#5b9cf5}
 #ft{margin-top:2.6rem;padding-top:1.4rem;border-top:2px solid var(--line)}
 #ft .pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.7rem}
-#ft .pl a{display:flex;align-items:center;gap:.8rem;padding:.9rem 1rem;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;min-height:4rem}
+#ft .pl a{display:flex;align-items:center;gap:.6rem;padding:.55rem .8rem;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;min-height:2.9rem}
 #ft .pl a:hover{border-color:var(--pri)}
-#ft .pl svg{width:1.8rem;height:1.8rem;flex:none;color:var(--pri)}
-#ft .pl small{display:block;color:var(--mut);font-size:.88rem}
-#ft .pl b{display:block;color:var(--pri);font-size:1rem}
+#ft .pl svg{width:1.3rem;height:1.3rem;flex:none;color:var(--pri)}
+#ft .pl small{display:none}
+#ft .pl b{display:block;color:var(--pri);font-size:.95rem}
 #ft p{font-size:.85rem;margin:1rem 0 0}
-#ft p a{color:inherit}#ov1{margin-top:1.4rem}#ov1 b{font-size:1.05rem}#ov1 p{font-size:.95rem;margin:.35rem 0 0;color:var(--mut)}
+#ft p a{color:inherit}#ov1{margin:0 0 1.2rem}#ov1 b{font-size:1.05rem}#ov1 p{font-size:.95rem;margin:.35rem 0 0;color:var(--mut)}
 @media (min-width:1000px){#ft{grid-column:1/-1;grid-row:2}body[data-v=zoek] #ft{grid-column:1}}
 #mw{position:fixed;inset:0;z-index:15;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;font-size:1.05rem;line-height:1.35}
 #mw[hidden]{display:none}#mw .chip.leest{background:var(--good)!important;color:var(--ongood)!important}
@@ -194,9 +194,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
  <div class="mf" id="mf" role="group" aria-label="Welk merk wil je vergelijken?"><span>Merk:</span><button type="button" data-m="">Alles</button><button type="button" data-m="h">Alleen huismerk</button><button type="button" data-m="a">Alleen A-merk</button></div>
  <div id="res" aria-live="polite"></div>
  <div class="box" id="bq" hidden><p><b style="font-size:1.15rem">Waar doe je boodschappen?</b><br><span class="mut">Dan zie je alleen winkels bij jou in de buurt. Dat is sneller en scheelt internet.</span></p>
-  <form id="bqf" class="prow" autocomplete="off"><input id="bqi" type="text" placeholder="Bijv. 1012 JS of Delft" aria-label="Postcode of woonplaats"><button class="btn" type="submit">Zoek</button></form>
-  <div class="prow" style="margin-top:.6rem;flex-wrap:wrap"><button class="btn line" type="button" id="bqg" style="flex:1 1 auto">Gebruik mijn locatie</button><button class="btn line" type="button" id="bqs" style="flex:1 1 auto">Overslaan</button></div>
-  <div id="bqm" aria-live="polite"></div><p class="mut" style="margin:.7rem 0 0;font-size:.9rem">Alleen om winkels te zoeken. Wij bewaren het niet.</p></div>
+  <div style="display:flex;flex-wrap:wrap;gap:.6rem"><button class="btn" type="button" data-buurt style="flex:1 1 auto">Stel je buurt in</button><button class="btn line" type="button" id="bqs" style="flex:1 1 auto">Overslaan</button></div></div>
 </section>
 
 <style>
@@ -244,8 +242,8 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .box p{margin:.2rem 0 .7rem}
 .sc{display:flex;gap:.5rem;flex-wrap:wrap}
 .prow{display:flex;gap:.5rem}
-#pc,#bqi{min-width:0}#bq{margin:1.6rem 0 0}
-#pc,#bqi{flex:1;min-height:3.2rem;border-radius:14px;border:3px solid var(--pri);padding:0 1rem;font-size:1.1rem;background:var(--bg)}
+#pc{min-width:0}#bq{margin:1.6rem 0 0}
+#pc{flex:1;min-height:3.2rem;border-radius:14px;border:3px solid var(--pri);padding:0 1rem;font-size:1.1rem;background:var(--bg)}
 .radl{display:block;margin:1rem 0 .3rem;font-weight:600}
 #rad{width:100%;height:2.6rem;accent-color:var(--pri)}
 .nl{list-style:none;padding:0;margin:.8rem 0 0}
@@ -262,12 +260,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 <section class="view" id="v-winkel" aria-labelledby="hw">
  <h2 id="hw">Goedkoopste winkel</h2>
  <div id="win"></div>
- <div class="box" id="buurt"><p><b>Supermarkten bij mij in de buurt</b><br><span class="mut">Vul je postcode of woonplaats in. Dan zet de app alleen de winkels aan die dichtbij zijn.</span></p>
-  <form id="pf" class="prow" autocomplete="off"><input id="pc" type="text" placeholder="Bijv. 1012 JS of Delft" aria-label="Postcode of woonplaats"><button class="btn" type="submit">Zoek</button></form>
-  <button class="btn line" type="button" id="geo" style="margin-top:.6rem;width:100%"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Gebruik mijn locatie</button>
-  <div id="radw" hidden><label for="rad" class="radl">Hoe ver wil je reizen? <b id="radv"></b></label><input id="rad" type="range" min="1" max="25" step="1"></div>
-  <div id="near" aria-live="polite"></div></div>
- <div class="box"><p><b>Mijn supermarkten</b><br><span class="mut">Tik om een winkel aan of uit te zetten.</span></p><div class="sc" id="sc"></div></div>
+ <button class="btn line" type="button" data-buurt style="width:100%;margin-top:1rem">Buurt en winkels aanpassen</button>
 </section>
 
 <style>
@@ -310,11 +303,11 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 
 </section>
 <footer id="ft">
+ <div id="ov1"><b>Over Spaarmand</b><p id="ovt" hidden></p><p>Gratis en zonder reclame. Winkels betalen ons niet, dus het goedkoopste is echt het goedkoopste.</p><p>Hoe kan dat gratis? De kosten zijn laag en die betalen we nu zelf. Verandert dat ooit, dan lees je dat hier. Prijzen vergelijken blijft gratis.</p><p>De prijzen komen van de websites van de winkels en kunnen in de winkel anders zijn. De prijs aan de kassa geldt.</p></div>
  <div class="pl">
   <a href="winkels.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg><span><small>Heb je een winkel?</small><b>Zet je prijzen in Spaarmand →</b></span></a>
   <a href="hulpverleners.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span><small>Help je mensen met geld?</small><b>Spaarmand voor hulpverleners →</b></span></a>
  </div>
- <div id="ov1"><b>Over Spaarmand</b><p id="ovt" hidden></p><p>Gratis en zonder reclame. Winkels betalen ons niet, dus het goedkoopste is echt het goedkoopste.</p><p>De prijzen komen van de websites van de winkels en kunnen in de winkel anders zijn. De prijs aan de kassa geldt.</p></div>
  <p class="mut"><a href="privacy.html">Privacyverklaring</a> · <a href="mailto:info@spaarmand.nl">info@spaarmand.nl</a></p>
 </footer>
 </main>
@@ -330,6 +323,8 @@ nav .cnt[hidden]{display:none}
 nav .cnt{position:absolute;top:.3rem;inset-inline-end:calc(50% - 1.9rem);background:var(--acc);color:var(--onacc);border-radius:99px;min-width:1.4rem;height:1.4rem;font-size:.75rem;display:grid;place-items:center;padding:0 .3rem}
 #ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:none;align-items:flex-end;justify-content:center}
 #ov.on{display:flex}
+#bov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:19;display:flex;align-items:flex-end;justify-content:center}.bsh{background:var(--bg);width:min(100%,560px);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:1.3rem 1.2rem calc(1.4rem + env(safe-area-inset-bottom));animation:fade .2s}.bsh h3{margin:0 0 .3rem;font-size:1.35rem;outline:none}.bsh summary{cursor:pointer;font-weight:700;color:var(--pri);min-height:2.6rem;display:flex;align-items:center}
+@media(min-width:600px){#bov{align-items:center}.bsh{border-radius:22px}}
 #sh{background:var(--bg);width:min(100%,560px);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:1.3rem 1.2rem 1.6rem;animation:fade .2s}
 @media(min-width:600px){#ov{align-items:center}#sh{border-radius:22px}}
 /* Telefoon: alleen het middenstuk schuift. De pagina zelf staat stil, dus de balk onderaan kan niet meebewegen. */
@@ -382,6 +377,14 @@ nav .cnt{position:absolute;top:.3rem;inset-inline-end:calc(50% - 1.9rem);backgro
 </div></nav>
 <div id="mw" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="bov" role="dialog" aria-modal="true" aria-labelledby="bvh" hidden><div class="bsh"><h3 id="bvh" tabindex="-1">Waar doe je boodschappen?</h3><p class="mut" style="margin:0 0 .8rem">Dan zie je alleen winkels bij jou in de buurt.</p>
+ <form id="pf" class="prow" autocomplete="off"><input id="pc" type="text" placeholder="Bijv. 1012 JS of Delft" aria-label="Postcode of woonplaats"><button class="btn" type="submit">Zoek</button></form>
+ <button class="btn line" type="button" id="geo" style="margin-top:.6rem;width:100%"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Gebruik mijn locatie</button>
+ <p class="mut" style="margin:.6rem 0 0;font-size:.9rem">Alleen om winkels te zoeken. Wij bewaren het niet.</p>
+ <div id="radw" hidden><label for="rad" class="radl">Hoe ver wil je reizen? <b id="radv"></b></label><input id="rad" type="range" min="1" max="25" step="1"></div>
+ <div id="near" aria-live="polite"></div>
+ <details id="scd" style="margin-top:1.1rem"><summary>Zelf winkels kiezen</summary><p class="mut" style="margin:.2rem 0 .7rem">Tik om een winkel aan of uit te zetten.</p><div class="sc" id="sc"></div></details>
+ <button class="btn" type="button" id="bvk" style="width:100%;margin-top:1.3rem;position:sticky;bottom:0;box-shadow:0 0 0 6px var(--bg)">Klaar</button></div></div>
 <div id="ov" role="dialog" aria-modal="true" aria-labelledby="sht"><div id="sh"></div></div>
 
 <script>
@@ -514,13 +517,13 @@ const km=(a,b,c,d)=>{const R=6371,x=Math.sin(rad(c-a)/2)**2+Math.cos(rad(a))*Mat
 const fkm=d=>d<1?Math.round(d*1000/50)*50+" m":(d<10?d.toFixed(1).replace(".",","):Math.round(d))+" km";
 async function loadW8(){if(W8||w8busy)return W8;w8busy=true;try{const r=await fetch("winkels.json");if(r.ok)W8=await r.json()}catch(e){}w8busy=false;return W8}
 function nearest(){if(!st.loc||!W8)return null;const best={};for(const w of W8.w){const d=km(st.loc.lat,st.loc.lon,w[1],w[2]);if(!best[w[0]]||d<best[w[0]].d)best[w[0]]={d,w}}return best}
-function nearMsg(h){$("near").innerHTML=h;$("bqm").innerHTML=h;const m=$("mwm");if(m)m.innerHTML=h}
+function nearMsg(h){$("near").innerHTML=h;const m=$("mwm");if(m)m.innerHTML=h}
 function applyNear(){const nb=nearest();if(!nb)return;st.off=stores.filter(s=>!(nb[s.id]&&nb[s.id].d<=st.rad)).map(s=>s.id);save()}
 async function setLoc(loc){ev("buurt-ingesteld",{straal:st.rad||5});st.loc=loc;st.rad=st.rad||5;await loadW8();if(!W8){nearMsg('<p class="mut">De lijst met filialen is er nog niet. Die komt bij de volgende run van de scraper.</p>');release();save();renderAll();return}await idxReady;
  // Weinig winkels dichtbij (dorp)? Dan zoeken we vanzelf wat verder.
  const nb=nearest(),cnt=()=>stores.filter(s=>!["gall","amazing","action"].includes(s.id)&&nb[s.id]&&nb[s.id].d<=st.rad).length;
  while(cnt()<3&&st.rad<25)st.rad++;
- if(cnt())applyNear();$("bqm").innerHTML="";release();save();renderAll()}
+ if(cnt())applyNear();release();save();renderAll()}
 async function findPlace(q){q=q.trim();if(!q)return;nearMsg('<p class="mut">Zoeken…</p>');
  try{const pc=q.replace(/\s+/g,"").toUpperCase();const isPc=/^\d{4}[A-Z]{0,2}$/.test(pc);
   const url="https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?rows=1&fl=centroide_ll,weergavenaam&fq="+encodeURIComponent(isPc?"type:postcode OR type:woonplaats":"type:woonplaats OR type:postcode OR type:adres")+"&q="+encodeURIComponent(isPc?pc:q);
@@ -602,11 +605,17 @@ function tweeHTML(b){const S=sel(),I=st.items;if(S.length<2||I.length<3)return""
  if(!best)return"";const wint=b.miss-best.miss,sch=b.t-best.t;if(!wint&&sch<1)return'<div class="box"><p style="margin:0"><b>Naar 2 winkels?</b><br><span>Dat scheelt minder dan 1 euro. Eén winkel is genoeg.</span></p></div>';
  const deel=(k,a)=>`<li style="margin-top:.7rem"><b data-nt>${E(stores[S[k]].n)}</b><br><span class="mut">${a.map(i=>`${I[i].q>1?I[i].q+"× ":""}<span>${E(I[i].t)}</span>`).join(", ")}</span></li>`,A=[],B=[];P.forEach((p,i)=>{const a=p[best.x],c=p[best.y];if(!a&&!c)return;(a&&(!c||a.c<=c.c)?A:B).push(i)});
  return`<div class="box"><p><b>Naar 2 winkels?</b><br><span>Samen betaal je ${fm(best.t)}.</span> ${wint>0?`<span>Dan heb je ${wint==1?"1 ding":wint+" dingen"} meer van je lijstje.</span>`:`<span>Dat scheelt ${fm(sch)}.</span>`}</p><details><summary style="cursor:pointer;font-weight:700;color:var(--pri);min-height:2.4rem">Wat koop ik waar?</summary><ul style="list-style:none;margin:0;padding:0">${deel(best.x,A)}${deel(best.y,B)}</ul></details></div>`}
-function renderWinkel(){const W=$("win");renderNear();
- $("sc").innerHTML=stores.map((s,i)=>`<button type="button" data-st="${s.id}" aria-pressed="${on(i)}"><span class="dot" style="background:${COL[s.id]||"#888"}"></span>${E(s.n)}</button>`).join("");
+function renderBuurt(){if($("bov").hidden)return;renderNear();$("sc").innerHTML=stores.map((s,i)=>`<button type="button" data-st="${s.id}" aria-pressed="${on(i)}"><span class="dot" style="background:${COL[s.id]||"#888"}"></span>${E(s.n)}</button>`).join("")}
+let bvTerug=null;
+function openBuurt(kies){bvTerug=document.activeElement;$("bov").hidden=false;$("scd").open=kies===true;renderBuurt();$("bov").firstElementChild.scrollTop=0;$("bvh").focus({preventScroll:true})}
+function sluitBuurt(){if($("bov").hidden)return;$("bov").hidden=true;renderAll();try{bvTerug?.focus({preventScroll:true})}catch(e){}}
+document.addEventListener("click",e=>{if(e.target.closest("[data-buurt]"))openBuurt(e.target.closest("[data-buurt]").dataset.buurt=="kies")});
+$("bov").addEventListener("click",e=>{if(e.target.id=="bov"||e.target.closest("#bvk"))sluitBuurt()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")sluitBuurt()});
+function renderWinkel(){const W=$("win");
  if(!D||(st.items.length&&todo().length)){W.innerHTML='<p class="empty">Even geduld, de prijzen worden geladen…</p>';$("nw").textContent="Goedkoopst";return}
  if(!st.items.length){W.innerHTML='<p class="empty">Zet eerst iets op je lijstje. Dan zie je hier waar je het goedkoopst uit bent.</p>';$("nw").textContent="Goedkoopst";return}
- const tt=totals();if(!tt.length){W.innerHTML='<p class="empty">Zet hieronder minstens één supermarkt aan.</p>';return}
+ const tt=totals();if(!tt.length){W.innerHTML='<p class="empty">Zet minstens één supermarkt aan.</p>';return}
  const b=tt[0],comp=tt.filter(x=>!x.miss),worst=comp.length?Math.max(...comp.map(x=>x.t)):b.t;
  $("nw").textContent=fm(b.t);
   const al=tt.find(x=>x.s==ALDI);
@@ -652,7 +661,7 @@ function renderActies(){const DG=$("dg"),K=$("dkop");$("dm").hidden=true;if(!D){
  if(!open&&!q.length){K.innerHTML="";const tel=new Map();for(const i of D.deals)tel.set(R(i)[0],(tel.get(R(i)[0])||0)+1);
   const t=aan.filter(k=>tel.get(k)||!ready(k)).sort((a,b)=>(tel.get(b)||0)-(tel.get(a)||0)),leeg=aan.filter(k=>!t.includes(k)&&FOLDERS[stores[k].id]);
   DG.innerHTML=`<h3 class="ah" style="margin-top:.4rem">Kies je supermarkt</h3><div class="wt">${t.map(k=>`<button type="button" class="wk" data-ak="${stores[k].id}">${logoHTML(stores[k].id)}<b>${E(stores[k].n)}</b><small>${ready(k)?`<span>${tel.get(k)==1?"1 actie":tel.get(k)+" acties"}</span>`:"laden…"}</small></button>`).join("")}${t.length>1?`<button type="button" class="wk" data-ak="alle"><span class="lg" aria-hidden="true" style="background:var(--pri);color:var(--onpri)">+</span><b>Alle winkels</b><small>door elkaar</small></button>`:""}${leeg.map(k=>`<a class="wk" href="${FOLDERS[stores[k].id]}" target="_blank" rel="noopener">${logoHTML(stores[k].id)}<b>${E(stores[k].n)}</b><small>Bekijk de folder</small></a>`).join("")}</div>
-  <p class="mut" style="margin:.8rem 0 0;font-size:.95rem">Staat je winkel er niet bij? <button class="link" type="button" data-go="winkel">Kies andere winkels</button></p>${mijnH}`;return}
+  <p class="mut" style="margin:.8rem 0 0;font-size:.95rem">Staat je winkel er niet bij? <button class="link" type="button" data-buurt="kies">Kies andere winkels</button></p>${mijnH}`;return}
  const a=D.deals.filter(past),per=new Map();if(!q.length)for(const i of a){const k=soortOf(i);per.has(k)?per.get(k).push(i):per.set(k,[i])}
  if(actS&&!per.has(actS))actS="";
  const rij=TOON.filter(k=>per.has(k)).map(k=>SOORT.find(x=>x[0]==k));
@@ -664,7 +673,7 @@ function renderActies(){const DG=$("dg"),K=$("dkop");$("dm").hidden=true;if(!D){
  if(!a.length){DG.innerHTML=ownH+`<p class="empty">${todo().length?"Prijzen laden…":"Geen aanbiedingen gevonden."}</p>${kies>=0&&FOLDERS[stores[kies].id]?`<a class="btn line" href="${FOLDERS[stores[kies].id]}" target="_blank" rel="noopener" style="text-decoration:none">Bekijk de folder</a>`:""}`;return}
  if(actS){const k=SOORT.find(x=>x[0]==actS);DG.innerHTML=`<h3 class="ah"><span aria-hidden="true">${k[1]}</span> <span>${k[2]}</span></h3>`+lijst(per.get(actS));return}
  DG.innerHTML=`<h3 class="ah" style="margin-top:.4rem">Wat zoek je?</h3><div class="wt">${rij.map(k=>`<button type="button" class="wk" data-as="${k[0]}"><span class="lg em" aria-hidden="true">${k[1]}</span><b>${k[2]}</b><small><span>${per.get(k[0]).length==1?"1 actie":per.get(k[0]).length+" acties"}</span></small></button>`).join("")}</div>`+mijnH+ownH}
-$("v-acties").addEventListener("click",e=>{if(e.target.closest("[data-go]")){go("winkel");setTimeout(()=>$("buurt").scrollIntoView({behavior:"smooth"}),50);return}
+$("v-acties").addEventListener("click",e=>{
  const w=e.target.closest("[data-ak]"),k=e.target.closest("[data-as]");if(!w&&!k)return;
  if(w){st.ak=w.dataset.ak;actS="";$("dq").value="";save();if(st.ak)ev("acties-winkel",{winkel:st.ak})}else{actS=k.dataset.as;ev("acties-soort",{soort:actS||"alles"})}
  dealN=20;renderActies();const b=$("v-acties").getBoundingClientRect();{if(DESK.matches)window.scrollTo(0,Math.max(0,b.top+scrollY-10));else $("rol").scrollTop+=b.top-10}});
@@ -676,11 +685,12 @@ function renderFolders(){const nb=nearest();
  const card=({s,d})=>{const far=st.loc&&(d===null||d>st.rad);return `<a class="fo${far?" far":""}" href="${FOLDERS[s.id]}" target="_blank" rel="noopener"><span class="lg" style="background:${COL[s.id]||"#888"};color:${s.id=="jumbo"?"#1a1a1a":"#fff"}">${INIT[s.id]||""}</span><b>${E(s.n)}${d!==null?`<span class="km">${fkm(d)}</span>`:""}</b><span class="go">Bekijk de folder →</span></a>`};
  if(st.loc){const near=list.filter(x=>x.d!==null&&x.d<=st.rad).sort((a,b)=>a.d-b.d),rest=list.filter(x=>!near.includes(x)).sort((a,b)=>a.s.n.localeCompare(b.s.n));
   $("fl").innerHTML=(near.length?`<h3 class="fh">Bij jou in de buurt</h3><div class="fl">${near.map(card).join("")}</div>`:"")+`<h3 class="fh">${near.length?"Verder weg":"Alle supermarkten"}</h3><div class="fl">${rest.map(card).join("")}</div>`}
- else $("fl").innerHTML=`<div class="fl">${list.sort((a,b)=>a.s.n.localeCompare(b.s.n)).map(card).join("")}</div><p class="mut" style="font-size:.9rem">Tip: stel bij <b>Goedkoopst</b> je buurt in, dan staan de supermarkten bij jou in de buurt bovenaan.</p>`}
+ else $("fl").innerHTML=`<div class="fl">${list.sort((a,b)=>a.s.n.localeCompare(b.s.n)).map(card).join("")}</div><p class="mut" style="font-size:.9rem"><button class="link" type="button" data-buurt>Stel je buurt in</button><br><span>Dan staan winkels bij jou in de buurt bovenaan.</span></p>`}
+// de supermarkten bij jou in de buurt bovenaan.</p>`}
 const DESK=matchMedia("(min-width:1000px)");try{new ResizeObserver(()=>document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px")).observe(document.querySelector("header"))}catch(e){}DESK.addEventListener?.("change",()=>renderAll());
 function overTekst(){const o=$("ovt");if(!D)return;const f=D.files?Object.values(D.files):null,n=f?f.reduce((a,x)=>a+(x.c||0),0):D.rows.length,k=f?f.length:stores.length;if(!n)return;const d=new Date(D.date+"T12:00");
  o.innerHTML=`<span>${Math.floor(n/1000).toLocaleString("nl-NL")}.000 producten van ${k} winkels.</span> <span>We kijken elke dag naar nieuwe prijzen.</span> <span>Laatste keer: ${d.toLocaleDateString("nl-NL",{day:"numeric",month:"long"})}.</span>`;o.hidden=false}
-function renderAll(){overTekst();$("bq").hidden=!!(st.loc||st.bv);ensure();if(view=="folders"){if(D)renderFolders();else $("fl").innerHTML='<p class="empty">Even geduld…</p>'}$("where").textContent=st.loc?`${st.loc.label=="Mijn locatie"?"Bij mijn locatie":"In de buurt van "+st.loc.label.split(",").pop().trim()} · ${st.rad} km`:"Stel je buurt in";if(view=="zoek")renderZoek();if(view=="lijst"||(view=="zoek"&&DESK.matches))renderLijst();if(view=="winkel")renderWinkel();if(view=="acties")renderActies();
+function renderAll(){overTekst();renderBuurt();$("bq").hidden=!!(st.loc||st.bv);ensure();if(view=="folders"){if(D)renderFolders();else $("fl").innerHTML='<p class="empty">Even geduld…</p>'}$("where").textContent=st.loc?`${st.loc.label=="Mijn locatie"?"Bij mijn locatie":"In de buurt van "+st.loc.label.split(",").pop().trim()} · ${st.rad} km`:"Stel je buurt in";if(view=="zoek")renderZoek();if(view=="lijst"||(view=="zoek"&&DESK.matches))renderLijst();if(view=="winkel")renderWinkel();if(view=="acties")renderActies();
  $("cnt").hidden=!st.items.length;$("cnt").textContent=st.items.length;
  if(D&&st.items.length&&!todo().length&&view!="winkel"){const tt=totals();$("nw").textContent=tt.length?fm(tt[0].t):"Goedkoopst"}else if(!st.items.length)$("nw").textContent="Goedkoopst";if(st.mw||!$("mw").hidden)renderMW()}
 
@@ -704,7 +714,7 @@ function openPick(s,t){const o=offer(t,s);sheet={type:"pick",s,t};
 // "Klopt deze prijs niet?": telt anoniem mee (winkel, product en prijs), zodat we fouten kunnen vinden
 const gemeld=new Set();
 function openKn(s,t){const o=offer(t,s);if(!o)return;sheet={type:"kn",s,t};
- $("sh").innerHTML=`<h3 id="sht">Wat klopt er niet?</h3><p class="mut" style="margin:0 0 .8rem"><span data-nt>${E(stores[s].n)}: ${E(o.n)}</span> <b class="eur">${fm(o.p)}</b></p><div style="display:grid;gap:.6rem"><button class="btn line" type="button" data-knw="prijs">De prijs of aanbieding is anders</button><button class="btn line" type="button" data-knw="product">Dit is niet het goede product</button><button class="btn line" type="button" data-knw="weg">De winkel heeft dit niet</button></div><div class="shb"><button class="btn" type="button" id="ecan">Sluiten</button></div>`;
+ $("sh").innerHTML=`<h3 id="sht">Wat klopt er niet?</h3><p class="mut" style="margin:0 0 .8rem"><span data-nt>${E(stores[s].n)}: ${E(o.n)}</span> <b class="eur">${fm(o.p)}</b></p><div style="display:grid;gap:.6rem"><button class="btn line" type="button" data-knw="prijs">De prijs of aanbieding is anders</button><button class="btn line" type="button" data-knw="product">Dit is niet het goede product</button><button class="btn line" type="button" data-knw="weg">De winkel heeft dit niet</button></div><p class="mut" style="margin:.9rem 0 0;font-size:.92rem">Jouw melding helpt ons om fouten te vinden. Daar heeft iedereen iets aan.</p><div class="shb"><button class="btn" type="button" id="ecan">Sluiten</button></div>`;
  $("ov").classList.add("on")}
 $("sh").addEventListener("click",e=>{const b=e.target.closest("[data-knw]");if(!b||!sheet||sheet.type!="kn")return;const{s,t}=sheet,o=offer(t,s),w=b.dataset.knw,k=w+"|"+s+"|"+norm(o?o.n:t);
  if(o&&!gemeld.has(k)){gemeld.add(k);ev("klopt-niet",{wat:w,winkel:stores[s].n,product:String(o.n).slice(0,80),prijs:o.p,gezocht:norm(t).slice(0,40)})}
@@ -936,19 +946,25 @@ $("pf").addEventListener("submit",e=>{e.preventDefault();findPlace($("pc").value
 const askGeo=()=>{if(!navigator.geolocation){nearMsg('<p class="mut">Je locatie delen werkt hier niet. Vul je postcode in.</p>');return}
  nearMsg('<p class="mut">Locatie opvragen…</p>');
  navigator.geolocation.getCurrentPosition(p=>setLoc({lat:p.coords.latitude,lon:p.coords.longitude,label:"Mijn locatie"}),()=>{nearMsg('<p class="mut">Je locatie kon niet worden opgehaald (of je gaf geen toestemming). Vul je postcode in.</p>')},{timeout:15000,maximumAge:600000})};
-$("geo").onclick=$("bqg").onclick=askGeo;
-$("bqf").addEventListener("submit",e=>{e.preventDefault();findPlace($("bqi").value);$("bqi").blur()});
+$("geo").onclick=askGeo;
 $("bqs").onclick=()=>{st.bv=1;save();release();renderAll();$("q").focus()};
 $("rad").addEventListener("input",()=>{st.rad=+$("rad").value;applyNear();renderAll()});
 // iPhone schuift de pagina soms op voor het toetsenbord en zet hem niet terug
 document.addEventListener("focusout",()=>setTimeout(()=>{if(!DESK.matches&&window.scrollY&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName))window.scrollTo(0,0)},120));
-$("where").onclick=()=>{go("winkel");setTimeout(()=>$("buurt").scrollIntoView({behavior:"smooth"}),50)};
+$("where").onclick=()=>openBuurt();
 // ---- Talen ----
 // Teksten worden in het Nederlands gemaakt en daarna op het scherm vertaald. Productnamen blijven zoals de winkel ze noemt.
 const LANGS=[["nl","Nederlands"],["en","English"],["tr","Türkçe"],["ar","العربية"],["pl","Polski"],["uk","Українська"]];
 const LI={en:0,tr:1,ar:2,pl:3,uk:4};
 // [Nederlands, English, Türkçe, العربية, Polski, Українська]
 const TX=[
+["Buurt en winkels aanpassen", "Change area and shops", "Bölgeyi ve mağazaları değiştir", "تغيير المنطقة والمتاجر", "Zmień okolicę i sklepy", "Змінити район і магазини"],
+["Dan zie je alleen winkels bij jou in de buurt.", "Then you only see shops near you.", "Böylece yalnızca yakınındaki mağazaları görürsün.", "عندها ترى فقط المتاجر القريبة منك.", "Wtedy widzisz tylko sklepy w pobliżu.", "Тоді ти бачиш лише магазини поруч."],
+["Dan staan winkels bij jou in de buurt bovenaan.", "Then shops near you are at the top.", "Böylece yakınındaki mağazalar üstte görünür.", "عندها تظهر المتاجر القريبة منك في الأعلى.", "Wtedy sklepy w pobliżu są na górze.", "Тоді магазини поруч будуть угорі."],
+["Zelf winkels kiezen", "Choose shops yourself", "Mağazaları kendin seç", "اختر المتاجر بنفسك", "Wybierz sklepy samodzielnie", "Вибрати магазини самостійно"],
+["Zet minstens één supermarkt aan.", "Turn on at least one supermarket.", "En az bir süpermarket aç.", "فعّل متجرًا واحدًا على الأقل.", "Włącz co najmniej jeden sklep.", "Увімкни хоча б один супермаркет."],
+["Hoe kan dat gratis? De kosten zijn laag en die betalen we nu zelf. Verandert dat ooit, dan lees je dat hier. Prijzen vergelijken blijft gratis.", "How can it be free? The costs are low and we pay them ourselves for now. If that ever changes, you will read it here. Comparing prices stays free.", "Nasıl ücretsiz? Masraflar düşük ve şimdilik kendimiz ödüyoruz. Bu değişirse burada yazarız. Fiyat karşılaştırma ücretsiz kalır.", "كيف يكون مجانيًا؟ التكاليف منخفضة وندفعها بأنفسنا حاليًا. إذا تغيّر ذلك ستقرأه هنا. مقارنة الأسعار تبقى مجانية.", "Jak to możliwe za darmo? Koszty są niskie i na razie płacimy je sami. Jeśli to się zmieni, napiszemy o tym tutaj. Porównywanie cen pozostaje bezpłatne.", "Чому безкоштовно? Витрати невеликі, і поки що ми платимо їх самі. Якщо це зміниться, ти прочитаєш про це тут. Порівняння цін залишається безкоштовним."],
+["Jouw melding helpt ons om fouten te vinden. Daar heeft iedereen iets aan.", "Your report helps us find mistakes. That helps everyone.", "Bildirimin hataları bulmamıza yardım eder. Bu herkese faydalı olur.", "بلاغك يساعدنا على إيجاد الأخطاء. وهذا يفيد الجميع.", "Twoje zgłoszenie pomaga nam znaleźć błędy. Korzystają na tym wszyscy.", "Твоє повідомлення допомагає знаходити помилки. Це корисно всім."],
 ["We zoeken op", "Searching for", "Aranan", "نبحث عن", "Szukamy", "Шукаємо"],
 ["Bonuskaart nodig", "Bonuskaart needed", "Bonuskaart gerekli", "تحتاج إلى Bonuskaart", "Potrzebna Bonuskaart", "Потрібна Bonuskaart"],
 ["Lidl Plus nodig", "Lidl Plus needed", "Lidl Plus gerekli", "تحتاج إلى Lidl Plus", "Potrzebny Lidl Plus", "Потрібен Lidl Plus"],
