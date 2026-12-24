@@ -1308,7 +1308,7 @@ def test_publiceren_neemt_de_functie_mee():
     for p in paden:
         s = open(p, encoding="utf-8").read()
         if "git checkout FETCH_HEAD" in s:
-            assert "git checkout FETCH_HEAD -- site functions wrangler.toml scraper/pagina.mjs scraper/zoeker.mjs\n" in s, p
+            assert "git checkout FETCH_HEAD -- site functions wrangler.toml\n" in s, p
         if "pages deploy site" in s:   # en de pagina met de prijzen van vandaag maken, anders is die weg tot de volgende keer
             assert s.index("node scraper/pagina.mjs") < s.index("pages deploy site"), p
     app = open(os.path.join(hier, ".github", "workflows", "app-publiceren.yml"), encoding="utf-8").read()
