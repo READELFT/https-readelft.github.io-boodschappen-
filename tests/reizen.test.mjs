@@ -21,4 +21,11 @@ goed(ver([p("jumbo",28),p("dirk",22),p("vomar",21.5)],"dirk")===null,"geen tip a
 goed(ver([p("jumbo",28),p("vomar",15)],"jumbo",()=>false)===null,"raadt nooit een winkel aan die de app zelf niet bovenaan zet");
 goed(w.buitenBuurt().map(w.naam).join()=="vomar","buiten de buurt: hooguit vijf kilometer verder");
 goed(w.veilig({c:9,o:{ong:1}},[2,3,4])[0]==3*1.15&&w.veilig({c:1,o:{ong:1}},[2,3,4])[1]==2&&w.veilig({c:9,o:{}},[2,3,4])[0]==9,"rekent voorzichtig met prijzen die ongeveer zijn");
+// "Meer voor je geld": alleen als het echt loont (kipfilet: 500 gram voor 5,65 naast 360 gram voor 5,39)
+const mw=Function(L.find(x=>x.startsWith("function meerWaard("))+"\nreturn meerWaard")(),kip={s:0,c:5.39,h:360},wint=(...l)=>mw([kip,...l],kip)?.s??null;
+goed(wint({s:1,c:5.49,h:350},{s:2,c:5.65,h:500},{s:3,c:5.99,h:400})===2,"500 gram voor een paar cent meer is meer voor je geld");
+goed(wint({s:1,c:7.99,h:900})===null,"nooit als je er meer dan een kwart meer voor betaalt");
+goed(wint({s:1,c:5.6,h:400})===null,"nooit als het per kilo minder dan tien procent scheelt");
+goed(wint({s:1,c:5.65,h:450,ong:1})===null&&wint({s:1,c:5.65,h:500,ong:1})===1,"bij een prijs die ongeveer is, moet het verschil groter zijn");
+goed(mw([{s:1,c:5,h:500}],{s:0,c:5})===null,"zegt niets als we de inhoud niet weten");
 if(fout){console.log(fout+" fout");process.exit(1)}console.log("Alles goed");

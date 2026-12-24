@@ -926,12 +926,12 @@ bruine bonen
   ah: AH Terra Hollandse bruine bonen 1.15
   jumbo: Jumbo Hollandse Bruine Bonen 680 g 0.95
   plus: PLUS Bruine bonen 0.95
-  dirk: 1 de Beste Bruine bonen hollands 0.91
+  dirk: 1 de Beste Bruine bonen hollands 0.6
   lidl: Bruine bonen 0.91
   aldi: All Seasons Bruine bonen 0.64
-  hoogvliet: G'woon Hollandse bruine bonen 1.15
+  hoogvliet: G'woon Hollandse bruine bonen 0.61
   dekamarkt: G'woon Bruine bonen hollands 0.95
-  vomar: G'woon Bruine Bonen 0.91
+  vomar: G'woon Hollandse Bruine Bonen 0.58
   spar: g'woon bruine bonen Hollandse 1.15
   poiesz: G'woon bruine bonen 0.95
 kikkererwten
@@ -1704,7 +1704,7 @@ warme worst
   poiesz: ~Verberghe leverworst recht hybride BLK1* 1.59
 witte vis
   ah: AH Koolvisfilet 2.69
-  jumbo: Jumbo Pangasiusfilet Vriesvers 675 g 3.39
+  jumbo: Jumbo Pangasiusfilet 270 g 1.79
   plus: PLUS Pangasius 2.45
   dirk: Vis Marine Pangasiusfilet 1.99
   lidl: Blue planet pangasiusfilet 2.69
@@ -1788,7 +1788,7 @@ gedroogde tomaatjes
   poiesz: g'woon Zongedroogde Tomaten 1.99
 gebakken vis
   ah: ~AH Koolvisfilet 2.69
-  jumbo: ~Jumbo Pangasiusfilet Vriesvers 675 g 3.39
+  jumbo: ~Jumbo Pangasiusfilet 270 g 1.79
   plus: ~PLUS Pangasius 2.45
   dirk: Vis Marine Kibbeling voorgebakken 2.95
   lidl: ~Blue planet pangasiusfilet 2.69
@@ -1884,7 +1884,7 @@ diepvries patat
   poiesz: g'woon Mini Friet 1.79
 bevroren vis
   ah: AH Koolvisfilet 2.69
-  jumbo: Jumbo Pangasiusfilet Vriesvers 675 g 3.39
+  jumbo: Jumbo Pangasiusfilet 270 g 1.79
   plus: PLUS Pangasius 2.45
   dirk: Vis Marine Pangasiusfilet 1.99
   lidl: Ocean Sea Gepaneerde Alaska koolvis 5.99
@@ -3228,8 +3228,8 @@ melk met weinig vet
   poiesz: Landhof Magere Melk 0.83
 mosterd grof
   ah: De Huisman Zaanse mosterd grof gemalen 1.59
-  jumbo: Marne Pittige Mosterd Grove 250 g 1.99
-  plus: Huisman Zaanse mosterd grof 1.59
+  jumbo: Kühne Grove Mosterd 185 g 1.39
+  plus: PLUS Grove mosterd 1.39
   dirk: Huisman Zaanse mosterd grof gemalen 1.55
   lidl: ~Franse mosterd 0.99
   aldi: ~Le Gusto Mosterd 0.71
@@ -3551,7 +3551,7 @@ zachte broodjes
   spar: BakkersHart witte bollen 6 stuks 1.69
   poiesz: Witte bollen 8 st. 1.85
 zakje pepernoten
-  ah: AH Kruidnoten 1.39
+  ah: AH Kruidnoten 0.89
   jumbo: -
   plus: -
   dirk: -
@@ -4908,13 +4908,13 @@ sojareepjes
   poiesz: -
 sokken
   ah: -
-  jumbo: ~HEMA Dames Sokken Wit 43/46 5 Paar 7.69
+  jumbo: ~HEMA Dames Sokken Zwart 39-42 5 Stuks 7.69
   plus: DuParc Sok Lycra 15D sand 2p 4.99
-  dirk: Casual sokken 10-pack 3.99
+  dirk: Sokken 3.49
   lidl: -
   aldi: -
-  hoogvliet: ~Nike Crew sokken 38-42 zwart 12.99
-  dekamarkt: Compressiesok 2.99
+  hoogvliet: Nike Crew sokken 38-42 zwart 12.99
+  dekamarkt: Thermosokken 2.99
   vomar: -
   spar: -
   poiesz: -
