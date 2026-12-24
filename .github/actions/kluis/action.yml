@@ -1,0 +1,34 @@
+name: Code uit de kluis
+description: Haalt de scrapers uit het privéproject spaarmand-motor. Lukt dat niet, dan gebruikt de run de code die hier staat.
+inputs:
+  sleutel:
+    description: MOTOR_SLEUTEL uit GitHub Secrets (mag alleen lezen, alleen in spaarmand-motor)
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Kluis openen
+      id: open
+      if: inputs.sleutel != ''
+      continue-on-error: true
+      uses: actions/checkout@v4
+      with:
+        repository: READELFT/spaarmand-motor
+        token: ${{ inputs.sleutel }}
+        path: kluis
+        persist-credentials: false
+
+    - name: Code klaarzetten
+      shell: bash
+      run: |
+        if [ "${{ steps.open.outcome }}" = "success" ] && [ -s kluis/scraper/run.py ] && [ -s kluis/scraper/ophalen.py ] && python3 -m compileall -q kluis/scraper; then
+          rm -rf scraper tests/*.py
+          mv kluis/scraper scraper
+          mv kluis/tests/*.py tests/
+          cp kluis/requirements.txt requirements.txt
+          echo "De scrapers komen uit de kluis."
+        else
+          echo "::warning::De kluis ging niet open. Deze run gebruikt de code uit het openbare project."
+        fi
+        rm -rf kluis
