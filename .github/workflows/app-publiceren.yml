@@ -25,6 +25,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Werkt de app nog? (anders gaat hij niet online)
+        run: node tests/app.test.mjs
+
       - name: Huidige prijzen ophalen van de live site
         run: python3 scraper/ophalen.py
 

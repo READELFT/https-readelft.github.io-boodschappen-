@@ -1,0 +1,5160 @@
+melk
+  ah: AH Houdbare halfvolle melk 0.99
+  jumbo: Halfvolle Melk 1 L 0.75
+  plus: PLUS Houdbare Magere Melk 0.85
+  dirk: 1 de Beste Volle melk 0.84
+  lidl: Houdbare magere melk 0.77
+  aldi: Milsani Houdbare magere melk 0.79
+  hoogvliet: Melkan Magere melk 0% vet melk houdbaar 0.79
+  dekamarkt: Zuivelmeester Halfvolle melk 0.75
+  vomar: Melkan Hb Melk Mager 0.78
+  spar: Melkan halfvolle houdbare melk 0.95
+  poiesz: Landhof Magere Melk 0.83
+halfvolle melk
+  ah: AH Houdbare halfvolle melk 0.99
+  jumbo: Halfvolle Melk 1 L 0.75
+  plus: Zuivelmeester Halfvolle melk 0.85
+  dirk: 1 de Beste Halfvolle melk 0.85
+  lidl: Halfvol. melk los 1L 0.8
+  aldi: Milsani Houdbare halfvolle melk 0.85
+  hoogvliet: Landhof Halfvolle melk 0.82
+  dekamarkt: Zuivelmeester Halfvolle melk 0.75
+  vomar: Melkan Hb Melk Halfvol 0.82
+  spar: Melkan halfvolle houdbare melk 0.95
+  poiesz: Landhof Halfvolle Melk 0.89
+volle melk
+  ah: De Zaanse Hoeve Volle melk 1.05
+  jumbo: Volle Melk 1 L 0.85
+  plus: Zuivelmeester Volle melk 0.89
+  dirk: 1 de Beste Volle melk 0.84
+  lidl: Houdbare volle melk 0.98
+  aldi: Milsani Verse volle melk 0.89
+  hoogvliet: Zuivelmeester Volle melk 0.84
+  dekamarkt: Zuivelmeester Volle melk 0.84
+  vomar: Melkan Melk Vol 0.84
+  spar: Melkan volle houdbare melk 1.05
+  poiesz: Melkan Houdbare Volle Melk 1.04
+karnemelk
+  ah: De Zaanse Hoeve Karnemelk 0.95
+  jumbo: Karnemelk 1 L 0.89
+  plus: Zuivelmeester Karnemelk 0.99
+  dirk: 1 de Beste Karnemelk 0.87
+  lidl: Karnemelk 0.86
+  aldi: Milsani Karnemelk 0.87
+  hoogvliet: Zuivelmeester Karnemelk 0.89
+  dekamarkt: Melkan Karnemelk 0.87
+  vomar: Melkan Karnemelk 0.87
+  spar: Melkan karnemelk 1.25
+  poiesz: Zuivelmeester Karnemelk 0.97
+yoghurt
+  ah: De Zaanse Hoeve Magere yoghurt 0.85
+  jumbo: Magere yoghurt 1 L 0.75
+  plus: Zuivelmeester Magere yoghurt 0.89
+  dirk: 1 de Beste Magere yoghurt 0.73
+  lidl: Magere yoghurt 0.73
+  aldi: Milsani Magere yoghurt 0.73
+  hoogvliet: Zuivelmeester Magere yoghurt 0.73
+  dekamarkt: Zuivelmeester Magere yoghurt 0.74
+  vomar: Melkan Yoghurt Mager 0.74
+  spar: Melkan yoghurt mager 1.45
+  poiesz: Zuivelmeester Magere Yoghurt 0.86
+kwark
+  ah: De Zaanse Hoeve Magere kwark 1.99
+  jumbo: Jumbo Franse Kwark Mager 1000 g 1.59
+  plus: Zuivelmeester Magere Kwark 0% 1.59
+  dirk: Zuivelmeester Kwark mager 1.55
+  lidl: Magere kwark 1kg 1.55
+  aldi: Milsani Magere kwark 1.69
+  hoogvliet: Konings Magere Franse kwark 1.59
+  dekamarkt: Konings Franse kwark mager 1.59
+  vomar: Zuivelmeester Magere Kwark 1.58
+  spar: Öing kwark 1.05
+  poiesz: Melkan Magere Franse Kwark 0% Vet 2.49
+vla
+  ah: De Zaanse Hoeve Vanille vla 0.99
+  jumbo: Vla Vanillesmaak 1 L 0.89
+  plus: Zuivelmeester Gele vla 0.99
+  dirk: Melkan Vla chocolade 1.33
+  lidl: Vanillevla 0.87
+  aldi: Milsani Vanillevla 0.95
+  hoogvliet: Zuivelmeester Gele vla 0.88
+  dekamarkt: Zuivelmeester Gele vla 0.89
+  vomar: Melkan Vanillevla 0.88
+  spar: Melkan Vanillevla 1.69
+  poiesz: Zuivelmeester Gele Vla 1.04
+slagroom
+  ah: AH Slagroom 2.35
+  jumbo: Jumbo Verse Ongeklopte Slagroom 500 ML 1.75
+  plus: PLUS Verse slagroom 1.75
+  dirk: Melkan Verse slagroom 35% vet 1.69
+  lidl: Verse slagroom 1.55
+  aldi: Milsani Slagroom 0.97
+  hoogvliet: Melkan Slagroom 1.73
+  dekamarkt: Melkan Verse slagroom 35% vet 1.69
+  vomar: Melkan Slagroom Vers 1.69
+  spar: Melkan Slagroom 35% Vet 2.15
+  poiesz: Melkan Verse Slagroom 35% Vet 2.25
+boter
+  ah: De Zaanse Hoeve Roomboter ongezouten 2.39
+  jumbo: Roomboter Ongezouten 250 g 1.09
+  plus: Zuivelmeester Roomboter ongezouten 1.19
+  dirk: Zuivelmeester Roomboter ongezouten 0.95
+  lidl: Roomboter ongezouten 0.95
+  aldi: Milsani Halfvolle roomboter 2.29
+  hoogvliet: Zuivelmeester Roomboter ongezouten wikkel 0.99
+  dekamarkt: Zuivelmeester Roomboter gezouten 1.05
+  vomar: Zuivelmeester Roomboter Ongezouten 0.99
+  spar: Zuivelmeester roomboter ongezouten 1.25
+  poiesz: Zuivelmeester Roomboter Ongezouten 1.25
+margarine
+  ah: AH Margarine 1.29
+  jumbo: Jumbo Margarine 500 g 1.45
+  plus: PLUS Margarine voor koken, bakken en braden 0.89
+  dirk: 1 de Beste Margarine 1.38
+  lidl: Margarine Goed Begin 0.87
+  aldi: Bellasan Margarine 0.85
+  hoogvliet: G'woon Margarine vloeibaar 1.46
+  dekamarkt: G'woon Margarine 1.39
+  vomar: G'woon Margarine 1.38
+  spar: g'woon Margarine Vloeibaar 1.49
+  poiesz: g'woon Margarine 1.54
+kaas
+  ah: AH Goudse jong 30+ stuk 6.76
+  jumbo: Goudse Kaas Jong 48+ Plakken 400 g 3.59
+  plus: Zuivelmeester Goudse jong 48+ plakken 3.59
+  dirk: Kroon van Holland Oude kaas 48+ stuk 8.39
+  lidl: Milbona Goudse kaas jong belegen stuk 3.99
+  aldi: Molenland Goudse kaas jong 48+ plakken 3.59
+  hoogvliet: Hoogvliet Jong belegen 30+ 3.99
+  dekamarkt: Kaasmeester Jonge kaas 48+ plakken 3.55
+  vomar: Zuivelmeester Jong Plak 3.55
+  spar: Zuivelmeester kaas jong 48+ stuk 5.99
+  poiesz: Noordertrots Jonge 48+ 6.59
+geraspte kaas
+  ah: AH Goudse belegen geraspte kaas 48+ 3.69
+  jumbo: Rasp Mild 48+ Kaas 250 g 2.56
+  plus: Zuivelmeester Mild 48+ rasp 2.09
+  dirk: Uniekaas Rasp mild 1.99
+  lidl: Goudse kaas belegen geraspt 2.29
+  aldi: Goudse kaas mild 48+ geraspt 1.99
+  hoogvliet: Zuivelmeester Geraspt mild 48+ 1.9
+  dekamarkt: Zuivelmeester Geraspte kaas mild 48+ 1.99
+  vomar: Noordwoudse Jong Belegen Geraspt 2.49
+  spar: Zuivelmeester kaas geraspt milde goudse 48+ 2.19
+  poiesz: Uniekaas geraspte kaas belegen 2.13
+jonge kaas
+  ah: AH Goudse jong 30+ stuk 6.76
+  jumbo: Goudse Kaas Jong 48+ Plakken 400 g 3.59
+  plus: Zuivelmeester Goudse jong 48+ plakken 3.59
+  dirk: 1 de Beste Goudse jong 48+ plakken 3.55
+  lidl: Goudse kaas jong plakken 48+ 2.15
+  aldi: Molenland Goudse kaas jong 48+ plakken 3.59
+  hoogvliet: Zuivelmeester Jong plakken 3.55
+  dekamarkt: Kaasmeester Jonge kaas 48+ plakken 3.55
+  vomar: Zuivelmeester Jong Plak 3.55
+  spar: Zuivelmeester kaas jong 48+ stuk 5.99
+  poiesz: Noordertrots Jonge 48+ 6.59
+eieren
+  ah: AH Witte vrije uitloopeieren M 1.89
+  jumbo: Jumbo Kakel Verse Witte Vrije Uitloop Eieren M/L 6 Stuks 1.99
+  plus: PLUS Scharreleieren S/M 6ST 1.99
+  dirk: Vrije uitloop eieren wit M 1.65
+  lidl: Scharreleieren 6st 1.65
+  aldi: Vrije-uitloopeieren 1.69
+  hoogvliet: Scharreleieren wit 3.18
+  dekamarkt: Scharreleieren m/l 1.99
+  vomar: Vrije Uitloop Ei M L Wit 2.29
+  spar: eieren vrije uitloop m/l 2.45
+  poiesz: Eieren M/L - 6 stuks 2.59
+brood
+  ah: AH Extra lang lekker bruin heel 0.95
+  jumbo: Bruinbrood 0.89
+  plus: PLUS Rond wit basis heel 0.95
+  dirk: Bakker van der Akker Rond wit heel 0.88
+  lidl: Witbrood 0.89
+  aldi: Wit brood 0.92
+  hoogvliet: Hoogvliet Wit 0.89
+  dekamarkt: DekaVers Rond wit heel 0.92
+  vomar: Rond Bruin Heel 0.89
+  spar: BakkersHart Brood Wit 1.59
+  poiesz: Tostibrood wit 1.19
+volkoren brood
+  ah: AH Extra lang lekker volkoren heel 0.95
+  jumbo: Fijn Volkorenbrood 0.89
+  plus: PLUS Rond volkoren basis heel 0.95
+  dirk: Bakker van der Akker Rond volkoren heel 0.91
+  lidl: Fijn volkoren heel L 0.91
+  aldi: Extra vezelrijk volkorenbrood 2.29
+  hoogvliet: Hoogvliet Volkoren 0.89
+  dekamarkt: DekaVers Fijn volkoren heel 0.93
+  vomar: Volkoren Fijn Heel 0.89
+  spar: BakkersHart Brood Fijn volkoren 1.59
+  poiesz: Tijgerbrood volkoren 2
+wit brood
+  ah: AH Extra lang lekker wit heel 0.95
+  jumbo: Witbrood 0.89
+  plus: PLUS Rond wit basis heel 0.95
+  dirk: Bakker van der Akker Rond wit heel 0.88
+  lidl: Witbrood 0.89
+  aldi: Wit brood 0.92
+  hoogvliet: Hoogvliet Wit 0.89
+  dekamarkt: DekaVers Rond wit heel 0.92
+  vomar: Rond Wit Heel 0.89
+  spar: BakkersHart Brood Wit 1.59
+  poiesz: Tostibrood wit 1.19
+wraps
+  ah: AH Tortilla naturel wraps large 6 stuks 0.95
+  jumbo: Jumbo Large Tortilla Naturel 6 Stuks 0.95
+  plus: Banderos Volkoren wraps 0.95
+  dirk: Banderos Tortilla wraps 6 stuks 0.93
+  lidl: Wraps naturel 0.93
+  aldi: Trader Joe's Volkoren tortilla wraps 0.95
+  hoogvliet: Banderos Tortilla large 0.93
+  dekamarkt: Banderos Tortilla wraps 6 stuks 0.93
+  vomar: Banderos Volkoren Wraps 0.8
+  spar: Spar Wraps Klein 1.15
+  poiesz: Banderos Tortilla wraps volkoren 6x25 cm 0.99
+beschuit
+  ah: AH Beschuit naturel 0.59
+  jumbo: Jumbo Beschuit Naturel 13 Stuks 0.59
+  plus: PLUS Beschuit naturel 0.59
+  dirk: 1 de Beste Beschuit naturel 0.44
+  lidl: Beschuit naturel 0.45
+  aldi: -
+  hoogvliet: G'woon Beschuit naturel 0.44
+  dekamarkt: G'woon Beschuit naturel 13 stuks 0.55
+  vomar: G'woon Beschuit Naturel 0.44
+  spar: g'woon beschuit naturel 0.69
+  poiesz: g'woon Naturel Beschuit 0.55
+crackers
+  ah: AH Luchtige crackers naturel 1.25
+  jumbo: Jumbo Mini Crackers Naturel 8 x 5 Stuks 1.49
+  plus: PLUS Mini crackers naturel 1.49
+  dirk: 1 de Beste Mini crackers naturel 0.99
+  lidl: Mini crackers 1.47
+  aldi: Goud Gebakken Low carb crackers 1.99
+  hoogvliet: G'woon Minicrackers 1.01
+  dekamarkt: G'woon Mini crackers 0.99
+  vomar: G'woon Crackers Naturel 0.99
+  spar: g'woon crackers mini 1.85
+  poiesz: g'woon Mini Crackers 1.61
+croissants
+  ah: AH Croissants 1.19
+  jumbo: Jumbo - Croissants - 6 Stuks 1.48
+  plus: PLUS Margarine croissants 1.29
+  dirk: Danerolles Croissants 6 stuks 1.99
+  lidl: Rb.croissants 4 st. 1.44
+  aldi: De Afbakker Croissants 1.45
+  hoogvliet: Schoof Croissants 1.29
+  dekamarkt: Vers afbak Roomboter croissant groot 0.79
+  vomar: Schoof Croissants 1.28
+  spar: Spar croissant roomboter 0.89
+  poiesz: Danerolles croissants original 2.19
+kipfilet
+  ah: AH Scharrel kipfilet 2 stuks 4.69
+  jumbo: Jumbo Kipfilet 800 g 9.15
+  plus: PLUS Boerentrots Kipfilet 2 stuks 5.49
+  dirk: Vleeschmeesters Kipfilet 2 stuks 5.39
+  lidl: Scharrelkipfilet 5.99
+  aldi: Kipfilet 6.28
+  hoogvliet: Hoogvliet Kipfilet 6.33
+  dekamarkt: DekaVers Scharrel kipfilet 2 stuks 5.38
+  vomar: Guldenhoeve Kipfilet 2st 5.98
+  spar: Spar kipfilet 2 stuks 6.16
+  poiesz: Kipfilet 2 stuks 5.59
+halal kipfilet
+  ah: Wahid kipfilet 2.59
+  jumbo: Wahid Kipfilet 125 g 2.69
+  plus: Wahid Kipfilet naturel 2.69
+  dirk: Wahid Kipfilet naturel 2.59
+  lidl: -
+  aldi: -
+  hoogvliet: WAHID Kipfilet naturel 2.65
+  dekamarkt: Wahid Kipfilet naturel 2.65
+  vomar: -
+  spar: Wahid snijwaren kipfilet naturel 2.99
+  poiesz: -
+kip
+  ah: AH Scharrel kipfilet 2 stuks 4.69
+  jumbo: Jumbo Kipfilet 800 g 9.15
+  plus: PLUS Boerentrots Kipfilet 2 stuks 5.49
+  dirk: Vleeschmeesters Kipfilet 2 stuks 5.39
+  lidl: Scharrelkipfilet 5.99
+  aldi: Kipfilet 6.28
+  hoogvliet: Hoogvliet Kipfilet 6.33
+  dekamarkt: DekaVers Scharrel kipfilet 2 stuks 5.38
+  vomar: Guldenhoeve Kipfilet 2st 5.98
+  spar: Spar kipfilet 2 stuks 6.16
+  poiesz: Kipfilet 2 stuks 5.59
+gehakt
+  ah: AH Gemengd gehakt 4.79
+  jumbo: Jumbo Gemengd Gehakt 500 g 4.59
+  plus: PLUS Gemengd gehakt 4.59
+  dirk: Vleeschmeesters Rundergehakt 500 gram 5.21
+  lidl: Half-om-half gehakt 4.59
+  aldi: Half-om-half gehakt 4.59
+  hoogvliet: Hoogvliet Gemengd gehakt 4.59
+  dekamarkt: DekaVers Gehakt half om half 4.59
+  vomar: Half Om Half Gehakt 500gram 4.59
+  spar: Spar gehakt gemengd 4.69
+  poiesz: Noordertrots Rundergehakt 6.49
+rundergehakt
+  ah: AH Rundergehakt 6.49
+  jumbo: Jumbo Rundergehakt 500 g 5.33
+  plus: PLUS Rundergehakt 5.59
+  dirk: Vleeschmeesters Rundergehakt 500 gram 5.21
+  lidl: Rundergehakt 16% 4.09
+  aldi: Rundergehakt 5.39
+  hoogvliet: Hoogvliet Rundergehakt 5.21
+  dekamarkt: DekaVers Biologisch Rundergehakt 8.75
+  vomar: Rundergehakt 500gr 5.25
+  spar: Spar rundergehakt 5.49
+  poiesz: Noordertrots Rundergehakt 6.49
+spek
+  ah: AH Gerookt ontbijtspek 2.29
+  jumbo: Ontbijtspek Gerookt 150 g 1.57
+  plus: PLUS Ontbijtspek 2.09
+  dirk: Landerij Ontbijtspek 2.05
+  lidl: Ontbijtspek 2.05
+  aldi: Ontbijtspek 1.57
+  hoogvliet: Slagers kwaliteit Ontbijtspek 2.09
+  dekamarkt: DekaVers Ontbijtspek 2.09
+  vomar: Slagerskwaliteit Vet Spek 1.89
+  spar: Slagerskwaliteit Slagerskwaliteit Ontbijtspek Verpakte vleeswaren 2.45
+  poiesz: Slagerskwaliteit ontbijtspek 2.39
+ham
+  ah: AH Schouderham 1.79
+  jumbo: Schouderham 175 g 1.29
+  plus: PLUS Schouderham 1.49
+  dirk: Landerij Schouderham 0.99
+  lidl: Schouderham rond BL 1.49
+  aldi: Schouderham 1.19
+  hoogvliet: Slagers kwaliteit Schouderham 1.01
+  dekamarkt: DekaVers Schouderham 1.95
+  vomar: Schouderham 1.32
+  spar: Slagerskwaliteit Slagerskwaliteit Schouderham 1.69
+  poiesz: Slagerskwaliteit schouderham 1.69
+rookworst
+  ah: AH Rookworst Gelders 1.35
+  jumbo: Jumbo Gelderse Rookworst 375 g 2.49
+  plus: Slagerhuis Extra magere rookworst 1.39
+  dirk: Slagerhuis Gelderse rookworst 1.09
+  lidl: Gelderse rookworst 1.85
+  aldi: Hofstee De Drie Eiken Magere rookworst 1.99
+  hoogvliet: Slagershuis Gelderse rookworst 1.09
+  dekamarkt: Slagerhuis Gelderse rookworst 1.19
+  vomar: Slagershuis Gelderse Rookworst 1.09
+  spar: Slagershuis gelderse rookworst 1.29
+  poiesz: Slagershuis Magere Rookworst 1.59
+zalm
+  ah: AH Zalmfilet 4.59
+  jumbo: Jumbo Wilde Zalmfilet 2 x 125 g 3.19
+  plus: Vis Marine Zalmfilets met huid 2st 4.75
+  dirk: Vis Marine Wilde zalm 5.59
+  lidl: Verse zalmfilet 7.49
+  aldi: ~Gourmet Zalm- en pangasiusblokjes 1.89
+  hoogvliet: Vis Marine Wilde zalm 5.73
+  dekamarkt: Vis Marine Wilde zalm 5.59
+  vomar: Queens Wilde Zalmfilet 5.09
+  spar: zalm filet op huid 4.99
+  poiesz: Vis Marine Wilde Zalmfilets 2 Stuks 3.38
+tonijn
+  ah: Statesman Tonijn stukken in water 1.35
+  jumbo: Ribeira Tonijnstukken in Water 160 g 1.59
+  plus: Statesman Tonijnstukken MSC in water 1.59
+  dirk: Statesman Tonijnstukken in water 1.47
+  lidl: Nixe Tonijn in zonnebloemolie 1.79
+  aldi: Golden Seafood Tonijn in olijfolie 2.39
+  hoogvliet: Statesman Tonijnstukken in water 1.51
+  dekamarkt: Statesman Tonijnstukken in water 1.45
+  vomar: Deep Blue Tonijnstukken Water 1.33
+  spar: Statesman Statesman Tonijnstukken MSC in Water 1.69
+  poiesz: Statesman Tonijnstukken in water blik 1.69
+vissticks
+  ah: AH Vissticks 1.45
+  jumbo: Jumbo Vissticks Krokant 15 Stuks 1.99
+  plus: PLUS Vissticks 1.99
+  dirk: Vis Marine Vissticks 15 stuks 1.65
+  lidl: Vissticks 1.65
+  aldi: -
+  hoogvliet: Vis Marine Vissticks 1.65
+  dekamarkt: Vis Marine Vissticks 15 stuks 1.68
+  vomar: Vismarine Vissticks 1.65
+  spar: Vis Marine vissticks 2.49
+  poiesz: Vismarine Vissticks 2.1
+appels
+  ah: AH Jonagold zak 2.69
+  jumbo: Jumbo Jonagold Appels 1,5 kg 1.99
+  plus: PLUS Handappels Jonagold 1.75
+  dirk: Hollandse Jonagold 1.49
+  lidl: Goudreinet appel 0.49
+  aldi: Elstar appels 1.99
+  hoogvliet: Jonagold appels 1.99
+  dekamarkt: Hollandse Jonagold 1.65
+  vomar: Jonagold appelen tas 1,5kg 2.09
+  spar: Jonagold appel 2.35
+  poiesz: Jonagold Appel 1.69
+bananen
+  ah: AH Bananen tros 1.35
+  jumbo: Dole Bananen 5 Stuks 1.99
+  plus: Neutraal Bananen 1.29
+  dirk: Del Monte Bananen 1.15
+  lidl: Bananen 1.29
+  aldi: Bananen 1.19
+  hoogvliet: Hoogvliet Bananen 1.15
+  dekamarkt: Del Monte Bananen 1.99
+  vomar: Bananen los 1.37
+  spar: bananen 1.29
+  poiesz: Budget Bananen 1.29
+peren
+  ah: AH Conference bak 2.09
+  jumbo: Jumbo Conference Peren 1 kg 1.89
+  plus: PLUS Handperen Conference 2.05
+  dirk: 1 de Beste Handperen verpakt 1.79
+  lidl: Ryneczek Lidla Conference peer 1.89
+  aldi: Conference peren 1.79
+  hoogvliet: Conference handperen 1.79
+  dekamarkt: Handperen 1.79
+  vomar: -
+  spar: Conference peer 0.57
+  poiesz: Conference Peren 2.09
+druiven
+  ah: AH Cotton sweet pitloze witte druiven 3.29
+  jumbo: Jumbo Pitloze Druiven Rood 500 g 2.79
+  plus: PLUS Druiven wit pitloos 2.99
+  dirk: 1 de Beste Pitloze rode druiven 2.39
+  lidl: Pitloze witte druiven 2.39
+  aldi: Pitloze witte druiven 2.49
+  hoogvliet: Pitloze witte druiven 2.49
+  dekamarkt: Pitloze witte druiven 2.65
+  vomar: -
+  spar: witte druiven 2.99
+  poiesz: Pitloze Witte Druiven 2.79
+sinaasappels
+  ah: AH Perssinaasappelen 2.79
+  jumbo: Jumbo Perssinaasappelen 2 kg 2.69
+  plus: PLUS Perssinaasappelen 2.79
+  dirk: 1 de Beste Perssinaasappelen verpakt 2.69
+  lidl: Perssinaasappels 1.49
+  aldi: Perssinaasappels 2.59
+  hoogvliet: Perssinaasappels 2.65
+  dekamarkt: Perssinaasappelen verpakt 2.69
+  vomar: -
+  spar: perssinaasappels 3.29
+  poiesz: Perssinaasappelen 2.79
+mandarijnen
+  ah: AH Mandarijnen 2.39
+  jumbo: Jumbo Mandarijnen 1 kg 2.19
+  plus: PLUS Mandarijnen 2.49
+  dirk: 1 de Beste Grote mandarijnen verpakt 3.99
+  lidl: Mandarijnen 1.99
+  aldi: Mandarijnen 1.99
+  hoogvliet: SanLucar Mandarijnen 2.19
+  dekamarkt: Mandarijnen verpakt 2.25
+  vomar: -
+  spar: mandarijnen netje 2.59
+  poiesz: Mandarijnen 2.49
+citroenen
+  ah: AH Biologisch Citroenen 1.99
+  jumbo: Jumbo Citroenen 500 g 1.65
+  plus: PLUS Citroenen (voordeelverpakking) 1.65
+  dirk: 1 de Beste Citroenen verpakt 1.49
+  lidl: Citroenen 1.49
+  aldi: Citroenen 1.49
+  hoogvliet: Bio+ Biologische citroenen 1.29
+  dekamarkt: Citroenen 2.39
+  vomar: -
+  spar: citroenen 1.85
+  poiesz: Citroenen 1.69
+mango
+  ah: AH Mango 1.99
+  jumbo: Jumbo Mango Eetrijp 2 Stuks 3.69
+  plus: PLUS Mango 1.99
+  dirk: Mango 1.79
+  lidl: Ready to Eat mango's 2.99
+  aldi: Eetrijpe mango 1.79
+  hoogvliet: Eat Me Mango 1.79
+  dekamarkt: Mango 1.89
+  vomar: ~G'woon Mango 3.99
+  spar: mango 2.29
+  poiesz: Mango eetrijp 1.99
+aardbeien
+  ah: AH Nederlandse aardbeien 3.99
+  jumbo: Jumbo Nederlandse Aardbeien 400 g 5.99
+  plus: PLUS Nederlandse Aardbeien 5.99
+  dirk: Aardbeien 4.49
+  lidl: Hollandse aardbeien 2.99
+  aldi: Nederlandse aardbeien 2.99
+  hoogvliet: G'woon Aardbeien 1.69
+  dekamarkt: Aardbeien 3.99
+  vomar: ~Key Aardbeien Op Siroop 0.99
+  spar: aardbeien 250 gram 4.49
+  poiesz: Aardbeien 3.99
+avocado
+  ah: AH Avocado 1.35
+  jumbo: Jumbo Biologische Avocado 650 g 3.19
+  plus: PLUS Avocado 1.49
+  dirk: Avocado 1.29
+  lidl: Avocado in net 2.79
+  aldi: Eetrijpe avocado's 2.49
+  hoogvliet: Avocado 1.35
+  dekamarkt: Avocado 1.45
+  vomar: ~G'woon Avocado Stukjes 1.79
+  spar: avocado 1.59
+  poiesz: Avocado eetrijp 1.49
+aardappelen
+  ah: AH Vastkokende aardappelen 3.99
+  jumbo: Jumbo Aardappelen Kruimig 3 kg 3.99
+  plus: PLUS Kruimige aardappel 3.99
+  dirk: Vers Voordeel Aardappelen kruimig 1.49
+  lidl: Bio aardappelen 3.49
+  aldi: Vastkokende aardappelen 3.69
+  hoogvliet: Voordeelzak aardappelen 2.79
+  dekamarkt: Vers Voordeel Aardappelen kruimig 1.99
+  vomar: Voordeel aardappelen 5 kg 2.29
+  spar: aardappelen kruimig 3.99
+  poiesz: Kruimige voordeel aardappel 2.99
+tomaten
+  ah: AH Vleestomaten 1.39
+  jumbo: Jumbo Tomaten 500g 1.99
+  plus: PLUS Trostomaten 1.49
+  dirk: Trostomaten los 1.9
+  lidl: Trostomaten 1.98
+  aldi: Ronde tomaten 1.89
+  hoogvliet: Cherry tomaten 0.99
+  dekamarkt: Trostomaten los 1.98
+  vomar: Trostomaten Los 1.08
+  spar: Tomaten 2.25
+  poiesz: Trostomaten 1.79
+komkommer
+  ah: AH Komkommer 0.85
+  jumbo: Jumbo Komkommer 0.85
+  plus: PLUS Komkommer 0.89
+  dirk: Komkommer 0.85
+  lidl: Komkommer 0.75
+  aldi: Komkommer 0.89
+  hoogvliet: Hoogvliet Komkommer 0.85
+  dekamarkt: Komkommer 0.85
+  vomar: Komkommer 0.85
+  spar: komkommer 0.99
+  poiesz: Komkommer 0.99
+paprika
+  ah: AH Paprika rood 0.79
+  jumbo: Jumbo Paprika Rood 1.29
+  plus: PLUS Paprika rood 1.29
+  dirk: Paprika rood 0.79
+  lidl: Bio paprika geel 0.79
+  aldi: Rode paprika 0.99
+  hoogvliet: Rode paprika 1.09
+  dekamarkt: Paprika rood 1.25
+  vomar: Paprika Rood 1.09
+  spar: Paprika rood 1.45
+  poiesz: Rode Paprika 1.29
+uien
+  ah: AH Gele uien 0.99
+  jumbo: Jumbo Gele Uien van Goede Aarde 1 kg 0.99
+  plus: PLUS Uien Geel 0.99
+  dirk: 1 de Beste Uien 0.89
+  lidl: Uien geel 1kg 0.89
+  aldi: Gele uien 0.89
+  hoogvliet: Uien 0.89
+  dekamarkt: Uien los 0.89
+  vomar: Gele Uien Los 0.98
+  spar: uien 1.29
+  poiesz: Uien 0.99
+knoflook
+  ah: AH Knoflook 1.29
+  jumbo: Jumbo Knoflook 100 g 1.19
+  plus: Biologisch PLUS Knoflook 1.49
+  dirk: Knoflook 1.69
+  lidl: Knoflook 1.39
+  aldi: Knoflook 0.99
+  hoogvliet: Knoflook staaf 1.75
+  dekamarkt: Knoflook uien solo 2.29
+  vomar: Biologische Knoflook 1.99
+  spar: knoflook 1.35
+  poiesz: Knoflook 1.39
+wortels
+  ah: AH Winterpeen 1.05
+  jumbo: Jumbo Wortelen 1 kg 1.39
+  plus: PLUS Winterpeen los 1.75
+  dirk: Hollandse Winterpeen 0.98
+  lidl: Wortels 1.29
+  aldi: Wortels 1.29
+  hoogvliet: Bio+ Biologische winterpeen 1.69
+  dekamarkt: Winterpeen verpakt 1.29
+  vomar: Winterpeen Verpakt 1.29
+  spar: winterpeen 1.55
+  poiesz: Winterpeen 1.39
+broccoli
+  ah: AH Broccoli 1.05
+  jumbo: Jumbo Broccoli 500 g 1.29
+  plus: PLUS Broccoli 1.35
+  dirk: Broccoli 2.38
+  lidl: ~Broccoliroosjes 2.05
+  aldi: Broccoli 0.99
+  hoogvliet: Hoogvliet Broccoli 1.25
+  dekamarkt: Broccoli 2.68
+  vomar: Broccoli Los 1.25
+  spar: Broccoli 1.55
+  poiesz: Broccoli 1.39
+sla
+  ah: AH Kropsla 0.99
+  jumbo: Jumbo Kropsla 0.79
+  plus: PLUS Kropsla 0.79
+  dirk: 1 de Beste Kropsla 0.79
+  lidl: IJsbergsla 0.79
+  aldi: Botersla op kluit 0.65
+  hoogvliet: Kropsla 0.69
+  dekamarkt: Kropsla 0.69
+  vomar: Mini Romaine Sla 1.29
+  spar: ijsbergsla 1.25
+  poiesz: Kropsla 0.79
+champignons
+  ah: AH Champignon schijfjes 0.99
+  jumbo: Jumbo Fijne Champignons 250 g 1.15
+  plus: Neutraal Champignons wit 1.19
+  dirk: 1 de Beste Champignons 1.05
+  lidl: Champignons 1.05
+  aldi: Champignons 1.09
+  hoogvliet: Champignons 1.05
+  dekamarkt: Champignons 1.02
+  vomar: Witte Champignons 1.05
+  spar: champignons 1.15
+  poiesz: Champignons 1.2
+courgette
+  ah: AH Courgette 0.65
+  jumbo: Jumbo Courgette 0.79
+  plus: PLUS Courgette groen 0.85
+  dirk: Courgette 0.69
+  lidl: Courgette 0.72
+  aldi: Courgette 0.72
+  hoogvliet: Courgette 0.79
+  dekamarkt: Courgette 0.79
+  vomar: Courgette 0.75
+  spar: Courgette 0.95
+  poiesz: Courgette 0.89
+spinazie
+  ah: AH Spinazie 1.15
+  jumbo: Jumbo Gewassen Spinazie 450 g 2.19
+  plus: PLUS Spinazie gewassen 1.95
+  dirk: 1 de Beste Spinazie ongewassen 1.79
+  lidl: Spinazie 1.99
+  aldi: Daylicious Spinazie 1.99
+  hoogvliet: Spinazie 1.78
+  dekamarkt: Spinazie gewassen 1.99
+  vomar: Gewassen Spinazie 1.99
+  spar: spinazie 2.49
+  poiesz: Spinazie 2.3
+prei
+  ah: AH Prei 0.55
+  jumbo: Jumbo Prei 0.59
+  plus: PLUS Prei 0.65
+  dirk: Prei 0.49
+  lidl: Prei 0.49
+  aldi: Prei 0.55
+  hoogvliet: Prei 0.59
+  dekamarkt: Prei 0.59
+  vomar: Prei Fijn 0.99
+  spar: prei stuk 0.75
+  poiesz: Prei 1.49
+bloemkool
+  ah: AH Mini Bloemkool 1.69
+  jumbo: Jumbo Kleine Bloemkool 2 Personen 1.85
+  plus: PLUS Bloemkool 1.99
+  dirk: Bloemkool 1.89
+  lidl: Bloemkool 1.99
+  aldi: Bloemkool 1.99
+  hoogvliet: Bloemkool 1.89
+  dekamarkt: Bloemkool 1.95
+  vomar: Bloemkool 1.95
+  spar: Bloemkool 1.99
+  poiesz: Bloemkool 1.99
+citroen
+  ah: AH Biologisch Citroenen 1.99
+  jumbo: Jumbo Citroenen 500 g 1.65
+  plus: PLUS Citroenen (voordeelverpakking) 1.65
+  dirk: 1 de Beste Citroenen verpakt 1.49
+  lidl: Citroenen 1.49
+  aldi: Citroenen 1.49
+  hoogvliet: Bio+ Biologische citroenen 1.29
+  dekamarkt: Citroenen 2.39
+  vomar: -
+  spar: citroenen 1.85
+  poiesz: Citroenen 1.69
+rijst
+  ah: AH Witte snelkook rijst 1.19
+  jumbo: Jumbo Witte Snelkookrijst Voordeelverpakking 1 kg 0.69
+  plus: PLUS Witte snelkookrijst 0.59
+  dirk: 1 de Beste Snelkookrijst 0.58
+  lidl: Rijst wit 1kg 0.45
+  aldi: Bon-Ri Witte snelkook rijst 0.79
+  hoogvliet: G'woon Witte rijst 0.59
+  dekamarkt: G'woon Zilvervliesrijst 1.04
+  vomar: G'woon Witte Rijst 0.58
+  spar: g'woon Witte snelkookrijst 0.99
+  poiesz: Breukrijst 1.26
+spaghetti
+  ah: AH Biologisch Spaghetti 0.99
+  jumbo: Jumbo Spaghetti Vlugkokend 500 g 0.45
+  plus: PLUS Spaghetti 0.45
+  dirk: 1 de Beste Spaghetti 0.44
+  lidl: Spaghetti 0.29
+  aldi: Cucina Spaghetti 0.45
+  hoogvliet: G'woon Spaghetti vlugkokend 0.44
+  dekamarkt: Casa Italiana Spaghetti 0.74
+  vomar: G'woon Spaghetti 0.44
+  spar: Casa Italiana Spaghetti 0.79
+  poiesz: g'woon Spaghetti 0.59
+macaroni
+  ah: AH Macaroni 0.55
+  jumbo: Jumbo Macaroni Vlugkokend 500 g 0.49
+  plus: PLUS Macaroni 0.45
+  dirk: 1 de Beste Macaroni 0.45
+  lidl: Macaroni 0.45
+  aldi: Cucina Nobile Macaroni 0.49
+  hoogvliet: G'woon Macaroni vlugkokend 0.46
+  dekamarkt: Casa Italiana Macaroni 0.63
+  vomar: G'woon Macaroni 0.39
+  spar: g'woon macaroni vlugkokend 0.65
+  poiesz: g'woon Macaroni 0.61
+pasta
+  ah: AH Macaroni 0.55
+  jumbo: Jumbo Spaghetti Vlugkokend 500 g 0.45
+  plus: PLUS Spaghetti 0.45
+  dirk: Bio+ Macaroni volkoren 0.35
+  lidl: Spaghetti 0.29
+  aldi: Cucina Spaghetti 0.45
+  hoogvliet: G'woon Spaghetti vlugkokend 0.44
+  dekamarkt: Casa Italiana Macaroni 0.63
+  vomar: G'woon Macaroni 0.39
+  spar: Casa Italiana Spaghetti 0.79
+  poiesz: g'woon Spaghetti 0.59
+pastasaus
+  ah: AH Pastasaus klassiek 1.09
+  jumbo: Jumbo Pastasaus Traditioneel 510 g 0.79
+  plus: Casa Del Sud Pastasaus napoletana 0.79
+  dirk: Casa Del Sud Pastasaus 0.69
+  lidl: Pastasaus Napoli 0.66
+  aldi: Cucina Pastasaus 1.32
+  hoogvliet: Casa Italiana Pastasaus Napoletana 0.71
+  dekamarkt: Casa Del Sud Pastasaus 0.69
+  vomar: Casa Del Sud Pastasaus 0.69
+  spar: Casa del Sud pastasaus 0.85
+  poiesz: Casa Napoletana pastasaus 1.79
+couscous
+  ah: AH Couscous 1.29
+  jumbo: Jumbo Biologisch Couscous 400 g 1.49
+  plus: BIO+ Couscous 1.85
+  dirk: Riso Vignola Couscous 1.65
+  lidl: Afrikaanse couscous 1.29
+  aldi: Sawa Couscous 2.95
+  hoogvliet: Dari Couscous medium 2.39
+  dekamarkt: Bio+ Couscous volkoren 1.85
+  vomar: Riso Vignola Couscous 1.65
+  spar: Bio+ Couscous 2.29
+  poiesz: Lassie Couscous Maroc 1.61
+bloem
+  ah: AH Tarwebloem 0.85
+  jumbo: Tarwebloem 1 kg 0.85
+  plus: PLUS Tarwebloem 0.85
+  dirk: 1 de Beste Patentbloem 0.8
+  lidl: Belbake Tarwebloem 1.39
+  aldi: Albona Fijngemalen patentbloem 0.8
+  hoogvliet: G'woon Tarwebloem 0.8
+  dekamarkt: Koopmans Kristalbloem patent 1.09
+  vomar: G'woon Patentbloem 0.82
+  spar: g'woon tarwebloem 0.95
+  poiesz: G'woon Tarwebloem 0.89
+suiker
+  ah: AH Kristalsuiker 0.95
+  jumbo: Jumbo Kristal Suiker 1 kg 0.59
+  plus: Diamant Suiker 0.59
+  dirk: Van Gilse Kristalsuiker 0.75
+  lidl: Belbake Kristalsuiker 0.69
+  aldi: Home Sweet Home Kristalsuiker 0.69
+  hoogvliet: Van Gilse Kristalsuiker 0.77
+  dekamarkt: Van Gilse Kristalsuiker 0.72
+  vomar: Diamant Kristalsuiker 0.58
+  spar: Sundale Kristalsuiker 0.99
+  poiesz: Van Gilse Kristalsuiker 0.91
+zout
+  ah: AH Keukenzout met jodium 0.79
+  jumbo: La Baleine Grof Zeezout 1 kg 2.19
+  plus: Jozo Zuiver keukenzout 0.79
+  dirk: Ambtman Keukenzout fijn 0.75
+  lidl: Tafelzout 0.58
+  aldi: -
+  hoogvliet: Jozo Keukenzout 0.77
+  dekamarkt: Ambtman Keukenzout fijn 0.79
+  vomar: Ambtman Keukenzout 0.75
+  spar: Jozo zout naturel 1.15
+  poiesz: Jozo zout fijn puur 0.93
+olijfolie
+  ah: AH Olijfolie traditioneel 4.12
+  jumbo: Jumbo Olijfolie Mild 500 ml 4.99
+  plus: PLUS Olijfolie Mild 500ML 4.99
+  dirk: Monini Olijfolie classico 3.69
+  lidl: Biologische olijfolie extra 5.99
+  aldi: Bellasan Olijfolie 4.99
+  hoogvliet: G'woon Olijfolie traditioneel 4.89
+  dekamarkt: G'woon Olijfolie mild 4.75
+  vomar: G'woon Olijfolie Mild 4.75
+  spar: g'woon olijfolie traditioneel 5.29
+  poiesz: g'woon Olijfolie Traditioneel 5.29
+zonnebloemolie
+  ah: AH Zonnebloemolie 1.79
+  jumbo: Jumbo Zonnebloemolie 1 L 1.59
+  plus: PLUS Zonnebloemolie 1.3
+  dirk: 1 de Beste Zonnebloemolie 1.15
+  lidl: Zonnebloemolie 1.15
+  aldi: Bellasan Zonnebloemolie 1.29
+  hoogvliet: G'woon Zonnebloemolie 1.3
+  dekamarkt: Goldsun Zonnebloemolie 1.39
+  vomar: G'woon Zonnebloemolie 1.15
+  spar: Spar zonnebloemolie 1.99
+  poiesz: g'woon Zonnebloemolie 1.49
+mayonaise
+  ah: AH Mayonaise zacht en romig 1.35
+  jumbo: Jumbo Mayonaise Romig 650 ml 0.65
+  plus: PLUS Mayonaise 0.65
+  dirk: 1 de Beste Mayonaise 0.54
+  lidl: Kania Mayonaise 0.64
+  aldi: Trophy Smaakmakers Mayonaise 0.99
+  hoogvliet: G'woon Mayonaise 0.55
+  dekamarkt: G'woon Mayonaise 0.49
+  vomar: G'woon Mayonaise 0.54
+  spar: g'woon mayonaise 0.59
+  poiesz: g'woon Mayonaise 0.59
+ketchup
+  ah: AH Tomatenketchup 0.55
+  jumbo: Jumbo Tomatenketchup 500ML 0.69
+  plus: PLUS Tomaten ketchup 0.59
+  dirk: 1 de Beste Tomatenketchup 0.58
+  lidl: Tomatenketchup 0.46
+  aldi: Le Gusto Tomatenketchup 0.99
+  hoogvliet: G'woon Tomatenketchup 0.59
+  dekamarkt: G'woon Tomatenketchup 0.55
+  vomar: G'woon Ketchup 0.95
+  spar: g'woon sauzen tomatenketchup 0.99
+  poiesz: g'woon Ketchup 0.54
+pindakaas
+  ah: AH Smeuïge pindakaas 3.69
+  jumbo: Jumbo Pindakaas Naturel 600 g 1.25
+  plus: Pcd Pindakaas 0.73
+  dirk: 1 de Beste Pindakaas 1.24
+  lidl: Pindakaas 1.23
+  aldi: Helaes Pindakaas extra smeuïg 1.79
+  hoogvliet: G'woon Pindakaas 1.25
+  dekamarkt: G'woon Pindakaas 1.25
+  vomar: G'woon Pindakaas 1.25
+  spar: g'woon Pindakaas naturel 1.99
+  poiesz: PCD Pindakaas 1.19
+hagelslag
+  ah: AH Hagelslag puur 3.39
+  jumbo: Jumbo Chocoladehagelslag Puur 600 g 2.89
+  plus: PLUS Chocoladehagelslag puur Fairtrade 2.49
+  dirk: 1 de Beste Hagelslag puur 2.69
+  lidl: Hagelslag puur 2.75
+  aldi: Kiekeboe Hagelslag puur 2.75
+  hoogvliet: Venz Chocoladehagelslag puur 3.68
+  dekamarkt: G'woon Hagelslag puur 2.75
+  vomar: G'woon Hagelslag Puur 2.69
+  spar: g'woon hagelslag puur 2.99
+  poiesz: g'woon Pure Hagelslag 2.85
+jam
+  ah: AH Extra jam aardbeien 1.09
+  jumbo: Jumbo's Extra Jam Aardbei 430 g 0.89
+  plus: PLUS Extra aardbeienjam 0.55
+  dirk: 1 de Beste Jam extra aardbei 0.54
+  lidl: Aardbeienjam 0.44
+  aldi: Grandessa Abrikozenjam 1.09
+  hoogvliet: G'woon Jam aardbei 0.55
+  dekamarkt: G'woon Extra jam aardbei 0.49
+  vomar: G'woon Aardbeienjam 0.54
+  spar: g'woon Aardbei Extra Jam 0.89
+  poiesz: g'woon Aardbei Extra Jam 0.79
+honing
+  ah: AH Honing 1.75
+  jumbo: Jumbo Bloemenhoning 350 g 1.49
+  plus: PLUS Heldere bloemenhoning 2.09
+  dirk: 1 de Beste Honing vloeibaar 1.48
+  lidl: Bloemenhoning 2.09
+  aldi: Grandessa Vloeibare bloemenhoning 2.13
+  hoogvliet: G'woon Bloemenhoning vloeibaar 1.49
+  dekamarkt: G'woon Bloemenhoning helder 1.49
+  vomar: G'woon Bloemenhoning Fles 2.09
+  spar: Spar Honing Bloemen vloeibaar 1.95
+  poiesz: g'woon Heldere Bloemenhoning 1.69
+muesli
+  ah: AH Krokante muesli noten 3.29
+  jumbo: Jumbo Muesli Naturel 1 kg 2.79
+  plus: PLUS Krokante Muesli naturel 1.99
+  dirk: 1 de Beste Muesli krokant naturel 1.75
+  lidl: Krokante muesli 2.89
+  aldi: Golden Bridge Krokante muesli 1.85
+  hoogvliet: G'woon Krokante muesli naturel 1.95
+  dekamarkt: G'woon Krokante muesli naturel 1.89
+  vomar: G'woon krokante muesli naturel 1kg 1.75
+  spar: g'woon Muesli Krokante 4 Noten 3.79
+  poiesz: g'woon Krokante muesli naturel 1.86
+havermout
+  ah: AH Volkoren havermout fijne vlokken 0.75
+  jumbo: Jumbo Havermout Fijne Vlokken Volkoren 500 g 0.75
+  plus: PLUS Havermout 0.75
+  dirk: Molina Havermout 0.73
+  lidl: Biologisch havermout 1.08
+  aldi: Golden Bridge Grove volkoren havermout 0.75
+  hoogvliet: G'woon Havermout fijn volkoren 0.75
+  dekamarkt: G'woon Havermout fijn 0.74
+  vomar: G'woon havermout 500gr 0.73
+  spar: g'woon havermout fijn 0.85
+  poiesz: G'woon havermout grof 0.69
+cornflakes
+  ah: AH Cornflakes 1.35
+  jumbo: Jumbo Cornflakes 500 g 1.09
+  plus: PLUS Cornflakes 1.09
+  dirk: 1 de Beste Cornflakes 0.92
+  lidl: Cornflakes 0.94
+  aldi: Golden Bridge Cornflakes 0.97
+  hoogvliet: G'woon Cornflakes 0.94
+  dekamarkt: G'woon Cornflakes 0.99
+  vomar: G'woon cornflakes 500gr 0.92
+  spar: g'woon cornflakes 1.59
+  poiesz: g'woon Cornflakes 1.38
+bruine bonen
+  ah: AH Terra Hollandse bruine bonen 1.09
+  jumbo: Jumbo Hollandse Bruine Bonen 680 g 0.95
+  plus: PLUS Bruine bonen 0.95
+  dirk: 1 de Beste Bruine bonen hollands 0.91
+  lidl: Bruine bonen 0.91
+  aldi: All Seasons Bruine bonen 0.64
+  hoogvliet: G'woon Hollandse bruine bonen 1.15
+  dekamarkt: G'woon Bruine bonen hollands 0.95
+  vomar: G'woon Bruine Bonen 0.91
+  spar: g'woon bruine bonen Hollandse 1.15
+  poiesz: G'woon bruine bonen 0.95
+kikkererwten
+  ah: AH Terra Kikkererwten 0.99
+  jumbo: Jumbo Biologische Kikkererwten 405 g 1.09
+  plus: PLUS Kikkererwten 0.89
+  dirk: 1 de Beste Kikkererwten 0.81
+  lidl: Kikkererwten 0.62
+  aldi: All Seasons Kikkererwten 0.99
+  hoogvliet: G'woon Kikkererwten 0.83
+  dekamarkt: G'woon Kikkererwten 0.81
+  vomar: G'woon Kikkererwten 0.81
+  spar: g'woon kikkererwten 1.09
+  poiesz: g'woon Kikkererwten 1
+linzen
+  ah: AH Terra Linzen 1.09
+  jumbo: Boon Linzen 380 g 1.19
+  plus: PLUS Linzen 0.99
+  dirk: 1 de Beste Linzen 0.89
+  lidl: Linzen 0.89
+  aldi: All Seasons Linzen 0.99
+  hoogvliet: G'woon Linzen 0.91
+  dekamarkt: G'woon Linzen 0.89
+  vomar: Linzen 1.49
+  spar: g'woon g'woon Linzen 1.05
+  poiesz: Boon Linzen 1.19
+mais
+  ah: AH Biologisch Maïskorrels 1.39
+  jumbo: Jumbo Maïskorrels 330 g 1.1
+  plus: PLUS Maïs korrels zoet 1.19
+  dirk: Hak Mais 1.85
+  lidl: Mais extra zoet 1.05
+  aldi: All Seasons 3-pack maïskorrels 2.05
+  hoogvliet: G'woon Maiskorrels 0.95
+  dekamarkt: G'woon Maiskorrels 0.99
+  vomar: G'woon Mais 0.93
+  spar: Hak maïs in pak 2.15
+  poiesz: Green Maiskorrels 1.39
+soep
+  ah: AH Rijkgevulde tomatensoep 1.79
+  jumbo: Jumbo Tomatensoep met Soepballetjes 800ML 1.49
+  plus: PLUS Kippensoep 1.35
+  dirk: 1 de Beste Tomatensoep 1.47
+  lidl: Kippensoep in blik 1.15
+  aldi: De Hete Ketel Kippensoep 1.19
+  hoogvliet: G'woon Kippensoep 1.35
+  dekamarkt: Unox Stevige erwtensoep 3.45
+  vomar: G'woon Kippensoep 1.19
+  spar: g'woon kippensoep 1.49
+  poiesz: g'woon Kippensoep 1.4
+bouillonblokjes
+  ah: Knorr Groente bouillonblokjes voordeelpak 1.79
+  jumbo: MAGGI Kub Or Bouillonblokjes 128 g 1.65
+  plus: PLUS Bouillonblokjes rund 0.45
+  dirk: 1 de Beste Bouillonblokjes rund 0.42
+  lidl: Bouillonblokjes 0.59
+  aldi: -
+  hoogvliet: G'woon Bouillonblokjes rund 0.42
+  dekamarkt: G'woon Bouillonblokjes rund 0.42
+  vomar: G'woon Bouillon Blokjes Rund 0.42
+  spar: Maggi bouillonblokjes 1.95
+  poiesz: g'woon groentebouillonblokjes 0.59
+koffie
+  ah: Perla Huisblends Aroma snelfiltermaling 7.99
+  jumbo: Rood Snelfiltermaling 500 g 2.45
+  plus: Paco Filterkoffie rood 2.47
+  dirk: 1 de Beste Filterkoffie roodmerk 5.35
+  lidl: Filterkoffie rood 5.39
+  aldi: Barissimo Filterkoffie intense 2.29
+  hoogvliet: Paco Roodmerk snelfiltermaling 2.25
+  dekamarkt: Douwe Egberts Aroma Rood filterkoffie 9.4
+  vomar: Paco Roodmerk Snelfiltermaling 2.19
+  spar: Paco snelfilterkoffie roodmerk 3.29
+  poiesz: Paco Roodmerk Filterkoffie 4.56
+koffiepads
+  ah: Perla Huisblends Classic koffiepads 5.79
+  jumbo: Jumbo's Koffiepads Classic 36 Stuks 4.99
+  plus: Caffèretti Koffiepads regular 2.85
+  dirk: 1 de Beste Koffiepads regular 2.85
+  lidl: Senseo koffiepads 4.79
+  aldi: Barissimo Koffiepads classic 3.29
+  hoogvliet: G'woon Koffiepads regular 2.85
+  dekamarkt: Paco Koffiepads roodmerk 3.19
+  vomar: G'woon Regular Pads 2.89
+  spar: Paco koffiepads regular roast 3.19
+  poiesz: g'woon Regular koffiepads 3.25
+thee
+  ah: AH Zwarte thee earl grey 0.35
+  jumbo: Jumbo Zwarte Thee Earl Grey 20 Stuks 0.35
+  plus: PLUS Groene Thee Puur Fairtrade 0.45
+  dirk: 1 de Beste Zwarte thee engelse melange pot 20 zakjes 0.28
+  lidl: Groene thee naturel 0.55
+  aldi: Westminster Zwarte thee 0.38
+  hoogvliet: G'woon Earl Grey Thee 0.29
+  dekamarkt: G'woon Engelse melange thee zwarte 20zk 0.2
+  vomar: G'woon Engelse Melange Thee 0.19
+  spar: g'woon zwarte thee engelse 0.55
+  poiesz: g'woon Engelse Melange Zwarte Thee 0.27
+cola
+  ah: AH Cola regular 0.79
+  jumbo: Jumbo Cola Regular 1,5 L 0.85
+  plus: PLUS Cola 0.85
+  dirk: 1 de Beste Cola 0.75
+  lidl: Cola 2l 1
+  aldi: River Cola regular 0.85
+  hoogvliet: G'woon Cola 0.75
+  dekamarkt: G'woon Cola regular 0.69
+  vomar: G'woon Cola Fles 0.75
+  spar: g'woon cola 0.85
+  poiesz: g'woon Cola Regular 0.89
+appelsap
+  ah: AH Appelsap 1.89
+  jumbo: Jumbo Appelsap 1,5 L 1.45
+  plus: Surango Appelsap 1.45
+  dirk: 1 de Beste Appelsap 1.4
+  lidl: Appelsap 1.45
+  aldi: Rio D'oro Appelsap 1.45
+  hoogvliet: G'woon Appelsap 1.4
+  dekamarkt: G'woon Appelsap 1.41
+  vomar: G'woon Appelsap 1.41
+  spar: Surango appelsap 1.69
+  poiesz: Surango Appelsap 1.74
+sinaasappelsap
+  ah: AH Sinaasappelsap 2.79
+  jumbo: Jumbo Sinaasappel Sap 1,5 L 1.19
+  plus: Surango Sinaasappelsap 1.14
+  dirk: 1 de Beste Sinaasappelsap 1.13
+  lidl: Sinaasappelsap 1,5l 0.99
+  aldi: Rio D'oro Sinaasappelsap 1.39
+  hoogvliet: G'woon Sinaasappelsap 1.14
+  dekamarkt: G'woon Sinaasappelsap 1.14
+  vomar: G'woon Sinaasappelsap 0.75
+  spar: Surango sinaasappelsap 1.49
+  poiesz: Surango Sinaasappelsap uit Concentraat 1.37
+water
+  ah: AH Water koolzuurvrij 0.49
+  jumbo: Trendic Koolzuurhoudend Water 9 x 500 ML 1.65
+  plus: PLUS Mineraalwater licht bruisend 0.49
+  dirk: Natural Cool Mineraalwater koolzuurvrij 0.41
+  lidl: Mineraalwater licht bruisend 0.46
+  aldi: Quellbrunn Bronwater koolzuurvrij 0.45
+  hoogvliet: G'woon bruisend mineraalwater 0.46
+  dekamarkt: G'woon Mineraalwater koolzuurvrij 0.41
+  vomar: Dalphin Kzh Water 9x500ml 1.65
+  spar: g'woon water koolzuurvrij 0.49
+  poiesz: g'woon Mineraalwater 0.7
+bier
+  ah: Premium Lager Premium lager 0,5lt blik 0.69
+  jumbo: De Klok Bier Blik 500ML 0.89
+  plus: Holger Pils 4% 0.29
+  dirk: Export Bier 0.75
+  lidl: Argus Pils 0.33
+  aldi: Brouwmeester Bier 0.69
+  hoogvliet: Export Bier 0.69
+  dekamarkt: Export Bier 0.67
+  vomar: Export Pils Blik 0.75
+  spar: Schuttersbier pilsener 0.34
+  poiesz: Export Bier 0.85
+limonade
+  ah: AH Multivitamine siroop 2.69
+  jumbo: Sun d'Or Reine Claude Limonadesiroop 1L 1.85
+  plus: PLUS Limonadesiroop Framboos 1.85
+  dirk: 1 de Beste Limonadesiroop framboos 1.59
+  lidl: Frambozen siroop 1.59
+  aldi: ~Rio D'oro Sinaasappellimonade 10-pack 2.89
+  hoogvliet: G'woon Sinaasappel siroop 1.79
+  dekamarkt: G'woon Limonadesiroop sinaasappel 1.65
+  vomar: G'woon Siroop Framboos 1.59
+  spar: g'woon siroop aardbei 2.19
+  poiesz: G'woon siroop framboos 1.9
+chips
+  ah: AH Chips paprika 0.85
+  jumbo: Jumbo Paprika Chips 250 g 0.75
+  plus: PLUS Chips naturel 0.95
+  dirk: 1 de Beste Chips paprika 0.74
+  lidl: Paprika chips 0.45
+  aldi: Sun Snacks Chips naturel 0.85
+  hoogvliet: G'woon Chips naturel 0.89
+  dekamarkt: G'woon Chips paprika 0.69
+  vomar: G'woon Chips Paprika 0.74
+  spar: g'woon chips paprika 0.99
+  poiesz: g'woon Chips Paprika 1
+koekjes
+  ah: AH Haverkoekjes naturel 1.15
+  jumbo: Pally Theekoekjes 300 g 0.89
+  plus: PLUS Haverkoekjes naturel 1.15
+  dirk: 1 de Beste Roomboter koekjes assorti 1.71
+  lidl: Zandkoekjes 1.49
+  aldi: Biscotto Haverkoekjes 1.49
+  hoogvliet: G'woon Speculoos koekjes 0.99
+  dekamarkt: Céréal Kokoskoekjes 3.69
+  vomar: G'woon Haverkoekjes Naturel 1.12
+  spar: g'woon g'woon Speculooskoekjes 1.19
+  poiesz: g'woon Haverkoekjes naturel 1.23
+chocola
+  ah: AH Reep melk 1.15
+  jumbo: Jumbo Melkchocolade Tablet 200 g 1.55
+  plus: PLUS Chocolade reep melk 0.79
+  dirk: 1 de Beste Chocoladereep melk 0.78
+  lidl: Melkchocolade 0.78
+  aldi: Reep melk 0.79
+  hoogvliet: G'woon Chocoladereep melk 0.79
+  dekamarkt: G'woon Tablet pure chocolade 0.94
+  vomar: G'woon Reep Puur 0.89
+  spar: Spar nr.1 chocolade reep melk 0.99
+  poiesz: G'woon reep melk 0.99
+ijs
+  ah: AH Roomijs vanille 2.79
+  jumbo: Van Gils Vanille IJs 1000 ml 2.39
+  plus: PLUS Roomijs vanille 2.45
+  dirk: 1 de Beste Roomijs vanille 3.69
+  lidl: Vruchtenijs 1.49
+  aldi: Mucci Premium ijs 2.49
+  hoogvliet: G'woon Vanille roomijs 2.45
+  dekamarkt: G'woon Roomijs vanille 2.45
+  vomar: G'woon Vanille Ijs 2.45
+  spar: Hertog Ijs slagroomijs 5.39
+  poiesz: G'woon Vanillesmaak roomijs 2.6
+friet
+  ah: AH Krokante friet 1.69
+  jumbo: Jumbo Franse Frites 1 kg 1.45
+  plus: PLUS Mini frites 1.45
+  dirk: 1 de Beste Pommes frites 1.47
+  lidl: Patat frites 1.47
+  aldi: Trader Joe's Dun gesneden friet 1.47
+  hoogvliet: G'woon Mini frites 1.44
+  dekamarkt: G'woon Franse friet 1.45
+  vomar: G'woon Franse Friet 1.44
+  spar: g'woon mini frites 1.55
+  poiesz: g'woon Mini Friet 1.79
+toiletpapier
+  ah: AH Toiletpapier 3-laags 8=12 rollen 4.39
+  jumbo: Jumbo Ecologisch Toiletpapier 3 Laags 8 Rollen 2.6
+  plus: PLUS Toiletpapier 3-laags 8 rollen 2.39
+  dirk: 1 de Beste Toiletpapier 3 laags 2.35
+  lidl: Floralys Gerecycled toiletpapier 3-laags 2.63
+  aldi: Solo 3-laags toiletpapier 3.59
+  hoogvliet: G'woon Toiletpapier 2 laags 1.95
+  dekamarkt: G'woon Toiletpapier 8 rollen 3-laags 2.39
+  vomar: G'woon Toiletpapier 3 Laags 2.35
+  spar: Spar toiletpapier 2 laags 2.19
+  poiesz: g'woon 3 Laags Toiletpapier 3.99
+keukenpapier
+  ah: AH Keukenpapier sterk XXXL 1=8 rollen 3.69
+  jumbo: Jumbo Keukenpapier Extra Sterk & Absorberend 3 Lagen 4 Rollen 2.35
+  plus: Paper Keukenpapier maxi 2-rol 1.39
+  dirk: Perla Keukenpapier 8 rollen 3.49
+  lidl: Floralys Keukenpapier 3-laags 2.3
+  aldi: Solo 2-laags premium keukenpapier 2.99
+  hoogvliet: G'woon Keukenpapier 3-laags 2.69
+  dekamarkt: Perla Keukenpapier 8 rollen 5.99
+  vomar: G'woon Keukenpapier 2 Laags 2.99
+  spar: g'woon keukenrol 2 laags 2.59
+  poiesz: Gwoon 2 laags keukenrol 3.49
+wasmiddel
+  ah: AH Wasmiddel wit 2.29
+  jumbo: Jumbo Waspoeder Kleur 30 Wasbeurten 1.69
+  plus: PLUS Waspoeder wit 30sc 3.79
+  dirk: Clean Wash Waspoeder kleur 22 wasbeurten 0.79
+  lidl: Formil Wasmiddel wit 3.99
+  aldi: -
+  hoogvliet: G'woon Waspoeder kleur 1.65
+  dekamarkt: Clean Wash Poeder wasmiddel wit 22 wasbeurten 1.19
+  vomar: G'woon Waspoeder Kleur 1.65
+  spar: Senzora wasmiddel kleur 1.35
+  poiesz: g'woon Wit Waspoeder, 30 Wasbeurten 2.49
+afwasmiddel
+  ah: AH Afwasmiddel original 0.65
+  jumbo: Jumbo Afwasmiddel Original 500 ml 0.4
+  plus: PLUS Afwasmiddel citroen 0.4
+  dirk: 1 de Beste Afwasmiddel citroen 0.29
+  lidl: W5 Ecologisch afwasmiddel 0.89
+  aldi: Una Afwasmiddel 0.82
+  hoogvliet: G'woon Afwasmiddel citroen 0.37
+  dekamarkt: G'woon Afwasmiddel original 0.39
+  vomar: G'woon Afwasmiddel Citroen 0.37
+  spar: g'woon afwasmiddel 0.89
+  poiesz: g'woon Ultra Geconcentreerd Afwasmiddel 0.49
+shampoo
+  ah: Care Seven herbs every day shampoo 0.59
+  jumbo: Jumbo Men 2 in 1 Shampoo 500 ml 2.49
+  plus: Derlon Shampoo 2 in 1 0.49
+  dirk: Wonderwel Elke dag shampoo 1.49
+  lidl: Shampoo iedere dag 0.46
+  aldi: Lacura Shampoo 0.5
+  hoogvliet: Derlon Shampoo iedere dag men 0.46
+  dekamarkt: Palmolive Shampoo elke dag 2.15
+  vomar: Derlon Shampoo 2 In 1 0.46
+  spar: Derlon Shampoo Iedere dag 0.69
+  poiesz: Derlon Shampoo Iedere Dag 0.59
+tandpasta
+  ah: Care Sensitive tandpasta 0.89
+  jumbo: Aquafresh Fresh & Mint / Aquafresh Fresh & Minty Tandpasta 125ML 2.99
+  plus: Derlon Tandpasta coolmint 0.65
+  dirk: Tandpasta whitening 0.78
+  lidl: Tandpasta 0.62
+  aldi: -
+  hoogvliet: Derlon Tandpasta coolmint 0.69
+  dekamarkt: Tandpasta sensitive 0.89
+  vomar: Derlon Tandpasta Coolmint 0.62
+  spar: Colgate Tandpasta Sensation white 2.29
+  poiesz: Derlon Coolmint Tandpasta 0.68
+luiers
+  ah: AH Beregoede luiers maxi maat 4 6.89
+  jumbo: Jumbo Luiers Maat 2 4-8 kg 42 Stuks 5.29
+  plus: Bonbebe Luiers maat 2 mini 3-6 kg 5.29
+  dirk: Bonbébé Luiers maxi maat 4 5.29
+  lidl: Luiers maat 2, 3-6kg 5.24
+  aldi: Mamia Luiers midi maat 3 5.85
+  hoogvliet: Bonbébé Maxi luiers 4 5.42
+  dekamarkt: Bonbébé Luiers maxi maat 4 5.29
+  vomar: Bonbebe Luiers Mini 5.24
+  spar: Bonbébé luiers maxi+ maat 4+ 6.19
+  poiesz: Bonbebe Ultra Zachte Luiers Mini 3-6 kg 48 Stuks 7.67
+pak yoghurt
+  ah: De Zaanse Hoeve Magere yoghurt 0.85
+  jumbo: Magere yoghurt 1 L 0.75
+  plus: Zuivelmeester Magere yoghurt 0.89
+  dirk: 1 de Beste Magere yoghurt 0.73
+  lidl: Magere yoghurt 0.73
+  aldi: Milsani Magere yoghurt 0.73
+  hoogvliet: Zuivelmeester Magere yoghurt 0.73
+  dekamarkt: Zuivelmeester Magere yoghurt 0.74
+  vomar: Melkan Yoghurt Mager 0.74
+  spar: Melkan yoghurt mager 1.45
+  poiesz: Zuivelmeester Magere Yoghurt 0.86
+zak aardappels
+  ah: AH Vastkokende aardappelen 3.99
+  jumbo: Jumbo Aardappelen Kruimig 3 kg 3.99
+  plus: PLUS Kruimige aardappel 3.99
+  dirk: Vers Voordeel Aardappelen kruimig 1.49
+  lidl: Bio aardappelen 3.49
+  aldi: Vastkokende aardappelen 3.69
+  hoogvliet: Voordeelzak aardappelen 2.79
+  dekamarkt: Vers Voordeel Aardappelen kruimig 1.99
+  vomar: Voordeel aardappelen 5 kg 2.29
+  spar: aardappelen kruimig 3.99
+  poiesz: Kruimige voordeel aardappel 2.99
+tros bananen
+  ah: AH Bananen tros 1.35
+  jumbo: Dole Bananen 5 Stuks 1.99
+  plus: Neutraal Bananen 1.29
+  dirk: Del Monte Bananen 1.15
+  lidl: Bananen 1.29
+  aldi: Bananen 1.19
+  hoogvliet: Hoogvliet Bananen 1.15
+  dekamarkt: Del Monte Bananen 1.99
+  vomar: Bananen los 1.37
+  spar: bananen 1.29
+  poiesz: Budget Bananen 1.29
+kilo uien
+  ah: AH Gele uien 0.99
+  jumbo: Jumbo Gele Uien van Goede Aarde 1 kg 0.99
+  plus: PLUS Uien Geel 0.99
+  dirk: 1 de Beste Uien 0.89
+  lidl: Uien geel 1kg 0.89
+  aldi: Gele uien 0.89
+  hoogvliet: Uien 0.89
+  dekamarkt: Uien los 0.89
+  vomar: Gele Uien Los 0.98
+  spar: uien 1.29
+  poiesz: Uien 0.99
+netje sinaasappels
+  ah: AH Perssinaasappelen 2.79
+  jumbo: Jumbo Perssinaasappelen 2 kg 2.69
+  plus: PLUS Perssinaasappelen 2.79
+  dirk: 1 de Beste Perssinaasappelen verpakt 2.69
+  lidl: Perssinaasappels 1.49
+  aldi: Perssinaasappels 2.59
+  hoogvliet: Perssinaasappels 2.65
+  dekamarkt: Perssinaasappelen verpakt 2.69
+  vomar: -
+  spar: perssinaasappels 3.29
+  poiesz: Perssinaasappelen 2.79
+pot pindakaas
+  ah: AH Smeuïge pindakaas 3.69
+  jumbo: Jumbo Pindakaas Naturel 600 g 1.25
+  plus: Pcd Pindakaas 0.73
+  dirk: 1 de Beste Pindakaas 1.24
+  lidl: Pindakaas 1.23
+  aldi: Helaes Pindakaas extra smeuïg 1.79
+  hoogvliet: G'woon Pindakaas 1.25
+  dekamarkt: G'woon Pindakaas 1.25
+  vomar: G'woon Pindakaas 1.25
+  spar: g'woon Pindakaas naturel 1.99
+  poiesz: PCD Pindakaas 1.19
+blikje mais
+  ah: ~AH Biologisch Maïskorrels 1.39
+  jumbo: Jumbo Maïskorrels 330 g 1.1
+  plus: PLUS Maïs korrels zoet 1.19
+  dirk: Hak Mais 1.85
+  lidl: Mais extra zoet 1.05
+  aldi: All Seasons 3-pack maïskorrels 2.05
+  hoogvliet: G'woon Maiskorrels 1.99
+  dekamarkt: G'woon Maiskorrels 0.99
+  vomar: G'woon Mais 0.93
+  spar: Hak maïs in pak 2.15
+  poiesz: Green Maiskorrels 1.39
+pakje boter
+  ah: De Zaanse Hoeve Roomboter ongezouten 2.39
+  jumbo: Roomboter Ongezouten 250 g 1.09
+  plus: Zuivelmeester Roomboter ongezouten 1.19
+  dirk: Zuivelmeester Roomboter ongezouten 0.95
+  lidl: Roomboter ongezouten 0.95
+  aldi: Milsani Halfvolle roomboter 2.29
+  hoogvliet: Zuivelmeester Roomboter ongezouten wikkel 0.99
+  dekamarkt: Zuivelmeester Roomboter gezouten 1.05
+  vomar: Zuivelmeester Roomboter Ongezouten 0.99
+  spar: Zuivelmeester roomboter ongezouten 1.25
+  poiesz: Zuivelmeester Roomboter Ongezouten 1.25
+doos eieren
+  ah: AH Witte vrije uitloopeieren M 1.89
+  jumbo: Jumbo Kakel Verse Witte Vrije Uitloop Eieren M/L 6 Stuks 1.99
+  plus: PLUS Scharreleieren S/M 6ST 1.99
+  dirk: Vrije uitloop eieren wit M 1.65
+  lidl: Scharreleieren 6st 1.65
+  aldi: Vrije-uitloopeieren 1.69
+  hoogvliet: Scharreleieren wit 3.18
+  dekamarkt: Scharreleieren m/l 1.99
+  vomar: Vrije Uitloop Ei M L Wit 2.29
+  spar: eieren vrije uitloop m/l 2.45
+  poiesz: Eieren M/L - 6 stuks 2.59
+fles cola
+  ah: AH Cola regular 0.79
+  jumbo: Jumbo Cola Regular 1,5 L 0.85
+  plus: PLUS Cola 0.85
+  dirk: 1 de Beste Cola 0.75
+  lidl: Cola 2l 1
+  aldi: River Cola regular 0.85
+  hoogvliet: G'woon Cola 0.75
+  dekamarkt: G'woon Cola regular 0.69
+  vomar: G'woon Cola Fles 0.75
+  spar: g'woon cola 0.85
+  poiesz: g'woon Cola Regular 0.89
+krat bier
+  ah: Amstel Pilsener bier krat 12.99
+  jumbo: De Klok - Pils - Krat - 24 x 300ML 11.99
+  plus: Stella Artois Pils krat 23.99
+  dirk: Best Bier krat 8.49
+  lidl: Pils 4,8% krat 5.35
+  aldi: Brouwmeester Bier krat 5.49
+  hoogvliet: Holger Bier Fles Krat 5.55
+  dekamarkt: Amstel Pilsener krat 16.89
+  vomar: Holger Pils 24x300ml Krat 5.49
+  spar: De Klok Bier De Klok Krat 24X30CL 12.59
+  poiesz: Schutters Premium Pilsener Bier Krat 8.49
+zakje drop
+  ah: AH Engelse drop 1.35
+  jumbo: Jumbo Engelse Drop 600 g 1.39
+  plus: PLUS Engelse drop 1.39
+  dirk: 1 de Beste Gemengde zoute drop 1.82
+  lidl: Engelse drop 1.15
+  aldi: Dropmakers Engelse drop 1.69
+  hoogvliet: G'woon Engelse drop 1.39
+  dekamarkt: G'woon Engelse drop 1.35
+  vomar: G'woon Engelse Drop 1.19
+  spar: g'woon drop Engelse drop 1.69
+  poiesz: g'woon Engelse Drop 1.5
+bakje aardbeien
+  ah: AH Nederlandse aardbeien 3.99
+  jumbo: Jumbo Nederlandse Aardbeien 400 g 5.99
+  plus: PLUS Nederlandse Aardbeien 5.99
+  dirk: Aardbeien 4.49
+  lidl: Hollandse aardbeien 2.99
+  aldi: Nederlandse aardbeien 2.99
+  hoogvliet: G'woon Aardbeien 1.69
+  dekamarkt: Aardbeien 3.99
+  vomar: ~Key Aardbeien Op Siroop 0.99
+  spar: aardbeien 250 gram 4.49
+  poiesz: Aardbeien 3.99
+half brood wit
+  ah: AH Extra lang lekker tijger wit half 0.69
+  jumbo: Jumbo - Casino Wit Brood - Half 0.85
+  plus: PLUS Boeren wit tijger Half 0.68
+  dirk: Bakker van der Akker Casino wit half 0.84
+  lidl: ~Witbrood 0.89
+  aldi: ~Wit brood 0.92
+  hoogvliet: ~Hoogvliet Wit 0.89
+  dekamarkt: DekaVers Boeren tijger wit half 0.59
+  vomar: Boerentijger Wit Half 0.58
+  spar: Lokale Bakker wit half 1.19
+  poiesz: Ribbelbrood wit half 1
+heel brood bruin
+  ah: AH Extra lang lekker bruin heel 0.95
+  jumbo: ~Bruinbrood 0.89
+  plus: PLUS Boeren bruin heel 1.99
+  dirk: Bakker van der Akker Rond bruin heel 0.91
+  lidl: Bruinbrood, heel bro 0.93
+  aldi: -
+  hoogvliet: Hoogvliet Bruin 0.91
+  dekamarkt: DekaVers Rond bruin heel 0.93
+  vomar: Rond Bruin Heel 0.89
+  spar: BakkersHart Brood Bruin Heel 2.19
+  poiesz: ~Lekker Lang Lekker brood bruin 1.5
+twee liter melk
+  ah: De Zaanse Hoeve Halfvolle melk 1.89
+  jumbo: Halfvolle Melk 2 L 1.45
+  plus: Zuivelmeester Halfvolle melk 1.59
+  dirk: Zuivelmeester Halfvolle melk 1.55
+  lidl: Verse halfvolle melk 1.57
+  aldi: Milsani Verse halfvolle melk 1.69
+  hoogvliet: Zuivelmeester Halfvolle melk 1.57
+  dekamarkt: Zuivelmeester Halfvolle melk 1.49
+  vomar: Zuivelmeester Melk Halfvol 1.55
+  spar: Zuivelmeester melk halfvol 1.59
+  poiesz: Zuivelmeester halfvolle melk 1.74
+wc papier 3 laags
+  ah: AH Toiletpapier 3-laags 8=12 rollen 4.39
+  jumbo: Jumbo Ecologisch Toiletpapier 3 Laags 8 Rollen 2.6
+  plus: PLUS Toiletpapier 3-laags 8 rollen 2.39
+  dirk: 1 de Beste Toiletpapier 3 laags 2.35
+  lidl: Floralys Gerecycled toiletpapier 3-laags 2.63
+  aldi: Solo 3-laags toiletpapier 3.59
+  hoogvliet: G'woon Toiletpapier 3 laags recycled 1.79
+  dekamarkt: G'woon Toiletpapier 8 rollen 3-laags 2.39
+  vomar: G'woon Toiletpapier 3 Laags 2.35
+  spar: g'woon toiletpapier 3-laags 2.79
+  poiesz: g'woon 3 Laags Toiletpapier 3.99
+keukenrol 4 rollen
+  ah: -
+  jumbo: Nalys Blitz Keukenrol Papieren Verpakking 1 Rol 4.49
+  plus: ~PLUS 2 laags sterk keukenrol xxl 400 vel 2.89
+  dirk: ZiZo Keukenrol 3-laags 2.49
+  lidl: Keukenrol 2laags XXL 4.49
+  aldi: -
+  hoogvliet: G'woon Keukenrol xxl 2 laags 2.98
+  dekamarkt: -
+  vomar: -
+  spar: g'woon keukenrol 2 laags 2.59
+  poiesz: Gwoon 2 laags keukenrol 3.49
+kaas plakken jong
+  ah: AH Goudse jong 48+ plakken 4.19
+  jumbo: Jumbo Kaasplakken Rendier Jonge Kaas 48+ 5 Plakken 2.49
+  plus: Zuivelmeester Goudse jong 48+ plakken 3.59
+  dirk: 1 de Beste Goudse jong 48+ plakken 3.55
+  lidl: Jonge kaasplakken 3.29
+  aldi: Molenland Goudse kaasplakken 48+ jong belegen 3.89
+  hoogvliet: Melkan 7 Kaasplakken jong belegen 2.29
+  dekamarkt: Kaasmeester Jonge kaas 48+ plakken 3.55
+  vomar: Zuivelmeester Jong Plak 3.55
+  spar: Zuivelmeester kaasplakken jong 48+ 3.99
+  poiesz: Uniekaas Goudse kaasplakken 48+ jong 2.59
+brood voor de tosti
+  ah: AH Extra lang lekker tostibrood 1.19
+  jumbo: Jumbo - Tosti Brood Wit - Half 1.19
+  plus: Goedhart Tostibrood wit half 1.19
+  dirk: ~Bakker van der Akker Rond wit heel 0.88
+  lidl: Tostibrood 0.99
+  aldi: ~Wit brood 0.92
+  hoogvliet: ~Hoogvliet Wit 0.89
+  dekamarkt: DekaVers Tosti wit half 0.99
+  vomar: Tostibrood 0.99
+  spar: Goedhart Tostibrood 1.39
+  poiesz: Tostibrood wit 1.19
+beleg voor op brood
+  ah: ~De Kleine Keuken Biologisch broodbeleg aardbei & biet 6m+ 3.29
+  jumbo: ~Stegeman Vegetarisch Broodbeleg met Kerriesmaak 100 g 2.49
+  plus: PLUS Fris broodbeleg 1.99
+  dirk: -
+  lidl: Zoet broodbeleg 2.49
+  aldi: -
+  hoogvliet: -
+  dekamarkt: Stegeman Broodbeleg mediterraans 1.99
+  vomar: -
+  spar: Bolletje Broodbeleg Schuddebuikjes 2.95
+  poiesz: De Ruijter broodbeleg specials intense puur 4.61
+kip voor de soep
+  ah: ~AH Scharrel kippenpoten 2 stuks 4.15
+  jumbo: ~Jumbo Kippenbouten 4 Stuks 7.79
+  plus: ~PLUS Boerentrots Kippenbout 2st 4.99
+  dirk: ~Vleeschmeesters Kippenbouten 3.85
+  lidl: ~Gemar. kippenpoten 3.99
+  aldi: ~Scharrel kippenbouten 3.89
+  hoogvliet: ~Hoogvliet kippenbouten 4.59
+  dekamarkt: ~DekaVers Scharrel kippenbouten 2 stuks naturel 3.9
+  vomar: ~Guldenhoeve Kippenbouten 2st 4.19
+  spar: ~Spar kippenbouten 2 stuks 5.45
+  poiesz: ~Kippenbouten 3.84
+soep in zak
+  ah: AH Rijkgevulde tomatensoep 1.79
+  jumbo: Jumbo Tomatensoep met Soepballetjes 800ML 1.49
+  plus: PLUS Kippensoep 1.35
+  dirk: 1 de Beste Tomatensoep 1.47
+  lidl: Kippensoep in blik 1.15
+  aldi: De Hete Ketel Kippensoep 1.19
+  hoogvliet: G'woon Kippensoep 1.35
+  dekamarkt: Unox Stevige erwtensoep 3.45
+  vomar: G'woon Kippensoep 1.19
+  spar: g'woon kippensoep 1.49
+  poiesz: g'woon Kippensoep 1.4
+soep met balletjes
+  ah: Streeckgenoten Tomatensoep met balletjes 4.29
+  jumbo: Jumbo Soepballetjes 200 g 1.19
+  plus: PLUS Soepballetjes 1.19
+  dirk: 1 de Beste Soepballetjes 0.98
+  lidl: Soepballetjes 3.35
+  aldi: Soepballetjes 3.35
+  hoogvliet: G'woon Soepballetjes 1.19
+  dekamarkt: G'woon Soepballetjes 0.98
+  vomar: G'woon Soepballetjes 0.98
+  spar: g'woon soepballetjes 1.35
+  poiesz: g'woon Soepballetjes 1.24
+tandpasta voor kinderen
+  ah: Prodent Tandpasta Mario junior 6-13 jaar 3.15
+  jumbo: Jordan Tandpasta Junior 6-12 jaar 75 ML 2.99
+  plus: Prodent Tandpasta Kids 0-6 3.19
+  dirk: Elmex Tandpasta junior 3.19
+  lidl: Kindertandpasta 0.79
+  aldi: -
+  hoogvliet: Elmex Tandpasta anti-cariës junior 3.27
+  dekamarkt: Elmex Tandpasta junior 3.49
+  vomar: Elmex Tandpasta Junior 3.19
+  spar: Elmex tandpasta junior 4.09
+  poiesz: Prodent Tandpasta Junior 6+ 3.42
+shampoo tegen roos
+  ah: Schwarzkopf Anti-roos shampoo 3.59
+  jumbo: Palmolive Basics Anti-roos Shampoo 350 ml 2.49
+  plus: Palmolive Shampoo anti-roos 2.49
+  dirk: Palmolive Shampoo anti roos 2.29
+  lidl: Anti roos shampoo 1.49
+  aldi: ~Lacura Shampoo 0.5
+  hoogvliet: Sanex Shampoo anti-roos 3.29
+  dekamarkt: Palmolive Shampoo anti roos 2.39
+  vomar: Palmolive Shampoo Anti Roos 2.29
+  spar: Head & Shoulders Shampoo Classic Anti-roos 7.59
+  poiesz: Palmolive Shampoo Anti Roos 2.59
+shampoo droog haar
+  ah: ~Care Seven herbs every day shampoo 0.59
+  jumbo: ~Jumbo Men 2 in 1 Shampoo 500 ml 2.49
+  plus: ~Thm Ovengedroogd haardhout 8.99
+  dirk: ~Wonderwel Elke dag shampoo 1.49
+  lidl: ~Shampoo iedere dag 0.46
+  aldi: ~Lacura Shampoo 0.5
+  hoogvliet: ~Derlon Shampoo iedere dag men 0.46
+  dekamarkt: ~Palmolive Shampoo elke dag 2.15
+  vomar: ~Derlon Shampoo 2 In 1 0.46
+  spar: ~Derlon Shampoo Iedere dag 0.69
+  poiesz: ~Haardhout Gedroogd 6.99
+zeep voor de handen
+  ah: AH Vloeibare zeep 1.39
+  jumbo: Driehoek Vloeibare Zeep - 750ml 2.39
+  plus: PLUS Vloeibare Zeep 1.59
+  dirk: 1 de Beste Vloeibare zeep 1.38
+  lidl: Handzeep 1.04
+  aldi: -
+  hoogvliet: G'woon Vloeibare zeep 1.41
+  dekamarkt: G'woon Vloeibare zeep 1.45
+  vomar: G'woon Vloeibare Zeep 1.38
+  spar: g'woon vloeibare zeep 1.95
+  poiesz: Isabel Handzeep 0.95
+middel voor de vaatwasser
+  ah: AH Classic vaatwastablet 3.75
+  jumbo: Jumbo All in One Vaatwastabletten 40 x 19g 1.69
+  plus: PLUS Vaatwastabletten all-in-one 1.89
+  dirk: 1 de Beste Vaatwastabletten classic 3.35
+  lidl: W5 Vaatwastabletten all in one lemon 3.59
+  aldi: Power Force Vaatwastabletten all-in-1 1.69
+  hoogvliet: G'woon Vaatwastabletten all-in-one 1.69
+  dekamarkt: G'woon Vaatwastabletten all-in 1 1.69
+  vomar: G'woon Vaatwastabletten All In 1 1.69
+  spar: g'woon vaatwastabletten all-in one 1.99
+  poiesz: g'woon All-in-One Vaatwastabletten 2.1
+melk zonder lactose
+  ah: AH Lactosevrije houdbare halfvolle melk 1.39
+  jumbo: Jumbo Lactosevrije Houdbare Halfvolle Melk 1 L 1.25
+  plus: Melkan Lactosevrije halfvolle melk 1.25
+  dirk: Melkan Houdbare melk halfvol lactosevrij 1.23
+  lidl: Houdbare lactosevrije melk 1.23
+  aldi: Milsani Lactosevrije halfvolle houdbare melk 1.24
+  hoogvliet: Melkan Houdbare lactosevrije halfvolle melk 1.25
+  dekamarkt: Melkan Houdbare melk halfvol lactosevrij 1.24
+  vomar: Melkan Hb Melk Lactosevrij 1.23
+  spar: Arla melk halfvol lactosevrij 2.15
+  poiesz: Melkan Houdbare Lactosevrije Halfvolle Melk 1.31
+brood zonder gluten
+  ah: AH Glutenvrij Wit brood half 3.59
+  jumbo: Yam - Desem Brood Glutenvrij 600g 5.85
+  plus: Yam Feestbrood glutenvrij 4.49
+  dirk: Schär Knackebrood donkerbruin glutenvrij 2.09
+  lidl: Glutenvrij brood 1.99
+  aldi: -
+  hoogvliet: G'woon Glutenvrije brood wit 2.82
+  dekamarkt: Schär Knackebrood donkerbruin glutenvrij 2.17
+  vomar: -
+  spar: -
+  poiesz: Gwoon Brood Wit glutenvrij 1.99
+cola zonder suiker
+  ah: Coca-Cola Zero sugar 2.49
+  jumbo: Jumbo Cola Zero Sugar 1,5 L 0.85
+  plus: PLUS Cola zero 0.85
+  dirk: 1 de Beste Cola zero 0.84
+  lidl: Coca Cola zero 2.15
+  aldi: River Cola zero 0.87
+  hoogvliet: G'woon Cola zero 0.87
+  dekamarkt: G'woon Cola zero 0.85
+  vomar: G'woon Cola Zero Fles 0.85
+  spar: g'woon cola zero 0.95
+  poiesz: g'woon Cola Zero 0.89
+koekjes voor bij de koffie
+  ah: ~AH Haverkoekjes naturel 1.15
+  jumbo: Jumbo Koffiekoeken 250 g 1.39
+  plus: PLUS Koffiekoeken 1.39
+  dirk: ~1 de Beste Roomboter koekjes assorti 1.71
+  lidl: Koffiekoeken 1.99
+  aldi: Biscotto Jode- of koffiekoeken 1.99
+  hoogvliet: ~G'woon Speculoos koekjes 0.99
+  dekamarkt: ~Céréal Kokoskoekjes 3.69
+  vomar: ~G'woon Haverkoekjes Naturel 1.12
+  spar: g'woon Koffiekoek 1.99
+  poiesz: Patria Koffiekoekjes 1
+snoep voor halloween
+  ah: ~AH Strooisnoep 2.79
+  jumbo: ~Red Band Zoete Aardbeien Zoet Snoep 180g 1.89
+  plus: ~PLUS Snoep Banana Schuim 2.27
+  dirk: ~Look O Look Eetpapier Uitdeel snoep Zak 2.09
+  lidl: ~Haribo chr.mas snoep 1.49
+  aldi: ~Sweet-Land Zacht snoep 1.49
+  hoogvliet: ~Red Band Schatkistjes snoep uitdeelverpakking 2.64
+  dekamarkt: ~Look O Look Eetpapier Uitdeel snoep Zak 2.25
+  vomar: ~Red Band Schatkistjes 2.29
+  spar: Trendy Candy snoep cadeau halloween 9.99
+  poiesz: ~Red Band Zoete Paddenstoelen Zacht Snoep 1.82
+zoute chips
+  ah: AH Tortilla chips naturel 0.79
+  jumbo: Jumbo Chips Naturel 250 g 0.89
+  plus: PLUS Chips naturel 0.95
+  dirk: 1 de Beste Chips naturel 0.78
+  lidl: Ribbelchips naturel 1.05
+  aldi: Sun Snacks Chips naturel 0.85
+  hoogvliet: G'woon Chips naturel 0.89
+  dekamarkt: G'woon Chips naturel 0.79
+  vomar: G'woon Chips Naturel 0.79
+  spar: g'woon chips naturel 1.09
+  poiesz: g'woon Naturel Chips 1.25
+lekkere kaas
+  ah: AH Goudse jong 30+ stuk 6.76
+  jumbo: Goudse Kaas Jong 48+ Plakken 400 g 3.59
+  plus: Zuivelmeester Goudse jong 48+ plakken 3.59
+  dirk: Kroon van Holland Oude kaas 48+ stuk 8.39
+  lidl: Milbona Goudse kaas jong belegen stuk 3.99
+  aldi: Molenland Goudse kaas jong 48+ plakken 3.59
+  hoogvliet: Hoogvliet Jong belegen 30+ 3.99
+  dekamarkt: Kaasmeester Jonge kaas 48+ plakken 3.55
+  vomar: Zuivelmeester Jong Plak 3.55
+  spar: Zuivelmeester kaas jong 48+ stuk 5.99
+  poiesz: Noordertrots Jonge 48+ 6.59
+koude thee
+  ah: AH Ice tea original met koolzuur 1.05
+  jumbo: Jumbo Green Ice Tea Pure 1,5 L 1.19
+  plus: PLUS IJsthee citroen Fairtrade 1.29
+  dirk: 1 de Beste Ice tea 0.98
+  lidl: IJsthee citroen 1.09
+  aldi: River Ice tea citroen 1.12
+  hoogvliet: G'woon IJsthee groen 1.27
+  dekamarkt: G'woon Ijsthee sparkling 0.99
+  vomar: G'woon Ijsthee Koolzuur Fles 0.98
+  spar: g'woon ijsthee regular 1.35
+  poiesz: g'woon IJsthee Regular 1.39
+warme worst
+  ah: ~AH Gelderse gekookte worst 3.19
+  jumbo: ~Leverworst 500 g 1.19
+  plus: ~Verberghe Leverworst 1.19
+  dirk: ~1 de Beste Knakworst 1.24
+  lidl: ~Slagersleverworst 1.19
+  aldi: ~Leverworst 1.25
+  hoogvliet: ~Verberghe Leverworst 1.19
+  dekamarkt: ~Verberghe Leverworst recht 1.25
+  vomar: ~Verberghe Leverworst 1.19
+  spar: ~Verberghe Verberghe Leverworst 1.45
+  poiesz: ~Verberghe leverworst recht hybride BLK1* 1.59
+witte vis
+  ah: AH Koolvisfilet 2.69
+  jumbo: Jumbo Pangasiusfilet Vriesvers 675 g 3.39
+  plus: PLUS Pangasius 2.45
+  dirk: Vis Marine Pangasiusfilet 1.99
+  lidl: Blue planet pangasiusfilet 2.69
+  aldi: -
+  hoogvliet: Vis Marine Pangasiusfilet 2.04
+  dekamarkt: Vis Marine Pangasiusfilet 2.49
+  vomar: Vismarine Pangasiusfilet 1.99
+  spar: Vis Marine pangasius filets 2.69
+  poiesz: Vis Marine Pangasius Filets 2.49
+groene appels
+  ah: AH Granny Smith schaal 2.79
+  jumbo: Jumbo Granny Smith Appels 4 Stuks 3.19
+  plus: PLUS Handappels Granny Smith 3.19
+  dirk: 1 de Beste Granny smith 3.69
+  lidl: Granny Smith verpakt 2.89
+  aldi: Granny Smith appels 2.89
+  hoogvliet: Granny smith appels op schaal 2.99
+  dekamarkt: Dubbelfrisss Zure Mat & Groene Appel 1kcal 2.85
+  vomar: Granny-smith appelen los. 2.79
+  spar: Granny Smith appel 3.59
+  poiesz: Granny Smith 3.19
+zoete appels
+  ah: AH Zoete kleine appeltjes 2.99
+  jumbo: Jumbo Friszoet & Sappig Elstar Voordeel 1,5 kg 2.75
+  plus: PLUS Handappels Elstar 2.19
+  dirk: Royal gala 1.99
+  lidl: Appel Elstar tas 2.19
+  aldi: Elstar appels 1.99
+  hoogvliet: Streek Elstar appels 2.79
+  dekamarkt: Hollandse Elstar 2.19
+  vomar: Elstar tas appelen 1,5kg. 2.19
+  spar: Elstar appels 3.19
+  poiesz: Elstar appels 2.19
+grote tomaten
+  ah: AH Vleestomaten 1.39
+  jumbo: Jumbo Biologische Trostomaten 500 g 2.99
+  plus: PLUS Trostomaten 1.49
+  dirk: Trostomaten los 1.9
+  lidl: Trostomaten 1.98
+  aldi: Trostomaten 1.99
+  hoogvliet: Bio+ Biologische trostomaten 2.49
+  dekamarkt: Trostomaten los 1.98
+  vomar: Trostomaten Los 1.08
+  spar: trostomaten 0.41
+  poiesz: Trostomaten 1.79
+kleine tomaatjes
+  ah: AH Cherrytomaten 1.05
+  jumbo: Jumbo Cherry Tomaten 250 g 0.99
+  plus: PLUS Cherrytomaten 1.29
+  dirk: Cherry tomaten 0.95
+  lidl: Cherrytomaten 0.92
+  aldi: Cherrytomaten 0.99
+  hoogvliet: Cherry tomaten 0.99
+  dekamarkt: Cherry tomaten 0.92
+  vomar: Cherrytomaten 0.92
+  spar: cherry tomaten 1.19
+  poiesz: Cherrytomaten 1.09
+verse basilicum
+  ah: AH Basilicum 1.19
+  jumbo: Jumbo Basilicum 25 g 1.35
+  plus: Neutraal Basilicum zakje 0.89
+  dirk: Basilicum 0.79
+  lidl: Bio basilicum in pot 1.89
+  aldi: Basilicum in pot 1.89
+  hoogvliet: ~Verse basilicum 0.85
+  dekamarkt: Basilicum grote pot 1.89
+  vomar: Basilicum 0.74
+  spar: basilicum 0.99
+  poiesz: Basilicum Vers 1
+gedroogde tomaatjes
+  ah: AH Semi zongedroogde tomaten 2.49
+  jumbo: Jumbo Tomaten Zongedroogd 280 g 1.59
+  plus: PLUS Zongedroogde Tomaten op olie 1.59
+  dirk: ~Trostomaten los 1.9
+  lidl: Gedroogde tomaten 1.69
+  aldi: All Seasons Zongedroogde tomaten 1.25
+  hoogvliet: G'woon Zongedroogde tomaten 1.28
+  dekamarkt: G'woon Zongedroogde tomaten 1.49
+  vomar: G'woon Zongedroogde Tomaten 1.39
+  spar: Baktat Gedroogde Tomaten In Olie 3.59
+  poiesz: g'woon Zongedroogde Tomaten 1.99
+gebakken vis
+  ah: ~AH Koolvisfilet 2.69
+  jumbo: ~Jumbo Pangasiusfilet Vriesvers 675 g 3.39
+  plus: ~PLUS Pangasius 2.45
+  dirk: Vis Marine Kibbeling voorgebakken 2.95
+  lidl: ~Blue planet pangasiusfilet 2.69
+  aldi: -
+  hoogvliet: ~Vis Marine Pangasiusfilet 2.04
+  dekamarkt: Vis Marine Kibbeling voorgebakken 2.95
+  vomar: ~Vismarine Pangasiusfilet 1.99
+  spar: ~Vis Marine pangasius filets 2.69
+  poiesz: ~Vis Marine Pangasius Filets 2.49
+gekookte ham
+  ah: ~AH Schouderham 1.79
+  jumbo: ~Schouderham 175 g 1.29
+  plus: ~PLUS Schouderham 1.49
+  dirk: ~Landerij Schouderham 0.99
+  lidl: Gekookte ham in blik 1.79
+  aldi: ~Schouderham 1.19
+  hoogvliet: ~Slagers kwaliteit Schouderham 1.01
+  dekamarkt: ~DekaVers Schouderham 1.95
+  vomar: ~Schouderham 1.32
+  spar: ~Slagerskwaliteit Slagerskwaliteit Schouderham 1.69
+  poiesz: ~Slagerskwaliteit schouderham 1.69
+gemalen kaas
+  ah: AH Tex-mex geraspte kaas 2.79
+  jumbo: Rasp Mild 48+ Kaas 250 g 2.56
+  plus: Zuivelmeester Mild 48+ rasp 2.09
+  dirk: 1 de Beste Jong belegen rasp goudse 30+ 1.91
+  lidl: Rasp kaas jong bel. 2.56
+  aldi: Goudse kaas mild 48+ geraspt 1.99
+  hoogvliet: Zuivelmeester Geraspt mild 48+ 1.9
+  dekamarkt: Zuivelmeester Geraspte kaas mild 48+ 1.99
+  vomar: Noordwoudse Jong Belegen Geraspt 2.49
+  spar: Zuivelmeester kaas geraspt milde goudse 48+ 2.19
+  poiesz: Uniekaas geraspte kaas belegen 2.13
+gesneden witte kool
+  ah: -
+  jumbo: Jumbo Biologisch Gesneden Witte Kool 300 g 1.99
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+gesneden prei
+  ah: AH Fijngesneden prei 1.09
+  jumbo: Jumbo Gesneden Prei 400 g 2.09
+  plus: PLUS Prei fijngesneden 1.19
+  dirk: ~Prei 0.49
+  lidl: ~Prei 0.49
+  aldi: Daylicious Gesneden prei 0.99
+  hoogvliet: ~Prei 0.59
+  dekamarkt: ~Prei 0.59
+  vomar: ~Prei Fijn 0.99
+  spar: ~prei stuk 0.75
+  poiesz: Fijn gesneden prei 1.2
+kant en klare salade
+  ah: AH Basis maaltijdsalade gegrilde kip 3.39
+  jumbo: Jumbo Maaltijdsalade Gegrilde Kip 450 g 3.29
+  plus: PLUS Basismaaltijdsalade Gegrilde Kip 3.19
+  dirk: 1 de Beste Maaltijdsalade tonijn 3.89
+  lidl: Chef Select Maaltijdsalade gegrilde kip 3.19
+  aldi: Daylicious Mozzarella maaltijdsalade 4.29
+  hoogvliet: Maaltijdsalade kip 3.29
+  dekamarkt: Maaltijdsalade gerookte kip 5.39
+  vomar: Maaltijdsalade Gegrilde Kip 3.19
+  spar: Spar maaltijdsalade gegrilde kip 3.99
+  poiesz: Maaltijdsalade Gegrilde Kip 3.7
+magnetron popcorn
+  ah: AH Magnetron Popcorn Zout 1.99
+  jumbo: Jumbo Magnetron Popcorn Zoet 3 x 90 g 1.99
+  plus: American Popcorn zoet magnetron 3-pack 2.21
+  dirk: ~1 de Beste Popcorn zoet 0.86
+  lidl: Magnetron popcorn 1.19
+  aldi: ~Sun Snacks Zoute popcorn 0.89
+  hoogvliet: Jimmy's Magnetron popcorn zoet 1.99
+  dekamarkt: ~G'woon Popcorn zoet 0.87
+  vomar: ~G'woon Popcorn Zoet 0.86
+  spar: ~g'woon popcorn zoet 1.05
+  poiesz: ~g'woon Popcorn Zoet 1.16
+diepvries patat
+  ah: AH Krokante friet 1.69
+  jumbo: Jumbo Franse Frites 1 kg 1.45
+  plus: PLUS Mini frites 1.45
+  dirk: 1 de Beste Pommes frites 1.47
+  lidl: Patat frites 1.47
+  aldi: Trader Joe's Dun gesneden friet 1.47
+  hoogvliet: G'woon Mini frites 1.44
+  dekamarkt: G'woon Franse friet 1.45
+  vomar: G'woon Franse Friet 1.44
+  spar: g'woon mini frites 1.55
+  poiesz: g'woon Mini Friet 1.79
+bevroren vis
+  ah: AH Koolvisfilet 2.69
+  jumbo: Jumbo Pangasiusfilet Vriesvers 675 g 3.39
+  plus: PLUS Pangasius 2.45
+  dirk: Vis Marine Pangasiusfilet 1.99
+  lidl: Ocean Sea Gepaneerde Alaska koolvis 5.99
+  aldi: -
+  hoogvliet: Vis Marine Koolvisfilets 2.79
+  dekamarkt: Vis Marine Pangasiusfilet 2.49
+  vomar: Vismarine Pangasiusfilet 1.99
+  spar: Vis Marine pangasius filets 2.69
+  poiesz: Vis Marine Pangasius Filets 2.49
+turkse yoghurt
+  ah: De Zaanse Hoeve Yoghurt Turkse stijl 2.39
+  jumbo: Jumbo Yoghurt Turkse Stijl Naturel 10% Vet 1 kg 2.39
+  plus: Melkan Turkse stijl yoghurt 8% vet 2.39
+  dirk: Melkan Yoghurt turkse stijl 8% vet 2.25
+  lidl: Turkse yoghurt 2.25
+  aldi: ~Milsani Magere yoghurt 0.73
+  hoogvliet: Melkan Yoghurt Turkse stijl 2.31
+  dekamarkt: Melkan Yoghurt turkse stijl 8% vet 2.25
+  vomar: Melkan Turkse Yoghurt 8% 2.25
+  spar: Melkan yoghurt turkse stijl 8% 2.69
+  poiesz: ~Zuivelmeester Magere Yoghurt 0.86
+marokkaanse olijven
+  ah: ~AH Zwarte olijven plakjes 1.09
+  jumbo: ~Jumbo Olijven Groen Plakjes 220 g 1.39
+  plus: ~PLUS Groene olijven schijfjes 1.27
+  dirk: ~Manzanilla Groene olijven zonder pit 1.05
+  lidl: ~Groene olijven 2.07
+  aldi: ~Spaanse olijven 1.59
+  hoogvliet: ~G'woon Groene olijven 1.08
+  dekamarkt: ~G'woon Groene olijven schijfjes 1.09
+  vomar: ~G'woon Groene Olijven Schijfjes 1.09
+  spar: ~g'woon zwarte olijven schijfjes 1.59
+  poiesz: ~g'woon Zwarte Olijven Schijfjes 1.33
+griekse yoghurt 10 procent
+  ah: ~De Zaanse Hoeve Magere yoghurt 0.85
+  jumbo: ~Magere yoghurt 1 L 0.75
+  plus: ~Zuivelmeester Magere yoghurt 0.89
+  dirk: ~1 de Beste Magere yoghurt 0.73
+  lidl: ~Magere yoghurt 0.73
+  aldi: ~Milsani Magere yoghurt 0.73
+  hoogvliet: ~Zuivelmeester Magere yoghurt 0.73
+  dekamarkt: ~Zuivelmeester Magere yoghurt 0.74
+  vomar: ~Melkan Yoghurt Mager 0.74
+  spar: ~Melkan yoghurt mager 1.45
+  poiesz: ~Zuivelmeester Magere Yoghurt 0.86
+italiaanse ham
+  ah: AH Excellent Prosciutto affumicato 3.69
+  jumbo: Jumbo Prosciutto Crudo 100 g 3.39
+  plus: PLUS Parmaham 3.37
+  dirk: Casa Modena Parmaham 2.99
+  lidl: Prosciutto 3.29
+  aldi: Parmaham gesneden 2.92
+  hoogvliet: Montorsi Prosciutto Parma 2.95
+  dekamarkt: Casa Modena Parmaham 2.55
+  vomar: Casa Modena Parmaham 2.55
+  spar: Montorsi Montorsi Prosciutto Crudo 3.29
+  poiesz: Montosori Originale Parmaham 3.49
+indische kruiden
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: Indische kruiden 1.99
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+mexicaanse wraps
+  ah: ~AH Tortilla naturel wraps large 6 stuks 0.95
+  jumbo: Honig Mexicaanse Wraps 265g 4.59
+  plus: Honig Maaltijdpakket mexicaanse Wraps 4.59
+  dirk: Honig Maaltijdpakket mexicaanse wraps 4.29
+  lidl: Tortilla Mexicaans 3.49
+  aldi: ~Trader Joe's Volkoren tortilla wraps 0.95
+  hoogvliet: ~Banderos Tortilla large 0.93
+  dekamarkt: Honig Maaltijdpakket mexicaanse wraps 4.45
+  vomar: Honig Mexicaanse Wraps 4.29
+  spar: ~Spar Wraps Klein 1.15
+  poiesz: Honig Maaltijdpakket Mexicaanse Wraps 4.84
+hollandse kaas
+  ah: AH Goudse jong 30+ stuk 6.76
+  jumbo: Goudse Kaas Jong 48+ Plakken 400 g 3.59
+  plus: Zuivelmeester Goudse jong 48+ plakken 3.59
+  dirk: 1 de Beste Goudse jong 48+ plakken 3.55
+  lidl: Milbona Goudse kaas jong belegen stuk 3.99
+  aldi: Molenland Goudse kaas jong 48+ plakken 3.59
+  hoogvliet: Hoogvliet Jong belegen 30+ 3.99
+  dekamarkt: Kaasmeester Jonge kaas 48+ plakken 3.55
+  vomar: Zuivelmeester Jong Plak 3.55
+  spar: Zuivelmeester kaas jong 48+ stuk 5.99
+  poiesz: Noordertrots Jonge 48+ 6.59
+franse kaas
+  ah: AH Camembert 1.95
+  jumbo: Jumbo C'est la Brie Roombrie 60+ 200 g 1.99
+  plus: Melkan Camembert 50+ 240 gram 1.75
+  dirk: Fraiche d'Or Brie pointe 1.18
+  lidl: Franse brie 1.19
+  aldi: Roi De Trefle Brie 60+ 1.19
+  hoogvliet: Fraiche d`or Brie 60+ 1.18
+  dekamarkt: Fraiche d'Or Brie pointe 1.19
+  vomar: Fraiche Brie 60+ 1.19
+  spar: Melkan camembert 1.99
+  poiesz: Fraîche d'Or Brie 1.43
+halal knakworst
+  ah: -
+  jumbo: Efendi Kip Hot Dogs Knakworst Halal 550g 2.99
+  plus: Wahid Kip knakworst blik 2.89
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+halal salami
+  ah: -
+  jumbo: Wahid Kalkoensalami 100 g 2.49
+  plus: Wahid Kalkoensalami 2.49
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: Wahid Kalkoensalami 2.39
+  vomar: -
+  spar: Wahid kalkoensalami 2.79
+  poiesz: -
+halal burgers
+  ah: Mekkafood 4 crispy chicken burger 4.49
+  jumbo: Mekkafood Burger 12 x 65 g 3.99
+  plus: Mekkafood Burgers 3.99
+  dirk: Mekkafood Crispy chicken burger 4.29
+  lidl: -
+  aldi: -
+  hoogvliet: Mekkafood Kipburger 4.11
+  dekamarkt: Mekkafood Burger 12 st. 3.79
+  vomar: -
+  spar: -
+  poiesz: -
+vegetarische balletjes in saus
+  ah: AH Terra Plantaardige balletjes 1.59
+  jumbo: Vivera Plantaardige Balletjes 200 g 3.19
+  plus: Vivera Balletjes 3.29
+  dirk: Vivera Plantaardige balletjes 2.99
+  lidl: -
+  aldi: -
+  hoogvliet: Vivera Plant balletjes 3.06
+  dekamarkt: Vivera Plantaardige balletjes 3.19
+  vomar: Vivera Balletjes 2.99
+  spar: Vivera vegan balletjes 3.69
+  poiesz: Vivera balletjes 3.19
+vegetarisch beleg
+  ah: Vivera Zachte tofu 3.19
+  jumbo: Vivera Zachte Tofu 550 g 1.99
+  plus: Vivera Tofu 2.29
+  dirk: Vivera Tofu 2.29
+  lidl: Vemondo Vegetarische kaasschnitzel 3.99
+  aldi: My Vay Sojagurt 0.76
+  hoogvliet: Vivera Zachte tofu 1.95
+  dekamarkt: Vivera Tofu 2.29
+  vomar: Vivera Tofu 2.29
+  spar: Unox knaks vegetarisch 4.49
+  poiesz: Unox Knaks Vegetarische Knaks 4.23
+plantaardige kaas
+  ah: AH Terra Plantaardige plakken mild 1.69
+  jumbo: Jumbo Plantaardige Plakken 200 g 1.59
+  plus: Melkan Plantaardige plakken Gouda 1.55
+  dirk: Melkan Plantaardige plakken 1.55
+  lidl: Vegan alternatief voor kaasplakken 1.55
+  aldi: My Vay Plantaardig Goudse kaas plakken 1.59
+  hoogvliet: Melkan Vegan kaaz goudse plakken 1.55
+  dekamarkt: Melkan Plantaardige plakken 1.59
+  vomar: Melkan Vegan Plakken 1.55
+  spar: Melkan plakken plantaardige gouda 1.79
+  poiesz: Melkan plantaardige plakken 1.64
+lactosevrije kaas
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+suikervrije koekjes
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: Damhert Amandelkoekjes Suikervrij 3.38
+suikervrije limonade
+  ah: Slimpie Aardbei siroop 0% suiker 3.49
+  jumbo: Slimpie Aardbei Siroop 650 ml 3.49
+  plus: PLUS Limonadesiroop aardbei zero 3.49
+  dirk: Slimpie Limonadesiroop bosvruchten 2.98
+  lidl: Raak zero siroop 2.68
+  aldi: -
+  hoogvliet: Slimpie Siroop bosvruchten 3.19
+  dekamarkt: Slimpie Limonadesiroop bosvruchten 3.45
+  vomar: Slimpie Siroop Bosvruchten 2.98
+  spar: g'woon siroop 0% suiker aardbei 3.99
+  poiesz: G'woon siroop aardbei 0% suiker 3.58
+caloriearme chips
+  ah: ~AH Chips paprika 0.85
+  jumbo: ~Jumbo Paprika Chips 250 g 0.75
+  plus: ~PLUS Chips naturel 0.95
+  dirk: ~1 de Beste Chips paprika 0.74
+  lidl: ~Paprika chips 0.45
+  aldi: ~Sun Snacks Chips naturel 0.85
+  hoogvliet: ~G'woon Chips naturel 0.89
+  dekamarkt: ~G'woon Chips paprika 0.69
+  vomar: ~G'woon Chips Paprika 0.74
+  spar: ~g'woon chips paprika 0.99
+  poiesz: ~g'woon Chips Paprika 1
+eiwitrijke yoghurt
+  ah: Campina High protein Greek yoghurt 1,5% fat 3.79
+  jumbo: Campina Halfvolle Yoghurt Extra Proteïne 1 L 2.03
+  plus: Campina Extra Proteine Halfvolle Yoghurt 2.15
+  dirk: Melkan Skyr naturel 2.85
+  lidl: Bio Skyr naturel 1.79
+  aldi: Milsani Skyr 2.85
+  hoogvliet: Campina Halfvolle yoghurt proteine 1.99
+  dekamarkt: Melkan Skyr naturel 2.89
+  vomar: Arla Skyr Naturel 3.98
+  spar: Arla Skyr naturel 4.69
+  poiesz: Campina Extra proteine halfvolle yoghurt 2.49
+volkoren wraps
+  ah: AH Tortilla wraps volkoren large 0.95
+  jumbo: Jumbo Large Tortilla Volkoren 6 Stuks 0.95
+  plus: Banderos Volkoren wraps 0.95
+  dirk: Banderos Tortilla wraps volkoren 8 stuks 0.8
+  lidl: Wraps volkoren 0.93
+  aldi: Trader Joe's Volkoren tortilla wraps 0.95
+  hoogvliet: Banderos Tortilla volkoren medium 0.89
+  dekamarkt: Banderos Tortilla wraps volkoren 8 stuks 0.81
+  vomar: Banderos Volkoren Wraps 0.8
+  spar: Spar Wraps Volkoren 1.05
+  poiesz: Banderos Tortilla wraps volkoren 6x25 cm 0.99
+speltcrackers
+  ah: Bolletje Lichte crackers spelt 2.39
+  jumbo: Jumbo Stevige Crackers Spelt 8 Stuks 2.09
+  plus: PLUS Stevige Crackers Spelt 1.59
+  dirk: 1 de Beste Crackers spelt 1.57
+  lidl: Luxe crackers spelt 1.83
+  aldi: ~Goud Gebakken Low carb crackers 1.99
+  hoogvliet: G'woon Speltcrackers 1.61
+  dekamarkt: G'woon Crackers spelt 1.65
+  vomar: G'woon Crackers Spelt 1.57
+  spar: Bolletje lichte crackers spelt 2.65
+  poiesz: Bolletje Lichte Speltcrackers 2.63
+havermelk zonder suiker
+  ah: AH Terra Plantaardige haverdrink ongezoet 1.39
+  jumbo: Jumbo Haverdrink Ongezoet 1 L 1.35
+  plus: -
+  dirk: Bio+ Biologische haverdrink ongezoet plantaardig 1.35
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: Bio+ Biologische haverdrink ongezoet plantaardig 1.35
+  vomar: -
+  spar: Alpro drink haver ongezoet 3.09
+  poiesz: Bio+ Haverdrink Ongezoet 2.39
+amandelmelk ongezoet
+  ah: AH Terra Amandeldrink ongezoet 1.49
+  jumbo: Jumbo Amandeldrink Ongezoet 1L 1.49
+  plus: Melkan Amandeldrink ongezoet 1.49
+  dirk: Melkan Amandeldrink ongezoet 1.48
+  lidl: Amandeldrink ongezoet 1.99
+  aldi: My Vay Amandeldrink ongezoet 1.49
+  hoogvliet: Melkan Amandeldrink ongezoet 1.49
+  dekamarkt: Melkan Amandeldrink ongezoet 1.48
+  vomar: -
+  spar: Alpro amandeldrink amandel ongezoet 3.49
+  poiesz: Melkan Amandeldrink Ongezoet 1.68
+baby melk 1
+  ah: Hero Nutrasense 1 volledige zuigelingenvoeding 0-6m 9.99
+  jumbo: Jumbo 1 Volledige Zuigelingenvoeding 0-6 Maanden 2 x 400 g 9.99
+  plus: Nutrilon 1 Volledige Zuigelingenvoeding 0-6mnd 19.49
+  dirk: Nutrilon 1 Zuigelingenvoeding 0-6 Maanden 18.49
+  lidl: -
+  aldi: -
+  hoogvliet: Bonbébé Standaard 1 zuigelingenvoeding 6.65
+  dekamarkt: Nutrilon 1 Zuigelingenvoeding 0-6 Maanden 19.29
+  vomar: Nutrilon Zuigelingenvoeding 1 18.49
+  spar: Bonbébé zuigelingenvoeding standaard 1 9.99
+  poiesz: Nutrilon tabs 1 volledige zuigelingenvoeding 0-6 maanden 6.49
+kattenbak korrels
+  ah: AH Kattenbakvulling ultra 3.79
+  jumbo: Jumbo Kattenbakvulling Comfort 10 L 5.79
+  plus: Agriselect Kattenbakvulling absorbent 7 liter 1.49
+  dirk: Agriselect Kattenbakkorrels basic grey 1.49
+  lidl: Coshida Kattenbakvulling 3.79
+  aldi: Cachet Kattenbakvulling 2.29
+  hoogvliet: Agriselect Kattenbakkorrels basic 1.53
+  dekamarkt: Agriselect Kattenbakkorrels basic grey 1.49
+  vomar: Agriselect Kattenbakvulling 1.49
+  spar: Agrisele kattenbakvulling 1.85
+  poiesz: Agriselect kattenbakvulling 2
+kattengrit klontvormend
+  ah: AH Kattenbakvulling ultra 3.79
+  jumbo: Jumbo's Kattenbakvulling Ultra 10 L 6.65
+  plus: PLUS Kattenbakvulling ultra klontvormend 6l 4.39
+  dirk: 1 de Beste Kattenbakvulling ultra klontvulling 3.89
+  lidl: ~Coshida Kattenbakvulling 3.79
+  aldi: ~Cachet Kattenbakvulling 2.29
+  hoogvliet: G'woon Kattenbakvulling klontvormend 3.9
+  dekamarkt: G'woon Kattenbakvulling ultra klontvormend 4.19
+  vomar: ~Agriselect Kattenbakvulling 1.49
+  spar: g'woon kattenbakvulling klontvormend hygiëne 4.89
+  poiesz: ~Agriselect kattenbakvulling 2
+batterijtjes klein
+  ah: AH AAA 1,5V batterijen 1.79
+  jumbo: Varta Longlife Power AA 4 Stuks 5.69
+  plus: Powerking Alkaline batterijen AA 1.79
+  dirk: Powerking batterijen AAA 1.75
+  lidl: Duracell AA 2.99
+  aldi: -
+  hoogvliet: Philips AA batterij 4 pack 1.99
+  dekamarkt: Powerking Batterijen alka AA 1.79
+  vomar: Duracell Power Plus Aaa 4 Pack 3.99
+  spar: Powerking Batterijen AA 8 stuks 2.15
+  poiesz: Varta Longlife Power AAA Alkaline 5.69
+lampje e14
+  ah: Majestic Ovenlamp E14 15W 3.19
+  jumbo: ~Philips LED Lamp Mat - 40 W - E27 - warmwit licht 8.19
+  plus: Philips LED buislamp 15W E14 6.59
+  dirk: ~Mini spook led lamp 0.99
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: ~Mini spook led lamp 1.49
+  vomar: -
+  spar: Glow lamp mini lamp e14 5.79
+  poiesz: ~LED Extra koplamp 8.99
+aanmaakblokjes bbq
+  ah: ~AH Aanmaakblokjes wit 1.89
+  jumbo: ~Fire-Up Aanmaakblokjes Wit 32 Stuks 1.49
+  plus: ~Thm Aanmaakblokjes bruin 1.15
+  dirk: -
+  lidl: ~Aanmaakblokjes 0.69
+  aldi: -
+  hoogvliet: ~Flamax Aanmaakblokjes wit 1.43
+  dekamarkt: ~THM Aanmaakblokjes bruin 1.09
+  vomar: -
+  spar: ~Thm aanmaakblokjes bruin 1.35
+  poiesz: ~Aanmaakblokjes Bruin 3.49
+wasmiddel witte was
+  ah: AH Wasmiddel wit 2.29
+  jumbo: Jumbo Waspoeder Wit 30 Wasbeurten 2.79
+  plus: PLUS Waspoeder wit 30sc 3.79
+  dirk: Clean Wash Poeder wasmiddel wit 22 wasbeurten 1.07
+  lidl: Formil Wasmiddel wit 3.99
+  aldi: -
+  hoogvliet: G'woon Waspoeder wit 2.69
+  dekamarkt: Clean Wash Poeder wasmiddel wit 22 wasbeurten 1.19
+  vomar: G'woon Waspoeder Wit 2.69
+  spar: Senzora wasmiddel wit 2.19
+  poiesz: g'woon Wit Waspoeder, 30 Wasbeurten 2.49
+wasmiddel gekleurde was
+  ah: AH Wasmiddel kleur 2.29
+  jumbo: Jumbo Waspoeder Kleur 30 Wasbeurten 1.69
+  plus: PLUS Waspoeder kleur 30sc 4.29
+  dirk: Clean Wash Waspoeder kleur 22 wasbeurten 0.79
+  lidl: Formil Wasmiddel color 4.29
+  aldi: -
+  hoogvliet: G'woon Waspoeder kleur 1.65
+  dekamarkt: Clean Wash Waspoeder kleur 22 wasbeurten 1.19
+  vomar: G'woon Waspoeder Kleur 1.65
+  spar: Senzora wasmiddel kleur 1.35
+  poiesz: g'woon Kleur Waspoeder 30 Wasbeurten 2.49
+wasverzachter blauw
+  ah: ~AH Wasverzachter zacht & fris 1.59
+  jumbo: ~Jumbo Lavendel Zacht Wasverzachter 750 ml 1.69
+  plus: ~PLUS Wasverzachter Morgenfris 80sc 2.15
+  dirk: ~Sofin Wasverzachter flower explosion 45wb 2.49
+  lidl: ~Wasverzachter 1.58
+  aldi: -
+  hoogvliet: ~G'woon Wasverzachter parfumvrij 1.69
+  dekamarkt: ~Neutral Wasverzachter 27 wasbeurten 4.59
+  vomar: ~G'woon Wasverzachter Lavendel 1.49
+  spar: ~g'woon Wasverzachter Morgenfris 1.77
+  poiesz: ~g'woon Lavendel Wasverzachter 30 Wasbeurten 2.19
+allesreiniger citroen
+  ah: AH Eco Allesreiniger citroen 1.19
+  jumbo: Jumbo Allesreiniger Citroen 1,25L 0.59
+  plus: PLUS Allesreiniger citroen 0.59
+  dirk: ~Dettol Allesreiniger spray met citroengeur 3.85
+  lidl: ~Citroenen 1.49
+  aldi: ~Citroenen 1.49
+  hoogvliet: G'woon Allesreiniger citroen 0.59
+  dekamarkt: G'woon Allesreiniger citroen 0.6
+  vomar: G'woon Allesreiniger Citroen 0.59
+  spar: g'woon allesreiniger citroen 0.85
+  poiesz: Dettol Allesreiniger - Sprankelende Citroen 4.72
+gootsteenontstopper
+  ah: Mr Muscle Power gel ontstopper 5.29
+  jumbo: 3G Professioneel Vloeibare Ontstopper 500 ml 3.15
+  plus: 3G Professioneel Power Vloeibare ontstopper 3.15
+  dirk: 3G Professioneel Power ontstopper vloeibaar 3.15
+  lidl: Ontstopper gel 1.99
+  aldi: -
+  hoogvliet: Muscle Vloeibare power gel ontstopper 3.68
+  dekamarkt: 3G Professioneel Power ontstopper vloeibaar 3.15
+  vomar: Muscle Ontstopper 2.59
+  spar: Muscle Ontstopper Voor keuken En Badkamer 3.59
+  poiesz: Mr Muscle Ontstopper 3.77
+vuilniszakjes klein
+  ah: AH Pedaalemmerzakken 25 liter 1.29
+  jumbo: Jumbo Pedaalemmerzakken met Handvat 25 L 50 Stuks 1.15
+  plus: PLUS Pedaalemmerzakken 25L 1.15
+  dirk: Dumil Pedaalemmerzakken 25 liter 1.49
+  lidl: Pedaalemmerzakken 25 L 1.11
+  aldi: Wrapitt Pedaalemmerzakken 30 l 1.89
+  hoogvliet: G'woon Pedaalemmerzakken 25 liter 1.39
+  dekamarkt: G'woon Pedaalemmerzakken 25 liter 1.49
+  vomar: G'woon Pedaalemmerzak 25l 1.19
+  spar: g'woon pedaalemmerzakken 1.69
+  poiesz: g'woon Biologisch Afbreekbare Pedaalemmerzakken 20 Liter 0.6
+folie
+  ah: AH Vershoudfolie 1.09
+  jumbo: Jumbo 3-in-1 Folie 15 Meter 1.39
+  plus: PLUS Vershoudfolie 50m 0.99
+  dirk: 1 de Beste Vershoudfolie 50 meter 0.93
+  lidl: Vershoudfolie 75m 1.32
+  aldi: Power Force Vershoudfolie 1.09
+  hoogvliet: G'woon Vershoudfolie 50 meter 0.95
+  dekamarkt: G'woon Vershoudfolie 50 meter 0.99
+  vomar: G'woon Vershoudfolie 50m 0.93
+  spar: g'woon vershoudfolie 1.19
+  poiesz: g'woon Vershoudfolie 0.77
+aardappelen voor frietjes
+  ah: AH Friet aardappelen 4.99
+  jumbo: Aviko Zoete Aardappel Friet 3.69
+  plus: PLUS Frietaardappelen 2.25
+  dirk: 1 de Beste Friet zoete aardappel 2.75
+  lidl: ~Bio aardappelen 3.49
+  aldi: Potato King Zoete aardappel friet 2.38
+  hoogvliet: G'woon Zoete aardappel friet 2.79
+  dekamarkt: G'woon Friet zoete aardappel 2.79
+  vomar: G'woon Zoete Aardappelfriet 2.79
+  spar: Aviko zoete aardappel friet 4.19
+  poiesz: ~Kruimige voordeel aardappel 2.99
+afwasteil
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+alcoholvrije rosé
+  ah: Free Feather Rosé alcoholvrij 4.29
+  jumbo: Freixenet - Rosé - 0.0% Alcoholvrij - 750ML 7.99
+  plus: -
+  dirk: Simply 0 Rosé alcoholvrij 3.99
+  lidl: -
+  aldi: -
+  hoogvliet: Just O Rose wine alcoholfree 4.09
+  dekamarkt: Simply 0 Rosé alcoholvrij 3.99
+  vomar: -
+  spar: -
+  poiesz: Simply 0 Rosé Alcoholvrij 3.99
+anijszaad
+  ah: Verstegen Anijszaad gemalen 3.59
+  jumbo: Verstegen Anijszaad Gemalen 33 g 3.69
+  plus: ~De Ruijter Anijszaad gestampte muisjes 2.59
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: Verstegen Anijszaad gemalen 3.69
+  dekamarkt: -
+  vomar: Verstegen Strooier Anijszaad 3.65
+  spar: Verstegen anijszaad gemalen 4.19
+  poiesz: Verstegen Anijszaad Gemalen 3.95
+appelsap troebel
+  ah: ~AH Appelsap 1.89
+  jumbo: ~Jumbo Appelsap 1,5 L 1.45
+  plus: PLUS Appelsap troebel 2.99
+  dirk: ~1 de Beste Appelsap 1.4
+  lidl: Appelsap troebel 1.99
+  aldi: ~Rio D'oro Appelsap 1.45
+  hoogvliet: G'woon Appelsap troebel 2.95
+  dekamarkt: ~G'woon Appelsap 1.41
+  vomar: G'woon Appelsap Troebel Fles 2.95
+  spar: ~Surango appelsap 1.69
+  poiesz: g'woon Appelsap Troebel 2.28
+asbakje
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+avondmaaltijd voor 1 persoon
+  ah: AH Airfryermaaltijd mac & cheese 6.29
+  jumbo: Aviko Maaltijdpannetje Malse Kip 450 g 3.99
+  plus: Aviko Maaltijdpannetje Runderreepjes 3.99
+  dirk: -
+  lidl: Aziatische maaltijd. 3.49
+  aldi: Asia Green Garden Indiase maaltijd 2.59
+  hoogvliet: Aviko Maaltijdpannetje Runderreepjes 4.11
+  dekamarkt: Maaltijd tjauw min 4.69
+  vomar: -
+  spar: Aviko maaltijdpannetje runderreepjes 4.49
+  poiesz: Aviko Maaltijdpannetje Malse Kip 4.49
+babypoeder
+  ah: -
+  jumbo: -
+  plus: Naif babypoeder 9.99
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+bakmix brownies
+  ah: ~AH Brownie karamel-zeezout 3.99
+  jumbo: ~Dr. Oetker Brownies choco bakmix 360g 2.29
+  plus: Dr. Oetker Brookies brownie & cookie bakmix 3.59
+  dirk: -
+  lidl: ~Mini-brownies 1.79
+  aldi: Albona Bakmix voor brownies 1.79
+  hoogvliet: ~G'woon Brownies 1.83
+  dekamarkt: ~G'woon Brownies 1.95
+  vomar: ~G'woon Brownies 1.79
+  spar: ~g'woon brownie 2.25
+  poiesz: ~Dr .Oetker Brownies Choco bakmix 2.52
+balsamico crème
+  ah: -
+  jumbo: Ponti Creme met Aceto Balsamico di Modena 250g 3.99
+  plus: -
+  dirk: -
+  lidl: Balsamico crème 1.99
+  aldi: Cucina Balsamicocrème 1.49
+  hoogvliet: -
+  dekamarkt: Bertolli Crema di balsamico 3.95
+  vomar: De Nigris Balsamico Glaze 2.99
+  spar: -
+  poiesz: -
+bami goreng maaltijd
+  ah: ~AH Bami goreng 3.99
+  jumbo: ~Jumbo Bami Goreng 1KG 3.85
+  plus: Uit de keuken van PLUS Bami Goreng kip broccoli taugé 7.21
+  dirk: ~Prima Bami goreng 3.79
+  lidl: ~Boemboe bami goreng 0.99
+  aldi: ~Asia Green Garden Bami goreng 3.85
+  hoogvliet: ~Daily Chef Bami goreng 6.1
+  dekamarkt: ~Golden Fresh Bami goreng 3.85
+  vomar: ~Golden Fresh Bami Goreng 3.79
+  spar: ~Daily Chef bami goreng 6.59
+  poiesz: ~Golden Fresh Bami Goreng 3.99
+bessensap
+  ah: Hero Betuwe bessen sap rode bes 3.29
+  jumbo: Hero Betuwe Bessen Sap Rode Bes 0,25 L 3.69
+  plus: Hero Betuwe Bessensap Rode bes 3.69
+  dirk: Betuwe Bessensap zwarte bes en bosbes 3.35
+  lidl: ~Sinaasappelsap 1,5l 0.99
+  aldi: ~Rio D'oro Sinaasappelsap 1.39
+  hoogvliet: Betuwe Bessensap rode bes 3.69
+  dekamarkt: Betuwe Bessensap rode bes 3.59
+  vomar: Betuwe Bosbessensap 3.35
+  spar: Betuwe Rode Bessensap 4.19
+  poiesz: Betuwe bessensap 3.69
+beschuit met muisjes
+  ah: ~AH Beschuit naturel 0.59
+  jumbo: ~Jumbo Beschuit Naturel 13 Stuks 0.59
+  plus: ~PLUS Beschuit naturel 0.59
+  dirk: ~1 de Beste Beschuit naturel 0.44
+  lidl: ~Beschuit naturel 0.45
+  aldi: -
+  hoogvliet: ~G'woon Beschuit naturel 0.44
+  dekamarkt: ~G'woon Beschuit naturel 13 stuks 0.55
+  vomar: ~G'woon Beschuit Naturel 0.44
+  spar: ~g'woon beschuit naturel 0.69
+  poiesz: ~g'woon Naturel Beschuit 0.55
+biologische bananen
+  ah: AH Biologisch Fairtrade bananen 2.25
+  jumbo: Fairtrade Bio Bananen 2.19
+  plus: Biologisch PLUS Bananen 2.49
+  dirk: Bio fairtrade bananen 1.99
+  lidl: Bio bananen 2.19
+  aldi: ~Bananen 1.19
+  hoogvliet: Bio+ Biologische bananen 1.99
+  dekamarkt: Bio fairtrade bananen 2.29
+  vomar: Bio+ bananen 1.99
+  spar: Bio+ bio bananen 2.59
+  poiesz: Bio+ Biologische Bananen 2.49
+blikje tonijn in water
+  ah: Statesman Tonijn stukken in water 1.35
+  jumbo: Ribeira Tonijnstukken in Water 160 g 1.59
+  plus: Statesman Tonijnstukken MSC in water 1.59
+  dirk: Statesman Tonijnstukken in water 1.47
+  lidl: Tonijn in water MSC, 2.79
+  aldi: ~Golden Seafood Tonijn in olijfolie 2.39
+  hoogvliet: Statesman Tonijnstukken in water 1.51
+  dekamarkt: Statesman Tonijnstukken in water 1.45
+  vomar: Deep Blue Tonijnstukken Water 1.33
+  spar: Statesman Statesman Tonijnstukken MSC in Water 1.69
+  poiesz: Statesman Tonijnstukken in water blik 1.69
+blikje kikkererwten
+  ah: AH Terra Kikkererwten 0.99
+  jumbo: Jumbo Biologische Kikkererwten 405 g 1.09
+  plus: PLUS Kikkererwten 0.89
+  dirk: 1 de Beste Kikkererwten 0.81
+  lidl: Kikkererwten 0.62
+  aldi: All Seasons Kikkererwten 0.99
+  hoogvliet: G'woon Kikkererwten 0.83
+  dekamarkt: G'woon Kikkererwten 0.81
+  vomar: G'woon Kikkererwten 0.81
+  spar: g'woon kikkererwten 1.09
+  poiesz: g'woon Kikkererwten 1
+bloem voor brood bakken
+  ah: AH Tarwebloem 0.85
+  jumbo: Tarwebloem 1 kg 0.85
+  plus: PLUS Tarwebloem 0.85
+  dirk: 1 de Beste Patentbloem 0.8
+  lidl: Belbake Tarwebloem 1.39
+  aldi: Albona Fijngemalen patentbloem 0.8
+  hoogvliet: G'woon Tarwebloem 0.8
+  dekamarkt: Koopmans Kristalbloem patent 1.09
+  vomar: G'woon Patentbloem 0.82
+  spar: g'woon tarwebloem 0.95
+  poiesz: G'woon Tarwebloem 0.89
+bloemkool diepvries
+  ah: ~AH Kleine bloemkool 1.59
+  jumbo: Jumbo Bloemkool Roosjes Voordeelverpakking 750 g 1.72
+  plus: Iglo Crème de la crème Bloemkool 3.49
+  dirk: ~Bonduelle Bloemkoolroosjes 2.19
+  lidl: ~DV brocc / bloemkool 1.71
+  aldi: ~All Seasons Broccoli of bloemkool 2.32
+  hoogvliet: G'woon Bloemkool 1.83
+  dekamarkt: G'woon Bloemkool 1.85
+  vomar: G'woon Bloemkool 1.85
+  spar: ~Bonduelle bloemkoolroosjes 2.65
+  poiesz: Iglo Creme de la creme Bloemkool 3.69
+boerenyoghurt
+  ah: Den Eelder Boeren milde halfvolle yoghurt 1.89
+  jumbo: Den Eelder Boeren Milde Halfvolle Yoghurt 1 L 1.89
+  plus: Den Eelder Boeren milde halfvolle yoghurt 1.89
+  dirk: Zuivelhoeve Boern yoghurt aardbei 2.79
+  lidl: ~Magere yoghurt 0.73
+  aldi: ~Milsani Magere yoghurt 0.73
+  hoogvliet: Den Eelder Milde boerenyoghurt 1.89
+  dekamarkt: Den Eelder Boerenyoghurt halfvol 1.85
+  vomar: Zuivelhoeve Boer'n Yoghurt Aardbei 2.79
+  spar: Den Eelder yoghurt boeren halfvol 2.15
+  poiesz: Den Eelder Boeren Halfvolle Yoghurt 1.99
+bolletjes voor bij de soep
+  ah: AH Soepbolletjes krokant 0.59
+  jumbo: Jumbo Naturel Soepbolletjes 125 g 1.08
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: Landleben soepbolletjes 1.99
+  poiesz: -
+bouillon voor kippensoep
+  ah: ~Unox Originele kippensoep 3.49
+  jumbo: ~Jumbo Kippensoep met Vermicelli 800ML 1.35
+  plus: ~PLUS Kippensoep 1.35
+  dirk: ~1 de Beste Heldere kippensoep 1.79
+  lidl: ~Kippensoep in blik 1.15
+  aldi: ~De Hete Ketel Kippensoep 1.19
+  hoogvliet: Knorr Soep drinkbouillon kip met tuinkruiden 1.39
+  dekamarkt: ~Deka's keuken Kippensoep 3.99
+  vomar: ~G'woon Kippensoep 1.19
+  spar: ~g'woon kippensoep 1.49
+  poiesz: ~g'woon Kippensoep 1.4
+broccoli roosjes diepvries
+  ah: Bonduelle Broccoliroosjes 2.35
+  jumbo: Jumbo Broccoli Roosjes 750 g 1.72
+  plus: BIO+ Broccoliroosjes 2.59
+  dirk: Bonduelle Broccoliroosjes 2.25
+  lidl: ~Broccoliroosjes 2.05
+  aldi: ~Daylicious Broccoliroosjes 2.49
+  hoogvliet: Bonduelle Broccoliroosjes 2.32
+  dekamarkt: Bonduelle Broccoliroosjes 2.29
+  vomar: Bonduelle Broccoli Roosjes 2.25
+  spar: Bonduelle Broccoliroosjes 2.69
+  poiesz: g'woon Broccoliroosjes 1.99
+bruine bonen in pot
+  ah: AH Terra Hollandse bruine bonen 1.09
+  jumbo: Jumbo Hollandse Bruine Bonen 680 g 0.95
+  plus: PLUS Bruine bonen 0.95
+  dirk: 1 de Beste Bruine bonen hollands 0.91
+  lidl: Bruine bonen 0.91
+  aldi: All Seasons Bruine bonen 0.95
+  hoogvliet: G'woon Hollandse bruine bonen 0.93
+  dekamarkt: G'woon Bruine bonen hollands 0.95
+  vomar: G'woon Bruine Bonen 0.91
+  spar: g'woon G'woon Hollandse bruine bonen 720ML 1.25
+  poiesz: g'woon Hollandse Bruine Bonen 1.05
+bruine suiker voor pannenkoeken
+  ah: Van Gilse Donkere basterdsuiker 1.39
+  jumbo: Van Gilse Donkere Basterdsuiker 600 g 1.55
+  plus: ~Van Gilse Basterdsuiker donker 1.55
+  dirk: Van Gilse Basterd suiker donker 1.45
+  lidl: -
+  aldi: -
+  hoogvliet: ~Van Gilse Donkere basterdsuiker 1.49
+  dekamarkt: Van Gilse Basterd suiker donker 1.52
+  vomar: Van Gilse Donkere Basterdsuiker 1.45
+  spar: Van Gilse Basterdsuiker Donker 1.75
+  poiesz: Van Gilse Basterdsuiker Donkere 1.67
+cacao voor chocolademelk
+  ah: Blooker Cacaopoeder 4.19
+  jumbo: Jumbo Cacaopoeder 125 g 3.79
+  plus: Fairtrade Original Cacaopoeder 3.99
+  dirk: Krüger Cacaopoeder 3.99
+  lidl: Cacaopoeder 3.49
+  aldi: ~Milsani Yoghurtplezier met cacaobolletjes 1.39
+  hoogvliet: Kruger Cacao poeder 3.99
+  dekamarkt: Krüger Cacaopoeder 3.79
+  vomar: Kruger Cacaopoeder 3.79
+  spar: Kruger cacao poeder 3.69
+  poiesz: Kruger cacaopoeder 6.61
+chocolade zonder melk
+  ah: AH Terra Plantaardige drink chocolade 1.69
+  jumbo: Jumbo Vegan Pure Chocolade Mousse 75 g 1.39
+  plus: ~Almhof Plantaardige chocolademousse 2.79
+  dirk: -
+  lidl: Vegan chocoladereep 1.99
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+chocomel light
+  ah: Chocomel Voordeelpak 0% suiker toegevoegd 3.49
+  jumbo: Chocomel 0% Suiker Toegevoegd 1 L 2.99
+  plus: Chocomel 0% Heerlijk Romig & Rijk 3.79
+  dirk: Chocomel Chocolademelk 0% 2.59
+  lidl: Chocomel 0% 0.99
+  aldi: -
+  hoogvliet: Chocomel 0% 6-pak 4.09
+  dekamarkt: Chocomel Chocolademelk 0% 2.55
+  vomar: Chocomel Romig 0% 6x200ml 3.95
+  spar: Chocomel 0% suiker 4.49
+  poiesz: Chocomel 0% Suiker Toegevoegd 2.72
+cola light grote fles
+  ah: AH Cola light 0.99
+  jumbo: Jumbo - Cola Light - 1,5 L 0.95
+  plus: Coca-Cola Light 2.49
+  dirk: 1 de Beste Cola light 0.94
+  lidl: Cola ZZ/Light 1.21
+  aldi: ~River Cola zero 0.87
+  hoogvliet: Coca-Cola Light 2.34
+  dekamarkt: First Choice Cola light caffeinevrij 1.69
+  vomar: Coca Cola Light Fles 2.34
+  spar: g'woon cola light 1.09
+  poiesz: g'woon Cola Light 0.99
+crackers zonder zout
+  ah: ~AH Sesam crackers 0.99
+  jumbo: ~TUC Original ovengebakken crackers 100 g 0.99
+  plus: ~PLUS Mini crackers naturel 1.49
+  dirk: ~Krit Crackers 0.59
+  lidl: ~Mini crackers 1.47
+  aldi: ~Goud Gebakken Low carb crackers 1.99
+  hoogvliet: ~Tuc Crackers original 0.93
+  dekamarkt: ~G'woon Mini crackers 0.99
+  vomar: ~G'woon Crackers Naturel 0.99
+  spar: ~g'woon crackers mini 1.85
+  poiesz: ~LU TUC Original crackers 1.29
+croutons voor sla
+  ah: AH Soepcroutons naturel 0.75
+  jumbo: Jumbo Croutons Naturel 125 g 1.75
+  plus: Landleben Croutons naturel 1.05
+  dirk: Land Leben Croutons knoflook ui 0.95
+  lidl: Croutons 0.95
+  aldi: -
+  hoogvliet: Landleben Croutons 0.98
+  dekamarkt: Knorr Soepcroutons peterselie 1.25
+  vomar: Landleben Croutons 0.95
+  spar: g'woon g'woon Croutons Naturel 0.99
+  poiesz: Landleben kruidencroutons 1.23
+cup a soup champignon
+  ah: Unox Cup-a-soup champignon ham 2.09
+  jumbo: Knorr Champignon Crème Cup-a-Soup 10 x 175 ml 6.19
+  plus: Knorr Cup-a-Soup Champignon Creme 6.19
+  dirk: Knorr Cup-a-soup champignon creme 3 st. 1.79
+  lidl: -
+  aldi: -
+  hoogvliet: Knorr Cup a soup champignon 1.83
+  dekamarkt: Knorr Cup-a-soup champignon creme 3 st. 1.99
+  vomar: Unox Cup A Soup Champignon 1.79
+  spar: Knorr Cup a Soup Champignon creme 2.39
+  poiesz: ~Knorr Cup-a-Soup Champignon Creme 2.17
+currysaus voor friet
+  ah: Oliehoorn Currysaus 3.79
+  jumbo: Jumbo Currysaus 800ML 1.99
+  plus: PLUS Currysaus 1.99
+  dirk: 1 de Beste curry 1.88
+  lidl: Curry 1.88
+  aldi: Le Gusto Curry ketchup 2.18
+  hoogvliet: G'woon Curry 1.88
+  dekamarkt: G'woon Currysaus 1.89
+  vomar: G'woon Currysaus 1.88
+  spar: g'woon Curry 2.09
+  poiesz: G'woon Curry 2.23
+deo voor mannen
+  ah: Dove Men+care eucalyptus mint deodorant 5.49
+  jumbo: Jumbo Deodorant Fresh Men 150ML 2
+  plus: Derlon deodorant spray for men 1.35
+  dirk: Dove Men deo fresh 2.49
+  lidl: Deo roller men 0.99
+  aldi: Lacura Men Deodorant 1.79
+  hoogvliet: Derlon Deospray for men 2.05
+  dekamarkt: Odorex Deospray men dry protection 4.75
+  vomar: Derlon Deospray Men 1.34
+  spar: ~Vogue deodorant enjoy pafrum 4.99
+  poiesz: Derlon For Men deodorant spray 1.49
+deo voor vrouwen
+  ah: Vogue Deospray extravagant women 4.19
+  jumbo: Vogue Cosmetics Rêve Exotique Parfum Deodorant 150 ml 4.39
+  plus: Derlon deodorant spray sensitive 1.35
+  dirk: Dove Deospray original 2.49
+  lidl: Deospray 1.79
+  aldi: Lacura Deodorant 1.79
+  hoogvliet: Derlon Deospray sensitive 1.49
+  dekamarkt: Dove Deospray original 5.73
+  vomar: Derlon Deospray Sensitive 1.34
+  spar: Vogue deodorant enjoy pafrum 4.99
+  poiesz: Derlon Sensitive Ultra Dry deodorant spray 1.49
+doekjes voor de bril
+  ah: Etos Brilpoetsdoekjes 0.95
+  jumbo: Jumbo Brilpoetsdoekjes Streeploos 30 Stuks 0.95
+  plus: Dumil Vochtige brilpoetsdoekjes 0.95
+  dirk: -
+  lidl: Brilpoetsdoekjes 0.89
+  aldi: -
+  hoogvliet: Dumil Brilpoetsdoekjes 0.93
+  dekamarkt: Dumil Vochtige brillendoekjes 0.85
+  vomar: Dumil Bril Poetsdoekjes 0.85
+  spar: Dumil brilpoetsdoekjes 30 stuks 1.09
+  poiesz: Dumil Brilpoetsdoekje 1.25
+douchegel voor mannen
+  ah: Dove Men+care clean comfort douchegel 3.29
+  jumbo: Palmolive Men Refreshing 3-in-1 douchegel met etherische eucalyptusolie en zeezoutextract 250ml 2.69
+  plus: Derlon Men douchegel 2 in 1 0.99
+  dirk: Fa Douchegel men sport double power 1.49
+  lidl: Axe showergel men 5.99
+  aldi: ~Lacura Shower gel 1.25
+  hoogvliet: Palmolive Showergel men refreshing 2.77
+  dekamarkt: Dove Douchegel men care clean comfort 4.29
+  vomar: Derlon Douchegel Men 2 In 1 1.19
+  spar: Nivea Nivea Douchegel Men Sport 6.29
+  poiesz: Dove Men+Care Cool Fresh showergel 4.67
+een zak wortels
+  ah: AH Winterpeen 1.05
+  jumbo: Jumbo Wortelen 1 kg 1.39
+  plus: PLUS Winterpeen los 1.75
+  dirk: Hollandse Winterpeen 0.98
+  lidl: Wortels 1.29
+  aldi: Wortels 1.29
+  hoogvliet: Bio+ Biologische winterpeen 1.69
+  dekamarkt: Winterpeen verpakt 1.29
+  vomar: Winterpeen Verpakt 1.29
+  spar: winterpeen 1.55
+  poiesz: Winterpeen 1.39
+eieren van vrije uitloop kippen
+  ah: Blije Kip eieren Biologische eieren 3.99
+  jumbo: Blije Kip Eieren Vrije Uitloop 6 Stuks 2.99
+  plus: Blije Kip Kanjers vrije uitloop eieren L/XL 2.99
+  dirk: BLIJE KIP Vrije uitloop eieren bruin l-xl 2.95
+  lidl: ~Kipster scharreleieren 1.99
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+fles olijfolie
+  ah: AH Olijfolie traditioneel 4.12
+  jumbo: Jumbo Olijfolie Mild 500 ml 4.99
+  plus: PLUS Olijfolie Mild 500ML 4.99
+  dirk: Monini Olijfolie classico 3.69
+  lidl: Biologische olijfolie extra 5.99
+  aldi: Bellasan Olijfolie 4.99
+  hoogvliet: G'woon Olijfolie traditioneel 4.89
+  dekamarkt: G'woon Olijfolie mild 4.75
+  vomar: G'woon Olijfolie Mild 4.75
+  spar: g'woon olijfolie traditioneel 5.29
+  poiesz: g'woon Olijfolie Traditioneel 5.29
+frisse yoghurt met fruit
+  ah: ~De Zaanse Hoeve Magere yoghurt 0.85
+  jumbo: ~Magere yoghurt 1 L 0.75
+  plus: ~Zuivelmeester Magere yoghurt 0.89
+  dirk: ~1 de Beste Frisse fruitdrank druif-citroen 1.08
+  lidl: ~Magere yoghurt 0.73
+  aldi: ~Milsani Magere yoghurt 0.73
+  hoogvliet: ~Zuivelmeester Magere yoghurt 0.73
+  dekamarkt: ~Zuivelmeester Magere yoghurt 0.74
+  vomar: ~Melkan Yoghurt Mager 0.74
+  spar: ~Melkan yoghurt mager 1.45
+  poiesz: ~Zuivelmeester Magere Yoghurt 0.86
+geitenmelk
+  ah: Betsie's Volle geitenmelk 1.99
+  jumbo: den Eelder Geitenmelk 0,75 L 1.89
+  plus: Den Eelder Geitenmelk 1.89
+  dirk: Betsies Volle geitenmelk 1.59
+  lidl: -
+  aldi: -
+  hoogvliet: Den Eelder Geiten melk 1.89
+  dekamarkt: Betsies Volle geitenmelk 1.75
+  vomar: Betsie's Geitenmelk 1.69
+  spar: Den Eelder geitenmelk 2.15
+  poiesz: den Eelder Geitenmelk 1.99
+gember thee
+  ah: Zonnatura Groene thee gember 2.59
+  jumbo: Jumbo Groene Thee Gember 20 Stuks 34 g 1.35
+  plus: PLUS Groene thee gember 1.5 gram Fairtrade 1.19
+  dirk: Zonnatura Biologische thee 100% kurkuma gember 2.65
+  lidl: ~Groene thee naturel 0.55
+  aldi: Westminister Gemberthee 1.69
+  hoogvliet: G'woon Groene thee gember 1.39
+  dekamarkt: Zonnatura Biologische kruidenthee groene thee gember 2.59
+  vomar: Bio+ Gember Kurkuma Thee 1.49
+  spar: g'woon groene thee gember 1.39
+  poiesz: ~g'woon Engelse Melange Zwarte Thee 0.27
+gezonde snack
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: ~Gezond tussendoortje snacktomaten 0.99
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+grof zeezout
+  ah: La Baleine Grof zeezout 2.19
+  jumbo: La Baleine Grof Zeezout 1 kg 2.19
+  plus: La Baleine Zeezout grof pak 1000gr 2.19
+  dirk: Ambtman Zeezout grof 1.49
+  lidl: ~Crefée zeezout 1.28
+  aldi: -
+  hoogvliet: Jozo Zeezout grof 2.04
+  dekamarkt: Jozo Zeezout grof 1.99
+  vomar: Antica Salina Zeezout Grof 1.49
+  spar: ~Jozo Kruiden Zeezout 2.35
+  poiesz: JOZO Grof Zeezout 2.26
+groene thee met munt
+  ah: AH Biologisch Groene thee munt 1.79
+  jumbo: Zonnatura Oplosthee Groene Thee, Munt & Kamille 200 g 2.89
+  plus: Zonnatura Oplosthee groen pepermunt bio 2.89
+  dirk: ~1 de Beste Groene thee puur kop 20 zakjes 0.44
+  lidl: ~Groene thee naturel 0.55
+  aldi: ~Westminster Groene Thee 0.65
+  hoogvliet: Lipton Groene thee intense munt 2.94
+  dekamarkt: Zonnatura Oplosthee groene thee munt & kamille 2.59
+  vomar: ~Pickwick Groene Thee 1.87
+  spar: ~g'woon Thee Groen 1
+  poiesz: Zonnatura Oplosthee Groene Thee, Munt & Kamille 3.36
+haver voor pap
+  ah: Melkunie Havermoutpap 1.49
+  jumbo: Melkunie Havermoutpap 500g 1.49
+  plus: Melkunie Havermoutpap 1.49
+  dirk: Melkunie Havermoutpap 1.19
+  lidl: Hollandse havermoutpap 1.49
+  aldi: -
+  hoogvliet: Melkunie Havermoutpap 1.36
+  dekamarkt: Melkunie Havermoutpap 1.25
+  vomar: Melkunie Havermoutpap 1.25
+  spar: Melkunie Havermoutpap 1.55
+  poiesz: Melkunie Havermoutpap 1.39
+havermout fijn
+  ah: AH Volkoren havermout fijne vlokken 0.75
+  jumbo: Jumbo Havermout Fijne Vlokken Volkoren 500 g 0.75
+  plus: BIO+ Havermout fijn 1.19
+  dirk: Bio+ Havermout fijn 1.08
+  lidl: ~Biologisch havermout 1.08
+  aldi: Golden Bridge Fijne volkoren havermout 0.75
+  hoogvliet: G'woon Havermout fijn volkoren 0.75
+  dekamarkt: G'woon Havermout fijn 0.74
+  vomar: Havermout Fijn 1.15
+  spar: g'woon havermout fijn 0.85
+  poiesz: Bio+ Havermout Fijn 1.24
+hondenbrokken voor puppy
+  ah: ~AH Hondenbrokken adult met gevogelte 6.79
+  jumbo: ~Jumbo Hondenbrokken Adult Brokmix Lam 3 kg 5.09
+  plus: ~PLUS Adult hondenbrokken gevogelte-rund 8.49
+  dirk: -
+  lidl: ~Gourmet hondenbrokken 2.69
+  aldi: ~Romeo Hondenbrokken 3.59
+  hoogvliet: ~Best for your friend Hondenbrokken zalm 1,5 kg 7.99
+  dekamarkt: -
+  vomar: ~G'woon Hond Brokken Adult 5.85
+  spar: ~g'woon hondenbrokken 6.99
+  poiesz: ~g'woon Adult Hondenbrokjes 4 smaken 4.65
+honing uit nederland
+  ah: Honinghuis 100% Nederlandse bloemenhoning 8.95
+  jumbo: Jumbo Nederlandse Bloemen Honing 350 g 6.99
+  plus: ~PLUS Heldere bloemenhoning 2.09
+  dirk: ~1 de Beste Honing vloeibaar 1.48
+  lidl: ~Bloemenhoning 2.09
+  aldi: ~Grandessa Vloeibare bloemenhoning 2.13
+  hoogvliet: Wouter's Nederlandse honing 7.99
+  dekamarkt: WOUTER'S Honing nederlands 7.69
+  vomar: ~G'woon Bloemenhoning Fles 2.09
+  spar: ~Spar Honing Bloemen vloeibaar 1.95
+  poiesz: Wouter's zomer honing Nederland 8.03
+ijs met aardbeien
+  ah: AH Roomijs aardbei 2.59
+  jumbo: Ola IJs Festini Aardbei 12 stuks 12 x 50ml 4.49
+  plus: PLUS Roomijs aardbei 2.59
+  dirk: 1 de Beste Roomijs aardbei 2.49
+  lidl: Hertog ijs aardbei m 1.99
+  aldi: ~Mucci Premium ijs 2.49
+  hoogvliet: G'woon Roomijs aardbei 2.49
+  dekamarkt: G'woon Roomijs aardbei 2.49
+  vomar: G'woon Roomijs Aardbei 2.49
+  spar: Ola ijs cornetto aardbei los 2.15
+  poiesz: g'woon Aardbei Roomijs 2.79
+jam zonder pitjes
+  ah: ~AH Extra jam aardbeien 1.09
+  jumbo: ~Jumbo's Extra Jam Aardbei 430 g 0.89
+  plus: ~PLUS Extra aardbeienjam 0.55
+  dirk: ~1 de Beste Jam extra aardbei 0.54
+  lidl: ~Aardbeienjam 0.44
+  aldi: ~Grandessa Abrikozenjam 1.09
+  hoogvliet: ~G'woon Jam aardbei 0.55
+  dekamarkt: ~G'woon Extra jam aardbei 0.49
+  vomar: ~G'woon Aardbeienjam 0.54
+  spar: ~g'woon Aardbei Extra Jam 0.89
+  poiesz: ~g'woon Aardbei Extra Jam 0.79
+jonge kaas geraspt
+  ah: AH Goudse jong 48+ geraspt 3.39
+  jumbo: Jumbo Geraspte Kaas Jong 48+ 175 g 3.39
+  plus: PLUS Goudse geraspte kaas Jong 48+ 3.39
+  dirk: ~1 de Beste Goudse jong 48+ plakken 3.55
+  lidl: Goudse kaas 30+ jong belegen geraspt 2.39
+  aldi: Molenland Goudse kaas jong belegen 30+ geraspt 2.19
+  hoogvliet: Melkan Geraspte kaas jong belegen 30+ 1.99
+  dekamarkt: Melkan Jong belegen 48+ geraspt 2.59
+  vomar: Noordwoudse Jong Belegen Geraspt 2.49
+  spar: Melkan Geraspte kaas Jong belegen 3+ 3.79
+  poiesz: Uniekaas geraspte kaas jong belegen 2.49
+kaas zonder vet
+  ah: ~AH Goudse jong 30+ stuk 6.76
+  jumbo: ~Goudse Kaas Jong 48+ Plakken 400 g 3.59
+  plus: ~Zuivelmeester Goudse jong 48+ plakken 3.59
+  dirk: ~Kroon van Holland Oude kaas 48+ stuk 8.39
+  lidl: ~Milbona Goudse kaas jong belegen stuk 3.99
+  aldi: ~Molenland Goudse kaas jong 48+ plakken 3.59
+  hoogvliet: ~Hoogvliet Jong belegen 30+ 3.99
+  dekamarkt: ~Kaasmeester Jonge kaas 48+ plakken 3.55
+  vomar: ~Zuivelmeester Jong Plak 3.55
+  spar: ~Zuivelmeester kaas jong 48+ stuk 5.99
+  poiesz: ~Noordertrots Jonge 48+ 6.59
+kaas 20 plus
+  ah: AH Jong belegen 20+ plakken 3.29
+  jumbo: ~Goudse Kaas Jong 48+ Plakken 400 g 3.59
+  plus: PLUS Jong 20+ plakken 2.59
+  dirk: ~Kroon van Holland Oude kaas 48+ stuk 8.39
+  lidl: ~Milbona Goudse kaas jong belegen stuk 3.99
+  aldi: ~Molenland Goudse kaas jong 48+ plakken 2.15
+  hoogvliet: ~Hoogvliet Jong belegen 30+ 3.99
+  dekamarkt: ~Kaasmeester Jonge kaas 48+ plakken 3.55
+  vomar: ~Zuivelmeester Jong Plak 3.55
+  spar: ~Zuivelmeester kaas jong 48+ stuk 5.99
+  poiesz: Milner Jong Belegen 20+ 3.18
+kant en klare pannenkoeken
+  ah: Jan Pannenkoeken naturel 3.69
+  jumbo: Jumbo Naturel Pannenkoeken 8 Stuks 2.79
+  plus: Jan Pannenkoeken naturel 2.95
+  dirk: Daily Chef Pannenkoeken naturel 8 stuks 1.89
+  lidl: Pannenkoeken 1.89
+  aldi: Daylicious Pannenkoeken 1.99
+  hoogvliet: Daily Chef Pannenkoeken naturel 1.94
+  dekamarkt: Daily Chef Pannenkoeken naturel 8 stuks 1.99
+  vomar: Daily Chef Naturel Pannenkoeken 1.89
+  spar: Daily Chef pannenkoeken naturel 2.25
+  poiesz: Daily Chef Naturel Pannenkoeken 2.99
+kerriepoeder mild
+  ah: ~Verstegen Kerriepoeder 2.99
+  jumbo: -
+  plus: ~PLUS Kerriepoeder 0.65
+  dirk: ~1 de Beste Kerriepoeder 0.57
+  lidl: -
+  aldi: -
+  hoogvliet: ~G'woon Kerriepoeder 0.58
+  dekamarkt: ~G'woon Kerriepoeder 0.57
+  vomar: ~G'woon Kerrie Poeder 0.57
+  spar: ~Spar Spar Kerriepoeder 0.55
+  poiesz: ~g'woon Kerriepoeder 0.72
+kipfilet voor op brood
+  ah: AH Scharrel gerookte kipfilet 2.99
+  jumbo: Kipfilet Gerookt 175 g 2.89
+  plus: Zandvliet Gerookte Kipfilet 3.59
+  dirk: 1 de Beste Kipfilet gegrild 2.45
+  lidl: Kipfilet gerookt 2.49
+  aldi: Gegrilde kipfilet 2.39
+  hoogvliet: Slagers kwaliteit Scharrel kipfilet naturel 2.39
+  dekamarkt: DekaVers Scharrel kipfilet gerookt 3.07
+  vomar: Slagerskwaliteit Gerookte Kipfilet 2.48
+  spar: Slagerskwaliteit Slagerskwaliteit Kipfilet Scharrel Naturel 3.09
+  poiesz: Slagerskwaliteit kipfilet naturel 2.79
+klontjes suiker
+  ah: AH Suikerklontjes 1.69
+  jumbo: Van Gilse Mini Suikerklontjes 500 g 1.49
+  plus: Van Gilse Mini Suikerklontjes 1.49
+  dirk: Van Gilse Mini suikerklontjes 1.39
+  lidl: Belbake Suikerklontjes 1.75
+  aldi: ~Home Sweet Home Kristalsuiker 0.69
+  hoogvliet: Van Gilse Mini suikerklontjes 1.42
+  dekamarkt: Van Gilse Mini suikerklontjes 1.45
+  vomar: Van Gilse Mini Suikerklontjes 1.39
+  spar: Van Gilse Suikerklontjes Mini 1.75
+  poiesz: Van Gilse Suikerklontjes Mini 1.94
+knoflook gemalen
+  ah: AH Knoflook gemalen 0.75
+  jumbo: Verstegen Knoflookpoeder 50 g 3.69
+  plus: PLUS Knoflookpoeder 0.59
+  dirk: 1 de Beste Knoflookpoeder 0.58
+  lidl: ~Knoflook 1.39
+  aldi: ~Knoflook 0.99
+  hoogvliet: G'woon Knoflookpoeder 0.59
+  dekamarkt: G'woon Knoflookpoeder 0.59
+  vomar: G'woon Knoflookpoeder 0.58
+  spar: Verstegen knoflook poeder 4.19
+  poiesz: g'woon Knoflookpoeder 0.72
+koekjes zonder suiker
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: Damhert Amandelkoekjes Suikervrij 3.38
+koffie voor senseo
+  ah: Senseo Classic koffiepads 6.19
+  jumbo: Senseo Gold Koffiepads 36 Stuks 250 g 6.69
+  plus: Senseo Classic koffiepads 6.59
+  dirk: Senseo Koffiepads mild 6.25
+  lidl: Senseo koffiepads 4.79
+  aldi: -
+  hoogvliet: Senseo Classic koffiepads voordeelpak 8.19
+  dekamarkt: Senseo Koffiepads classic 6.29
+  vomar: Senseo Classic Pads 7.75
+  spar: Senseo koffiepads classic 6.99
+  poiesz: Senseo Cappuccino Koffiepads 3.84
+koffie zonder cafeine
+  ah: Kanis & Gunnink Cafeïnevrije filterkoffie 8.79
+  jumbo: Kanis & Gunnink Decaf Filterkoffie 500 g 8.49
+  plus: Kanis & Gunnink Cafeïnevrije snelfilterkoffie 8.49
+  dirk: Fairtrade Filterkoffie decafe cafeinevrij 6.99
+  lidl: Filterkoffie cafeïnevrij 6.99
+  aldi: -
+  hoogvliet: G'woon Decafé snelfiltermaling 6.99
+  dekamarkt: G'woon Filterkoffie cafeinevrij 7.45
+  vomar: G'woon Snelfiltermaling Cafeïnevrij 6.99
+  spar: g'woon Filterkoffie Cafeïnevrij 8.99
+  poiesz: g'woon Cafeinevrij Snelfiltermaling 7.64
+kookboter vloeibaar
+  ah: Blue Band Vloeibaar 2.69
+  jumbo: Jumbo Bakken & Braden Vloeibaar 750ML 2.09
+  plus: PLUS Bak en Braad vloeibaar 1.39
+  dirk: 1 de Beste Bak & braad vloeibaar 2.05
+  lidl: Croma vloeibaar 4.29
+  aldi: -
+  hoogvliet: G'woon Bak en braad vloeibaar 1.39
+  dekamarkt: G'woon Bak & braad vloeibaar original 1.79
+  vomar: Blue Band Vloeibaar Fles 3.25
+  spar: g'woon Bak en braad vloeibaar 1.49
+  poiesz: Blue Band vloeibaar 3.23
+krentenbollen met rozijnen
+  ah: AH Extra lan lekker rozijnen krentenbollen 1.65
+  jumbo: Jumbo - Rozijnen Krentenbollen - 6 Stuks 1.49
+  plus: PLUS Mini krenten rozijnen bollen 1.75
+  dirk: Bakker van der Akker Rozijnen krentenbollen 1.46
+  lidl: Reuze rozijnenkrentenbollen 1.95
+  aldi: Rozijnen-krentenbollen 1.49
+  hoogvliet: Hoogvliet Rozijnen krentenbollen 1.49
+  dekamarkt: DekaVers Rozijnen krentenbol 6 st. 1.49
+  vomar: ~Krentenbollen 1.99
+  spar: Lokale Bakker rozijnen krentenbol wit 3.59
+  poiesz: Mini rozijnen krentenbollen 9 st. 2.19
+kruiden voor gehakt
+  ah: Verstegen Kruidenmix voor gehakt 4.99
+  jumbo: Verstegen Mix voor Gehakt Traditioneel 225 g 4.99
+  plus: Verstegen Mix voor gehakt 4.99
+  dirk: Silvo Mix voor gehakt 1.45
+  lidl: -
+  aldi: ~Half om half gehakt ongekruid 2.49
+  hoogvliet: Verstegen kruidenmix voor gehakt 4.99
+  dekamarkt: Verstegen Mix voor gehakt traditioneel 4.95
+  vomar: Verstegen Mix Gehakt 4.95
+  spar: Verstegen kruidenmix gehakt zout 5.49
+  poiesz: Verstegen Mix voor Gehakt Traditioneel 5.49
+kwark met vanille
+  ah: Campina Magere milde kwark vanille voordeelpak 3.79
+  jumbo: Jumbo Romige Kwark Vanille 450 g 1.99
+  plus: Campina Magere kwark vanille 1.99
+  dirk: Konings Halfvolle vanillekwark 1.48
+  lidl: Danio kwark vanille 1.29
+  aldi: ~Milsani Magere kwark 1.69
+  hoogvliet: Optimel Magere Kwark Vanille 2.35
+  dekamarkt: Melkan Halfvolle kwark vanille 1.59
+  vomar: Melkan Kwark Vanille 1.48
+  spar: Campina kwark mager vanille 2.29
+  poiesz: Campina magere kwark met een vleugje vanille 2.09
+lang houdbare melk
+  ah: ~Campina Langlekker halfvolle melk 1.99
+  jumbo: ~Campina Langlekker Halfvolle Melk 1 L 1.83
+  plus: ~Campina Langlekker magere melk 1.79
+  dirk: ~Campina Houdbare halfvolle melk langlekker 1.68
+  lidl: ~Campina melk lang 1.99
+  aldi: ~Milsani Houdbare magere melk 0.79
+  hoogvliet: Campina Lang lekker magere melk houdbaar 1.69
+  dekamarkt: ~Campina Houdbare halfvolle melk langlekker 1.75
+  vomar: ~Melkan Hb Melk Mager 0.78
+  spar: Campina 0% vet melk lang lekker 1.89
+  poiesz: Campina Lang Lekker Volle Melk 2.09
+limonade voor kinderen
+  ah: AH Multivitamine siroop 2.69
+  jumbo: Sun d'Or Reine Claude Limonadesiroop 1L 1.85
+  plus: PLUS Limonadesiroop Framboos 1.85
+  dirk: 1 de Beste Limonadesiroop framboos 1.59
+  lidl: Frambozen siroop 1.59
+  aldi: ~Rio D'oro Sinaasappellimonade 10-pack 2.89
+  hoogvliet: G'woon Sinaasappel siroop 1.79
+  dekamarkt: G'woon Limonadesiroop sinaasappel 1.65
+  vomar: G'woon Siroop Framboos 1.59
+  spar: g'woon siroop aardbei 2.19
+  poiesz: G'woon siroop framboos 1.9
+luchtverfrisser wc
+  ah: ~AH Luchtverfrisser lavendel 0.85
+  jumbo: ~Jumbo Luchtverfrisser Lelietjes 250 ml 0.55
+  plus: ~PLUS Luchtverfrisser lavendel 0.49
+  dirk: ~1 de Beste Luchtverfrisser lavendel 0.53
+  lidl: ~Luchtverfrisser 0.59
+  aldi: -
+  hoogvliet: ~G'woon Luchtverfrisser cotton 0.55
+  dekamarkt: ~G'woon Luchtverfrisser lelietjes van dalen 0.55
+  vomar: -
+  spar: ~g'woon luchtverfrisser lavendel 0.95
+  poiesz: ~g'woon Luchtverfrisser Lavendel 0.79
+macaroni saus
+  ah: -
+  jumbo: Honig Basis voor Macaronisaus Stroganoff 69 g 1.99
+  plus: ~Honig Mix voor macaronisaus stroganoff 1.99
+  dirk: Honig Kruidenmix macaroni-stroganoff 1.87
+  lidl: -
+  aldi: -
+  hoogvliet: ~Honig Basis voor macaronisaus stroganoff 1.92
+  dekamarkt: Honig Kruidenmix macaroni-stroganoff 1.95
+  vomar: Honig Mix Macaroni Stroganoff 1.87
+  spar: Honig macaroni basis stroganoff 2.29
+  poiesz: Honig basis voor Macaronisaus Stroganoff 2.01
+magere melk 1 liter
+  ah: AH Houdbare magere melk 0.99
+  jumbo: Jumbo Houdbare Magere Melk 1 L 0.79
+  plus: PLUS Houdbare Magere Melk 0.85
+  dirk: 1 de Beste Magere melk 0.95
+  lidl: Houdbare magere melk 0.77
+  aldi: Milsani Houdbare magere melk 0.79
+  hoogvliet: Melkan Magere melk 0% vet melk houdbaar 0.79
+  dekamarkt: Melkan Magere melk 0.95
+  vomar: Melkan Hb Melk Mager 0.78
+  spar: Melkan melk mager 1.29
+  poiesz: Landhof Magere Melk 0.83
+mais in blik
+  ah: ~AH Biologisch Maïskorrels 1.39
+  jumbo: Jumbo Maïskorrels 330 g 1.1
+  plus: PLUS Maïs korrels zoet 1.19
+  dirk: Hak Mais 1.85
+  lidl: Mais extra zoet 1.05
+  aldi: All Seasons 3-pack maïskorrels 2.05
+  hoogvliet: G'woon Maiskorrels 1.99
+  dekamarkt: G'woon Maiskorrels 0.99
+  vomar: G'woon Mais 0.93
+  spar: Hak maïs in pak 2.15
+  poiesz: Green Maiskorrels 1.39
+mandarijnen zonder pit
+  ah: ~AH Mandarijnen 2.39
+  jumbo: ~Jumbo Mandarijnen 1 kg 2.19
+  plus: ~PLUS Mandarijnen 2.49
+  dirk: ~1 de Beste Grote mandarijnen verpakt 3.99
+  lidl: ~Mandarijnen 1.99
+  aldi: ~Mandarijnen 1.99
+  hoogvliet: ~SanLucar Mandarijnen 2.19
+  dekamarkt: ~Mandarijnen verpakt 2.25
+  vomar: -
+  spar: ~mandarijnen netje 2.59
+  poiesz: ~Mandarijnen 2.49
+medium salsa
+  ah: ~Santa Maria Chunky wrap salsa medium 2.29
+  jumbo: ~Santa Maria Chunky Wrap Salsa Medium 230 g 2.39
+  plus: ~Santa Maria Garlic salsa medium 2.49
+  dirk: ~Santa Maria Wrap salsa medium 2.15
+  lidl: -
+  aldi: -
+  hoogvliet: ~Banderos Fajita salsa 1.09
+  dekamarkt: ~Santa Maria Wrap salsa medium 2.29
+  vomar: ~Banderos Fajita Salsa 1.09
+  spar: -
+  poiesz: ~Santa Maria Chunky Wrap Salsa Medium 2.52
+melk met weinig vet
+  ah: AH Houdbare magere melk 0.99
+  jumbo: Jumbo Houdbare Magere Melk 1 L 0.79
+  plus: PLUS Houdbare Magere Melk 0.85
+  dirk: 1 de Beste Magere melk 0.95
+  lidl: Houdbare magere melk 0.77
+  aldi: Milsani Houdbare magere melk 0.79
+  hoogvliet: Melkan Magere melk 0% vet melk houdbaar 0.79
+  dekamarkt: Melkan Magere melk 0.95
+  vomar: Melkan Hb Melk Mager 0.78
+  spar: Melkan magere houdbare melk 0.99
+  poiesz: Landhof Magere Melk 0.83
+mosterd grof
+  ah: De Huisman Zaanse mosterd grof gemalen 1.59
+  jumbo: Marne Pittige Mosterd Grove 250 g 1.99
+  plus: Huisman Zaanse mosterd grof 1.59
+  dirk: Huisman Zaanse mosterd grof gemalen 1.55
+  lidl: ~Franse mosterd 0.99
+  aldi: ~Le Gusto Mosterd 0.71
+  hoogvliet: Marne Grove mosterd 1.49
+  dekamarkt: Huisman Zaanse mosterd grof gemalen 1.55
+  vomar: Marne Grove Mosterd 1.59
+  spar: Marne grove mosterd 2.35
+  poiesz: g'woon Grove Mosterd 0.8
+muesli met fruit
+  ah: AH Krokante muesli fruit 3.55
+  jumbo: Jumbo Muesli Fruit 1 kg 2.99
+  plus: PLUS Muesli fruit 3.19
+  dirk: Bio+ Muesli noten en fruit 2.09
+  lidl: Krokante muesli fruit 3.65
+  aldi: ~Golden Bridge Krokante muesli 1.85
+  hoogvliet: G'woon Muesli fruit noten 4.87
+  dekamarkt: Bio+ Muesli noten en fruit 2.15
+  vomar: Bio+ muesli noten fruit 400gr 1.94
+  spar: Bio+ muesli noten en fruit 2.39
+  poiesz: Bio+ Muesli met Noten en Fruit 2.19
+nootjes gemengd
+  ah: AH Notenmix ongezouten 2.69
+  jumbo: Jumbo Ongebrande Notenmix 200 g 2.19
+  plus: PLUS Notenmix ongebrand ongezouten 2.25
+  dirk: Bio+ notenmix 2.99
+  lidl: Noten vruchten mix 1.99
+  aldi: Trader Joe's Notenmix ongebrand 2.25
+  hoogvliet: G'woon Notenmix ongebrand en ongezout 2.19
+  dekamarkt: G'woon Cashewnoten en cranberry mix 2.15
+  vomar: G'woon Noten Mix Ongebrand 2.19
+  spar: Handgebrand Notenmix Bourgondisch 4.49
+  poiesz: g'woon Notenmix Ongebrand 2.43
+olie voor in de frituur
+  ah: AH Frituurolie 7.49
+  jumbo: Jumbo Frituurolie 2 L 4.65
+  plus: PLUS Frituurolie 4.65
+  dirk: 1 de Beste Frituurolie 5.45
+  lidl: Frituurolie 3l 5.45
+  aldi: Bellasan Frituurolie 5.69
+  hoogvliet: Diamant Frituurolie friet en snacks 12.99
+  dekamarkt: King Frituurolie rijstolie 9.39
+  vomar: G'woon Frituurolie 5.45
+  spar: Spar frituurolie 5.19
+  poiesz: G'woon Frituurolie 5.82
+ontbijtkoek zonder suiker
+  ah: AH Ontbijtkoek zero gesneden 1.89
+  jumbo: ~Snelle Jelle Zero Kruidkoek 4 Stuks 168 g 2.99
+  plus: PLUS Ontbijtkoek Zero gesneden 1.52
+  dirk: Snelle Jelle Ontbijtkoek zero 4 stuks 2.85
+  lidl: Tastino Ontbijtkoek zero 1.47
+  aldi: Koek&Bakker Gesneden ontbijtkoek zero 1.48
+  hoogvliet: Peijnenburg Ontbijtkoek zero 2.09
+  dekamarkt: Snelle Jelle Ontbijtkoek zero 4 stuks 2.95
+  vomar: -
+  spar: -
+  poiesz: Snelle Jelle Zero kruidkoek 4-pack 2.99
+pakje rookvlees
+  ah: AH Runder rookvlees 2.99
+  jumbo: Jumbo Biologisch Rookvlees ca. 100 g 3.75
+  plus: PLUS Runderrookvlees 2.65
+  dirk: 1 de Beste Runderrookvlees 2.59
+  lidl: Runderrookvlees 2.65
+  aldi: Runderrookvlees 2.75
+  hoogvliet: Slagers kwaliteit Rookvlees 2.65
+  dekamarkt: DekaVers Runderrookvlees 2.65
+  vomar: Slagerskwaliteit Rookvlees 2.65
+  spar: Spar runder rookvlees 3.99
+  poiesz: Slagerskwaliteit rookvlees 2.99
+pasta zonder tarwe
+  ah: AH Glutenvrij Fusilli 1.39
+  jumbo: Rummo Spaghetti Glutenvrij 400 g 3.79
+  plus: PLUS Glutenvrije spaghetti 1.35
+  dirk: Sammills Penne glutenvrij 1.35
+  lidl: Glutenvrije pasta 1.35
+  aldi: -
+  hoogvliet: G'woon Glutenvrije fusilli 1.39
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: Gwoon Fusilli glutenvrij 1.39
+pizza met tonijn
+  ah: AH Pizza krokante tonijn 2.49
+  jumbo: Jumbo Pizza Tonijn 355 g 2.49
+  plus: PLUS Pizza tonijn 2.49
+  dirk: 1 de Beste Krokante pizza tonijn 1.99
+  lidl: Pizza tonijn 'nduja 1.99
+  aldi: Pizza tonijn 3.98
+  hoogvliet: G'woon Krokante pizza tonijn 2.05
+  dekamarkt: G'woon Krokante pizza tonijn 1.99
+  vomar: G'woon Pizza Tonijn 1.99
+  spar: g'woon krokante pizza tonijn 2.99
+  poiesz: Wagner Pizza Fina Tonijn 3.18
+rijst voor sushi
+  ah: AH Sushi rijst 2.49
+  jumbo: Jumbo's Sushirijst Japanese Style 500 g 2.47
+  plus: Saitaku Sushi rice 3.69
+  dirk: Sushi rijst 4.49
+  lidl: Sushi rijst 1.49
+  aldi: ~Bon-Ri Witte snelkook rijst 0.79
+  hoogvliet: Saitaku Sushi rijst 3.69
+  dekamarkt: Saitaku Sushi rijst 3.65
+  vomar: Saitaku Sushi Rice 3.65
+  spar: ~g'woon Witte snelkookrijst 0.99
+  poiesz: Saitaku Sushi Rijst 3.99
+rozijnen klein doosje
+  ah: AH Blanke rozijnen 3.79
+  jumbo: Jumbo Zongedroogde Sultana Rozijnen 750 g 3.75
+  plus: Pagysa Sultana rozijnen 3.59
+  dirk: Rozijnen 3.45
+  lidl: Rozijnen 2.3
+  aldi: Trader Joe's Rozijnen 2.49
+  hoogvliet: Pagysa Rozijnen 3.54
+  dekamarkt: Rozijnen 3.49
+  vomar: Sultana Rozijnen 3.45
+  spar: g'woon sultana rozijnen 2.75
+  poiesz: g'woon Sultanarozijnen 2.49
+sap zonder suiker
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: Vruchtensap light 0.99
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+sinaasappelsap zonder pulp
+  ah: AH Sinaasappelsap 2.79
+  jumbo: Jumbo Sinaasappel Sap 1,5 L 1.19
+  plus: Surango Sinaasappelsap 1.14
+  dirk: 1 de Beste Sinaasappelsap 1.13
+  lidl: Sinaasappelsap 1,5l 0.99
+  aldi: Rio D'oro Sinaasappelsap 1.39
+  hoogvliet: G'woon Sinaasappelsap 1.14
+  dekamarkt: G'woon Sinaasappelsap 1.14
+  vomar: G'woon Sinaasappelsap 0.75
+  spar: Surango sinaasappelsap 1.49
+  poiesz: Surango Sinaasappelsap uit Concentraat 1.37
+soepgroenten vers
+  ah: AH Fijne soepgroente 1.15
+  jumbo: Jumbo Fijne Soepgroente 400 g 1.89
+  plus: PLUS Soepgroenten fijn 1.29
+  dirk: 1 de Beste Soepgroente 1.12
+  lidl: Soepgroenten 1.12
+  aldi: Daylicious Soepgroenten fijn 0.99
+  hoogvliet: Soepgroenten 1.15
+  dekamarkt: Soepgroente 1.12
+  vomar: Soepgroenten 1.12
+  spar: g'woon Soepgroenten 1.35
+  poiesz: Soepgroenten 1.3
+spinazie gehakt
+  ah: Iglo Spinazie fijn gehakt 2.09
+  jumbo: Jumbo Gehakte Spinazie 800 g 1.33
+  plus: PLUS Gehakte spinazie fijn deelblokjes 1.33
+  dirk: 1 de Beste Spinazie gehakt deelblokjes 1.09
+  lidl: ~Half-om-half gehakt 4.59
+  aldi: ~Half-om-half gehakt 4.59
+  hoogvliet: G'woon Spinazie fijn gehakt 1.12
+  dekamarkt: Iglo Spinazie gehakt deelblokjes 2.29
+  vomar: Iglo Spinazie Gehakt 2.15
+  spar: g'woon spinazie gehakt deelblokjes 1.45
+  poiesz: Iglo Spinazie Fijn Gehakt 2.53
+stokbrood om af te bakken
+  ah: ~AH Petit stokbrood wit 0.79
+  jumbo: ~Jumbo Frans Stokbrood Wit 220 g 1.39
+  plus: PLUS Petit pain bruin 0.39
+  dirk: Vers afbak Stokbrood wit extra 0.99
+  lidl: Petit pain wit 1.99
+  aldi: De Afbakker Petit pains 0.99
+  hoogvliet: ~G'woon Stokbrood wit 0.99
+  dekamarkt: Vers afbak Stokbrood soleil 1.69
+  vomar: ~G'woon Stokbrood Wit 1.09
+  spar: g'woon afbak stokbrood wit 1.59
+  poiesz: Petit pain wit 0.45
+suiker klein pak
+  ah: AH Kristalsuiker 0.95
+  jumbo: Jumbo Kristal Suiker 1 kg 0.59
+  plus: Diamant Suiker 0.59
+  dirk: Van Gilse Kristalsuiker 0.75
+  lidl: Belbake Kristalsuiker 0.69
+  aldi: Home Sweet Home Kristalsuiker 0.69
+  hoogvliet: Van Gilse Kristalsuiker 0.77
+  dekamarkt: Van Gilse Kristalsuiker 0.72
+  vomar: Diamant Kristalsuiker 0.58
+  spar: Sundale Kristalsuiker 0.99
+  poiesz: Van Gilse Kristalsuiker 0.91
+thee zonder cafeine
+  ah: -
+  jumbo: Twinings The Earl Grey Thee Cafeïnevrij 25 Stuks 4.99
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+tomatenpuree klein blikje
+  ah: AH Tomatenpuree 0.65
+  jumbo: Jumbo Biologisch Tomatenpuree 140 g 0.69
+  plus: PLUS Tomatenpuree 0.55
+  dirk: 1 de Beste Tomatenpuree 0.52
+  lidl: Tomatenpuree gecon. 0.55
+  aldi: All Seasons 4-pack tomatenpuree 1.19
+  hoogvliet: G'woon Tomatenpuree 0.55
+  dekamarkt: G'woon Tomatenpuree dubbel geconcentreerd 0.52
+  vomar: G'woon Tomatenpuree 0.52
+  spar: Del Monte tomatenpuree 0.75
+  poiesz: g'woon Tomatenpuree Dubbel Geconcentreerd 0.58
+tomatensaus voor pasta
+  ah: AH Pastasaus klassiek 1.09
+  jumbo: Jumbo Pastasaus Traditioneel 510 g 0.79
+  plus: Casa Del Sud Pastasaus napoletana 0.79
+  dirk: Casa Del Sud Pastasaus 0.69
+  lidl: Tomatensaus 1
+  aldi: Cucina Tomatensaus 0.89
+  hoogvliet: Casa Italiana Pastasaus Napoletana 0.71
+  dekamarkt: Casa Del Sud Pastasaus 0.69
+  vomar: Casa Del Sud Pastasaus 0.69
+  spar: Casa del Sud pastasaus 0.85
+  poiesz: Casa Napoletana pastasaus 1.79
+vis in blik
+  ah: Statesman Tonijn stukken in water 1.35
+  jumbo: Ribeira Tonijnstukken in Water 160 g 1.59
+  plus: Statesman Tonijnstukken MSC in water 1.59
+  dirk: Statesman Tonijnstukken in water 1.47
+  lidl: Nixe Tonijn in zonnebloemolie 1.79
+  aldi: Golden Seafood Tonijn in olijfolie 2.39
+  hoogvliet: Statesman Tonijnstukken in water 1.51
+  dekamarkt: Statesman Tonijnstukken in water 1.45
+  vomar: Deep Blue Tonijnstukken Water 1.33
+  spar: Statesman Statesman Tonijnstukken MSC in Water 1.69
+  poiesz: Statesman Tonijnstukken in water blik 1.69
+vloeibare zeep navul
+  ah: ~Etos Handzeep hygiene navul 2.29
+  jumbo: Palmolive Vloeibare Zeep Naturals Almond Navulzak 500 ML 4.29
+  plus: ~Marcel's Green Soap Handzeep Laven & Rozem navul 5.49
+  dirk: ~Derlon Vloeibare zeep navulling milde verzorging 1.69
+  lidl: ~Navul zeep 1.69
+  aldi: -
+  hoogvliet: ~Marcel's green soap Handzeep navul orange 5.49
+  dekamarkt: ~Derlon Vloeibare zeep navulling milde verzorging 1.69
+  vomar: ~Derlon Handzeep Mild Navulling 1.69
+  spar: ~Marcel's Green Soap handzeep navulverpakking orange jasmine 5.99
+  poiesz: ~Derlon Milde Verzorging Handzeep Navulverpakking 1.98
+volkoren rijst
+  ah: AH Biologisch Volkoren Basmati rijst 1.59
+  jumbo: ~Jumbo Witte Snelkookrijst Voordeelverpakking 1 kg 0.69
+  plus: BIO+ Volkoren basmatirijst 1.39
+  dirk: Tilda volkoren basmati rijst 2.65
+  lidl: ~Rijst wit 1kg 0.45
+  aldi: ~Bon-Ri Witte snelkook rijst 0.79
+  hoogvliet: ~G'woon Witte rijst 0.59
+  dekamarkt: Bio+ Basmatirijst volkoren 1.35
+  vomar: ~G'woon Witte Rijst 0.58
+  spar: ~g'woon Witte snelkookrijst 0.99
+  poiesz: Lassie Half Volkoren Toverrijst 2.24
+wasmiddel voor zwarte kleding
+  ah: AH Wasmiddel zwart & donker 2.29
+  jumbo: Jumbo Donker 2x Geconcentreerd Vloeibaar Wasmiddel - 28 wasbeurten 2.49
+  plus: PLUS Vloeibaar wasmiddel zwart 25sc 2.25
+  dirk: 1 de Beste Vloeibaar wasmiddel zwart 27 wasbeurten 2.39
+  lidl: Robijn black velvet 4.99
+  aldi: -
+  hoogvliet: G'woon Wasmiddel donker 2.45
+  dekamarkt: Dreft Wasmiddel care vloeibaar dark 9.99
+  vomar: G'woon Wasmiddel Zwart 2.39
+  spar: Dreft wasmiddel vloeibaar dark 7
+  poiesz: Gwoon Donker wasmiddel 3.29
+water met bubbels
+  ah: AH Mineraalwater koolzuurhoudend 0.65
+  jumbo: Trendic Koolzuurhoudend Water 9 x 500 ML 1.65
+  plus: PLUS Mineraalwater met koolzuur 0.49
+  dirk: Natural Cool Mineraalwater koolzuurhoudend 0.46
+  lidl: Mineraalwater licht bruisend 0.46
+  aldi: Quellbrunn Bronwater koolzuurhoudend 0.49
+  hoogvliet: G'woon bruisend mineraalwater 0.46
+  dekamarkt: G'woon Mineraalwater koolzuurhoudend 0.47
+  vomar: Dalphin Kzh Water 9x500ml 1.65
+  spar: g'woon water water koolzuur houdend 0.56
+  poiesz: g'woon Licht Koolzuurhoudend Mineraalwater 0.7
+wijn om te koken
+  ah: ~AH Soepele Spaanse huiswijn rood 2.29
+  jumbo: ~Lieblich - Witte Wijn - 1L 2.99
+  plus: ~PLUS Huiswijn Wit droog 2.49
+  dirk: ~1 de Beste Huiswijn wit 1.89
+  lidl: ~Huiswijn rood 4.38
+  aldi: ~Droge witte wijn 1.75
+  hoogvliet: ~Huiswijn wit droog 1.89
+  dekamarkt: ~De Nigris Wijn azijn wit 1.99
+  vomar: ~G'woon Rode Wijn Azijn 1.85
+  spar: ~Huiswijn wijn wit droog 2.99
+  poiesz: ~Fruitige Droge Rode Wijn 2.59
+yoghurt zonder suiker
+  ah: Melkunie Breaker zero aardbei yoghurt 1.69
+  jumbo: Melkunie Breaker Zero Aardbei Yoghurt 200 g 1.75
+  plus: Melkunie Breaker zero aardbei Yoghurt 1.75
+  dirk: Melkunie Breaker zero aardbei 1.65
+  lidl: -
+  aldi: -
+  hoogvliet: Melkunie Breaker zero aardbei 1.69
+  dekamarkt: Melkunie Breaker zero aardbei 1.65
+  vomar: Melkunie Breaker Zero Aardbei 1.65
+  spar: Melkunie Breaker zero banaan 1.89
+  poiesz: Melkunie Breaker Banaan Zero 1.69
+zachte broodjes
+  ah: AH Witte bollen 1.35
+  jumbo: Jumbo - Witte Bollen - 8 Stuks 1.99
+  plus: PLUS Witte basis bollen 1.45
+  dirk: Bakker van der Akker Witte bollen 1.45
+  lidl: Witte bollen 1.45
+  aldi: Witte bollen 0.99
+  hoogvliet: Hoogvliet Witte bollen 1.29
+  dekamarkt: DekaVers Witte bollen 10 stuks 1.45
+  vomar: Witte Bollen 6 Stuks 1.09
+  spar: BakkersHart witte bollen 6 stuks 1.69
+  poiesz: Witte bollen 8 st. 1.85
+zakje pepernoten
+  ah: AH Kruidnoten 1.39
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: Kruidnoten 0.95
+  aldi: -
+  hoogvliet: Hoogvliet Bakkers kruidnoten 1.69
+  dekamarkt: -
+  vomar: -
+  spar: BakkersHart Kruidnoten 2.49
+  poiesz: -
+zeep zonder parfum
+  ah: -
+  jumbo: Neutral Zeep Parfumvrij 2 x 100 g 3.49
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: Neutral Zeep Parfumvrij 3.63
+zout met jodium
+  ah: AH Keukenzout met jodium 0.79
+  jumbo: JOZO Jodium Zout Extra Fijn 125 g 0.75
+  plus: Jozo Keukenzout met jodium 1.09
+  dirk: Ambtman Tafelzout jodium 0.58
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: Ambtman Tafelzout jodium 0.59
+  vomar: Jozo Zout Jodium 1.09
+  spar: -
+  poiesz: JOZO Fijn Puur Zout met Jodium 0.91
+zwarte thee
+  ah: AH Zwarte thee earl grey 0.35
+  jumbo: Jumbo Zwarte Thee Earl Grey 20 Stuks 0.35
+  plus: Pickwick English zwarte thee 1.39
+  dirk: 1 de Beste Zwarte thee engelse melange pot 20 zakjes 0.28
+  lidl: Zwarte thee earl gr. 0.36
+  aldi: Westminster Zwarte thee 0.38
+  hoogvliet: Pickwick English zwarte thee 1.39
+  dekamarkt: G'woon Engelse melange thee zwarte 20zk 0.2
+  vomar: ~G'woon Engelse Melange Thee 0.19
+  spar: g'woon zwarte thee engelse 0.55
+  poiesz: g'woon Engelse Melange Zwarte Thee 0.27
+aardappelzetmeel
+  ah: Koopmans Aardappelzetmeel helder bindend 1.59
+  jumbo: Koopmans Aardappelzetmeel Helder Bindend 200 g 1.65
+  plus: Koopmans Aardappelzetmeel 1.65
+  dirk: Koopmans Aardappelzetmeel 1.59
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: Koopmans Aardappelzetmeel 1.55
+  vomar: -
+  spar: Koopmans aardappelzetmeel helder bindend 1.85
+  poiesz: Aardappelzetmeel 1.05
+agar agar
+  ah: Swallow Globe Brand Agar agar powder 1.29
+  jumbo: -
+  plus: Smaakt Agar agar 5x7gr bio 6.19
+  dirk: Swallow Globe Brand Agar-agar poeder 1.25
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+alfalfa
+  ah: AH Biologisch Alfalfa 1.29
+  jumbo: Jumbo Biologisch Alfalfa 40 g 1.39
+  plus: PLUS Alfalfa 1.29
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: Bio alfalfa 1.69
+  vomar: -
+  spar: -
+  poiesz: -
+amandelolie
+  ah: ~AH Zonnebloemolie 1.79
+  jumbo: ~Jumbo Zonnebloemolie 1 L 1.59
+  plus: ~PLUS Zonnebloemolie 1.3
+  dirk: ~1 de Beste Zonnebloemolie 1.15
+  lidl: ~Zonnebloemolie 1.15
+  aldi: ~Bellasan Zonnebloemolie 1.29
+  hoogvliet: ~G'woon Zonnebloemolie 1.3
+  dekamarkt: ~Goldsun Zonnebloemolie 1.39
+  vomar: ~G'woon Zonnebloemolie 1.15
+  spar: ~Spar zonnebloemolie 1.99
+  poiesz: ~g'woon Zonnebloemolie 1.49
+amsterdamse uien
+  ah: AH Amsterdamse uien 0.79
+  jumbo: ~Jumbo Gele Uien van Goede Aarde 1 kg 0.99
+  plus: PLUS Amsterdamse uien 0.75
+  dirk: ~1 de Beste Uien 0.89
+  lidl: ~Uien geel 1kg 0.89
+  aldi: ~Gele uien 0.89
+  hoogvliet: Kühne Amsterdamse uien 1.39
+  dekamarkt: ~Uien los 0.89
+  vomar: Kesbeke Amsterdamse Smuluien 2.35
+  spar: Kühne Amsterdamse Uien 1.69
+  poiesz: ~Uien 0.99
+ansjovisfilets
+  ah: Princes Ansjovisfilets in zonnebloemolie 1.49
+  jumbo: Jumbo Ansjovis Filets in Olijfolie 46 g 1.99
+  plus: Fish Tales Ansjovisfilets in olijfolie MSC 2.99
+  dirk: Princes Ansjovis filet in olijfolie 2.59
+  lidl: Ansjovis filet 2.79
+  aldi: -
+  hoogvliet: Princes Ansjovisfilets in olijfolie 2.67
+  dekamarkt: Princes Ansjovis filet in olijfolie 2.59
+  vomar: -
+  spar: Princes ansjovisfilet in olijfolie 2.99
+  poiesz: Princes visconserven ansjovisfilets in olijfolie 2.85
+appelkruimeltaart
+  ah: -
+  jumbo: ~Koopmans Appelkruimeltaart Bakmix 410g 1.99
+  plus: ~Koopmans Appelkruimeltaart bakmix 1.99
+  dirk: ~Koopmans Appel kruimeltaart mix 1.95
+  lidl: ~Kruimeltaart 4.99
+  aldi: -
+  hoogvliet: ~Koopmans Appel-kruimeltaart mix 1.99
+  dekamarkt: ~Koopmans Appel kruimeltaart mix 1.95
+  vomar: ~Koopmans Mix Voor Appel Kruimeltaart 1.95
+  spar: ~Koopmans mix voor appelkruimeltaart 2.39
+  poiesz: ~Koopmans Appelkruimeltaart mix 2.08
+artisjokharten
+  ah: AH Artisjokharten 2.79
+  jumbo: Jumbo Artisjokharten 400 g 2.89
+  plus: -
+  dirk: -
+  lidl: Artisjokharten 1.99
+  aldi: -
+  hoogvliet: G'woon Artisjokharten 2.77
+  dekamarkt: -
+  vomar: G'woon Artisjokharten 2.89
+  spar: -
+  poiesz: g'woon Artisjokharten 2.99
+augurkenblokjes
+  ah: Kesbeke Zoet-zure augurken blokjes 2.25
+  jumbo: Kühne Augurken Blokjes Zoetzuur 330 g 1.49
+  plus: Kuhne Augurkenblokjes zoetzuur 1.49
+  dirk: Kesbeke Augurken blokjes zoetzuur 1.47
+  lidl: -
+  aldi: -
+  hoogvliet: Kühne Augurkenblokjes 1.53
+  dekamarkt: Kühne Augurkenblokjes zoetzuur 1.49
+  vomar: Kesbeke Augurken Blokjes 1.47
+  spar: Kühne Augurken Blokjes 1.85
+  poiesz: Kesbeke Amsterdamse Augurken Blokjes Zoetzuur 1.8
+babycracker
+  ah: -
+  jumbo: Liga Baby Biscuits vanaf 6-12 maanden 6x2 biscuits 175 g 2.39
+  plus: Liga 6+ Babybiscuits 2e stap 2.39
+  dirk: Liga Babybiscuits 6+ maanden 2.09
+  lidl: -
+  aldi: -
+  hoogvliet: Liga Baby biscuits vanaf 6-12 maanden 2.14
+  dekamarkt: ETI Baby biscuits cicibebe 1.99
+  vomar: ~Nestlé Baby Biscuit Chocolade 3.19
+  spar: Liga koek baby biscuits 2.69
+  poiesz: LiGa Baby Biscuits vanaf 6-12 Maanden 2.36
+babyzalf
+  ah: Bepanthen Baby zalf 5.49
+  jumbo: Bepanthen Baby Zalf 30 g 5.69
+  plus: Bepanthen Baby zalf 5.69
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: Bepanthen Babyzalf 5.59
+  vomar: -
+  spar: Bepanthen babyzalf 6.29
+  poiesz: -
+badeendje
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+bananenbrood
+  ah: Koopmans Bananenbrood met vleugje kaneel 2.19
+  jumbo: Koopmans Bananenbrood met Vleugje Kaneel 320 g 2.25
+  plus: ~PLUS Rond wit basis heel 0.95
+  dirk: Koopmans Bananenbrood 2.09
+  lidl: ~Witbrood 0.89
+  aldi: ~Wit brood 0.92
+  hoogvliet: Koopmans Bananenbrood 2.21
+  dekamarkt: Koopmans Bananenbrood 2.17
+  vomar: Bananenbrood 3.19
+  spar: Koopmans bananenbrood 2.49
+  poiesz: Koopmans Mix voor Bananenbrood 2.41
+banketstaaf
+  ah: ~AH Mini speculaasstaaf 2.19
+  jumbo: Jumbo Roomboter Amandelstaaf 250 g 2.99
+  plus: Feestelijk PLUS Roomboter amandelstaaf 2.99
+  dirk: -
+  lidl: Roomb. amandelstaaf 2.49
+  aldi: -
+  hoogvliet: Hoogvliet Amandelstaaf 2.99
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: Roomboter amandelstaaf 3.75
+beef wellington
+  ah: -
+  jumbo: ~Lay's Max Ribbel Chips Beef Wellington 185 gr 2.39
+  plus: ~Lays Max Beef Wellington 2.39
+  dirk: ~Lay's Chips max beef wellington 2.39
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: ~Lay's Chips max beef wellington 2.35
+  vomar: -
+  spar: -
+  poiesz: -
+bonbonbloc
+  ah: Côte d'Or BonBonBloc chocoladereep praliné wit 5.59
+  jumbo: Côte d'Or BonBonBloc Witte Chocoladereep Praliné 200g 5.79
+  plus: Côte d'Or BonBonBloc Praline wit 5.79
+  dirk: Côte d'Or Bon bon bloc praline melk 4.99
+  lidl: Bon bon bloc 2.29
+  aldi: -
+  hoogvliet: Côte d'Or Chocoladereep praliné melk 5.11
+  dekamarkt: Côte d'Or Bon bon bloc praline melk 5.39
+  vomar: Cote D'or Bonbonbloc Praline Melk 4.99
+  spar: Côte d'Or bonbonbloc puur 6.39
+  poiesz: Cote d`or Bonbonbloc praline hazelnoot 5.99
+borrelplank
+  ah: ~AH Voordeel Borrelplank Pakket 13.88
+  jumbo: Vis Borrelplank 6.67
+  plus: -
+  dirk: -
+  lidl: Shared borrelplank 3.99
+  aldi: -
+  hoogvliet: -
+  dekamarkt: Hoogland Borrelplankje 6.99
+  vomar: -
+  spar: -
+  poiesz: -
+borstplaat
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+bosvruchtenthee
+  ah: AH Zwarte thee bosvruchten 0.79
+  jumbo: Jumbo Bosvruchten Thee 20 Stuks 0.59
+  plus: PLUS Thee Bosvruchten Fairtrade 0.59
+  dirk: Pickwick Bosvruchten fruit thee 1.87
+  lidl: ~Groene thee naturel 0.55
+  aldi: ~Westminster Zwarte thee 0.38
+  hoogvliet: G'woon Bosvruchten Thee 0.59
+  dekamarkt: Pickwick Bosvruchten fruit thee 1.95
+  vomar: G'woon Bosvruchten Thee 0.59
+  spar: g'woon 1 kops thee bosvruchten 0.85
+  poiesz: g'woon Bosvruchten Thee 20 x 0.69
+braadworst rund
+  ah: AH Runderbraadworst 5.49
+  jumbo: -
+  plus: -
+  dirk: Vleeschmeesters Runderbraadworst 4 st. 4.45
+  lidl: -
+  aldi: -
+  hoogvliet: Hoogvliet Runder braadworsten 4.7
+  dekamarkt: -
+  vomar: Runder Braadworst 5st 4.94
+  spar: -
+  poiesz: -
+bruin bier
+  ah: Kasteelbier Bruin 2.29
+  jumbo: Brand Oud Bruin Bier Fles 6 x 300ml 7.49
+  plus: Leffe Bruin Belgisch abdijbier 1.56
+  dirk: Brand Speciaalbier oud bruin 1.21
+  lidl: Petrus bruin bier 4.5
+  aldi: ~Brouwmeester Bier 0.69
+  hoogvliet: Leffe Bruin Belgisch Abdijbier fles 6-pack 7.95
+  dekamarkt: Brand Speciaalbier oud bruin 1.22
+  vomar: Leffe Bruin 6x300ml Fles 7.95
+  spar: Brand bier oud bruin 7.99
+  poiesz: ~Leffe bier Bruin 8.99
+bruine rijst
+  ah: ~AH Witte snelkook rijst 1.19
+  jumbo: Daawat Snelkokende Bruine Basmatirijst 1kg 4.39
+  plus: Smaakt Bruine rijst biologisch 2.89
+  dirk: ~1 de Beste Snelkookrijst 0.58
+  lidl: ~Bio bruine rijstnoedels 1.99
+  aldi: ~Bon-Ri Witte snelkook rijst 0.79
+  hoogvliet: ~G'woon Witte rijst 0.59
+  dekamarkt: Smaakt Bruine rijst 2.19
+  vomar: ~Fair Trade Bruine Rijstnoedels 3.15
+  spar: ~g'woon Witte snelkookrijst 0.99
+  poiesz: ~Fairtrade Original Thaise Bruine Rijstnoedels 3.51
+chai thee
+  ah: Pickwick Spices warming chai zwarte thee 2.19
+  jumbo: La Place Black Chai Thee 15 Stuks 2.19
+  plus: Pickwick Rooibos spicy chai thee 1.99
+  dirk: Pickwick Kruidenthee warming chai 20 zk. 2.15
+  lidl: ~Groene thee naturel 0.55
+  aldi: ~Westminster Zwarte thee 0.38
+  hoogvliet: Pickwick Rooibos spicy chai 1.99
+  dekamarkt: Clipper Kruidenthee spicy chai 20 zk. 3.75
+  vomar: ~G'woon Engelse Melange Thee 0.19
+  spar: Pickwick Thee Rooibos spicy chai 2.35
+  poiesz: Clipper Thee Spicy Chai 4.12
+champignonroomsaus
+  ah: ~Maggi Room saus 1.19
+  jumbo: Knorr Saus in Pak Champignon Roomsaus 300 ml 2.99
+  plus: ~Knorr Peperroomsaus 2.99
+  dirk: Marché Gastronome Champignonroomsaus 1.37
+  lidl: ~Maggi roomsaus 0.79
+  aldi: ~Gourmet Peperroomsaus 1.79
+  hoogvliet: Knorr Champignon roomsaus 3.08
+  dekamarkt: DekaMarkt Champignonroomsaus 2.19
+  vomar: ~Maggi Roomsaus 1.12
+  spar: ~Maggi Roomsaus 1.35
+  poiesz: ~g'woon witte roomsaus 0.8
+chiazaad
+  ah: AH Biologisch Chiazaad 3.99
+  jumbo: Jumbo Chiazaad Biologisch 275 g 3.99
+  plus: BIO+ Biologische chiazaden 3.99
+  dirk: Bio+ Chiazaad 2.99
+  lidl: -
+  aldi: -
+  hoogvliet: Bio+ Chiazaad 3.06
+  dekamarkt: Bio+ Chiazaad 3.89
+  vomar: Bio+ Chiazaad 2.99
+  spar: -
+  poiesz: Bio+ biologische chiazaad 3.99
+chips naturel zonder zout
+  ah: ~AH Tortilla chips naturel 0.79
+  jumbo: ~Lay's Max Ribbel Chips Naturel 40 gr 0.79
+  plus: ~PLUS Tortilla chips naturel 0.57
+  dirk: ~1 de Beste Tortilla chips naturel 0.56
+  lidl: ~Naturel zakje chips 0.45
+  aldi: ~Sun Snacks Paprika- of naturelchips 0.5
+  hoogvliet: ~G'woon Chips naturel 0.89
+  dekamarkt: ~G'woon Tortilla chips naturel 0.58
+  vomar: ~G'woon Chips Naturel 0.79
+  spar: ~g'woon chips naturel tortilla 0.75
+  poiesz: ~g'woon Naturel Tortilla Chips 0.99
+citroensap
+  ah: AH Citroensap 0.65
+  jumbo: Jumbo Citroensap 200 ml 0.65
+  plus: Limochef Citroensap 0.65
+  dirk: Limochef Citroensap 0.59
+  lidl: Citroensap 0.59
+  aldi: ~Rio D'oro Sinaasappelsap 1.39
+  hoogvliet: Limochef Citroensap 0.63
+  dekamarkt: Limochef Citroensap 0.63
+  vomar: Limochef Citroensap 0.59
+  spar: Spar Citroensap 1.19
+  poiesz: Lemon Plus Citroensap 1.09
+cranberrysaus
+  ah: -
+  jumbo: Ocean Spray Whole Cranberry Sauce 200 g 2.35
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: Ocean Spray Whole cranberry sauce 2.35
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: Ocean Spray Whole Cranberry Sauce 2.47
+cupcakevormpjes
+  ah: ~AH Cakevormpjes 1.89
+  jumbo: Dr. Oetker Cupcake Vormpjes 50 Stuks 2.05
+  plus: Dr. Oetker cupcake vormpjes 2.05
+  dirk: ~Dr. Oetker Cakevormpjes 1.89
+  lidl: -
+  aldi: -
+  hoogvliet: Dr. Oetker Cupcake vormpjes 1.95
+  dekamarkt: ~Dr. Oetker Cakevormpjes 1.95
+  vomar: ~Dr. Oetker Cakevormpjes 1.89
+  spar: ~Dr. Oetker Cakvormpjes 2.39
+  poiesz: Dr. Oetker Cupcakevormpjes 2.19
+doucheputje ontstopper
+  ah: ~Mr Muscle Power gel ontstopper 5.29
+  jumbo: ~3G Professioneel Vloeibare Ontstopper 500 ml 3.15
+  plus: ~3G Professioneel Power Vloeibare ontstopper 3.15
+  dirk: ~3G Professioneel Power ontstopper vloeibaar 3.15
+  lidl: ~Ontstopper gel 1.99
+  aldi: -
+  hoogvliet: ~Muscle Vloeibare power gel ontstopper 3.68
+  dekamarkt: ~3G Professioneel Power ontstopper vloeibaar 3.15
+  vomar: ~Muscle Ontstopper 2.59
+  spar: ~Muscle Ontstopper Voor keuken En Badkamer 3.59
+  poiesz: ~Mr Muscle Ontstopper 3.77
+draadjesvlees
+  ah: -
+  jumbo: Jumbo Sous-Vide Draadjesvlees 300 g 5.99
+  plus: PLUS Sous-vide Draadjesvlees 5.99
+  dirk: Vleeschmeesters Draadjesvlees 5.99
+  lidl: -
+  aldi: -
+  hoogvliet: Food by Four Draadjesvlees gegaard 6.19
+  dekamarkt: Food by four Draadjesvlees gegaard 6.49
+  vomar: -
+  spar: -
+  poiesz: Food by Four Draadjesvlees 6.49
+duizendguldenkruid
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+eendenbout
+  ah: AH Vakslager Scharrel eendenbout 8
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+erwtensoep met worst
+  ah: Streeckgenoten Erwtensoep met worst 4.29
+  jumbo: Jumbo Stevige Erwtensoep met Rookworst en Aardappel 800 ml 1.55
+  plus: PLUS Erwtensoep met rookworst 1.55
+  dirk: ~1 de Beste Erwtensoep 1.49
+  lidl: ~Erwtensoep in blik 1.49
+  aldi: ~De Hete Ketel Stevige erwtensoep 1.59
+  hoogvliet: G'woon Erwtensoep extra rookworst 2.87
+  dekamarkt: ~Unox Stevige erwtensoep 3.45
+  vomar: ~G'woon Erwtensoep 1.49
+  spar: ~g'woon Erwtensoep 1.95
+  poiesz: g'woon Erwtensoep met Rookworst 1.86
+farmersalade
+  ah: Johma Farmer salade 2.49
+  jumbo: Farmersalade 300g 1.67
+  plus: PLUS Farmersalade 1.89
+  dirk: 1 de Beste Farmersalade 1.79
+  lidl: Farmersalade 1.67
+  aldi: ~Daylicious Duo salade 1.25
+  hoogvliet: Farmer salade 1.84
+  dekamarkt: Johma Farmersalade 2.45
+  vomar: Johma Farmer Salade 2.45
+  spar: Ambachtelijke salade farmer 2.15
+  poiesz: Farmersalade 1.89
+fazant
+  ah: AH Excellent Fazantborstfilet 6.59
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+flespompoen
+  ah: AH Biologisch Flespompoen 2.78
+  jumbo: ~Jumbo Biologische Pompoen 2.49
+  plus: PLUS Flespompoen 2.99
+  dirk: ~1 de Beste Grijze pompoen 0.99
+  lidl: Bio flespompoen 1.99
+  aldi: Flespompoen 1.99
+  hoogvliet: Eat Me Flespompoen 1.99
+  dekamarkt: Flespompoen 2.89
+  vomar: Flespompoen 1.99
+  spar: ~pompoen oranje 3.99
+  poiesz: Bio+ Biologische Flespompoen 2.99
+focacciabrood
+  ah: AH Rozemarijn zeezout focaccia 2.69
+  jumbo: Jumbo Focaccia Rozemarijn Zeezout 300 g 2.69
+  plus: Mediterraneo Focaccia knoflook mozzarella 2.69
+  dirk: Boboli Duo focaccia basillicum & tomaat 1.97
+  lidl: Verse focaccia duo 1.79
+  aldi: Cucina Focaccia knoflook-mozzarella 1.99
+  hoogvliet: Mediterraneo Focaccia knoflook mozzarella 1.83
+  dekamarkt: Boboli Duo focaccia basillicum & tomaat 2.39
+  vomar: Mediterraneo Focaccia Garlic 1.79
+  spar: Spar Focaccia Luxe Paprika Mozza 2
+  poiesz: Boboli Mediterraneo Focaccia Paprika & Olives 2.5
+fondant
+  ah: -
+  jumbo: Steensma Rolfondant Wit 250 g 1.79
+  plus: Dr. Oetker Rolfondant Wit 1.99
+  dirk: Rolfondant wit 1.69
+  lidl: Oranje fondant penc. 2.49
+  aldi: -
+  hoogvliet: Dr. Oetker Rolfondant wit 1.69
+  dekamarkt: Echte Enkhuizer Glacé petit fondants 6 stuks 1.79
+  vomar: Dr. Oetker Rolfondant Wit 1.69
+  spar: -
+  poiesz: Dr. Oetker Rolfondant wit 2.19
+frietsaus zonder ei
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+fuet
+  ah: AH Excellent Fuet 3.19
+  jumbo: Noel Fuet Catalán 170 g 2.59
+  plus: PLUS Spaanse fuet naturel 3.29
+  dirk: Cerrillo Fuet extra naturel 1.99
+  lidl: Fuet extra 2.48
+  aldi: Tesoros Del Sur Fuet 2.19
+  hoogvliet: Stegeman Fuet 3.68
+  dekamarkt: Cerrillo Fuet extra naturel 2.79
+  vomar: Stegeman Fuet 3.59
+  spar: Stegeman fuet 4.39
+  poiesz: Noel Fuet Catalan 3.29
+ganzenlever
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+gefrituurde uitjes
+  ah: Go-Tan Gebakken uitjes 3.99
+  jumbo: Go-Tan Gebakken Uitjes 500 g 4.15
+  plus: Go-Tan Gebakken uitjes 3.99
+  dirk: Kokki Djawa Gebakken uitjes 3.95
+  lidl: Gebakken uitjes 1.49
+  aldi: Asia Green Garden Gebakken uitjes 2.89
+  hoogvliet: Sum & Sam Gebakken uitjes 1.49
+  dekamarkt: Go-Tan Gebakken uitjes 3.95
+  vomar: Kokki Djawa Gebakken Uitjes 3.95
+  spar: Toko Lien gebakken uitjes 500 gram 4.49
+  poiesz: Sum & Sam Gebakken Uitjes 1.65
+gerookte amandelen
+  ah: ~AH Terra Ongebrande amandelen 2.29
+  jumbo: Jumbo Amandelen Gerookt Gezouten 150 g 1.99
+  plus: ~PLUS Amandelen gezouten 1.49
+  dirk: ~1 de Beste Amandelen geroosterd en gezouten 1.47
+  lidl: ~Spaanse amandelen 2.79
+  aldi: ~Trader Joe's Amandelen 1.99
+  hoogvliet: ~G'woon Amandelen gezouten 1.49
+  dekamarkt: ~G'woon Amandelen gebrand gezouten 1.49
+  vomar: ~G'woon Amandelen Gezouten 1.47
+  spar: ~g'woon amandelen ongebrand en ongezouten 3.19
+  poiesz: ~Biologische bruine amandelen 2.99
+gerookte zalm 200 gram
+  ah: Olav's Gerookte zalmfilet 6.49
+  jumbo: Jumbo Gerookte Zalm 200 g 5.95
+  plus: Neutraal Gerookte Atlantische zalmfilet 5.95
+  dirk: 1 de Beste Gerookte zalm 2.99
+  lidl: Ocean Sea Gerookte zalm 5.95
+  aldi: Golden Seafood Gerookte Noorse zalm 5.95
+  hoogvliet: Gerookte zalmfilet 5.95
+  dekamarkt: Atlantic Noorse zalm gerookt 5.95
+  vomar: Gerookte Atlantische Zalmfilet 5.95
+  spar: noose zalm gerookte 4.99
+  poiesz: Gerookte Atlantische Zalmfilet 6.49
+gestoofde peren
+  ah: Aarts Gestoofde peertjes 3.39
+  jumbo: Aarts Gestoofde Peertjes 700 g 4.09
+  plus: Aarts Gestoofde peertjes 3.29
+  dirk: ~1 de Beste Handperen verpakt 1.79
+  lidl: ~Ryneczek Lidla Conference peer 1.89
+  aldi: Gourmet Gestoofde peertjes 2.49
+  hoogvliet: Aarts Gestoofde peertjes 2.99
+  dekamarkt: ~Handperen 1.79
+  vomar: -
+  spar: ~Conference peer 0.57
+  poiesz: Aarts Gestoofde Peertjes 4.15
+gevulde speculaas
+  ah: AH Gevuld speculaas 1.89
+  jumbo: ~Jumbo Bakkers Speculaas 600 g 1.49
+  plus: ~PLUS Bakkers speculaas 1.49
+  dirk: Mini speculaas gevulde koek met amandelspijs 0.33
+  lidl: ~Bakkers speculaas 1.47
+  aldi: ~Heerlijck Banket Speculaasbrokken 1.39
+  hoogvliet: ~G'woon Speculaasbrokken 1.07
+  dekamarkt: Mini speculaas gevulde koek met amandelspijs 0.5
+  vomar: ~G'woon Speculaas 1.47
+  spar: ~g'woon bakkers speculaas 1.79
+  poiesz: Speculaas gevulde koek 0.9
+goulashsoep
+  ah: Unox Stevige goulashsoep 4.39
+  jumbo: Jumbo Goulashsoep met Paprika en Ui 800ML 2.29
+  plus: PLUS Goulashsoep 2.29
+  dirk: 1 de Beste Goulashsoep 2.19
+  lidl: Goulashsoep 2.19
+  aldi: De Hete Ketel Goulashsoep 2.19
+  hoogvliet: G'woon Goulashsoep 2.36
+  dekamarkt: Unox Goulash soep extra rijkgevuld 4.89
+  vomar: G'woon Goulashsoep 2.19
+  spar: Unox goulashsoep stevige 4.89
+  poiesz: g'woon Goulashsoep met Rundvlees 3.26
+graanreep
+  ah: Bolletje Goed bezig graanrepen cranberry 2.29
+  jumbo: -
+  plus: Bolletje Krokante graanrepen cranberry 2.59
+  dirk: Bolletje Goed bezig krokante graanrepen cranberry 2.29
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: Bolletje Goed bezig krokante graanrepen cranberry 2.55
+  vomar: -
+  spar: Bolletje Graanrepen Cranberry 2.95
+  poiesz: -
+groentesap
+  ah: Zonnatura Groentesap 3.49
+  jumbo: ~Jumbo Sinaasappel Sap 1,5 L 1.19
+  plus: ~Surango Sinaasappelsap 1.14
+  dirk: ~1 de Beste Sinaasappelnectar sap 0.99
+  lidl: ~Sinaasappelsap 1,5l 0.99
+  aldi: ~Rio D'oro Sinaasappelsap 1.39
+  hoogvliet: ~G'woon Sinaasappelsap 1.14
+  dekamarkt: ~G'woon Sinaasappelsap 1.14
+  vomar: ~G'woon Sinaasappelsap 0.75
+  spar: ~Surango sinaasappelsap 1.49
+  poiesz: ~Surango Sinaasappelsap uit Concentraat 1.37
+halvanaise
+  ah: Van Wijngaarden's Zaanse halfvolle mayo 2.19
+  jumbo: Zaanse Halfvolle Mayo 750 ml 3.99
+  plus: Zaanse Halfvolle mayo 3.99
+  dirk: 1 de Beste Mayonaise halfvol 1.23
+  lidl: ~Fritessaus halfvol 1.99
+  aldi: ~Trophy Smaakmakers Trophy fritessaus halfvol 1.99
+  hoogvliet: G'woon Mayonaise halfvol 1.27
+  dekamarkt: G'woon Mayonaise halfvol 1.09
+  vomar: Zaanse Mayonaise Halfvol 3.89
+  spar: g'woon mayo halfvol 0.65
+  poiesz: g'woon Mayonaise Halfvol 1.18
+havermoutpap
+  ah: Melkunie Havermoutpap 1.49
+  jumbo: Melkunie Havermoutpap 500g 1.49
+  plus: Melkunie Havermoutpap 1.49
+  dirk: Melkunie Havermoutpap 1.19
+  lidl: Hollandse havermoutpap 1.49
+  aldi: -
+  hoogvliet: Melkunie Havermoutpap 1.36
+  dekamarkt: Melkunie Havermoutpap 1.25
+  vomar: Melkunie Havermoutpap 1.25
+  spar: Melkunie Havermoutpap 1.55
+  poiesz: Melkunie Havermoutpap 1.39
+havervlokken
+  ah: -
+  jumbo: Jumbo Biologisch Volkoren Havervlokken 500 g 1.19
+  plus: Smaakt Havervlokken grof bio 3.39
+  dirk: Smaakt Havervlokken 2.99
+  lidl: Havervlokken 0.74
+  aldi: -
+  hoogvliet: Smaakt Havervlokken grof 3.06
+  dekamarkt: Smaakt Havervlokken 3.25
+  vomar: Smaakt Havervlokken 2.99
+  spar: Smaakt Havervlokken 3.89
+  poiesz: Damhert havervlokken 3.49
+heilbot
+  ah: -
+  jumbo: Jumbo Gerookte Heilbot 100 g 4.99
+  plus: -
+  dirk: -
+  lidl: Gerookte heilbot MSC 4.99
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+hertenbiefstuk
+  ah: AH Excellent Hertenbiefstuk 9.25
+  jumbo: Jumbo Hertenbiefstuk ca. 200 g 7.1
+  plus: Feestelijk PLUS Wild Hertenbiefstuk 7.4
+  dirk: Buytenlust Hertenbiefstuk 2 stuks 5.99
+  lidl: Hertenbiefstuk gemar. 6.99
+  aldi: Gourmet Hertenbiefstuk 7.99
+  hoogvliet: -
+  dekamarkt: Buytenlust Hertenbiefstuk 2 stuks 6.5
+  vomar: -
+  spar: -
+  poiesz: Hertenbiefstuk 6.5
+hondenworst
+  ah: -
+  jumbo: Jumbo Hondenworst Kip en Lever 400 g 1.99
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: Rodi Hondenworst kip en rund 1.85
+  dekamarkt: -
+  vomar: Rodi Hondenworst 1.69
+  spar: -
+  poiesz: -
+italiaanse bol
+  ah: AH Italiaanse bollen 0.99
+  jumbo: Jumbo - Italiaanse Bollen - 2 Stuks 0.99
+  plus: PLUS Italiaanse bol wit 0.59
+  dirk: 1 de Beste Italiaanse bollen 2 stuks 0.96
+  lidl: Italiaanse bol 0.48
+  aldi: Italiaanse bol 0.49
+  hoogvliet: G'woon Italiaanse bollen 0.99
+  dekamarkt: G'woon Italiaanse bollen 2 stuks 0.97
+  vomar: G'woon Italiaanse Bol 0.96
+  spar: g'woon italiaanse bollen 1.09
+  poiesz: g'woon Italiaanse Bollen 1.09
+jus d'orange zonder pulp
+  ah: AH Sinaasappelsap 2.79
+  jumbo: Jumbo Sinaasappel Sap 1,5 L 1.19
+  plus: Surango Sinaasappelsap 1.14
+  dirk: 1 de Beste Sinaasappelsap 1.13
+  lidl: Sinaasappelsap 1,5l 0.99
+  aldi: Rio D'oro Sinaasappelsap 1.39
+  hoogvliet: G'woon Sinaasappelsap 1.14
+  dekamarkt: G'woon Sinaasappelsap 1.14
+  vomar: G'woon Sinaasappelsap 0.75
+  spar: Surango sinaasappelsap 1.49
+  poiesz: Surango Sinaasappelsap uit Concentraat 1.37
+kaarsen wit
+  ah: Bolsius Rustieke kaars wit 8cm 3.19
+  jumbo: HEMA Rustieke Kaars 7 cm 8 cm Hoog Wit 2.19
+  plus: PLUS Dinerkaars Wit 8 uur 4.29
+  dirk: ~Bolsius Kaars rustiek ivoor 2.49
+  lidl: ~Bolsius stompkaarsen 1.99
+  aldi: -
+  hoogvliet: ~Bolsius Gladde dinerkaarsen wit 5.89
+  dekamarkt: Bolsius Kaars rustiek wit 3.45
+  vomar: ~Bolsius Rustiek Stompkaars Roze 7cm 1.99
+  spar: ~Bolsius Dinerkaars Ivoor 1.75
+  poiesz: ~Bolsius Stompkaars Parel 3.69
+kaasfondue
+  ah: AH Zwitserse kaasfondue 9.99
+  jumbo: Roem Kaasfondue Hollandse Stijl 300 g 6.99
+  plus: Melkan Kaasfondue met Zwitserse kaas 3.99
+  dirk: Melkan Kaasfondue met zwitserse kaas 3.49
+  lidl: Kaasfondue 3.49
+  aldi: Kaasfondue met Zwitserse kaas 3.49
+  hoogvliet: Melkan Kaasfondue 3.59
+  dekamarkt: Emmi Kaasfondue original 5.89
+  vomar: Melkan Kaas Fondue 3.49
+  spar: Sparwoudse Kaasfondue 6.49
+  poiesz: Melkan Kaasfondue met Zwitserse Kaas 3.99
+kaasplank
+  ah: Milde Kaasplank 13.48
+  jumbo: -
+  plus: PLUS Klaverland Kaasplank 7.99
+  dirk: -
+  lidl: Spaanse kaasplank 3.99
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+kalkoenrollade
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: Kalkoenrollade 9.99
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+kaneelbroodjes
+  ah: AH Kaneelbroodje 0.65
+  jumbo: -
+  plus: PLUS Kaneelbroodje 0.59
+  dirk: -
+  lidl: Kaneelbroodje 0.58
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: Kaneelbroodje 0.79
+karamelsaus
+  ah: -
+  jumbo: -
+  plus: Danio Duo karamelsaus 0.99
+  dirk: ~Danio Yoghurt duo met karamelsaus 0.94
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: 1883 Maison Routin Saus Karamel 10.95
+  poiesz: -
+kastanjes gekookt
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: Gekookte kastanjes 2.99
+  vomar: -
+  spar: -
+  poiesz: -
+katenham
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+kersensap
+  ah: ~AH Appelsap 1.89
+  jumbo: Jumbo Vers Sap Appel, Aardbei & Kers 500ML 2.59
+  plus: GIJS Appel-kersensap 2.99
+  dirk: Kersensap 2.29
+  lidl: ~Sinaasappelsap 1,5l 0.99
+  aldi: ~Rio D'oro Sinaasappelsap 1.39
+  hoogvliet: Aardbei framboos kers sap 2.65
+  dekamarkt: ~G'woon Sinaasappelsap 1.14
+  vomar: ~G'woon Sinaasappelsap 0.75
+  spar: ~Surango sinaasappelsap 1.49
+  poiesz: Noordertrots appel-kersen sap 2.99
+kerstkransjes
+  ah: -
+  jumbo: Kraakman Kerstkransjes 180 g 3.75
+  plus: Feestelijk PLUS Roomboter kerstkransjes 3.49
+  dirk: ~Rb chocolade kerstkransjes 1.99
+  lidl: -
+  aldi: Seasons Best Chocoladekerstkransjes 2.69
+  hoogvliet: ~G'woon Choco kerstkransjes 2.39
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: Baronie Kerstkransjes melk 3
+kerstservetten
+  ah: ~AH Servetten wit 3-laags 1.39
+  jumbo: Jumbo Servetten Kerst Variant 1 3 Laags 20 Stuks 2.49
+  plus: ~Finess Servetten wit 33 cm 0.99
+  dirk: ~Finess Servetten enkellaags 0.98
+  lidl: ~Floralys Servetten 3-laags 1.49
+  aldi: -
+  hoogvliet: ~Finess Servetten wit 1 laags 0.99
+  dekamarkt: ~Finess Servetten enkellaags 0.98
+  vomar: ~Finess Servetten Wit 1 Laags 0.98
+  spar: ~Finess servetten ice white 2.19
+  poiesz: ~Servetten 1-laags 1
+kersttulband
+  ah: -
+  jumbo: -
+  plus: Feestelijk PLUS Luxe kerst tulband 5.99
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: DekaVers Luxe kersttulband 2.99
+  vomar: -
+  spar: -
+  poiesz: -
+kikkererwten gedroogd
+  ah: ~AH Terra Kikkererwten 0.99
+  jumbo: Jumbo Gedroogde Kikkererwten 500 g 1.99
+  plus: ~PLUS Kikkererwten 0.89
+  dirk: ~1 de Beste Kikkererwten 0.81
+  lidl: ~Kikkererwten 0.62
+  aldi: ~All Seasons Kikkererwten 0.99
+  hoogvliet: ~G'woon Kikkererwten 0.83
+  dekamarkt: ~G'woon Kikkererwten 0.81
+  vomar: ~G'woon Kikkererwten 0.81
+  spar: ~g'woon kikkererwten 1.09
+  poiesz: ~g'woon Kikkererwten 1
+kikkererwtenmeel
+  ah: Smaakt Kikkererwtenmeel 3.29
+  jumbo: -
+  plus: Smaakt Kikkererwtenmeel bio 3.29
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+kippenlever
+  ah: AH Scharrel kippenlevertjes 2.69
+  jumbo: -
+  plus: PLUS Boerentrots Kippenlevers 2.69
+  dirk: Vleeschmeesters Kippenlever 2.65
+  lidl: -
+  aldi: -
+  hoogvliet: Hoogvliet Kippenlever 2.69
+  dekamarkt: DekaVers Scharrel kippenlever 3.49
+  vomar: Guldenhoeve Kippenlever 2.65
+  spar: -
+  poiesz: -
+knakworst in blik
+  ah: AH Magere knakworst 1.95
+  jumbo: Jumbo Knakworst 10 Stuks 1.25
+  plus: PLUS Knakworsten 1.25
+  dirk: 1 de Beste Knakworst 1.24
+  lidl: Knakworsten 10 stuks 1.25
+  aldi: Unox Knaks 2.49
+  hoogvliet: G'woon Knakworsten 1.25
+  dekamarkt: G'woon Knakworst 1.28
+  vomar: G'woon Knakworsten 1.25
+  spar: g'woon knakworsten knakworsten 1.39
+  poiesz: g'woon Magere Knakworsten 2.11
+koffie verkeerd
+  ah: Perla Huisblends Dolce gusto compatible café au lait 3.99
+  jumbo: Caffè Perrucci Café au Lait 16 x 10 g 3.95
+  plus: Caffèretti Koffiecapsules café au lait 3.95
+  dirk: 1 de Beste Koffiecups café au lait sterkte 4 3.79
+  lidl: DG café au lait 16er 3.79
+  aldi: Barissimo Koffiecups cups café au lait 3.99
+  hoogvliet: G'woon Dolce Gusto cafe au lait 3.88
+  dekamarkt: Douwe Egberts Dolce gusto cafe au lait 5.89
+  vomar: G'woon Dolce Gusto Cafe Au Lait 3.79
+  spar: Starbucks caffe latte 2.49
+  poiesz: g'woon Cafe au Lait 4.15
+koffiefilters nummer 4
+  ah: AH Koffiefilters no4 0.85
+  jumbo: Jumbo Koffiefilters No. 4 Ongebleekt 100 Stuks 0.75
+  plus: PLUS Koffiefilters nr. 4 0.99
+  dirk: Paco Koffiefilterzakjes nr. 4 0.69
+  lidl: Koffiefilters No.4 0.89
+  aldi: Barissimo Koffiefilters nr. 4 0.79
+  hoogvliet: Paco Koffiefilterzakjes nr. 4 0.75
+  dekamarkt: Paco Koffiefilterzakjes nr. 4 0.75
+  vomar: Paco Koffiefilter Nr 4 0.75
+  spar: g'woon koffiefilter nummer 4 0.85
+  poiesz: g'woon Nr.4 Koffiefilters 0.9
+koffiemelk halfvol
+  ah: AH Halfvolle koffiemelk 0.99
+  jumbo: Jumbo Halfvolle Koffiemelk 465 ml 0.95
+  plus: PLUS Halfvolle koffiemelk 0.95
+  dirk: Melkan Koffiemelk halfvol 4% 0.91
+  lidl: Halfvolle koffiemelk 0.91
+  aldi: Milsani Halfvolle koffiemelk 0.91
+  hoogvliet: Melkan Halfvolle koffiemelk 0.93
+  dekamarkt: Melkan Koffiemelk halfvol 4% 0.92
+  vomar: Melkan Koffiemelk Halfvol Pak 0.92
+  spar: Melkan Koffiemelk halfvol 1.09
+  poiesz: Melkan halfvolle koffiemelk 4% 1.24
+kokosdrink
+  ah: AH Terra Plantaardige kokosdrink 1.99
+  jumbo: Jumbo Kokosdrink Ongezoet 1 L 1.89
+  plus: Melkan Kokosdrink 1.99
+  dirk: Melkan Kokos drink ongezoet 1.89
+  lidl: -
+  aldi: -
+  hoogvliet: Melkan Kokosdrink 1.95
+  dekamarkt: Melkan Kokos drink ongezoet 1.95
+  vomar: -
+  spar: -
+  poiesz: Melkan Kokos Drink Ongezoet 2.04
+kruidenazijn
+  ah: ~AH Natuurazijn wit 0.65
+  jumbo: Tromp & Rueb Kruidenazijn op Kruiden Gerijpt 750 ml 1.39
+  plus: ~PLUS Natuurazijn wit 0.99
+  dirk: Tromp & Rueb Kruidenazijn op 8 kruiden gerijpt 1.39
+  lidl: ~Azijn 0.77
+  aldi: -
+  hoogvliet: ~G'woon Natuurazijn wit 0.79
+  dekamarkt: Tromp & Rueb Kruidenazijn op 8 kruiden gerijpt 1.39
+  vomar: ~G'woon Natuurazijn Wit 0.95
+  spar: Kühne Kruidenazijn 1.59
+  poiesz: Tromp & Rueb Kruidenazijn op Kruiden Gerijpt 1.35
+laagjesvla
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+lasagnebladen verse
+  ah: -
+  jumbo: Jumbo's Verse Eierpasta Lasagnebladen 250 g 2.49
+  plus: ~PLUS Lasagnebladen 1.59
+  dirk: Daily Chef Lasagnebladen 2.45
+  lidl: ~Lasagnebladen 500g 1.59
+  aldi: ~Cucina Lasagnebladen 1.65
+  hoogvliet: Daily Chef Lasagnebladen 2.52
+  dekamarkt: Daily Chef Lasagnebladen 2.45
+  vomar: Daily Chef Lasagnebladen 2.45
+  spar: ~g'woon Lasagnebladen 2.15
+  poiesz: Daily Chef Lasagnebladen 2.6
+lijnzaad
+  ah: Smaakt Lijnzaad heel 2.07
+  jumbo: Jumbo Lijnzaad Heel Biologisch 500 g 2.99
+  plus: BIO+ Lijnzaad heel biologisch 2.99
+  dirk: Bio+ Lijnzaad gebroken 2.19
+  lidl: Leev bio lijnzaad heel 1.59
+  aldi: Mama Nature Biologisch lijnzaad 2.19
+  hoogvliet: G'woon Gebroken lijnzaad 2.03
+  dekamarkt: Bio+ Lijnzaad gebroken 2.39
+  vomar: Bio+ lijnzaad gebroken 500gr 2.19
+  spar: -
+  poiesz: G'woon gebroken lijnzaad 3.19
+limoncello
+  ah: ~DubbelFrisss Limoncello spritzzz 2.69
+  jumbo: Di Alfino Limoncello 500ML 6.99
+  plus: Villa Cardea Limoncello 13.29
+  dirk: Limoncello premium 13.99
+  lidl: Limoncello 5.99
+  aldi: Romanzini Limoncello 5.99
+  hoogvliet: ~Fiorito Li limoncellow 8.99
+  dekamarkt: Luxardo Limoncello 18.59
+  vomar: Franzini Limoncello 12.99
+  spar: -
+  poiesz: ~Li Limoncellow 9.35
+mager spek
+  ah: AH Mager spekblokjes 4.59
+  jumbo: Jumbo Magere Spekblokjes 250 g 4.59
+  plus: Slagers kwaliteit Magere spekblokjes 4.59
+  dirk: ~Landerij Ontbijtspek 2.05
+  lidl: Magere spekblokjes 2.89
+  aldi: Magere spekblokjes 2.89
+  hoogvliet: Slagers kwaliteit Magere spekblokjes 4.59
+  dekamarkt: ~DekaVers Ontbijtspek 2.09
+  vomar: Slagerskwaliteit Magere Spekblokjes 2.89
+  spar: ~Slagerskwaliteit Slagerskwaliteit Ontbijtspek Verpakte vleeswaren 2.45
+  poiesz: Ambachtelijk Mager Gerookt Spek 4.24
+mandarijnen los
+  ah: AH Mandarijnen 2.39
+  jumbo: Jumbo Mandarijnen 1 kg 2.19
+  plus: PLUS Mandarijnen 2.49
+  dirk: 1 de Beste Grote mandarijnen verpakt 3.99
+  lidl: Mandarijnen 1.99
+  aldi: Mandarijnen 1.99
+  hoogvliet: SanLucar Mandarijnen 2.19
+  dekamarkt: Mandarijnen verpakt 2.25
+  vomar: -
+  spar: mandarijnen netje 2.59
+  poiesz: Mandarijnen 2.49
+mierikswortel
+  ah: Kühne Mierikswortel 1.69
+  jumbo: Kühne Mierikswortel Fijn Geraspt 140 g 1.79
+  plus: Kuhne Mierikswortel 1.79
+  dirk: Kühne Mierikswortel 1.65
+  lidl: -
+  aldi: -
+  hoogvliet: Kühne Mierikswortel 1.7
+  dekamarkt: Kühne Mierikswortel 1.65
+  vomar: Kuhne Mierikswortel 1.65
+  spar: Kühne Mierikswortel 1.95
+  poiesz: Kühne Mierikswortel Fijn Geraspt 1.89
+mirin
+  ah: Saitaku Mirin rijstwijn 3.69
+  jumbo: Saitaku Mirin Sweet Rice Wine for Cooking 150 ml 3.69
+  plus: Saitaku Mirin rijstwijn 3.69
+  dirk: Saitaku Mirin rijstwijn 3.55
+  lidl: -
+  aldi: -
+  hoogvliet: Saitaku Mirin 3.66
+  dekamarkt: Saitaku Mirin rijstwijn 3.65
+  vomar: -
+  spar: ~Mirinda Orange 1.59
+  poiesz: -
+mosterdzaad
+  ah: -
+  jumbo: Verstegen Mosterdzaad 55 g 2.99
+  plus: Silvo Mosterdzaad heel 3.09
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: Silvo Mosterdzaad heel 2.79
+  vomar: Verstegen Strooier Mosterdzaad 2.95
+  spar: -
+  poiesz: Verstegen Mosterdzaad 3.29
+nagelkaas
+  ah: Streeckgenoten Deelen Friese nagelkaas 4.2
+  jumbo: Jumbo Nagelkaas Oud Gesneden Friese Nagelkaas 40+ 4
+  plus: PLUS Friese nagelkaas 40+ plakken 4.32
+  dirk: -
+  lidl: Oude 40+ nagelkaas 5.49
+  aldi: -
+  hoogvliet: -
+  dekamarkt: DekaVers Friese nagelkaas belegen 3.29
+  vomar: -
+  spar: -
+  poiesz: Belegen Nagelkaas 40+ 4.89
+nagellakremover
+  ah: -
+  jumbo: Jumbo Nagellakremover 125 ml 1.49
+  plus: -
+  dirk: -
+  lidl: Nagellakremover 1.68
+  aldi: -
+  hoogvliet: Derlon Nagellakremover 1.53
+  dekamarkt: -
+  vomar: Derlon Nagellakremover 1.05
+  spar: Derlon Nagellakremover 1.29
+  poiesz: Derlon Nagellakremover 1.09
+natriumarm brood
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+ovenspray
+  ah: Blue Wonder Oven, grill & BBQ reiniger spray 4.19
+  jumbo: HG Oven Grill En Barbecue reiniger 500ML 9.69
+  plus: 3G Professioneel Expert BBQ en oven spray 5.99
+  dirk: -
+  lidl: Ovenreiniger 1.99
+  aldi: -
+  hoogvliet: -
+  dekamarkt: Mr. Muscle Ovenreiniger 3.75
+  vomar: Muscle Ovenreiniger 3.75
+  spar: Muscle Ovenreiniger 4.29
+  poiesz: HG Oven, Grill en BBQ Reiniger 10.66
+pannenkoeken kant en klaar
+  ah: Jan Pannenkoeken naturel 3.69
+  jumbo: Jumbo Naturel Pannenkoeken 8 Stuks 2.79
+  plus: Jan Pannenkoeken naturel 2.95
+  dirk: Daily Chef Pannenkoeken naturel 8 stuks 1.89
+  lidl: Pannenkoeken 1.89
+  aldi: Daylicious Pannenkoeken 1.99
+  hoogvliet: Daily Chef Pannenkoeken naturel 1.94
+  dekamarkt: Daily Chef Pannenkoeken naturel 8 stuks 1.99
+  vomar: Daily Chef Naturel Pannenkoeken 1.89
+  spar: Daily Chef pannenkoeken naturel 2.25
+  poiesz: Daily Chef Naturel Pannenkoeken 2.99
+paprikasoep
+  ah: AH Verse soep paprika zoete aardappel 3.59
+  jumbo: Unox Extra Rijkgevuld Soep In Zak Paprika Tomaten 570 ml 4.99
+  plus: ~Biologisch PLUS Verspakket tomaat-paprikasoep 5.99
+  dirk: ~1 de Beste Tomatensoep 1.47
+  lidl: ~Kippensoep in blik 1.15
+  aldi: ~De Hete Ketel Kippensoep 1.19
+  hoogvliet: ~G'woon Kippensoep 1.35
+  dekamarkt: ~Unox Stevige erwtensoep 3.45
+  vomar: ~G'woon Kippensoep 1.19
+  spar: ~g'woon kippensoep 1.49
+  poiesz: ~g'woon Kippensoep 1.4
+parketreiniger
+  ah: HG Parketreiniger glans 11.99
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+passata di pomodoro
+  ah: AH Biologisch Passata di pomodoro fijn gekruid 2.09
+  jumbo: ~Mutti Polpa di Pomodoro Basilicum 400g 2.09
+  plus: ~PLUS Passata gezeefde tomaten 0.58
+  dirk: Cirio Passata di pomodoro 1.39
+  lidl: ~Mutti passata 1.99
+  aldi: ~All Seasons Passata rustica 1.87
+  hoogvliet: ~Heinz Tomato passata 1.32
+  dekamarkt: ~Bio+ Passata 2.05
+  vomar: -
+  spar: -
+  poiesz: ~Gwoon Passata Rustica 1.99
+perziksap
+  ah: ~AH Appelsap 1.89
+  jumbo: ~Jumbo Sinaasappel Sap 1,5 L 1.19
+  plus: ~Surango Sinaasappelsap 1.14
+  dirk: ~1 de Beste Sinaasappelnectar sap 0.99
+  lidl: ~Sinaasappelsap 1,5l 0.99
+  aldi: ~Rio D'oro Sinaasappelsap 1.39
+  hoogvliet: ~G'woon Sinaasappelsap 1.14
+  dekamarkt: ~G'woon Sinaasappelsap 1.14
+  vomar: ~G'woon Sinaasappelsap 0.75
+  spar: ~Surango sinaasappelsap 1.49
+  poiesz: ~Surango Sinaasappelsap uit Concentraat 1.37
+plantaardige slagroom
+  ah: Blue Band Finesse plantaardig alternatief slagroom 1.69
+  jumbo: Jumbo Plantaardige Topping variatie op Slagroom 250 g 1.59
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+plantenvoeding
+  ah: Pokon Bio groene planten voeding 3.79
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: Univ. planten voeding 1.49
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: Ecostyle kamerplantenvoeding 6.79
+reuzenbonen
+  ah: Bonduelle Reuzenbonen 2.15
+  jumbo: Bonduelle Reuzenbonen 255g 2.15
+  plus: Bonduelle Reuzenbonen 2.15
+  dirk: ~1 de Beste Bruine bonen hollands 0.91
+  lidl: ~Witte bonen tomatens 0.57
+  aldi: ~All Seasons Bruine bonen 0.95
+  hoogvliet: ~G'woon Hollandse bruine bonen 0.93
+  dekamarkt: Bonduelle Reuzenbonen 2.13
+  vomar: ~G'woon Bruine Bonen 0.91
+  spar: ~g'woon G'woon Hollandse bruine bonen 720ML 1.25
+  poiesz: ~g'woon Hollandse Bruine Bonen 1.05
+roerbaknoedels
+  ah: -
+  jumbo: MAGGI Roerbaknoedels Kip Kerrie 185 g 3.09
+  plus: Maggi Roerbaknoedels Ketjap knoflook 3.09
+  dirk: Maggi Roerbaknoedels ketjap knoflook 2.75
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: Maggi Roerbaknoedels ketjap knoflook 3.05
+  vomar: -
+  spar: -
+  poiesz: Maggi Roerbaknoedels Sweet Chili 3.17
+satesaus kant en klaar
+  ah: AH Satésaus 2.05
+  jumbo: Jumbo Milde Satésaus 500 g 1.35
+  plus: PLUS Satésaus kant en klaar 1.19
+  dirk: 1 de Beste Satesaus kant en klaar 1.13
+  lidl: Kania Satésaus 1.18
+  aldi: Trophy Smaakmakers Satésaus kant & klaar 1.19
+  hoogvliet: G'woon Satesaus kant en klaar 1.35
+  dekamarkt: G'woon Satesaus kant en klaar 1.15
+  vomar: G'woon Satesaus Kant & Klaar 1.15
+  spar: g'woon satésaus 1.45
+  poiesz: g'woon Satesaus 1.42
+schuurspons metaal
+  ah: ~AH Schuurspons 1.29
+  jumbo: ~Jumbo Schuursponsen 10 Stuks 1.39
+  plus: ~Ibex Schuurspons 10st 1.49
+  dirk: ~1 de Beste Schuursponsen 1.28
+  lidl: ~Schuurspons 0.77
+  aldi: ~Power Force Schuursponzen 6-pack 0.78
+  hoogvliet: ~G'woon Schuursponsen 1.31
+  dekamarkt: ~G'woon Schuursponsen 1.28
+  vomar: ~G'woon Schuursponsen 1.28
+  spar: ~g'woon schuursponsen geel/groen 0.75
+  poiesz: ~g'woon Schuursponsen 0.83
+sesamzaad
+  ah: Verstegen Sesamzaad 2.79
+  jumbo: Verstegen Sesamzaad 44 g 2.85
+  plus: Silvo Sesamzaad 2.89
+  dirk: Silvo Sesamzaad 2.53
+  lidl: -
+  aldi: -
+  hoogvliet: Verstegen Sesamzaad 2.85
+  dekamarkt: Silvo Sesamzaad 2.79
+  vomar: Verstegen Strooier Sesamzaad 2.79
+  spar: Saitaku sesamzaad en crunchy zeewier 1.85
+  poiesz: Verstegen Sesamzaad 3.07
+sinaasappels pers
+  ah: ~AH Perssinaasappelen 2.79
+  jumbo: ~Jumbo Perssinaasappelen 2 kg 2.69
+  plus: ~PLUS Perssinaasappelen 2.79
+  dirk: ~1 de Beste Perssinaasappelen verpakt 2.69
+  lidl: ~Perssinaasappels 1.49
+  aldi: ~Perssinaasappels 2.59
+  hoogvliet: ~Perssinaasappels 2.65
+  dekamarkt: ~Perssinaasappelen verpakt 2.69
+  vomar: -
+  spar: ~perssinaasappels 3.29
+  poiesz: ~Perssinaasappelen 2.79
+slaolie
+  ah: ~AH Zonnebloemolie 1.79
+  jumbo: Jumbo Sla Olie 1 L 2.99
+  plus: PLUS Slaolie 2.99
+  dirk: 1 de Beste Slaolie koolzaad 2.45
+  lidl: ~Zonnebloemolie 1.15
+  aldi: ~Bellasan Zonnebloemolie 1.29
+  hoogvliet: G'woon Slaolie 2.51
+  dekamarkt: G'woon Slaolie koolzaad 2.45
+  vomar: G'woon Slaolie 2.45
+  spar: ~Spar zonnebloemolie 1.99
+  poiesz: g'woon Slaolie 3.17
+sneeuwsterren
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: Sneeuwsterren 1.49
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: Advocaat Sneeuwster 4.2
+soepbroodjes
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+sojareepjes
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+sokken
+  ah: -
+  jumbo: ~HEMA Dames Sokken Wit 43/46 5 Paar 7.69
+  plus: DuParc Sok Lycra 15D sand 2p 4.99
+  dirk: Casual sokken 10-pack 3.99
+  lidl: -
+  aldi: -
+  hoogvliet: ~Nike Crew sokken 38-42 zwart 12.99
+  dekamarkt: Compressiesok 2.99
+  vomar: -
+  spar: -
+  poiesz: -
+stoofperen
+  ah: -
+  jumbo: De Uitstovers Traditionele Stoofperen 400 g 3.89
+  plus: PLUS Stoofperen Gieser Wildeman los 2.29
+  dirk: Stoofperen Gieser Wildeman 1.99
+  lidl: Stoofperen 1kg 1.49
+  aldi: Gieser Wildeman Stoofperen 1.99
+  hoogvliet: Streek Gieserwildeman stoofperen 2.95
+  dekamarkt: Stoofperen Gieser Wildeman 2.39
+  vomar: Aarts Stoofperen 2.99
+  spar: stoofperen 3.49
+  poiesz: Gieser Wildeman Stoofperen 3.79
+strijkwater
+  ah: Nibro Strijkspray 3.19
+  jumbo: ~PB Gedemineraliseerd Water 1 L 0.89
+  plus: ~Loda Gedemineraliseerd Water 0.89
+  dirk: ~Gedemineraliseerd water 0.79
+  lidl: -
+  aldi: -
+  hoogvliet: ~Loda Gedemineraliseerd water 0.81
+  dekamarkt: PB Strijkwater lavendel 1.19
+  vomar: ~Loda Gedemineraliseerd Water 0.79
+  spar: ~Loda Water Gedemineraliseerd 0.99
+  poiesz: ~Gedemineraliseerd water 1
+taaitaai
+  ah: AH Taai taai 1.79
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: Mini taai-taai 1.79
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+theelichtjes 100 stuks
+  ah: AH Theelichten 4 uur 4.49
+  jumbo: ~HEMA Theelichten LED 2 stuks incl. batterijen 1.39
+  plus: Bolsius Theelicht 4-uur zak 75 7.99
+  dirk: Max Candles Theelichten 4 uur 2.79
+  lidl: Bolsius theelichten 1.99
+  aldi: -
+  hoogvliet: Spaas Theelichten 4 uur 5.29
+  dekamarkt: Max Candles Theelichten 4 uur 6.49
+  vomar: Gies Theelichten 4uur 2.79
+  spar: Spar Theelichten 5.39
+  poiesz: Bolsius Geurtheelicht magnolia 3.73
+toast melba
+  ah: Van der Meulen Melba toast naturel 1.59
+  jumbo: Van der Meulen Melba Meergranen Toast 6 Stuks 120 g 1.59
+  plus: Crispy Melba toast 1.65
+  dirk: Crispy Melba toast naturel 1.46
+  lidl: Melba toast naturel 1.65
+  aldi: -
+  hoogvliet: Crispy Melba toast 1.62
+  dekamarkt: Crispy Melba toast naturel 1.47
+  vomar: Crispy Melba Toast 1.46
+  spar: Delverde melba toast volkoren 1.35
+  poiesz: Crispy Melba Toast Naturel 1.69
+tongfilet
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+truffelkaas
+  ah: Streeckgenoten Mathijssen truffelkaas 4.79
+  jumbo: Familie Nijland Truffelkaas 50+ ca. 270 g 6.34
+  plus: Feestelijk PLUS Goudse Truffel Kaas 3.99
+  dirk: ~Kroon van Holland Oude kaas 48+ stuk 8.39
+  lidl: Truffelkaas 3.99
+  aldi: ~Molenland Goudse kaas jong 48+ plakken 3.59
+  hoogvliet: ~Daily Chef Pasta parmezaanse kaas en truffel 3.08
+  dekamarkt: ~Kaasmeester Jonge kaas 48+ plakken 3.55
+  vomar: ~Zuivelmeester Jong Plak 3.55
+  spar: ~Daily Chef pasta met parmezaanse kaas en truffel 3.39
+  poiesz: ~Noordertrots Jonge 48+ 6.59
+uienchutney
+  ah: AH Uien chutney 1.69
+  jumbo: -
+  plus: ~Feestelijk PLUS Camembert met uienchutney 4.99
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+varkensrollade
+  ah: -
+  jumbo: Jumbo Varkensrollade ca. 900 g 7.99
+  plus: PLUS Varkensrollade mager ongekruid 15.29
+  dirk: -
+  lidl: Varkensrollade 8.99
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: Magere Varkensrollade 13.99
+verse munt
+  ah: AH Munt 1.19
+  jumbo: Jumbo Munt 40 g 1.59
+  plus: Biologisch PLUS Munt 2.19
+  dirk: Munt grote pot 1.79
+  lidl: Munt 0.99
+  aldi: -
+  hoogvliet: ~Verse munt 0.99
+  dekamarkt: Munt grote pot 1.89
+  vomar: Munt 1.99
+  spar: munt 1.49
+  poiesz: Munt vers 1.6
+verse tagliatelle
+  ah: AH Biologisch Verse tagliatelle all' uovo 2.49
+  jumbo: Jumbo's Verse Pasta Tagliatelle Volkoren 250 g 2.49
+  plus: PLUS Tagliatelle carbonara 3.38
+  dirk: Daily Chef Tagliatelle naturel 2.45
+  lidl: ~Tagliatelle 1.85
+  aldi: -
+  hoogvliet: Daily Chef Tagliatelle naturel 2.49
+  dekamarkt: Daily Chef Tagliatelle naturel 2.45
+  vomar: Daily Chef Volkoren Tagliatelle 2.65
+  spar: Daily Chef verse tagliatelle 2.85
+  poiesz: Daily Chef Tagliatelle Naturel 3.9
+vlaflip
+  ah: Campina Vlaflip vanille 2.59
+  jumbo: Campina Vlaflip Halfvolle Yoghurt en Frambozenvla met Bosvruchtensaus 1 L 2.81
+  plus: PLUS Hollandse st vlaflip van aardb 0.79
+  dirk: Campina Vlaflip framboos 2.75
+  lidl: Campina vlaflip fra. 2.75
+  aldi: -
+  hoogvliet: Melkan Vla flip 1.15
+  dekamarkt: Campina Vlaflip vanille 2.35
+  vomar: Melkan Duo Vlaflip 1.15
+  spar: -
+  poiesz: Melkan Vla Flip 1.19
+vlekkenspray
+  ah: Shout Vlekkenspray 4.39
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: Vlekkenspray 3.39
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: HG vlekkenspray extra sterk 10.39
+  poiesz: -
+voorgekookte rijst
+  ah: ~AH Witte snelkook rijst 1.19
+  jumbo: ~Jumbo Witte Snelkookrijst Voordeelverpakking 1 kg 0.69
+  plus: ~PLUS Witte snelkookrijst 0.59
+  dirk: ~1 de Beste Snelkookrijst 0.58
+  lidl: ~Rijst wit 1kg 0.45
+  aldi: ~Bon-Ri Witte snelkook rijst 0.79
+  hoogvliet: ~G'woon Witte rijst 0.59
+  dekamarkt: ~G'woon Zilvervliesrijst 1.04
+  vomar: ~G'woon Witte Rijst 0.58
+  spar: ~g'woon Witte snelkookrijst 0.99
+  poiesz: ~Breukrijst 1.26
+waterkers
+  ah: -
+  jumbo: -
+  plus: -
+  dirk: -
+  lidl: -
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
+wijngums
+  ah: AH Winegums 2.29
+  jumbo: Jumbo Winegums Zoet & Zacht 500 g 2.15
+  plus: PLUS Winegums 2.15
+  dirk: 1 de Beste Winegums 2.05
+  lidl: Winegums 2.05
+  aldi: Sweet·Land Winegums 2.09
+  hoogvliet: G'woon Winegums 2.1
+  dekamarkt: G'woon Winegums 2.09
+  vomar: G'woon Winegums 2.05
+  spar: g'woon Winegums 2.29
+  poiesz: g'woon Winegums 2.36
+wilde rijst
+  ah: ~AH Witte snelkook rijst 1.19
+  jumbo: ~Jumbo Witte Snelkookrijst Voordeelverpakking 1 kg 0.69
+  plus: ~PLUS Witte snelkookrijst 0.59
+  dirk: ~1 de Beste Snelkookrijst 0.58
+  lidl: ~Rijst wit 1kg 0.45
+  aldi: ~Bon-Ri Witte snelkook rijst 0.79
+  hoogvliet: ~G'woon Witte rijst 0.59
+  dekamarkt: ~G'woon Zilvervliesrijst 1.04
+  vomar: ~G'woon Witte Rijst 0.58
+  spar: ~g'woon Witte snelkookrijst 0.99
+  poiesz: ~Breukrijst 1.26
+witte bonen zonder saus
+  ah: AH Terra Witte bonen 0.89
+  jumbo: Jumbo Witte Bonen 340 g 1.19
+  plus: PLUS Witte bonen 1.19
+  dirk: 1 de Beste Witte bonen 1.19
+  lidl: Witte bonen tomatens 0.54
+  aldi: -
+  hoogvliet: Hak Witte bonen 2.04
+  dekamarkt: G'woon Witte bonen 1.19
+  vomar: Hak Witte Bonen 1.15
+  spar: g'woon bonen witte 1.45
+  poiesz: G'woon witte bonen 0.75
+wortelsap
+  ah: Zonnatura Wortelsap 2.79
+  jumbo: Zonnatura Biologische Wortelsap 750 ml 2.99
+  plus: ~Surango Sinaasappelsap 1.14
+  dirk: Zonnatura Bio wortelsap 2.75
+  lidl: ~Sinaasappelsap 1,5l 0.99
+  aldi: ~Rio D'oro Sinaasappelsap 1.39
+  hoogvliet: Zonnatura Wortelsap 2.82
+  dekamarkt: Zonnatura Bio wortelsap 2.95
+  vomar: Zonnatura Wortelsap 2.75
+  spar: ~Surango sinaasappelsap 1.49
+  poiesz: Zonnatura Wortelsap 2.99
+zeebaars
+  ah: AH Visspecialist Hele zeebaars 9.49
+  jumbo: Jumbo Zeebaarsfilet met Huid ca. 240 g 8.64
+  plus: -
+  dirk: -
+  lidl: Gegrilde zeebaars 6.99
+  aldi: -
+  hoogvliet: -
+  dekamarkt: -
+  vomar: -
+  spar: -
+  poiesz: -
