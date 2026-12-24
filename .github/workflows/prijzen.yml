@@ -76,6 +76,10 @@ jobs:
           npx --yes wrangler pages project create spaarmand --production-branch=main || true
           npx --yes wrangler pages deploy site --project-name=spaarmand --branch=main --commit-dirty=true
 
+      - name: Zoekmachines vertellen dat er nieuwe prijzen zijn
+        continue-on-error: true   # alleen voor de vindbaarheid
+        run: python3 scraper/vindbaar.py prijzen
+
       - name: Mail als deze run mislukt
         if: failure()
         env:

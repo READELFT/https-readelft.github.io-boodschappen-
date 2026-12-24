@@ -22,7 +22,8 @@ De code achter [spaarmand.nl](https://spaarmand.nl): zie meteen in welke superma
 | `scraper/` | Haalt prijzen op, controleert ze en zoekt hetzelfde product bij andere winkels. |
 | `scraper/huismerk.py` | Schat de prijs van het huismerk van Albert Heijn met hetzelfde product bij Jumbo en Plus. |
 | `scraper/verschil.py` | Zet per winkel klaar wat er sinds een paar dagen veranderd is. Een telefoon hoeft dan niet elke dag alle prijzen te downloaden. |
-| `scraper/pagina.mjs` | Maakt [spaarmand.nl/supermarktprijzen](https://spaarmand.nl/supermarktprijzen): gewone boodschappen en wat ze vandaag kosten. |
+| `scraper/pagina.mjs` | Maakt [spaarmand.nl/supermarktprijzen](https://spaarmand.nl/supermarktprijzen): gewone boodschappen en wat ze vandaag kosten. Ook in het Engels, Turks, Arabisch, Pools en Oekraïens (`/en`, `/tr`, `/ar`, `/pl`, `/uk`). |
+| `scraper/vindbaar.py` | Vertelt zoekmachines als Bing dat er iets nieuws op de site staat. |
 | `tests/` | Automatische controles. |
 | `.github/workflows/` | Wat GitHub vanzelf doet en wanneer. |
 

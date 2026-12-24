@@ -346,7 +346,7 @@ button.bar{width:100%;min-height:2.9rem;margin:0;padding:.6rem 1.5rem .35rem .3r
 <footer id="ft">
  <div id="ov1"><b>Over Spaarmand</b><p id="ovt" hidden></p><p id="ovn" hidden>Spaarmand werkt ook zonder internet. Je ziet dan de laatste prijzen die je hebt opgehaald.</p><p>Gratis en zonder reclame. Winkels betalen ons niet. Ze kunnen dus geen plek bovenaan kopen.</p><p>Hoe kan dat gratis? De kosten zijn laag en die betalen we nu zelf. Verandert dat ooit, dan lees je dat hier. Prijzen vergelijken blijft gratis.</p><p>De prijzen komen van de websites van de winkels en kunnen in de winkel anders zijn. De prijs aan de kassa geldt.</p></div>
  <div class="pl">
-  <a href="supermarktprijzen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span><small>Zonder lijstje kijken?</small><b>Prijzen van vandaag →</b></span></a>
+  <a href="supermarktprijzen" id="pvv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span><small>Zonder lijstje kijken?</small><b>Prijzen van vandaag →</b></span></a>
   <a href="winkels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg><span><small>Heb je een winkel?</small><b>Zet je prijzen in Spaarmand →</b></span></a>
   <a href="hulpverleners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span><small>Help je mensen met geld?</small><b>Spaarmand voor hulpverleners →</b></span></a>
  </div>
@@ -2524,7 +2524,7 @@ function trNode(n){if(n.nodeType==3){const p=n.parentElement;if(!p||p.closest("s
  for(const c of n.childNodes)trNode(c)}
 let trBusy=false;
 const trObs=new MutationObserver(ms=>{if(trBusy)return;trBusy=true;try{for(const m of ms){if(m.type=="characterData")trNode(m.target);else if(m.type=="attributes")trNode(m.target);else m.addedNodes.forEach(trNode)}}finally{trBusy=false}});
-function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=LANG=="ar"?"rtl":"ltr";$("lng").innerHTML=`<span class="vh">Taal: </span><span data-nt>${LANG.toUpperCase()}</span>`;
+function applyLang(){$("pvv").href=LANG=="nl"?"supermarktprijzen":LANG;document.documentElement.lang=LANG;document.documentElement.dir=LANG=="ar"?"rtl":"ltr";$("lng").innerHTML=`<span class="vh">Taal: </span><span data-nt>${LANG.toUpperCase()}</span>`;
  trBusy=true;try{trNode(document.body)}finally{trBusy=false}}
 // Een zoekwoord in een andere taal omzetten naar het Nederlands, zodat de winkelproducten gevonden worden
 // ---- Boodschappen in het Engels, Turks, Arabisch, Pools en Oekraïens (en veel Russische woorden) ----
@@ -2859,6 +2859,7 @@ function start(d){let s=d&&d.st;
   if(st.items.map(i=>i.q+" "+i.t).sort().join("|")==demo&&!st.items.some(i=>i.done||Object.keys(i.pick||{}).length))st.items=[];st.offv=3}
  if(st.offv<4){if(!st.loc){st.off=st.off.filter(x=>x!="vomar"&&x!="poiesz");if(!st.off.includes("gall")&&!st.off.includes("amazing"))st.off.push("gall","amazing")}st.offv=4}   // Vomar en Poiesz hebben nu een volledig assortiment
  if(st.loc)loadW8().then(()=>renderAll());
+ {const z=new URLSearchParams(location.search).get("taal");if(z&&LANGS.some(l=>l[0]==z)){if(!st.lang){st.lang=z;save()}try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}}   // van een pagina in een andere taal
  LANG=st.lang||((navigator.languages||[navigator.language||"nl"]).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>LANGS.some(l=>l[0]==x))||"nl");
  trObs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title"]});
  applyLang();if(LANG!="nl")woordenboek().then(()=>{if(WB){applyLang();renderAll()}});initAccount();

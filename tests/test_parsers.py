@@ -1,5 +1,6 @@
 """Tests met echte teksten zoals ze op de sites stonden (december 2026). Draai met: python -m pytest tests"""
 import json
+import os
 import re
 from datetime import date, datetime, timedelta, timezone
 
@@ -1349,3 +1350,12 @@ def test_ah_schatten():
     assert K.ah_schatten(st, rows) == 1
     assert (rows[0][2], rows[0][6], rows[0][13]) == (4.49, 8.98, 3)
     assert [rows[i][2] for i in (4, 6, 8, 10)] == [2.00, 3.00, 2.00, 2.00] and rows[10][13] == 2
+
+
+def test_bericht_aan_zoekmachines():
+    from scraper import vindbaar
+    alles, dagelijks = vindbaar.bericht(), vindbaar.bericht(alleen_prijzen=True)
+    assert alles["host"] == "spaarmand.nl" and "https://spaarmand.nl/" in alles["urlList"] and "https://spaarmand.nl/privacy" in alles["urlList"]
+    assert "https://spaarmand.nl/supermarktprijzen" in dagelijks["urlList"] and "https://spaarmand.nl/pl" in dagelijks["urlList"] and "https://spaarmand.nl/privacy" not in dagelijks["urlList"]
+    with open(os.path.join(vindbaar.SITE, alles["key"] + ".txt")) as f:
+        assert f.read() == alles["key"]
