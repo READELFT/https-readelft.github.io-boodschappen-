@@ -24,7 +24,7 @@ from .apify_ah import ah_bonus, ah_geheugen
 from . import locations
 from .kruidvat import kruidvat
 from .catalog import aldi_catalog
-from . import historie, kwaliteit, zelfde
+from . import historie, huismerk, kwaliteit, zelfde
 from .afdeling import Rader, van_pad
 from .common import Blocked, Onbereikbaar, actie_tekst, barcode, log, maat_uit_naam, prijs_en_actie, unit_price, previous
 from .catalogus import STORES as CAT_STORES, goede_naam, netjes as nette_naam, run_store
@@ -449,8 +449,8 @@ def netjes(rows, stores=()):
 
 def laatste_controle(stores, rows, stale, afd, status, twijfel=(), oud=(), ongeveer=()):
     """Acties narekenen, prijswacht, opruimen, dubbele eruit, afdelingen en merkjes. Gaat hier iets mis, dan gaan de prijzen gewoon door.
-    Merkjes (14e veld): 1 = prijs mogelijk oud, komt lager in de lijst · 2 = oude prijs van Albert Heijn · 3 = niet zelf gelezen, maar pas nog veranderd
-    in de open data (Lidl): ongeveer goed. Prijzen met 1 of 2 tellen in de app niet mee voor de goedkoopste winkel, met 3 wel."""
+    Merkjes (14e veld): 1 = prijs mogelijk oud, komt lager in de lijst · 2 = oude prijs van Albert Heijn · 3 = ongeveer goed: niet zelf gelezen, maar pas nog
+    veranderd in de open data (Lidl), of overgenomen van hetzelfde product bij Jumbo of Plus (Albert Heijn). Prijzen met 1 of 2 tellen in de app niet mee voor de goedkoopste winkel, met 3 wel."""
     try:
         netjes(rows, stores)
         weg = kwaliteit.acties(stores, rows)
@@ -778,8 +778,8 @@ def main(argv):
         status["zelfde product"] = f"fout: {type(e).__name__}: {e}"
     log(f"zelfde product: {status['zelfde product']}")
     try:
-        n = kwaliteit.ah_schatten(stores, rows)
-        status["prijzen ah geschat"] = f"{n} merkproducten hebben nu de prijs van hetzelfde product bij Jumbo of Plus (ongeveer)"
+        n, h = kwaliteit.ah_schatten(stores, rows), huismerk.ah_huismerk(stores, rows)
+        status["prijzen ah geschat"] = f"{n} merkproducten en {h} huismerkproducten hebben nu de prijs van hetzelfde product bij Jumbo of Plus (ongeveer)"
     except (ValueError, KeyError, TypeError, IndexError, ZeroDivisionError) as e:
         status["prijzen ah geschat"] = f"fout: {type(e).__name__}: {e}"
     try:

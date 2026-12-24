@@ -20,6 +20,8 @@ De code achter [spaarmand.nl](https://spaarmand.nl): zie meteen in welke superma
 | `site/_headers` | Regels voor veiligheid en voor hoelang een bestand bewaard mag blijven. |
 | `functions/` | Kleine onderdelen die bij Cloudflare draaien, zoals foto's herkennen. |
 | `scraper/` | Haalt prijzen op, controleert ze en zoekt hetzelfde product bij andere winkels. |
+| `scraper/huismerk.py` | Schat de prijs van het huismerk van Albert Heijn met hetzelfde product bij Jumbo en Plus. |
+| `scraper/pagina.mjs` | Maakt [spaarmand.nl/supermarktprijzen](https://spaarmand.nl/supermarktprijzen): gewone boodschappen en wat ze vandaag kosten. |
 | `tests/` | Automatische controles. |
 | `.github/workflows/` | Wat GitHub vanzelf doet en wanneer. |
 
@@ -39,7 +41,8 @@ Alles kan ook met de hand: open **Actions**, kies de naam en tik op **Run workfl
 ```bash
 node tests/app.test.mjs          # is de code heel, werkt hij op oude telefoons, zijn alle vertalingen er?
 node tests/zoeken/test.mjs       # kiest de app nog de goede producten?
-python -m pytest                 # leest de prijzenophaler de winkels nog goed?
+node tests/pagina.test.mjs       # klopt de pagina met de prijzen van vandaag?
+python -m pytest                 # leest de prijzenophaler de winkels nog goed, en kloppen de schattingen?
 ```
 
 De zoektest vergelijkt met `tests/zoeken/verwacht.txt`. Verandert een keuze met opzet, lees de verschillen dan na en keur ze goed met `node tests/zoeken/test.mjs bijwerken`.

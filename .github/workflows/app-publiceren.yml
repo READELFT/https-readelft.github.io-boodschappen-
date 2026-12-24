@@ -8,6 +8,7 @@ on:
     paths:
       - "site/**"
       - "functions/**"
+      - "scraper/pagina.mjs"
       - "wrangler.toml"
   workflow_dispatch:
 
@@ -30,6 +31,10 @@ jobs:
 
       - name: Huidige prijzen ophalen van de live site
         run: python3 scraper/ophalen.py
+
+      - name: Pagina met de prijzen van vandaag maken
+        continue-on-error: true   # lukt het niet, dan gaat de app gewoon door
+        run: node scraper/pagina.mjs
 
       - name: Publiceren op Cloudflare Pages
         env:

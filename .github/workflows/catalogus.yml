@@ -76,7 +76,7 @@ jobs:
         # Deze taak draait uren na de start; zonder deze stap zou een oude versie van de app online komen.
         run: |
           git fetch --depth=1 origin "${{ github.ref_name }}"
-          git checkout FETCH_HEAD -- site functions wrangler.toml
+          git checkout FETCH_HEAD -- site functions wrangler.toml scraper/pagina.mjs scraper/zoeker.mjs
 
       - uses: actions/download-artifact@v4
         with:
@@ -103,6 +103,10 @@ jobs:
         run: |
           pip install -q requests
           python -m scraper.controle catalogus
+
+      - name: Pagina met de prijzen van vandaag maken
+        continue-on-error: true   # lukt het niet, dan gaan de app en de prijzen gewoon door
+        run: node scraper/pagina.mjs
 
       - name: Publiceren op Cloudflare Pages
         env:

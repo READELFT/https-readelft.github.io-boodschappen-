@@ -141,7 +141,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body data-v="zoek">
-<noscript><p style="padding:2rem;font-size:1.2rem">Spaarmand werkt alleen met JavaScript. Zet JavaScript aan in de instellingen van je browser en laad de pagina opnieuw.</p></noscript>
+<noscript><p style="padding:2rem;font-size:1.2rem">Spaarmand werkt alleen met JavaScript. Zet JavaScript aan in de instellingen van je browser en laad de pagina opnieuw.<br><a href="supermarktprijzen">Bekijk de prijzen van vandaag zonder JavaScript</a></p></noscript>
 
 <style>
 header{background:var(--hero);color:#fff;padding:1rem 0 1.1rem}
@@ -346,10 +346,11 @@ button.bar{width:100%;min-height:2.9rem;margin:0;padding:.6rem 1.5rem .35rem .3r
 <footer id="ft">
  <div id="ov1"><b>Over Spaarmand</b><p id="ovt" hidden></p><p id="ovn" hidden>Spaarmand werkt ook zonder internet. Je ziet dan de laatste prijzen die je hebt opgehaald.</p><p>Gratis en zonder reclame. Winkels betalen ons niet. Ze kunnen dus geen plek bovenaan kopen.</p><p>Hoe kan dat gratis? De kosten zijn laag en die betalen we nu zelf. Verandert dat ooit, dan lees je dat hier. Prijzen vergelijken blijft gratis.</p><p>De prijzen komen van de websites van de winkels en kunnen in de winkel anders zijn. De prijs aan de kassa geldt.</p></div>
  <div class="pl">
-  <a href="winkels.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg><span><small>Heb je een winkel?</small><b>Zet je prijzen in Spaarmand →</b></span></a>
-  <a href="hulpverleners.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span><small>Help je mensen met geld?</small><b>Spaarmand voor hulpverleners →</b></span></a>
+  <a href="supermarktprijzen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span><small>Zonder lijstje kijken?</small><b>Prijzen van vandaag →</b></span></a>
+  <a href="winkels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg><span><small>Heb je een winkel?</small><b>Zet je prijzen in Spaarmand →</b></span></a>
+  <a href="hulpverleners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span><small>Help je mensen met geld?</small><b>Spaarmand voor hulpverleners →</b></span></a>
  </div>
- <p class="mut"><a href="privacy.html">Privacyverklaring</a> · <a href="mailto:info@spaarmand.nl">info@spaarmand.nl</a></p>
+ <p class="mut"><a href="privacy">Privacyverklaring</a> · <a href="mailto:info@spaarmand.nl">info@spaarmand.nl</a></p>
 </footer>
 </main>
 </div>
@@ -820,6 +821,9 @@ const BIJVW=/^(?:rode?|gele?|groene?|witte?|paarse?|oranje|zoete?|zure?|rijpe?|g
 NIET.soepkip=/soep(?!kip)|\\bbasis|maggi|unox|knorr|yum/;
 // Medicijnen horen nooit bij een gewone boodschap: "limonade voor kinderen" is geen hoestsiroop
 const MEDI=/ (?:bisolvon|natterman|dampo|strepsils|rennie|gaviscon|paracetamol|ibuprofen|advil|nurofen|aspirine|hoestdrank|hoestsiroop|neusspray|otrivin|vicks|imodium|prevalin|dormeasan|a vogel|nicotinell|sinaspril|panadol|roter)(?= )/,MEDIQ=/hoest|pijn|keel|neus|maag|koorts|griep|allerg|diarree|verkoud|zuurbrand|tablet|medicijn|\bpil|slaap|nicotine|stoppen met|verstop|jeuk|insect|vitamin|zout ?water|zeezout ?spray/;
+
+// Deze woorden maken er een bijzonder product van: dat zetten we niet zomaar op de plek van het gewone
+const APART=/^(excellent|kerst|paas|pasen|mini|bio|biologisch|gesuikerd|halal|gluten|lactose|vegan|plantaardig|light|zero|vers|diepvries|houdbaar|gevuld|gekruid|gemarineerd|gebakken|gegrild|gerookt|zonder|kleintje|navul)/;
 // ---- Gewone zinnen: "een pak melk", "kip voor de soep", "iets om de wc schoon te maken", "goedkope pizza" ----
 const GETAL={een:"1",twee:"2",drie:"3",vier:"4",vijf:"5",zes:"6",zeven:"7",acht:"8",negen:"9",tien:"10",twaalf:"12",vijftien:"15",twintig:"20",dertig:"30",vijftig:"50",honderd:"100",halve:"0.5",anderhalf:"1.5",anderhalve:"1.5"},
  VPAK="pak(?:ken|jes?)?|zak(?:ken|jes?)?|bak(?:ken|jes?)?|do(?:os|zen|osjes?)|fles(?:sen|jes?)?|tros(?:sen|jes?)?|net(?:ten|jes?)?|kilo|schaal(?:tjes?)?|beker(?:s|tjes?)?|kuip(?:jes?)?|tube(?:s|tjes?)?|krop(?:pen|jes?)?|bos(?:sen|jes?)?|kist(?:jes?)?|pot(?:ten|jes?)?|blik(?:ken|jes?)?|rol(?:len|letjes?)?",
@@ -1005,17 +1009,27 @@ function search(q,zeker){const laatste=zeker==2;if(!zeker&&!cache.has(q)){const 
  // Nog steeds niets? Dan iets wat erop lijkt, met alleen het belangrijkste woord. Dat telt als een ander product.
  const moet=nq.replace(/koolzuurvrij/,"").match(MOET);if(!merkq&&!laatste){const leeg=alle.map((a,s)=>a.some(i=>!mis.has(i))?-1:s).filter(s=>s>=0),k=leeg.length?hoofdwoord((x=>x!=hq&&x.trim()?qwords(x):w)(hq.replace(/ (?:met|in|op) .*$/," ")),w.length,hq):"";if(k&&k!=nq&&(!moet||k.includes(moet[0]))){const z=search(k,2),dv=(hq.match(DIERV)||[])[0];for(const s of leeg){for(const i of z[s].filter(i=>!z.mis.has(i)&&!z.bij?.has(i)&&(!dv||T[i].includes(dv))).slice(0,6)){if(!hoe.has(i)){hoe.set(i,{m:0,miss:0,e:0,v:V[0]});alle[s].push(i)}mis.delete(i);bij.add(i);tr.set(i,4);ex.set(i,z.ex.get(i)||0)}}}}
  const rang=i=>mis.has(i)?2:bij.has(i)?1:0;for(const a of alle)a.sort((x,y)=>rang(x)-rang(y));
+ // Is de eerste keuze een oude prijs die niet meetelt (Albert Heijn)? Dan liever hetzelfde soort product met een prijs van nu, als dat er is.
+ alle.forEach((a,s)=>{const i=a[0];if(i===undefined||R(i)[13]!=2||rang(i))return;const W5=j=>T[j].split(" ").filter(w=>w.length>2&&!/\d/.test(w)),wi=W5(i),bij5=(l,w)=>l.some(y=>y.slice(0,5)==w.slice(0,5)),huis=j=>(HOUSE[stores[s].id]||[]).some(h=>T[j].startsWith(` ${h} `)),hi=huis(i),
+  laag=j=>(T[j].match(/ (\d) laags /)||[])[1],vraag=nq.split(" ").filter(w=>w.length>2&&bij5(wi,w)),
+  x=a.slice(1,25).findIndex(j=>{if(R(j)[13]%3||rang(j)||tr.get(j)>>1>tr.get(i)>>1||huis(j)!=hi||laag(j)!=laag(i))return false;const wj=W5(j),e=wj.filter(w=>!bij5(wi,w)),n=e.filter(w=>!NEU.has(w)).length,v=kas(j)*gz(j)/kas(i)/gz(i);
+   return n<2&&(M||R(j)[3]==R(i)[3])&&!e.some(w=>APART.test(w))&&vraag.every(w=>bij5(wj,w))&&v<=(n?1.02:1.4)});
+  if(x>=0)a.unshift(...a.splice(x+1,1))});
  alle.forEach((a,s)=>res[s]=a);res.ex=ex;res.nm=nm;res.sc=tr;res.M=M;res.dim=dim;res.hv=hv;res.onb=onb;res.hoe=hoe;
  cache.set(q0,res);if(cache.size>200)cache.delete(cache.keys().next().value);return res}
 
 const itemOf=t=>st.items.find(i=>norm(i.t)==norm(t));
 // Wat kost dit artikel bij winkel s? Houdt rekening met eigen prijzen en aanbiedingen.
 const SHOW={"coca cola":"Coca-Cola","lays":"Lay's","ben jerry s":"Ben & Jerry's","kellogg s":"Kellogg's","hellmann s":"Hellmann's","calve":"Calvé","oral b":"Oral-B","dr oetker":"Dr. Oetker","nescafe":"Nescafé","andrelon":"Andrélon","lu":"LU","tuc":"TUC","ola":"Ola","hak":"Hak","hipp":"HiPP","lay s":"Lay's","lays":"Lay's","tony s chocolonely":"Tony's Chocolonely","tony chocolonely":"Tony's Chocolonely","m m s":"M&M's","patak s":"Patak's","mcvitie s":"McVitie's","werther s":"Werther's","jack daniel s":"Jack Daniel's"};
-function brandOf(name,sid){const t=norm(name)+" ";for(const h of [...(HOUSE[sid]||[]),...COMMON_HOUSE])if(t.startsWith(h+" "))return{k:"h"};
+const LOSJ=/^(?:halfvolle|volle|magere|karnemelk|kruidenboter|kruidencreme|roomboter|scharreleieren|vla|chocolade vla|verse|tarwebloem|goudse kaas|rasp|kipfilet|boterhamworst|leverworst|schouderham|achterham|ontbijtspek|bacon gerookt|boerenmetworst|spekreepjes|ham|witbrood|bruinbrood|fijn volkorenbrood|turks brood|creme fraiche|surimi sticks|rood snelfilter\w*|entrecote|ribeye|gemarineerde|baby (?:prei|venkel|regenboogwortel)) /;
+function brandOf(name,sid){const t=norm(name).replace(/^(?:feestelijk|biologisch) (?=plus )/,"")+" ";for(const h of [...(HOUSE[sid]||[]),...COMMON_HOUSE])if(t.startsWith(h+" "))return{k:"h"};
  for(const b of BRANDS)if(t.startsWith(b+" ")||t.includes(" "+b+" "))return{k:"a",b};
- return(sid=="lidl"||sid=="aldi")&&!D?.mk?.has(merkW(name))?{k:"h"}:{k:"a"}}
+ return(sid=="lidl"||sid=="aldi")&&!D?.mk?.has(merkW(name))||sid=="jumbo"&&LOSJ.test(t)?{k:"h"}:zonderMerk(t)?{k:"h",geen:1}:{k:"a"}}
+// "Broccoli" of "Rode paprika": daar zit geen merk op, dus dan zeggen we ook niets over een merk
+const ZMVOOR=/^(?:rode?|witte?|geel|gele|groene?|zoete?|losse?|verse?|hollandse?|nederlandse?|biologische?|groot|grote|kleine?|mini|halfvolle?|volle?|magere?|jonge?|oude?|belegen|vrije|gesneden|fijngesneden|geschrapte|tros|snoep|gemengde?|naturel|turkse?|fijne?|grove?|extra|half|hele|ovengebakken|gerookte?|gebakken|gegrilde|gemarineerde?|gevulde?|diepvries|italiaanse|franse|griekse|spaanse|ierse|pitloze|blauwe|zwarte|bruine?|ambachtelijke?|ronde?|boeren|scharrel)$/;
+const zonderMerk=t=>{const w=t.split(" ").filter(x=>x.length>2&&!/\d/.test(x));let i=0;while(i<3&&ZMVOOR.test(w[i]||""))i++;return!!w[i]&&soortW(w[i])};
 const cap=b=>SHOW[b]||b.split(" ").map(w=>w.length<3&&w!="lu"?w:w[0].toUpperCase()+w.slice(1)).join(" ").replace(/ S$/,"'s");
-function brandTag(name,sid,sname){const b=brandOf(name,sid);return b.k=="h"?`<span class="tag t-huis">Huismerk ${E(sname)}</span>`:`<span class="tag t-merk">${b.b?"Merk: "+E(cap(b.b)):"A-merk"}</span>`}
+function brandTag(name,sid,sname,afd){const b=brandOf(name,sid);return b.geen||b.k=="a"&&!b.b&&/^[gvb]$/i.test(afd||"")&&!D?.mk?.has(merkW(name))?"":b.k=="h"?`<span class="tag t-huis">Huismerk ${E(sname)}</span>`:`<span class="tag t-merk">${b.b?"Merk: "+E(cap(b.b)):"A-merk"}</span>`}
 const tmpPick={},tmpW={};function chosenOf(t){const it=itemOf(t);return it?it.w||"":tmpW[norm(t)]||""}
 function pickOf(t){return itemOf(t)?.pick||tmpPick[norm(t)]}
 // De links van winkels veranderen wel eens; het artikelnummer aan het eind blijft gelijk. Daarmee vinden we een gekozen product of eigen prijs terug.
@@ -1118,7 +1132,7 @@ function cardHTML(t,s,q,best,m){const o=offer(t,s),sid=stores[s].id,nm=E(stores[
  if(best)tags.push('<span class="tag t-good">Goedkoopst</span>');
  if(o.d||o.txt)tags.push(`<span class="tag t-deal">${E(o.txt||lab(o.d))}${o.until?" · "+E(o.until):""}</span>`);if(!o.own&&(o.d||o.txt))tags.push(kaartTag(sid,o.txt));
  if(o.was)tags.push(`<span class="tag t-deal">Prijs gezakt, was ${fm(o.was)}</span>`);
- if(o.i!==undefined)tags.unshift(brandTag(o.n,sid,stores[s].n));
+ if(o.i!==undefined)tags.unshift(brandTag(o.n,sid,stores[s].n,R(o.i)[14]));
  if(o.los)tags.push('<span class="tag t-own">Los, per kilo</span>');if(m)tags.push(`<span class="tag t-oud">${m>0?"Kleiner pak":"Groter pak"}</span>`);if(o.oud||o.ong)tags.push(`<span class="tag t-oud">${o.oud?"Prijs mogelijk oud":"Prijs ongeveer"}</span>`);
  if(o.own)tags.push('<span class="tag t-own">Door jou ingevuld</span>');
  if(o.x==2&&!o.own)tags.push('<span class="tag t-own">Door jou gekozen</span>');
@@ -1341,7 +1355,7 @@ function openEdit(s,t){const o=offer(t,s),key=o?o.key:"aldi|"+norm(t),cur0=st.ow
 function exField(){const d=sheet.d,X=$("ex");if(!X)return;
  if(d&&(d[0]=="v"||d[0]=="p")){X.hidden=false;$("evl").textContent=d[0]=="v"?"Hoeveel kosten er 2 samen? (in euro)":"Hoeveel procent korting?";if(d.length>1)$("ev").value=d.slice(1).replace(".",",");$("ev").placeholder=d[0]=="v"?"Bijv. 2,00":"Bijv. 25"}else X.hidden=true}
 function openPick(s,t){const o=offer(t,s);sheet={type:"pick",s,t};
- $("sh").innerHTML=`<h3 id="sht">Kies een product bij ${E(stores[s].n)}</h3><p class="mut" style="margin:0 0 .6rem">Voor “${E(t)}”</p>${search(t)[s].map(i=>`<button class="cand" type="button" data-brand="${brandOf(R(i)[1],stores[s].id).k}" data-cand="${i}" aria-pressed="${o&&o.i==i}"><span>${E(R(i)[1])}<br><span class="mut" style="font-size:.88rem">${E(R(i)[3])}</span> ${brandTag(R(i)[1],stores[s].id,stores[s].n)}${(n=>n>1?`<br><small class="mut">${n==2?"Ook bij 1 andere winkel":`Ook bij ${n-1} andere winkels`}</small>`:"")(winkelsG(nrG(i)).length)}</span><span class="eur">${fm(R(i)[2])}</span></button>`).join("")}<div class="shb"><button class="btn line" type="button" id="ecan">Sluiten</button></div>`;
+ $("sh").innerHTML=`<h3 id="sht">Kies een product bij ${E(stores[s].n)}</h3><p class="mut" style="margin:0 0 .6rem">Voor “${E(t)}”</p>${search(t)[s].map(i=>`<button class="cand" type="button" data-brand="${brandOf(R(i)[1],stores[s].id).k}" data-cand="${i}" aria-pressed="${o&&o.i==i}"><span>${E(R(i)[1])}<br><span class="mut" style="font-size:.88rem">${E(R(i)[3])}</span> ${brandTag(R(i)[1],stores[s].id,stores[s].n,R(i)[14])}${(n=>n>1?`<br><small class="mut">${n==2?"Ook bij 1 andere winkel":`Ook bij ${n-1} andere winkels`}</small>`:"")(winkelsG(nrG(i)).length)}</span><span class="eur">${fm(R(i)[2])}</span></button>`).join("")}<div class="shb"><button class="btn line" type="button" id="ecan">Sluiten</button></div>`;
  $("ov").classList.add("on")}
 // "Klopt deze prijs niet?": telt anoniem mee (winkel, product en prijs), zodat we fouten kunnen vinden
 const gemeld=new Set();
@@ -1358,9 +1372,10 @@ async function deelLijst(){if(!st.items.length){toast("Je lijstje is nog leeg.")
  const url=deelLink();ev("lijst-gedeeld",{producten:st.items.length});
  if(navigator.share){try{await navigator.share({title:"Spaarmand",text:"Mijn boodschappenlijstje",url});return}catch(e){if(e&&e.name=="AbortError")return}}
  try{await navigator.clipboard.writeText(url);toast("De link is gekopieerd. Plak hem in een bericht.")}catch(e){prompt("Spaarmand",url)}}
-let gekregen=null;
+let gekregen=null,zoekLink=0;
 // Moet vóór de statistieken: het lijstje gaat meteen uit het adres, zodat het nergens wordt meegeteld
-function leesLink(){const m=location.hash.match(/^#lijst=(.+)$/);if(!m)return;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+function leesLink(){const z=location.hash.match(/^#zoek=(.{2,120})$/);if(z){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}try{$("q").value=decodeURIComponent(z[1]).slice(0,60);zoekLink=1}catch(e){}return}
+ const m=location.hash.match(/^#lijst=(.+)$/);if(!m)return;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
  let x="";try{x=decodeURIComponent(m[1])}catch(e){return}
  const l=x.split("|").slice(0,60).map(r=>{const k=r.match(/^(\d{1,2})\*(.+)$/);return k?{q:Math.max(1,+k[1]),t:k[2].replace(/\s+/g," ").trim().slice(0,60)}:null}).filter(k=>k&&k.t);if(l.length)gekregen=l}
 leesLink();
@@ -1370,7 +1385,7 @@ function toonGekregen(){if(!gekregen)return;const l=gekregen;sheet={type:"deel"}
 $("sh").addEventListener("click",e=>{if(e.target.closest("#dnee")){gekregen=null;closeSheet();return}if(!e.target.closest("#dja")||!gekregen)return;
  const n=gekregen.length;for(const i of gekregen){const x=itemOf(i.t);if(x)x.q=Math.max(x.q,i.q);else st.items.push({q:i.q,t:i.t,pick:{},done:false})}
  gekregen=null;ev("lijst-ontvangen",{producten:n});save();closeSheet();release();if(st.mw)mwGo("lijst");else go("lijst");toast("Het lijstje staat erop.")});
-addEventListener("hashchange",()=>{leesLink();toonGekregen()});
+addEventListener("hashchange",()=>{leesLink();toonGekregen();if(zoekLink&&!st.mw)go("zoek")});
 function openAldiAll(){const miss=st.items.filter(it=>!st.own["aldi|"+norm(it.t)]);sheet={type:"aldi"};
  $("sh").innerHTML=`<h3 id="sht">Aldi-prijzen invullen</h3><p class="mut" style="margin:0">Laat leeg wat je niet weet.</p>${miss.map((it,k)=>`<label for="al${k}">${E(it.t)}</label><input id="al${k}" type="text" inputmode="decimal" placeholder="Prijs voor 1 stuk" data-al="${E(it.t)}">`).join("")}<div class="shb"><button class="btn" type="button" id="asave">Opslaan</button><button class="btn line" type="button" id="ecan">Annuleren</button></div>`;
  $("ov").classList.add("on")}
@@ -1907,6 +1922,8 @@ const TX=[
 ["Kies deze winkel","Choose this shop","Bu marketi seç","اختر هذا المتجر","Wybierz ten sklep","Обрати цей магазин"],
 ["Prijs fout?","Wrong price?","Fiyat yanlış mı?","السعر خاطئ؟","Zła cena?","Ціна неправильна?"],
 ["Spaarmand werkt ook zonder internet. Je ziet dan de laatste prijzen die je hebt opgehaald.","Spaarmand also works without internet. You then see the last prices you loaded.","Spaarmand internetsiz de çalışır. O zaman en son yüklediğin fiyatları görürsün.","يعمل Spaarmand أيضًا بدون إنترنت. سترى عندها آخر الأسعار التي حمّلتها.","Spaarmand działa też bez internetu. Zobaczysz wtedy ostatnie pobrane ceny.","Spaarmand працює і без інтернету. Тоді ти бачиш останні завантажені ціни."],
+["Zonder lijstje kijken?","Just want to look?","Listesiz bakmak ister misin?","تريد أن تتصفح بدون قائمة؟","Chcesz tylko zobaczyć?","Хочете просто подивитися?"],
+["Prijzen van vandaag →","Today's prices →","Bugünün fiyatları →","أسعار اليوم ←","Dzisiejsze ceny →","Ціни на сьогодні →"],
 ["Buurt en winkels aanpassen", "Change area and shops", "Bölgeyi ve mağazaları değiştir", "تغيير المنطقة والمتاجر", "Zmień okolicę i sklepy", "Змінити район і магазини"],
 ["Dan zie je alleen winkels bij jou in de buurt.", "Then you only see shops near you.", "Böylece yalnızca yakınındaki mağazaları görürsün.", "عندها ترى فقط المتاجر القريبة منك.", "Wtedy widzisz tylko sklepy w pobliżu.", "Тоді ти бачиш лише магазини поруч."],
 ["Dan staan winkels bij jou in de buurt bovenaan.", "Then shops near you are at the top.", "Böylece yakınındaki mağazalar üstte görünür.", "عندها تظهر المتاجر القريبة منك في الأعلى.", "Wtedy sklepy w pobliżu są na górze.", "Тоді магазини поруч будуть угорі."],
@@ -2582,7 +2599,7 @@ async function openAccount(mode){if(!SB_ON)return;sheet={type:"acct",mode,msg:sh
   <div class="shb"><button class="btn" type="button" id="auit">Uitloggen</button>${close}</div><button class="link" type="button" id="adel" style="margin-top:1rem">Account verwijderen</button><div id="adelw"></div>`;
  else if(mode=="nieuw-account")h=`<h3 id="sht">Maak een gratis account</h3><p class="mut" style="margin:0">Dan wordt je lijstje bewaard en zie je het op al je apparaten.</p>
   ${field("anaam","Je voornaam","text","given-name")}${field("amail","E-mailadres","email","email")}${field("apw","Wachtwoord (minstens 8 tekens)","password","new-password")}
-  <label class="chk"><input type="checkbox" id="aok"> <span>Ik ga akkoord met de</span> <a href="privacy.html" target="_blank" rel="noopener">privacyverklaring</a></label>
+  <label class="chk"><input type="checkbox" id="aok"> <span>Ik ga akkoord met de</span> <a href="privacy" target="_blank" rel="noopener">privacyverklaring</a></label>
   <p id="aerr" class="aerr" role="alert"></p><div class="shb"><button class="btn" type="button" id="amaak">Account maken</button>${close}</div>
   <p class="mut" style="margin:1rem 0 0"><span>Heb je al een account?</span> <button class="link" type="button" data-amode="inloggen">Inloggen</button></p>`;
  else if(mode=="inloggen")h=`<h3 id="sht">Inloggen</h3>${field("amail","E-mailadres","email","email")}${field("apw","Wachtwoord","password","current-password")}

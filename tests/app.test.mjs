@@ -27,7 +27,11 @@ const woorden=lees("boodschappen.txt").split("\n").filter(x=>x.trim()&&x[0]!="#"
 
 // 4. Bestanden waar de app naar verwijst bestaan ook echt
 const verw=new Set([...html.matchAll(/(?:src|href)="((?!https?:|data:|mailto:|#|\$)[^"$?#]+)/g)].map(m=>m[1]).filter(x=>/\.\w{2,12}$/.test(x)));
+// Pagina's zonder .html erachter: zo heten ze op de site (met .html stuurt Cloudflare je door)
+const GEMAAKT=["supermarktprijzen"];   // maakt scraper/pagina.mjs bij het publiceren (zie tests/pagina.test.mjs)
 for(const f of verw)zeg(fs.existsSync(path.join(SITE,f)),"bestaat: "+f);
+for(const p of ["index.html","winkels.html","hulpverleners.html","privacy.html"])for(const [,f] of lees(p).matchAll(/href="([a-z][a-z-]+)(?:#[^"]*)?"/g))if(!GEMAAKT.includes(f))zeg(fs.existsSync(path.join(SITE,f+".html")),`bestaat: ${f} (link in ${p})`);
+const bron=["winkels","hulpverleners","privacy"].filter(f=>!lees(f+".html").includes(`rel="canonical" href="https://spaarmand.nl/${f}"`));zeg(!bron.length,"elke pagina noemt zijn eigen adres"+(bron.length?", fout: "+bron:""));
 
 // 5. Nooit geheime sleutels in een openbaar bestand
 const geheim=/\b(?:sb_secret_\w+|service_role|re_[A-Za-z0-9]{20,}|apify_api_\w+|gh[pous]_[A-Za-z0-9]{30,})\b/;

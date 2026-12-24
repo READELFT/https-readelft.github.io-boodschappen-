@@ -1,5 +1,5 @@
 melk
-  ah: AH Houdbare halfvolle melk 0.99
+  ah: AH Houdbare magere melk 0.85
   jumbo: Halfvolle Melk 1 L 0.75
   plus: PLUS Houdbare Magere Melk 0.85
   dirk: 1 de Beste Volle melk 0.84
@@ -11,7 +11,7 @@ melk
   spar: Melkan halfvolle houdbare melk 0.95
   poiesz: Landhof Magere Melk 0.83
 halfvolle melk
-  ah: AH Houdbare halfvolle melk 0.99
+  ah: AH Houdbare halfvolle melk 0.89
   jumbo: Halfvolle Melk 1 L 0.75
   plus: Zuivelmeester Halfvolle melk 0.85
   dirk: 1 de Beste Halfvolle melk 0.85
@@ -23,7 +23,7 @@ halfvolle melk
   spar: Melkan halfvolle houdbare melk 0.95
   poiesz: Landhof Halfvolle Melk 0.89
 volle melk
-  ah: De Zaanse Hoeve Volle melk 1.05
+  ah: De Zaanse Hoeve Volle melk 0.89
   jumbo: Volle Melk 1 L 0.85
   plus: Zuivelmeester Volle melk 0.89
   dirk: 1 de Beste Volle melk 0.84
@@ -35,7 +35,7 @@ volle melk
   spar: Melkan volle houdbare melk 1.05
   poiesz: Melkan Houdbare Volle Melk 1.04
 karnemelk
-  ah: De Zaanse Hoeve Karnemelk 0.95
+  ah: De Zaanse Hoeve Karnemelk 0.99
   jumbo: Karnemelk 1 L 0.89
   plus: Zuivelmeester Karnemelk 0.99
   dirk: 1 de Beste Karnemelk 0.87
@@ -47,7 +47,7 @@ karnemelk
   spar: Melkan karnemelk 1.25
   poiesz: Zuivelmeester Karnemelk 0.97
 yoghurt
-  ah: De Zaanse Hoeve Magere yoghurt 0.85
+  ah: De Zaanse Hoeve Magere yoghurt 0.89
   jumbo: Magere yoghurt 1 L 0.75
   plus: Zuivelmeester Magere yoghurt 0.89
   dirk: 1 de Beste Magere yoghurt 0.73
@@ -59,7 +59,7 @@ yoghurt
   spar: Melkan yoghurt mager 1.45
   poiesz: Zuivelmeester Magere Yoghurt 0.86
 kwark
-  ah: De Zaanse Hoeve Magere kwark 1.99
+  ah: De Zaanse Hoeve Magere kwark 1.59
   jumbo: Jumbo Franse Kwark Mager 1000 g 1.59
   plus: Zuivelmeester Magere Kwark 0% 1.59
   dirk: Zuivelmeester Kwark mager 1.55
@@ -83,7 +83,7 @@ vla
   spar: Melkan Vanillevla 1.69
   poiesz: Zuivelmeester Gele Vla 1.04
 slagroom
-  ah: AH Slagroom 2.35
+  ah: AH Slagroom 1.75
   jumbo: Jumbo Verse Ongeklopte Slagroom 500 ML 1.75
   plus: PLUS Verse slagroom 1.75
   dirk: Melkan Verse slagroom 35% vet 1.69
@@ -95,7 +95,7 @@ slagroom
   spar: Melkan Slagroom 35% Vet 2.15
   poiesz: Melkan Verse Slagroom 35% Vet 2.25
 boter
-  ah: De Zaanse Hoeve Roomboter ongezouten 2.39
+  ah: De Zaanse Hoeve Roomboter ongezouten 1.19
   jumbo: Roomboter Ongezouten 250 g 1.09
   plus: Zuivelmeester Roomboter ongezouten 1.19
   dirk: Zuivelmeester Roomboter ongezouten 0.95
@@ -107,7 +107,7 @@ boter
   spar: Zuivelmeester roomboter ongezouten 1.25
   poiesz: Zuivelmeester Roomboter Ongezouten 1.25
 margarine
-  ah: AH Margarine 1.29
+  ah: AH Margarine 1.45
   jumbo: Jumbo Margarine 500 g 1.45
   plus: PLUS Margarine voor koken, bakken en braden 0.89
   dirk: 1 de Beste Margarine 1.38
@@ -167,7 +167,7 @@ eieren
   spar: eieren vrije uitloop m/l 2.45
   poiesz: Eieren M/L - 6 stuks 2.59
 brood
-  ah: AH Extra lang lekker bruin heel 0.95
+  ah: AH Extra lang lekker wit heel 0.95
   jumbo: Bruinbrood 0.89
   plus: PLUS Rond wit basis heel 0.95
   dirk: Bakker van der Akker Rond wit heel 0.88
@@ -227,7 +227,7 @@ beschuit
   spar: g'woon beschuit naturel 0.69
   poiesz: g'woon Naturel Beschuit 0.55
 crackers
-  ah: AH Luchtige crackers naturel 1.25
+  ah: AH Luchtige crackers naturel 1.19
   jumbo: Jumbo Mini Crackers Naturel 8 x 5 Stuks 1.49
   plus: PLUS Mini crackers naturel 1.49
   dirk: 1 de Beste Mini crackers naturel 0.99
@@ -251,7 +251,7 @@ croissants
   spar: Spar croissant roomboter 0.89
   poiesz: Danerolles croissants original 2.19
 kipfilet
-  ah: AH Scharrel kipfilet 2 stuks 4.69
+  ah: AH Scharrel kipfilet 3 stuks 7.99
   jumbo: Jumbo Kipfilet 800 g 9.15
   plus: PLUS Boerentrots Kipfilet 2 stuks 5.49
   dirk: Vleeschmeesters Kipfilet 2 stuks 5.39
@@ -263,7 +263,7 @@ kipfilet
   spar: Spar kipfilet 2 stuks 6.16
   poiesz: Kipfilet 2 stuks 5.59
 halal kipfilet
-  ah: Wahid kipfilet 2.59
+  ah: Wahid kipfilet 2.69
   jumbo: Wahid Kipfilet 125 g 2.69
   plus: Wahid Kipfilet naturel 2.69
   dirk: Wahid Kipfilet naturel 2.59
@@ -275,7 +275,7 @@ halal kipfilet
   spar: Wahid snijwaren kipfilet naturel 2.99
   poiesz: -
 kip
-  ah: AH Scharrel kipfilet 2 stuks 4.69
+  ah: AH Scharrel kipfilet 3 stuks 7.99
   jumbo: Jumbo Kipfilet 800 g 9.15
   plus: PLUS Boerentrots Kipfilet 2 stuks 5.49
   dirk: Vleeschmeesters Kipfilet 2 stuks 5.39
@@ -287,7 +287,7 @@ kip
   spar: Spar kipfilet 2 stuks 6.16
   poiesz: Kipfilet 2 stuks 5.59
 gehakt
-  ah: AH Gemengd gehakt 4.79
+  ah: AH Gemengd gehakt 4.59
   jumbo: Jumbo Gemengd Gehakt 500 g 4.59
   plus: PLUS Gemengd gehakt 4.59
   dirk: Vleeschmeesters Rundergehakt 500 gram 5.21
@@ -299,7 +299,7 @@ gehakt
   spar: Spar gehakt gemengd 4.69
   poiesz: Noordertrots Rundergehakt 6.49
 rundergehakt
-  ah: AH Rundergehakt 6.49
+  ah: AH Rundergehakt 5.59
   jumbo: Jumbo Rundergehakt 500 g 5.33
   plus: PLUS Rundergehakt 5.59
   dirk: Vleeschmeesters Rundergehakt 500 gram 5.21
@@ -359,7 +359,7 @@ zalm
   spar: zalm filet op huid 4.99
   poiesz: Vis Marine Wilde Zalmfilets 2 Stuks 3.38
 tonijn
-  ah: Statesman Tonijn stukken in water 1.35
+  ah: Statesman Tonijn stukken in water 1.59
   jumbo: Ribeira Tonijnstukken in Water 160 g 1.59
   plus: Statesman Tonijnstukken MSC in water 1.59
   dirk: Statesman Tonijnstukken in water 1.47
@@ -371,7 +371,7 @@ tonijn
   spar: Statesman Statesman Tonijnstukken MSC in Water 1.69
   poiesz: Statesman Tonijnstukken in water blik 1.69
 vissticks
-  ah: AH Vissticks 1.45
+  ah: AH Vissticks 1.99
   jumbo: Jumbo Vissticks Krokant 15 Stuks 1.99
   plus: PLUS Vissticks 1.99
   dirk: Vis Marine Vissticks 15 stuks 1.65
@@ -407,7 +407,7 @@ bananen
   spar: bananen 1.29
   poiesz: Budget Bananen 1.29
 peren
-  ah: AH Conference bak 2.09
+  ah: AH Conference bak 2.05
   jumbo: Jumbo Conference Peren 1 kg 1.89
   plus: PLUS Handperen Conference 2.05
   dirk: 1 de Beste Handperen verpakt 1.79
@@ -419,7 +419,7 @@ peren
   spar: Conference peer 0.57
   poiesz: Conference Peren 2.09
 druiven
-  ah: AH Cotton sweet pitloze witte druiven 3.29
+  ah: AH Witte druiven pitloos 1.99
   jumbo: Jumbo Pitloze Druiven Rood 500 g 2.79
   plus: PLUS Druiven wit pitloos 2.99
   dirk: 1 de Beste Pitloze rode druiven 2.39
@@ -443,7 +443,7 @@ sinaasappels
   spar: perssinaasappels 3.29
   poiesz: Perssinaasappelen 2.79
 mandarijnen
-  ah: AH Mandarijnen 2.39
+  ah: AH Mandarijnen 2.49
   jumbo: Jumbo Mandarijnen 1 kg 2.19
   plus: PLUS Mandarijnen 2.49
   dirk: 1 de Beste Grote mandarijnen verpakt 3.99
@@ -479,7 +479,7 @@ mango
   spar: mango 2.29
   poiesz: Mango eetrijp 1.99
 aardbeien
-  ah: AH Nederlandse aardbeien 3.99
+  ah: AH Nederlandse aardbeien 5.99
   jumbo: Jumbo Nederlandse Aardbeien 400 g 5.99
   plus: PLUS Nederlandse Aardbeien 5.99
   dirk: Aardbeien 4.49
@@ -491,7 +491,7 @@ aardbeien
   spar: aardbeien 250 gram 4.49
   poiesz: Aardbeien 3.99
 avocado
-  ah: AH Avocado 1.35
+  ah: AH Avocado 1.49
   jumbo: Jumbo Biologische Avocado 650 g 3.19
   plus: PLUS Avocado 1.49
   dirk: Avocado 1.29
@@ -527,7 +527,7 @@ tomaten
   spar: Tomaten 2.25
   poiesz: Trostomaten 1.79
 komkommer
-  ah: AH Komkommer 0.85
+  ah: AH Komkommer 0.89
   jumbo: Jumbo Komkommer 0.85
   plus: PLUS Komkommer 0.89
   dirk: Komkommer 0.85
@@ -539,7 +539,7 @@ komkommer
   spar: komkommer 0.99
   poiesz: Komkommer 0.99
 paprika
-  ah: AH Paprika rood 0.79
+  ah: AH Paprika rood 1.29
   jumbo: Jumbo Paprika Rood 1.29
   plus: PLUS Paprika rood 1.29
   dirk: Paprika rood 0.79
@@ -587,7 +587,7 @@ wortels
   spar: winterpeen 1.55
   poiesz: Winterpeen 1.39
 broccoli
-  ah: AH Broccoli 1.05
+  ah: AH Broccoli 1.35
   jumbo: Jumbo Broccoli 500 g 1.29
   plus: PLUS Broccoli 1.35
   dirk: Broccoli 2.38
@@ -599,7 +599,7 @@ broccoli
   spar: Broccoli 1.55
   poiesz: Broccoli 1.39
 sla
-  ah: AH Kropsla 0.99
+  ah: AH Kropsla 0.79
   jumbo: Jumbo Kropsla 0.79
   plus: PLUS Kropsla 0.79
   dirk: 1 de Beste Kropsla 0.79
@@ -611,7 +611,7 @@ sla
   spar: ijsbergsla 1.25
   poiesz: Kropsla 0.79
 champignons
-  ah: AH Champignon schijfjes 0.99
+  ah: AH Champignon schijfjes 1.09
   jumbo: Jumbo Fijne Champignons 250 g 1.15
   plus: Neutraal Champignons wit 1.19
   dirk: 1 de Beste Champignons 1.05
@@ -623,7 +623,7 @@ champignons
   spar: champignons 1.15
   poiesz: Champignons 1.2
 courgette
-  ah: AH Courgette 0.65
+  ah: AH Courgette 0.79
   jumbo: Jumbo Courgette 0.79
   plus: PLUS Courgette groen 0.85
   dirk: Courgette 0.69
@@ -647,7 +647,7 @@ spinazie
   spar: spinazie 2.49
   poiesz: Spinazie 2.3
 prei
-  ah: AH Prei 0.55
+  ah: AH Prei 0.65
   jumbo: Jumbo Prei 0.59
   plus: PLUS Prei 0.65
   dirk: Prei 0.49
@@ -683,7 +683,7 @@ citroen
   spar: citroenen 1.85
   poiesz: Citroenen 1.69
 rijst
-  ah: AH Witte snelkook rijst 1.19
+  ah: AH Witte snelkook rijst 0.69
   jumbo: Jumbo Witte Snelkookrijst Voordeelverpakking 1 kg 0.69
   plus: PLUS Witte snelkookrijst 0.59
   dirk: 1 de Beste Snelkookrijst 0.58
@@ -695,7 +695,7 @@ rijst
   spar: g'woon Witte snelkookrijst 0.99
   poiesz: Breukrijst 1.26
 spaghetti
-  ah: AH Biologisch Spaghetti 0.99
+  ah: AH Spaghetti vlugkokend 0.45
   jumbo: Jumbo Spaghetti Vlugkokend 500 g 0.45
   plus: PLUS Spaghetti 0.45
   dirk: 1 de Beste Spaghetti 0.44
@@ -707,7 +707,7 @@ spaghetti
   spar: Casa Italiana Spaghetti 0.79
   poiesz: g'woon Spaghetti 0.59
 macaroni
-  ah: AH Macaroni 0.55
+  ah: AH Macaroni 0.49
   jumbo: Jumbo Macaroni Vlugkokend 500 g 0.49
   plus: PLUS Macaroni 0.45
   dirk: 1 de Beste Macaroni 0.45
@@ -719,7 +719,7 @@ macaroni
   spar: g'woon macaroni vlugkokend 0.65
   poiesz: g'woon Macaroni 0.61
 pasta
-  ah: AH Macaroni 0.55
+  ah: AH Spaghetti vlugkokend 0.45
   jumbo: Jumbo Spaghetti Vlugkokend 500 g 0.45
   plus: PLUS Spaghetti 0.45
   dirk: Bio+ Macaroni volkoren 0.35
@@ -743,7 +743,7 @@ pastasaus
   spar: Casa del Sud pastasaus 0.85
   poiesz: Casa Napoletana pastasaus 1.79
 couscous
-  ah: AH Couscous 1.29
+  ah: AH Biologisch Couscous 1.49
   jumbo: Jumbo Biologisch Couscous 400 g 1.49
   plus: BIO+ Couscous 1.85
   dirk: Riso Vignola Couscous 1.65
@@ -767,7 +767,7 @@ bloem
   spar: g'woon tarwebloem 0.95
   poiesz: G'woon Tarwebloem 0.89
 suiker
-  ah: AH Kristalsuiker 0.95
+  ah: Van Gilse Kristalsuiker 0.79
   jumbo: Jumbo Kristal Suiker 1 kg 0.59
   plus: Diamant Suiker 0.59
   dirk: Van Gilse Kristalsuiker 0.75
@@ -791,7 +791,7 @@ zout
   spar: Jozo zout naturel 1.15
   poiesz: Jozo zout fijn puur 0.93
 olijfolie
-  ah: AH Olijfolie traditioneel 4.12
+  ah: AH Olijfolie mild 4.99
   jumbo: Jumbo Olijfolie Mild 500 ml 4.99
   plus: PLUS Olijfolie Mild 500ML 4.99
   dirk: Monini Olijfolie classico 3.69
@@ -803,7 +803,7 @@ olijfolie
   spar: g'woon olijfolie traditioneel 5.29
   poiesz: g'woon Olijfolie Traditioneel 5.29
 zonnebloemolie
-  ah: AH Zonnebloemolie 1.79
+  ah: AH Zonnebloemolie 1.59
   jumbo: Jumbo Zonnebloemolie 1 L 1.59
   plus: PLUS Zonnebloemolie 1.3
   dirk: 1 de Beste Zonnebloemolie 1.15
@@ -815,7 +815,7 @@ zonnebloemolie
   spar: Spar zonnebloemolie 1.99
   poiesz: g'woon Zonnebloemolie 1.49
 mayonaise
-  ah: AH Mayonaise zacht en romig 1.35
+  ah: AH Mayonaise zacht en romig 0.65
   jumbo: Jumbo Mayonaise Romig 650 ml 0.65
   plus: PLUS Mayonaise 0.65
   dirk: 1 de Beste Mayonaise 0.54
@@ -827,7 +827,7 @@ mayonaise
   spar: g'woon mayonaise 0.59
   poiesz: g'woon Mayonaise 0.59
 ketchup
-  ah: AH Tomatenketchup 0.55
+  ah: AH Tomatenketchup 0.69
   jumbo: Jumbo Tomatenketchup 500ML 0.69
   plus: PLUS Tomaten ketchup 0.59
   dirk: 1 de Beste Tomatenketchup 0.58
@@ -839,7 +839,7 @@ ketchup
   spar: g'woon sauzen tomatenketchup 0.99
   poiesz: g'woon Ketchup 0.54
 pindakaas
-  ah: AH Smeuïge pindakaas 3.69
+  ah: AH Smeuïge pindakaas 3.39
   jumbo: Jumbo Pindakaas Naturel 600 g 1.25
   plus: Pcd Pindakaas 0.73
   dirk: 1 de Beste Pindakaas 1.24
@@ -851,7 +851,7 @@ pindakaas
   spar: g'woon Pindakaas naturel 1.99
   poiesz: PCD Pindakaas 1.19
 hagelslag
-  ah: AH Hagelslag puur 3.39
+  ah: AH Hagelslag puur 2.89
   jumbo: Jumbo Chocoladehagelslag Puur 600 g 2.89
   plus: PLUS Chocoladehagelslag puur Fairtrade 2.49
   dirk: 1 de Beste Hagelslag puur 2.69
@@ -887,7 +887,7 @@ honing
   spar: Spar Honing Bloemen vloeibaar 1.95
   poiesz: g'woon Heldere Bloemenhoning 1.69
 muesli
-  ah: AH Krokante muesli noten 3.29
+  ah: AH Volkoren muesli naturel 2.79
   jumbo: Jumbo Muesli Naturel 1 kg 2.79
   plus: PLUS Krokante Muesli naturel 1.99
   dirk: 1 de Beste Muesli krokant naturel 1.75
@@ -911,7 +911,7 @@ havermout
   spar: g'woon havermout fijn 0.85
   poiesz: G'woon havermout grof 0.69
 cornflakes
-  ah: AH Cornflakes 1.35
+  ah: AH Cornflakes 1.09
   jumbo: Jumbo Cornflakes 500 g 1.09
   plus: PLUS Cornflakes 1.09
   dirk: 1 de Beste Cornflakes 0.92
@@ -923,7 +923,7 @@ cornflakes
   spar: g'woon cornflakes 1.59
   poiesz: g'woon Cornflakes 1.38
 bruine bonen
-  ah: AH Terra Hollandse bruine bonen 1.09
+  ah: AH Terra Hollandse bruine bonen 1.15
   jumbo: Jumbo Hollandse Bruine Bonen 680 g 0.95
   plus: PLUS Bruine bonen 0.95
   dirk: 1 de Beste Bruine bonen hollands 0.91
@@ -971,7 +971,7 @@ mais
   spar: Hak maïs in pak 2.15
   poiesz: Green Maiskorrels 1.39
 soep
-  ah: AH Rijkgevulde tomatensoep 1.79
+  ah: AH Rijkgevulde tomatensoep 1.49
   jumbo: Jumbo Tomatensoep met Soepballetjes 800ML 1.49
   plus: PLUS Kippensoep 1.35
   dirk: 1 de Beste Tomatensoep 1.47
@@ -995,7 +995,7 @@ bouillonblokjes
   spar: Maggi bouillonblokjes 1.95
   poiesz: g'woon groentebouillonblokjes 0.59
 koffie
-  ah: Perla Huisblends Aroma snelfiltermaling 7.99
+  ah: Kanis & Gunnink Regular filterkoffie 8.29
   jumbo: Rood Snelfiltermaling 500 g 2.45
   plus: Paco Filterkoffie rood 2.47
   dirk: 1 de Beste Filterkoffie roodmerk 5.35
@@ -1007,7 +1007,7 @@ koffie
   spar: Paco snelfilterkoffie roodmerk 3.29
   poiesz: Paco Roodmerk Filterkoffie 4.56
 koffiepads
-  ah: Perla Huisblends Classic koffiepads 5.79
+  ah: Kanis & Gunnink Regular koffiepads 5.79
   jumbo: Jumbo's Koffiepads Classic 36 Stuks 4.99
   plus: Caffèretti Koffiepads regular 2.85
   dirk: 1 de Beste Koffiepads regular 2.85
@@ -1031,7 +1031,7 @@ thee
   spar: g'woon zwarte thee engelse 0.55
   poiesz: g'woon Engelse Melange Zwarte Thee 0.27
 cola
-  ah: AH Cola regular 0.79
+  ah: AH Cola regular 0.85
   jumbo: Jumbo Cola Regular 1,5 L 0.85
   plus: PLUS Cola 0.85
   dirk: 1 de Beste Cola 0.75
@@ -1043,7 +1043,7 @@ cola
   spar: g'woon cola 0.85
   poiesz: g'woon Cola Regular 0.89
 appelsap
-  ah: AH Appelsap 1.89
+  ah: AH Appelsap 2.19
   jumbo: Jumbo Appelsap 1,5 L 1.45
   plus: Surango Appelsap 1.45
   dirk: 1 de Beste Appelsap 1.4
@@ -1055,7 +1055,7 @@ appelsap
   spar: Surango appelsap 1.69
   poiesz: Surango Appelsap 1.74
 sinaasappelsap
-  ah: AH Sinaasappelsap 2.79
+  ah: AH Sinaasappelsap 1.39
   jumbo: Jumbo Sinaasappel Sap 1,5 L 1.19
   plus: Surango Sinaasappelsap 1.14
   dirk: 1 de Beste Sinaasappelsap 1.13
@@ -1103,7 +1103,7 @@ limonade
   spar: g'woon siroop aardbei 2.19
   poiesz: G'woon siroop framboos 1.9
 chips
-  ah: AH Chips paprika 0.85
+  ah: AH Chips paprika 0.95
   jumbo: Jumbo Paprika Chips 250 g 0.75
   plus: PLUS Chips naturel 0.95
   dirk: 1 de Beste Chips paprika 0.74
@@ -1139,7 +1139,7 @@ chocola
   spar: Spar nr.1 chocolade reep melk 0.99
   poiesz: G'woon reep melk 0.99
 ijs
-  ah: AH Roomijs vanille 2.79
+  ah: AH Roomijs aardbei 2.59
   jumbo: Van Gils Vanille IJs 1000 ml 2.39
   plus: PLUS Roomijs vanille 2.45
   dirk: 1 de Beste Roomijs vanille 3.69
@@ -1187,7 +1187,7 @@ keukenpapier
   spar: g'woon keukenrol 2 laags 2.59
   poiesz: Gwoon 2 laags keukenrol 3.49
 wasmiddel
-  ah: AH Wasmiddel wit 2.29
+  ah: AH Wasmiddel kleur 2.29
   jumbo: Jumbo Waspoeder Kleur 30 Wasbeurten 1.69
   plus: PLUS Waspoeder wit 30sc 3.79
   dirk: Clean Wash Waspoeder kleur 22 wasbeurten 0.79
@@ -1199,7 +1199,7 @@ wasmiddel
   spar: Senzora wasmiddel kleur 1.35
   poiesz: g'woon Wit Waspoeder, 30 Wasbeurten 2.49
 afwasmiddel
-  ah: AH Afwasmiddel original 0.65
+  ah: AH Afwasmiddel original 0.4
   jumbo: Jumbo Afwasmiddel Original 500 ml 0.4
   plus: PLUS Afwasmiddel citroen 0.4
   dirk: 1 de Beste Afwasmiddel citroen 0.29
@@ -1247,7 +1247,7 @@ luiers
   spar: Bonbébé luiers maxi+ maat 4+ 6.19
   poiesz: Bonbebe Ultra Zachte Luiers Mini 3-6 kg 48 Stuks 7.67
 pak yoghurt
-  ah: De Zaanse Hoeve Magere yoghurt 0.85
+  ah: De Zaanse Hoeve Magere yoghurt 0.89
   jumbo: Magere yoghurt 1 L 0.75
   plus: Zuivelmeester Magere yoghurt 0.89
   dirk: 1 de Beste Magere yoghurt 0.73
@@ -1307,7 +1307,7 @@ netje sinaasappels
   spar: perssinaasappels 3.29
   poiesz: Perssinaasappelen 2.79
 pot pindakaas
-  ah: AH Smeuïge pindakaas 3.69
+  ah: AH Smeuïge pindakaas 3.39
   jumbo: Jumbo Pindakaas Naturel 600 g 1.25
   plus: Pcd Pindakaas 0.73
   dirk: 1 de Beste Pindakaas 1.24
@@ -1331,7 +1331,7 @@ blikje mais
   spar: Hak maïs in pak 2.15
   poiesz: Green Maiskorrels 1.39
 pakje boter
-  ah: De Zaanse Hoeve Roomboter ongezouten 2.39
+  ah: De Zaanse Hoeve Roomboter ongezouten 1.19
   jumbo: Roomboter Ongezouten 250 g 1.09
   plus: Zuivelmeester Roomboter ongezouten 1.19
   dirk: Zuivelmeester Roomboter ongezouten 0.95
@@ -1355,7 +1355,7 @@ doos eieren
   spar: eieren vrije uitloop m/l 2.45
   poiesz: Eieren M/L - 6 stuks 2.59
 fles cola
-  ah: AH Cola regular 0.79
+  ah: AH Cola regular 0.85
   jumbo: Jumbo Cola Regular 1,5 L 0.85
   plus: PLUS Cola 0.85
   dirk: 1 de Beste Cola 0.75
@@ -1367,7 +1367,7 @@ fles cola
   spar: g'woon cola 0.85
   poiesz: g'woon Cola Regular 0.89
 krat bier
-  ah: Amstel Pilsener bier krat 12.99
+  ah: Hertog Jan Pilsener bier krat 21.99
   jumbo: De Klok - Pils - Krat - 24 x 300ML 11.99
   plus: Stella Artois Pils krat 23.99
   dirk: Best Bier krat 8.49
@@ -1379,7 +1379,7 @@ krat bier
   spar: De Klok Bier De Klok Krat 24X30CL 12.59
   poiesz: Schutters Premium Pilsener Bier Krat 8.49
 zakje drop
-  ah: AH Engelse drop 1.35
+  ah: AH Engelse drop 1.39
   jumbo: Jumbo Engelse Drop 600 g 1.39
   plus: PLUS Engelse drop 1.39
   dirk: 1 de Beste Gemengde zoute drop 1.82
@@ -1391,7 +1391,7 @@ zakje drop
   spar: g'woon drop Engelse drop 1.69
   poiesz: g'woon Engelse Drop 1.5
 bakje aardbeien
-  ah: AH Nederlandse aardbeien 3.99
+  ah: AH Nederlandse aardbeien 5.99
   jumbo: Jumbo Nederlandse Aardbeien 400 g 5.99
   plus: PLUS Nederlandse Aardbeien 5.99
   dirk: Aardbeien 4.49
@@ -1403,7 +1403,7 @@ bakje aardbeien
   spar: aardbeien 250 gram 4.49
   poiesz: Aardbeien 3.99
 half brood wit
-  ah: AH Extra lang lekker tijger wit half 0.69
+  ah: AH Extra lang lekker tijger wit half 0.68
   jumbo: Jumbo - Casino Wit Brood - Half 0.85
   plus: PLUS Boeren wit tijger Half 0.68
   dirk: Bakker van der Akker Casino wit half 0.84
@@ -1427,7 +1427,7 @@ heel brood bruin
   spar: BakkersHart Brood Bruin Heel 2.19
   poiesz: ~Lekker Lang Lekker brood bruin 1.5
 twee liter melk
-  ah: De Zaanse Hoeve Halfvolle melk 1.89
+  ah: De Zaanse Hoeve Halfvolle melk 1.59
   jumbo: Halfvolle Melk 2 L 1.45
   plus: Zuivelmeester Halfvolle melk 1.59
   dirk: Zuivelmeester Halfvolle melk 1.55
@@ -1487,7 +1487,7 @@ brood voor de tosti
   spar: Goedhart Tostibrood 1.39
   poiesz: Tostibrood wit 1.19
 beleg voor op brood
-  ah: ~De Kleine Keuken Biologisch broodbeleg aardbei & biet 6m+ 3.29
+  ah: ~De Kleine Keuken Biologisch broodbeleg mango pompoen 6m+ 3.29
   jumbo: ~Stegeman Vegetarisch Broodbeleg met Kerriesmaak 100 g 2.49
   plus: PLUS Fris broodbeleg 1.99
   dirk: -
@@ -1511,7 +1511,7 @@ kip voor de soep
   spar: ~Spar kippenbouten 2 stuks 5.45
   poiesz: ~Kippenbouten 3.84
 soep in zak
-  ah: AH Rijkgevulde tomatensoep 1.79
+  ah: AH Rijkgevulde tomatensoep 1.49
   jumbo: Jumbo Tomatensoep met Soepballetjes 800ML 1.49
   plus: PLUS Kippensoep 1.35
   dirk: 1 de Beste Tomatensoep 1.47
@@ -1571,7 +1571,7 @@ shampoo droog haar
   spar: ~Derlon Shampoo Iedere dag 0.69
   poiesz: ~Haardhout Gedroogd 6.99
 zeep voor de handen
-  ah: AH Vloeibare zeep 1.39
+  ah: AH Vloeibare zeep 1.59
   jumbo: Driehoek Vloeibare Zeep - 750ml 2.39
   plus: PLUS Vloeibare Zeep 1.59
   dirk: 1 de Beste Vloeibare zeep 1.38
@@ -1655,7 +1655,7 @@ snoep voor halloween
   spar: Trendy Candy snoep cadeau halloween 9.99
   poiesz: ~Red Band Zoete Paddenstoelen Zacht Snoep 1.82
 zoute chips
-  ah: AH Tortilla chips naturel 0.79
+  ah: AH Ribbelchips naturel 1.19
   jumbo: Jumbo Chips Naturel 250 g 0.89
   plus: PLUS Chips naturel 0.95
   dirk: 1 de Beste Chips naturel 0.78
@@ -1679,7 +1679,7 @@ lekkere kaas
   spar: Zuivelmeester kaas jong 48+ stuk 5.99
   poiesz: Noordertrots Jonge 48+ 6.59
 koude thee
-  ah: AH Ice tea original met koolzuur 1.05
+  ah: AH Ice tea original met koolzuur 1.35
   jumbo: Jumbo Green Ice Tea Pure 1,5 L 1.19
   plus: PLUS IJsthee citroen Fairtrade 1.29
   dirk: 1 de Beste Ice tea 0.98
@@ -1691,7 +1691,7 @@ koude thee
   spar: g'woon ijsthee regular 1.35
   poiesz: g'woon IJsthee Regular 1.39
 warme worst
-  ah: ~AH Gelderse gekookte worst 3.19
+  ah: ~AH Gelderse gekookte worst 2.55
   jumbo: ~Leverworst 500 g 1.19
   plus: ~Verberghe Leverworst 1.19
   dirk: ~1 de Beste Knakworst 1.24
@@ -1715,7 +1715,7 @@ witte vis
   spar: Vis Marine pangasius filets 2.69
   poiesz: Vis Marine Pangasius Filets 2.49
 groene appels
-  ah: AH Granny Smith schaal 2.79
+  ah: AH Granny Smith schaal 3.19
   jumbo: Jumbo Granny Smith Appels 4 Stuks 3.19
   plus: PLUS Handappels Granny Smith 3.19
   dirk: 1 de Beste Granny smith 3.69
@@ -1751,7 +1751,7 @@ grote tomaten
   spar: trostomaten 0.41
   poiesz: Trostomaten 1.79
 kleine tomaatjes
-  ah: AH Cherrytomaten 1.05
+  ah: AH Cherrytomaten 1.29
   jumbo: Jumbo Cherry Tomaten 250 g 0.99
   plus: PLUS Cherrytomaten 1.29
   dirk: Cherry tomaten 0.95
@@ -1835,7 +1835,7 @@ gesneden witte kool
   spar: -
   poiesz: -
 gesneden prei
-  ah: AH Fijngesneden prei 1.09
+  ah: AH Fijngesneden prei 1.19
   jumbo: Jumbo Gesneden Prei 400 g 2.09
   plus: PLUS Prei fijngesneden 1.19
   dirk: ~Prei 0.49
@@ -1847,7 +1847,7 @@ gesneden prei
   spar: ~prei stuk 0.75
   poiesz: Fijn gesneden prei 1.2
 kant en klare salade
-  ah: AH Basis maaltijdsalade gegrilde kip 3.39
+  ah: AH Basis maaltijdsalade gegrilde kip 3.29
   jumbo: Jumbo Maaltijdsalade Gegrilde Kip 450 g 3.29
   plus: PLUS Basismaaltijdsalade Gegrilde Kip 3.19
   dirk: 1 de Beste Maaltijdsalade tonijn 3.89
@@ -1919,7 +1919,7 @@ marokkaanse olijven
   spar: ~g'woon zwarte olijven schijfjes 1.59
   poiesz: ~g'woon Zwarte Olijven Schijfjes 1.33
 griekse yoghurt 10 procent
-  ah: ~De Zaanse Hoeve Magere yoghurt 0.85
+  ah: ~De Zaanse Hoeve Magere yoghurt 0.89
   jumbo: ~Magere yoghurt 1 L 0.75
   plus: ~Zuivelmeester Magere yoghurt 0.89
   dirk: ~1 de Beste Magere yoghurt 0.73
@@ -2039,7 +2039,7 @@ vegetarische balletjes in saus
   spar: Vivera vegan balletjes 3.69
   poiesz: Vivera balletjes 3.19
 vegetarisch beleg
-  ah: Vivera Zachte tofu 3.19
+  ah: Vivera Zachte tofu 1.99
   jumbo: Vivera Zachte Tofu 550 g 1.99
   plus: Vivera Tofu 2.29
   dirk: Vivera Tofu 2.29
@@ -2099,7 +2099,7 @@ suikervrije limonade
   spar: g'woon siroop 0% suiker aardbei 3.99
   poiesz: G'woon siroop aardbei 0% suiker 3.58
 caloriearme chips
-  ah: ~AH Chips paprika 0.85
+  ah: ~AH Chips paprika 0.95
   jumbo: ~Jumbo Paprika Chips 250 g 0.75
   plus: ~PLUS Chips naturel 0.95
   dirk: ~1 de Beste Chips paprika 0.74
@@ -2291,7 +2291,7 @@ allesreiniger citroen
   spar: g'woon allesreiniger citroen 0.85
   poiesz: Dettol Allesreiniger - Sprankelende Citroen 4.72
 gootsteenontstopper
-  ah: Mr Muscle Power gel ontstopper 5.29
+  ah: HG Vloeibare ontstopper 5.19
   jumbo: 3G Professioneel Vloeibare Ontstopper 500 ml 3.15
   plus: 3G Professioneel Power Vloeibare ontstopper 3.15
   dirk: 3G Professioneel Power ontstopper vloeibaar 3.15
@@ -2303,7 +2303,7 @@ gootsteenontstopper
   spar: Muscle Ontstopper Voor keuken En Badkamer 3.59
   poiesz: Mr Muscle Ontstopper 3.77
 vuilniszakjes klein
-  ah: AH Pedaalemmerzakken 25 liter 1.29
+  ah: AH Pedaalemmerzakken 25 liter 1.15
   jumbo: Jumbo Pedaalemmerzakken met Handvat 25 L 50 Stuks 1.15
   plus: PLUS Pedaalemmerzakken 25L 1.15
   dirk: Dumil Pedaalemmerzakken 25 liter 1.49
@@ -2363,7 +2363,7 @@ alcoholvrije rosé
   spar: -
   poiesz: Simply 0 Rosé Alcoholvrij 3.99
 anijszaad
-  ah: Verstegen Anijszaad gemalen 3.59
+  ah: Verstegen Anijszaad gemalen 3.69
   jumbo: Verstegen Anijszaad Gemalen 33 g 3.69
   plus: ~De Ruijter Anijszaad gestampte muisjes 2.59
   dirk: -
@@ -2375,7 +2375,7 @@ anijszaad
   spar: Verstegen anijszaad gemalen 4.19
   poiesz: Verstegen Anijszaad Gemalen 3.95
 appelsap troebel
-  ah: ~AH Appelsap 1.89
+  ah: ~AH Appelsap 2.19
   jumbo: ~Jumbo Appelsap 1,5 L 1.45
   plus: PLUS Appelsap troebel 2.99
   dirk: ~1 de Beste Appelsap 1.4
@@ -2447,7 +2447,7 @@ balsamico crème
   spar: -
   poiesz: -
 bami goreng maaltijd
-  ah: ~AH Bami goreng 3.99
+  ah: ~AH Bami goreng 3.85
   jumbo: ~Jumbo Bami Goreng 1KG 3.85
   plus: Uit de keuken van PLUS Bami Goreng kip broccoli taugé 7.21
   dirk: ~Prima Bami goreng 3.79
@@ -2459,7 +2459,7 @@ bami goreng maaltijd
   spar: ~Daily Chef bami goreng 6.59
   poiesz: ~Golden Fresh Bami Goreng 3.99
 bessensap
-  ah: Hero Betuwe bessen sap rode bes 3.29
+  ah: Hero Betuwe bessen sap rode bes 3.69
   jumbo: Hero Betuwe Bessen Sap Rode Bes 0,25 L 3.69
   plus: Hero Betuwe Bessensap Rode bes 3.69
   dirk: Betuwe Bessensap zwarte bes en bosbes 3.35
@@ -2495,7 +2495,7 @@ biologische bananen
   spar: Bio+ bio bananen 2.59
   poiesz: Bio+ Biologische Bananen 2.49
 blikje tonijn in water
-  ah: Statesman Tonijn stukken in water 1.35
+  ah: Statesman Tonijn stukken in water 1.59
   jumbo: Ribeira Tonijnstukken in Water 160 g 1.59
   plus: Statesman Tonijnstukken MSC in water 1.59
   dirk: Statesman Tonijnstukken in water 1.47
@@ -2567,7 +2567,7 @@ bolletjes voor bij de soep
   spar: Landleben soepbolletjes 1.99
   poiesz: -
 bouillon voor kippensoep
-  ah: ~Unox Originele kippensoep 3.49
+  ah: ~Unox Originele kippensoep 3.99
   jumbo: ~Jumbo Kippensoep met Vermicelli 800ML 1.35
   plus: ~PLUS Kippensoep 1.35
   dirk: ~1 de Beste Heldere kippensoep 1.79
@@ -2591,7 +2591,7 @@ broccoli roosjes diepvries
   spar: Bonduelle Broccoliroosjes 2.69
   poiesz: g'woon Broccoliroosjes 1.99
 bruine bonen in pot
-  ah: AH Terra Hollandse bruine bonen 1.09
+  ah: AH Terra Hollandse bruine bonen 1.15
   jumbo: Jumbo Hollandse Bruine Bonen 680 g 0.95
   plus: PLUS Bruine bonen 0.95
   dirk: 1 de Beste Bruine bonen hollands 0.91
@@ -2603,7 +2603,7 @@ bruine bonen in pot
   spar: g'woon G'woon Hollandse bruine bonen 720ML 1.25
   poiesz: g'woon Hollandse Bruine Bonen 1.05
 bruine suiker voor pannenkoeken
-  ah: Van Gilse Donkere basterdsuiker 1.39
+  ah: Van Gilse Donkere basterdsuiker 1.55
   jumbo: Van Gilse Donkere Basterdsuiker 600 g 1.55
   plus: ~Van Gilse Basterdsuiker donker 1.55
   dirk: Van Gilse Basterd suiker donker 1.45
@@ -2639,7 +2639,7 @@ chocolade zonder melk
   spar: -
   poiesz: -
 chocomel light
-  ah: Chocomel Voordeelpak 0% suiker toegevoegd 3.49
+  ah: Chocomel Voordeelpak 0% suiker toegevoegd 4.14
   jumbo: Chocomel 0% Suiker Toegevoegd 1 L 2.99
   plus: Chocomel 0% Heerlijk Romig & Rijk 3.79
   dirk: Chocomel Chocolademelk 0% 2.59
@@ -2663,7 +2663,7 @@ cola light grote fles
   spar: g'woon cola light 1.09
   poiesz: g'woon Cola Light 0.99
 crackers zonder zout
-  ah: ~AH Sesam crackers 0.99
+  ah: ~AH Luchtige crackers naturel 1.19
   jumbo: ~TUC Original ovengebakken crackers 100 g 0.99
   plus: ~PLUS Mini crackers naturel 1.49
   dirk: ~Krit Crackers 0.59
@@ -2699,7 +2699,7 @@ cup a soup champignon
   spar: Knorr Cup a Soup Champignon creme 2.39
   poiesz: ~Knorr Cup-a-Soup Champignon Creme 2.17
 currysaus voor friet
-  ah: Oliehoorn Currysaus 3.79
+  ah: Oliehoorn Currysaus 3.99
   jumbo: Jumbo Currysaus 800ML 1.99
   plus: PLUS Currysaus 1.99
   dirk: 1 de Beste curry 1.88
@@ -2783,7 +2783,7 @@ eieren van vrije uitloop kippen
   spar: -
   poiesz: -
 fles olijfolie
-  ah: AH Olijfolie traditioneel 4.12
+  ah: AH Olijfolie mild 4.99
   jumbo: Jumbo Olijfolie Mild 500 ml 4.99
   plus: PLUS Olijfolie Mild 500ML 4.99
   dirk: Monini Olijfolie classico 3.69
@@ -2795,7 +2795,7 @@ fles olijfolie
   spar: g'woon olijfolie traditioneel 5.29
   poiesz: g'woon Olijfolie Traditioneel 5.29
 frisse yoghurt met fruit
-  ah: ~De Zaanse Hoeve Magere yoghurt 0.85
+  ah: ~De Zaanse Hoeve Magere yoghurt 0.89
   jumbo: ~Magere yoghurt 1 L 0.75
   plus: ~Zuivelmeester Magere yoghurt 0.89
   dirk: ~1 de Beste Frisse fruitdrank druif-citroen 1.08
@@ -2807,7 +2807,7 @@ frisse yoghurt met fruit
   spar: ~Melkan yoghurt mager 1.45
   poiesz: ~Zuivelmeester Magere Yoghurt 0.86
 geitenmelk
-  ah: Betsie's Volle geitenmelk 1.99
+  ah: Den Eelder Geitenmelk 1.89
   jumbo: den Eelder Geitenmelk 0,75 L 1.89
   plus: Den Eelder Geitenmelk 1.89
   dirk: Betsies Volle geitenmelk 1.59
@@ -2819,7 +2819,7 @@ geitenmelk
   spar: Den Eelder geitenmelk 2.15
   poiesz: den Eelder Geitenmelk 1.99
 gember thee
-  ah: Zonnatura Groene thee gember 2.59
+  ah: Zonnatura Groene thee gember 2.79
   jumbo: Jumbo Groene Thee Gember 20 Stuks 34 g 1.35
   plus: PLUS Groene thee gember 1.5 gram Fairtrade 1.19
   dirk: Zonnatura Biologische thee 100% kurkuma gember 2.65
@@ -2999,7 +2999,7 @@ kerriepoeder mild
   spar: ~Spar Spar Kerriepoeder 0.55
   poiesz: ~g'woon Kerriepoeder 0.72
 kipfilet voor op brood
-  ah: AH Scharrel gerookte kipfilet 2.99
+  ah: Zandvliet Gerookte kipfilet 3.59
   jumbo: Kipfilet Gerookt 175 g 2.89
   plus: Zandvliet Gerookte Kipfilet 3.59
   dirk: 1 de Beste Kipfilet gegrild 2.45
@@ -3011,7 +3011,7 @@ kipfilet voor op brood
   spar: Slagerskwaliteit Slagerskwaliteit Kipfilet Scharrel Naturel 3.09
   poiesz: Slagerskwaliteit kipfilet naturel 2.79
 klontjes suiker
-  ah: AH Suikerklontjes 1.69
+  ah: Van Gilse Mini suikerklontjes 1.49
   jumbo: Van Gilse Mini Suikerklontjes 500 g 1.49
   plus: Van Gilse Mini Suikerklontjes 1.49
   dirk: Van Gilse Mini suikerklontjes 1.39
@@ -3047,7 +3047,7 @@ koekjes zonder suiker
   spar: -
   poiesz: Damhert Amandelkoekjes Suikervrij 3.38
 koffie voor senseo
-  ah: Senseo Classic koffiepads 6.19
+  ah: Senseo Classic koffiepads 6.59
   jumbo: Senseo Gold Koffiepads 36 Stuks 250 g 6.69
   plus: Senseo Classic koffiepads 6.59
   dirk: Senseo Koffiepads mild 6.25
@@ -3059,7 +3059,7 @@ koffie voor senseo
   spar: Senseo koffiepads classic 6.99
   poiesz: Senseo Cappuccino Koffiepads 3.84
 koffie zonder cafeine
-  ah: Kanis & Gunnink Cafeïnevrije filterkoffie 8.79
+  ah: Kanis & Gunnink Cafeïnevrije filterkoffie 8.49
   jumbo: Kanis & Gunnink Decaf Filterkoffie 500 g 8.49
   plus: Kanis & Gunnink Cafeïnevrije snelfilterkoffie 8.49
   dirk: Fairtrade Filterkoffie decafe cafeinevrij 6.99
@@ -3119,7 +3119,7 @@ kwark met vanille
   spar: Campina kwark mager vanille 2.29
   poiesz: Campina magere kwark met een vleugje vanille 2.09
 lang houdbare melk
-  ah: ~Campina Langlekker halfvolle melk 1.99
+  ah: ~Campina Langlekker magere melk 0% vet 1.79
   jumbo: ~Campina Langlekker Halfvolle Melk 1 L 1.83
   plus: ~Campina Langlekker magere melk 1.79
   dirk: ~Campina Houdbare halfvolle melk langlekker 1.68
@@ -3167,7 +3167,7 @@ macaroni saus
   spar: Honig macaroni basis stroganoff 2.29
   poiesz: Honig basis voor Macaronisaus Stroganoff 2.01
 magere melk 1 liter
-  ah: AH Houdbare magere melk 0.99
+  ah: AH Houdbare magere melk 0.85
   jumbo: Jumbo Houdbare Magere Melk 1 L 0.79
   plus: PLUS Houdbare Magere Melk 0.85
   dirk: 1 de Beste Magere melk 0.95
@@ -3191,7 +3191,7 @@ mais in blik
   spar: Hak maïs in pak 2.15
   poiesz: Green Maiskorrels 1.39
 mandarijnen zonder pit
-  ah: ~AH Mandarijnen 2.39
+  ah: ~AH Mandarijnen 2.49
   jumbo: ~Jumbo Mandarijnen 1 kg 2.19
   plus: ~PLUS Mandarijnen 2.49
   dirk: ~1 de Beste Grote mandarijnen verpakt 3.99
@@ -3203,7 +3203,7 @@ mandarijnen zonder pit
   spar: ~mandarijnen netje 2.59
   poiesz: ~Mandarijnen 2.49
 medium salsa
-  ah: ~Santa Maria Chunky wrap salsa medium 2.29
+  ah: ~Santa Maria Chunky wrap salsa medium 2.39
   jumbo: ~Santa Maria Chunky Wrap Salsa Medium 230 g 2.39
   plus: ~Santa Maria Garlic salsa medium 2.49
   dirk: ~Santa Maria Wrap salsa medium 2.15
@@ -3215,7 +3215,7 @@ medium salsa
   spar: -
   poiesz: ~Santa Maria Chunky Wrap Salsa Medium 2.52
 melk met weinig vet
-  ah: AH Houdbare magere melk 0.99
+  ah: AH Houdbare magere melk 0.85
   jumbo: Jumbo Houdbare Magere Melk 1 L 0.79
   plus: PLUS Houdbare Magere Melk 0.85
   dirk: 1 de Beste Magere melk 0.95
@@ -3251,7 +3251,7 @@ muesli met fruit
   spar: Bio+ muesli noten en fruit 2.39
   poiesz: Bio+ Muesli met Noten en Fruit 2.19
 nootjes gemengd
-  ah: AH Notenmix ongezouten 2.69
+  ah: AH Notenmix ongezouten 2.79
   jumbo: Jumbo Ongebrande Notenmix 200 g 2.19
   plus: PLUS Notenmix ongebrand ongezouten 2.25
   dirk: Bio+ notenmix 2.99
@@ -3263,7 +3263,7 @@ nootjes gemengd
   spar: Handgebrand Notenmix Bourgondisch 4.49
   poiesz: g'woon Notenmix Ongebrand 2.43
 olie voor in de frituur
-  ah: AH Frituurolie 7.49
+  ah: AH Frituurolie 4.65
   jumbo: Jumbo Frituurolie 2 L 4.65
   plus: PLUS Frituurolie 4.65
   dirk: 1 de Beste Frituurolie 5.45
@@ -3359,7 +3359,7 @@ sap zonder suiker
   spar: -
   poiesz: -
 sinaasappelsap zonder pulp
-  ah: AH Sinaasappelsap 2.79
+  ah: AH Sinaasappelsap 1.39
   jumbo: Jumbo Sinaasappel Sap 1,5 L 1.19
   plus: Surango Sinaasappelsap 1.14
   dirk: 1 de Beste Sinaasappelsap 1.13
@@ -3371,7 +3371,7 @@ sinaasappelsap zonder pulp
   spar: Surango sinaasappelsap 1.49
   poiesz: Surango Sinaasappelsap uit Concentraat 1.37
 soepgroenten vers
-  ah: AH Fijne soepgroente 1.15
+  ah: AH Fijne soepgroente 1.29
   jumbo: Jumbo Fijne Soepgroente 400 g 1.89
   plus: PLUS Soepgroenten fijn 1.29
   dirk: 1 de Beste Soepgroente 1.12
@@ -3383,7 +3383,7 @@ soepgroenten vers
   spar: g'woon Soepgroenten 1.35
   poiesz: Soepgroenten 1.3
 spinazie gehakt
-  ah: Iglo Spinazie fijn gehakt 2.09
+  ah: Iglo Spinazie fijn gehakt 2.39
   jumbo: Jumbo Gehakte Spinazie 800 g 1.33
   plus: PLUS Gehakte spinazie fijn deelblokjes 1.33
   dirk: 1 de Beste Spinazie gehakt deelblokjes 1.09
@@ -3407,7 +3407,7 @@ stokbrood om af te bakken
   spar: g'woon afbak stokbrood wit 1.59
   poiesz: Petit pain wit 0.45
 suiker klein pak
-  ah: AH Kristalsuiker 0.95
+  ah: Van Gilse Kristalsuiker 0.79
   jumbo: Jumbo Kristal Suiker 1 kg 0.59
   plus: Diamant Suiker 0.59
   dirk: Van Gilse Kristalsuiker 0.75
@@ -3431,7 +3431,7 @@ thee zonder cafeine
   spar: -
   poiesz: -
 tomatenpuree klein blikje
-  ah: AH Tomatenpuree 0.65
+  ah: AH Biologisch Tomatenpuree 0.69
   jumbo: Jumbo Biologisch Tomatenpuree 140 g 0.69
   plus: PLUS Tomatenpuree 0.55
   dirk: 1 de Beste Tomatenpuree 0.52
@@ -3455,7 +3455,7 @@ tomatensaus voor pasta
   spar: Casa del Sud pastasaus 0.85
   poiesz: Casa Napoletana pastasaus 1.79
 vis in blik
-  ah: Statesman Tonijn stukken in water 1.35
+  ah: Statesman Tonijn stukken in water 1.59
   jumbo: Ribeira Tonijnstukken in Water 160 g 1.59
   plus: Statesman Tonijnstukken MSC in water 1.59
   dirk: Statesman Tonijnstukken in water 1.47
@@ -3539,7 +3539,7 @@ yoghurt zonder suiker
   spar: Melkunie Breaker zero banaan 1.89
   poiesz: Melkunie Breaker Banaan Zero 1.69
 zachte broodjes
-  ah: AH Witte bollen 1.35
+  ah: AH Extra lang lekker witte bollen 6st 1.59
   jumbo: Jumbo - Witte Bollen - 8 Stuks 1.99
   plus: PLUS Witte basis bollen 1.45
   dirk: Bakker van der Akker Witte bollen 1.45
@@ -3599,7 +3599,7 @@ zwarte thee
   spar: g'woon zwarte thee engelse 0.55
   poiesz: g'woon Engelse Melange Zwarte Thee 0.27
 aardappelzetmeel
-  ah: Koopmans Aardappelzetmeel helder bindend 1.59
+  ah: Koopmans Aardappelzetmeel helder bindend 1.65
   jumbo: Koopmans Aardappelzetmeel Helder Bindend 200 g 1.65
   plus: Koopmans Aardappelzetmeel 1.65
   dirk: Koopmans Aardappelzetmeel 1.59
@@ -3623,7 +3623,7 @@ agar agar
   spar: -
   poiesz: -
 alfalfa
-  ah: AH Biologisch Alfalfa 1.29
+  ah: AH Biologisch Alfalfa 1.39
   jumbo: Jumbo Biologisch Alfalfa 40 g 1.39
   plus: PLUS Alfalfa 1.29
   dirk: -
@@ -3635,7 +3635,7 @@ alfalfa
   spar: -
   poiesz: -
 amandelolie
-  ah: ~AH Zonnebloemolie 1.79
+  ah: ~AH Zonnebloemolie 1.59
   jumbo: ~Jumbo Zonnebloemolie 1 L 1.59
   plus: ~PLUS Zonnebloemolie 1.3
   dirk: ~1 de Beste Zonnebloemolie 1.15
@@ -3779,7 +3779,7 @@ beef wellington
   spar: -
   poiesz: -
 bonbonbloc
-  ah: Côte d'Or BonBonBloc chocoladereep praliné wit 5.59
+  ah: Côte d'Or BonBonBloc chocoladereep praliné wit 5.79
   jumbo: Côte d'Or BonBonBloc Witte Chocoladereep Praliné 200g 5.79
   plus: Côte d'Or BonBonBloc Praline wit 5.79
   dirk: Côte d'Or Bon bon bloc praline melk 4.99
@@ -3851,7 +3851,7 @@ bruin bier
   spar: Brand bier oud bruin 7.99
   poiesz: ~Leffe bier Bruin 8.99
 bruine rijst
-  ah: ~AH Witte snelkook rijst 1.19
+  ah: ~AH Witte snelkook rijst 0.69
   jumbo: Daawat Snelkokende Bruine Basmatirijst 1kg 4.39
   plus: Smaakt Bruine rijst biologisch 2.89
   dirk: ~1 de Beste Snelkookrijst 0.58
@@ -3947,7 +3947,7 @@ cupcakevormpjes
   spar: ~Dr. Oetker Cakvormpjes 2.39
   poiesz: Dr. Oetker Cupcakevormpjes 2.19
 doucheputje ontstopper
-  ah: ~Mr Muscle Power gel ontstopper 5.29
+  ah: ~HG Vloeibare ontstopper 5.19
   jumbo: ~3G Professioneel Vloeibare Ontstopper 500 ml 3.15
   plus: ~3G Professioneel Power Vloeibare ontstopper 3.15
   dirk: ~3G Professioneel Power ontstopper vloeibaar 3.15
@@ -4115,7 +4115,7 @@ gefrituurde uitjes
   spar: Toko Lien gebakken uitjes 500 gram 4.49
   poiesz: Sum & Sam Gebakken Uitjes 1.65
 gerookte amandelen
-  ah: ~AH Terra Ongebrande amandelen 2.29
+  ah: ~AH Amandelen gezouten 1.49
   jumbo: Jumbo Amandelen Gerookt Gezouten 150 g 1.99
   plus: ~PLUS Amandelen gezouten 1.49
   dirk: ~1 de Beste Amandelen geroosterd en gezouten 1.47
@@ -4139,7 +4139,7 @@ gerookte zalm 200 gram
   spar: noose zalm gerookte 4.99
   poiesz: Gerookte Atlantische Zalmfilet 6.49
 gestoofde peren
-  ah: Aarts Gestoofde peertjes 3.39
+  ah: Aarts Gestoofde peertjes 3.29
   jumbo: Aarts Gestoofde Peertjes 700 g 4.09
   plus: Aarts Gestoofde peertjes 3.29
   dirk: ~1 de Beste Handperen verpakt 1.79
@@ -4283,7 +4283,7 @@ italiaanse bol
   spar: g'woon italiaanse bollen 1.09
   poiesz: g'woon Italiaanse Bollen 1.09
 jus d'orange zonder pulp
-  ah: AH Sinaasappelsap 2.79
+  ah: AH Sinaasappelsap 1.39
   jumbo: Jumbo Sinaasappel Sap 1,5 L 1.19
   plus: Surango Sinaasappelsap 1.14
   dirk: 1 de Beste Sinaasappelsap 1.13
@@ -4391,7 +4391,7 @@ katenham
   spar: -
   poiesz: -
 kersensap
-  ah: ~AH Appelsap 1.89
+  ah: ~AH Appelsap 2.19
   jumbo: Jumbo Vers Sap Appel, Aardbei & Kers 500ML 2.59
   plus: GIJS Appel-kersensap 2.99
   dirk: Kersensap 2.29
@@ -4475,7 +4475,7 @@ kippenlever
   spar: -
   poiesz: -
 knakworst in blik
-  ah: AH Magere knakworst 1.95
+  ah: AH Magere knakworst 1.99
   jumbo: Jumbo Knakworst 10 Stuks 1.25
   plus: PLUS Knakworsten 1.25
   dirk: 1 de Beste Knakworst 1.24
@@ -4511,7 +4511,7 @@ koffiefilters nummer 4
   spar: g'woon koffiefilter nummer 4 0.85
   poiesz: g'woon Nr.4 Koffiefilters 0.9
 koffiemelk halfvol
-  ah: AH Halfvolle koffiemelk 0.99
+  ah: AH Halfvolle koffiemelk 0.95
   jumbo: Jumbo Halfvolle Koffiemelk 465 ml 0.95
   plus: PLUS Halfvolle koffiemelk 0.95
   dirk: Melkan Koffiemelk halfvol 4% 0.91
@@ -4607,7 +4607,7 @@ mager spek
   spar: ~Slagerskwaliteit Slagerskwaliteit Ontbijtspek Verpakte vleeswaren 2.45
   poiesz: Ambachtelijk Mager Gerookt Spek 4.24
 mandarijnen los
-  ah: AH Mandarijnen 2.39
+  ah: AH Mandarijnen 2.49
   jumbo: Jumbo Mandarijnen 1 kg 2.19
   plus: PLUS Mandarijnen 2.49
   dirk: 1 de Beste Grote mandarijnen verpakt 3.99
@@ -4619,7 +4619,7 @@ mandarijnen los
   spar: mandarijnen netje 2.59
   poiesz: Mandarijnen 2.49
 mierikswortel
-  ah: Kühne Mierikswortel 1.69
+  ah: Kühne Mierikswortel 1.79
   jumbo: Kühne Mierikswortel Fijn Geraspt 140 g 1.79
   plus: Kuhne Mierikswortel 1.79
   dirk: Kühne Mierikswortel 1.65
@@ -4751,7 +4751,7 @@ passata di pomodoro
   spar: -
   poiesz: ~Gwoon Passata Rustica 1.99
 perziksap
-  ah: ~AH Appelsap 1.89
+  ah: ~AH Appelsap 2.19
   jumbo: ~Jumbo Sinaasappel Sap 1,5 L 1.19
   plus: ~Surango Sinaasappelsap 1.14
   dirk: ~1 de Beste Sinaasappelnectar sap 0.99
@@ -4811,7 +4811,7 @@ roerbaknoedels
   spar: -
   poiesz: Maggi Roerbaknoedels Sweet Chili 3.17
 satesaus kant en klaar
-  ah: AH Satésaus 2.05
+  ah: AH Satésaus 1.95
   jumbo: Jumbo Milde Satésaus 500 g 1.35
   plus: PLUS Satésaus kant en klaar 1.19
   dirk: 1 de Beste Satesaus kant en klaar 1.13
@@ -4823,7 +4823,7 @@ satesaus kant en klaar
   spar: g'woon satésaus 1.45
   poiesz: g'woon Satesaus 1.42
 schuurspons metaal
-  ah: ~AH Schuurspons 1.29
+  ah: ~AH Schuurspons 1.39
   jumbo: ~Jumbo Schuursponsen 10 Stuks 1.39
   plus: ~Ibex Schuurspons 10st 1.49
   dirk: ~1 de Beste Schuursponsen 1.28
@@ -4835,7 +4835,7 @@ schuurspons metaal
   spar: ~g'woon schuursponsen geel/groen 0.75
   poiesz: ~g'woon Schuursponsen 0.83
 sesamzaad
-  ah: Verstegen Sesamzaad 2.79
+  ah: Verstegen Sesamzaad 2.85
   jumbo: Verstegen Sesamzaad 44 g 2.85
   plus: Silvo Sesamzaad 2.89
   dirk: Silvo Sesamzaad 2.53
@@ -4859,7 +4859,7 @@ sinaasappels pers
   spar: ~perssinaasappels 3.29
   poiesz: ~Perssinaasappelen 2.79
 slaolie
-  ah: ~AH Zonnebloemolie 1.79
+  ah: ~AH Zonnebloemolie 1.59
   jumbo: Jumbo Sla Olie 1 L 2.99
   plus: PLUS Slaolie 2.99
   dirk: 1 de Beste Slaolie koolzaad 2.45
@@ -5027,7 +5027,7 @@ varkensrollade
   spar: -
   poiesz: Magere Varkensrollade 13.99
 verse munt
-  ah: AH Munt 1.19
+  ah: AH Munt 1.29
   jumbo: Jumbo Munt 40 g 1.59
   plus: Biologisch PLUS Munt 2.19
   dirk: Munt grote pot 1.79
@@ -5051,7 +5051,7 @@ verse tagliatelle
   spar: Daily Chef verse tagliatelle 2.85
   poiesz: Daily Chef Tagliatelle Naturel 3.9
 vlaflip
-  ah: Campina Vlaflip vanille 2.59
+  ah: Campina Vlaflip vanille 2.49
   jumbo: Campina Vlaflip Halfvolle Yoghurt en Frambozenvla met Bosvruchtensaus 1 L 2.81
   plus: PLUS Hollandse st vlaflip van aardb 0.79
   dirk: Campina Vlaflip framboos 2.75
@@ -5075,7 +5075,7 @@ vlekkenspray
   spar: HG vlekkenspray extra sterk 10.39
   poiesz: -
 voorgekookte rijst
-  ah: ~AH Witte snelkook rijst 1.19
+  ah: ~AH Witte snelkook rijst 0.69
   jumbo: ~Jumbo Witte Snelkookrijst Voordeelverpakking 1 kg 0.69
   plus: ~PLUS Witte snelkookrijst 0.59
   dirk: ~1 de Beste Snelkookrijst 0.58
@@ -5111,7 +5111,7 @@ wijngums
   spar: g'woon Winegums 2.29
   poiesz: g'woon Winegums 2.36
 wilde rijst
-  ah: ~AH Witte snelkook rijst 1.19
+  ah: ~AH Witte snelkook rijst 0.69
   jumbo: ~Jumbo Witte Snelkookrijst Voordeelverpakking 1 kg 0.69
   plus: ~PLUS Witte snelkookrijst 0.59
   dirk: ~1 de Beste Snelkookrijst 0.58
@@ -5135,7 +5135,7 @@ witte bonen zonder saus
   spar: g'woon bonen witte 1.45
   poiesz: G'woon witte bonen 0.75
 wortelsap
-  ah: Zonnatura Wortelsap 2.79
+  ah: Zonnatura Wortelsap 2.99
   jumbo: Zonnatura Biologische Wortelsap 750 ml 2.99
   plus: ~Surango Sinaasappelsap 1.14
   dirk: Zonnatura Bio wortelsap 2.75

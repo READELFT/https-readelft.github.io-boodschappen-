@@ -3,12 +3,10 @@
 // Per testwoord bewaren we alleen de producten die de app zou kunnen kiezen, zonder foto's, links en streepjescodes.
 import fs from "node:fs";
 import path from "node:path";
-import {HIER,WINKELS,zoeker,proefzoeker,kort,naam} from "./zoeker.mjs";
+import {HIER,WINKELS,zoeker,leesPrijzen,proefzoeker,kort,naam} from "./zoeker.mjs";
 
 const map=process.argv[2];if(!map)throw Error("geef de map met prijzen, bijvoorbeeld site/prijzen");
-const idx=JSON.parse(fs.readFileSync(path.join(map,"index.json"),"utf8")),alles={};
-for(const id of WINKELS){const s=idx.stores.find(x=>x.id==id);if(!s)continue;alles[id]=[];
- for(const f of s.f||[]){const d=JSON.parse(fs.readFileSync(path.join(map,path.basename(f)),"utf8"));for(const r of Array.isArray(d)?d:d.rows)alles[id].push(r)}}
+const alles=leesPrijzen(map,WINKELS).prijzen;
 const woorden=fs.readFileSync(path.join(HIER,"woorden.txt"),"utf8").split("\n").map(x=>x.trim()).filter(x=>x&&x[0]!="#");
 const groot=zoeker(alles),mee=Object.fromEntries(groot.winkels.map(id=>[id,new Map()])),keus=new Map();
 for(const w of woorden){keus.set(w,groot.keuze(w).map(naam));const r=groot.search(w);

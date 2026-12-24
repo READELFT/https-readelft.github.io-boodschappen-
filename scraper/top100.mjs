@@ -4,10 +4,9 @@
 // Gebruik: node scraper/top100.mjs [map van de site]   -> schrijft top100.json in die map
 import fs from "node:fs";
 import path from "node:path";
-import vm from "node:vm";
-import {fileURLToPath} from "node:url";
+import {SITE as HIER,zoeker,leesPrijzen} from "./zoeker.mjs";
 
-const SITE=process.argv[2]||path.join(path.dirname(fileURLToPath(import.meta.url)),"..","site");
+const SITE=process.argv[2]||HIER;
 const SUPERS=["ah","jumbo","plus","dirk","lidl","hoogvliet","dekamarkt","vomar","spar","poiesz"];
 
 // [wat iemand typt, wat er in de naam moet staan, wat er niet in mag staan]
@@ -25,21 +24,9 @@ const L=[
 ["chips",/chips/,/choco|hout|bananen/],["koekjes",/koek/,/organix|maizena|pannen|rijst|ontbijt|hond|kat/],["chocola",/choco|reep (?:melk|puur)/,/melk\b.*liter|vla|drink|ijs|pasta|croissant/],["ijs",/ijs/,/thee|bergsla|crushed|blok|wafel|koffie/],["pizza",/pizza/,/saus|deeg|kruiden|snack|kaas\b.*rasp/],["friet",/friet|frites/,/saus|kruiden|vet/],
 ["toiletpapier",/toiletpapier|wc papier/,/vochtig|houder/],["keukenpapier",/keuken(papier|rol)/,/houder/],["wasmiddel",/wasmiddel|was/,/vaatwas|afwas/],["afwasmiddel",/afwas/,/vaatwas|borstel|teil/],["shampoo",/shampoo/,/hond|kat|tapijt|baby/],["tandpasta",/tandpasta/,/borstel|houder/],["luiers",/luier/,/emmer|zak|creme/]];
 
-function zoeker(){
- const h=fs.readFileSync(path.join(SITE,"index.html"),"utf8");
- const regel=(b,anders)=>{const i=h.indexOf("\n"+b);if(i<0){if(anders)return anders;throw Error("niet gevonden in index.html: "+b)}return h.slice(i,h.indexOf("\n",i+1))};
- const i=h.indexOf("\nconst SYN="),j=h.indexOf("return res}",i);if(i<0||j<0)throw Error("zoekcode niet gevonden in index.html");
- const src=[regel("const STOP="),regel("const norm="),regel("const qwords="),regel("const HB="),regel("const EXTRA=","const EXTRA=/(?!)/;"),regel("const zoekT="),regel("const NEP="),regel("const merkW="),"let D={rows:[],mk:new Set(),grp:new Map()},T=[],stores=[];const R=i=>D.rows[i];const cache=new Map();",regel("const oud1=","const oud1=i=>0;"),
-  h.slice(i,j+11),`
- globalThis.api={search,norm,laad(st,lijst){stores=st;for(const [s,rows] of lijst)for(const r of rows){if(NEP(r))continue;r[0]=s;D.rows.push(r);if(r[15]){D.mk.add(merkW(r[1]));if(!D.grp.has(r[15]))D.grp.set(r[15],[]);D.grp.get(r[15]).push(D.rows.length-1)}T.push(zoekT(r[1],r[14]))}},R};`].join("\n");
- const c=vm.createContext({});vm.runInContext(src,c);return c.api}
-
 function main(){
- const api=zoeker(),idx=JSON.parse(fs.readFileSync(path.join(SITE,"prijzen","index.json"),"utf8"));
- const st=idx.stores.filter(s=>SUPERS.includes(s.id)),data=[];
- st.forEach((s,k)=>{for(const f of s.f||[]){const d=JSON.parse(fs.readFileSync(path.join(SITE,"prijzen",path.basename(f)),"utf8"));data.push([k,Array.isArray(d)?d:d.rows])}});
- api.laad(st,data);
- const n=st.map((_,k)=>data.filter(x=>x[0]==k).reduce((a,x)=>a+x[1].length,0));
+ const {idx,prijzen}=leesPrijzen(path.join(SITE,"prijzen"),SUPERS),api=zoeker(prijzen,path.join(SITE,"index.html"));
+ const st=api.winkels.map(id=>({id})),n=st.map(s=>prijzen[s.id].length);
  const uit={},fout=[],mist=[],prijs=[];st.forEach((s,k)=>{if(n[k]>=1000)uit[s.id]={goed:0,fout:0,niets:0}});
  for(const [w,moet,niet] of L){const res=api.search(w),ok=[];
   st.forEach((s,k)=>{const u=uit[s.id];if(!u)return;const i=res[k].find(j=>!res.mis.has(j));if(i===undefined){u.niets++;mist.push(s.id+"|"+w);return}

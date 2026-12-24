@@ -107,6 +107,8 @@ def vorige_prijzen(key_of):
         for s in idx.get("stores", []):
             for f in s.get("f", []):
                 for r in previous(f) or []:
+                    if s["id"] == "ah" and len(r) > 13 and r[13]:   # oud of geschat: daar hoeft de prijs van vandaag niet op te lijken
+                        continue
                     out[(s["id"], sleutel(key_of, s["id"], r))] = (r[2], r[3] if len(r) > 3 else "")
         return out
     oud = previous("prices.json") or {}
@@ -232,7 +234,7 @@ def ah_schatten(stores, rows):
         if r[0] != ah or len(r) < 16 or r[13] != 2 or r[15] not in prijs or AH_EIGEN.match(r[1]):
             continue
         nieuw = prijs[r[15]]
-        if not 0.75 <= nieuw / r[2] <= 1.6:   # dan is het waarschijnlijk een ander pak
+        if not 0.6 <= nieuw / r[2] <= 1.7:   # dan is het waarschijnlijk een ander pak (boter en suiker zijn in 2026 echt een derde goedkoper geworden)
             continue
         if r[6]:
             r[6] = round(r[6] * nieuw / r[2], 2)

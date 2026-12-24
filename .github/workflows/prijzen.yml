@@ -62,7 +62,11 @@ jobs:
         # Is de app tijdens deze run aangepast? Dan publiceren we die nieuwe versie, niet de oude.
         run: |
           git fetch --depth=1 origin "${{ github.ref_name }}"
-          git checkout FETCH_HEAD -- site functions wrangler.toml
+          git checkout FETCH_HEAD -- site functions wrangler.toml scraper/pagina.mjs scraper/zoeker.mjs
+
+      - name: Pagina met de prijzen van vandaag maken
+        continue-on-error: true   # lukt het niet, dan gaan de app en de prijzen gewoon door
+        run: node scraper/pagina.mjs
 
       - name: Publiceren op Cloudflare Pages
         env:

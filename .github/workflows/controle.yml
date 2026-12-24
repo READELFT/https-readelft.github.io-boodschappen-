@@ -32,6 +32,9 @@ jobs:
       - name: Zoeken (kiest de app nog de goede producten?)
         run: node tests/zoeken/test.mjs
 
+      - name: De pagina met de prijzen van vandaag
+        run: node tests/pagina.test.mjs
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
