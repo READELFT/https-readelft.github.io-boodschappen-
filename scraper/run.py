@@ -27,7 +27,7 @@ from .catalog import aldi_catalog
 from . import historie, kwaliteit, zelfde
 from .afdeling import Rader, van_pad
 from .common import Blocked, Onbereikbaar, actie_tekst, barcode, log, maat_uit_naam, prijs_en_actie, unit_price, previous
-from .catalogus import STORES as CAT_STORES, goede_naam, run_store
+from .catalogus import STORES as CAT_STORES, goede_naam, netjes as nette_naam, run_store
 from .lezers import dag_van
 
 BASE_URL = "https://raw.githubusercontent.com/supermarkt/checkjebon/main/data/supermarkets.json"
@@ -144,7 +144,7 @@ def laad_catalogi(net=()):
                 data = json.load(f)
         else:
             data = bewaard(f"catalogus/{store}.json")
-        items = [it for it in ((data or {}).get("items") or {}).values()
+        items = [it for it in map(nette_naam, ((data or {}).get("items") or {}).values())
                  if goede_naam(it.get("n")) and it.get("p") and not (it.get("tot") and it["tot"] < nu)]
         if not items:
             continue
@@ -447,9 +447,10 @@ def netjes(rows, stores=()):
                 r[6], r[7] = unit_price(r[2], z)
 
 
-def laatste_controle(stores, rows, stale, afd, status, twijfel=(), oud=()):
+def laatste_controle(stores, rows, stale, afd, status, twijfel=(), oud=(), ongeveer=()):
     """Acties narekenen, prijswacht, opruimen, dubbele eruit, afdelingen en merkjes. Gaat hier iets mis, dan gaan de prijzen gewoon door.
-    Merkjes (14e veld): 1 = prijs mogelijk oud, komt lager in de lijst · 2 = ook mogelijk oud, maar telt gewoon mee (Albert Heijn)."""
+    Merkjes (14e veld): 1 = prijs mogelijk oud, komt lager in de lijst · 2 = oude prijs van Albert Heijn · 3 = niet zelf gelezen, maar pas nog veranderd
+    in de open data (Lidl): ongeveer goed. Prijzen met 1 of 2 tellen in de app niet mee voor de goedkoopste winkel, met 3 wel."""
     try:
         netjes(rows, stores)
         weg = kwaliteit.acties(stores, rows)
@@ -470,7 +471,7 @@ def laatste_controle(stores, rows, stale, afd, status, twijfel=(), oud=()):
         status["opgeruimd"] = f"{weg} verdwenen producten en {n} dubbele weggehaald"
     except Exception as e:
         status["opgeruimd"] = f"fout: {type(e).__name__}: {e}"
-    for lijst, merk in ((stale, 1), (twijfel, 1), (oud, 2)):
+    for lijst, merk in ((ongeveer, 3), (stale, 1), (twijfel, 1), (oud, 2)):
         for r in lijst:
             if len(r) == 13 and not r[8] and not r[9]:   # staat hij in de aanbiedingen, dan bestaat hij nog en is de prijs van nu
                 r.append(merk)
@@ -677,6 +678,12 @@ def main(argv):
     status_cat, afd, stale, twijfel, oud = {}, {}, [], [], []   # afd: afdeling van de winkel per product
     stand = kwaliteit.bron_stand(stores, rows, bewaard("bron.json") or {})
     bewaar("bron.json", stand)
+    ongeveer = []
+    try:
+        sinds, ongeveer = kwaliteit.lidl_sinds(stores, rows, bewaard("lidl_sinds.json"))
+        bewaar("lidl_sinds.json", sinds)
+    except (OSError, ValueError, KeyError, TypeError) as e:   # dan gelden alle prijzen van Lidl als mogelijk oud
+        log(f"lidl_sinds: {type(e).__name__}: {e}")
     if "aldi" in selected and not any(s["id"] == "aldi" for s in stores):
         try:
             status_cat["aldi"] = aldi_erbij(stores, rows, afd)
@@ -710,8 +717,9 @@ def main(argv):
         van_eerder = vasthouden(stores, rows, afd, status)
     except (ValueError, KeyError, TypeError, IndexError) as e:
         van_eerder, status["vasthouden"] = {}, f"fout: {type(e).__name__}: {e}"
-    laatste_controle(stores, rows, stale, afd, status, twijfel, oud)
-    status["mogelijk oude prijzen"] = f"{sum(1 for r in rows if len(r) > 13 and r[13])} producten"
+    laatste_controle(stores, rows, stale, afd, status, twijfel, oud, ongeveer)
+    vlag = [r[13] for r in rows if len(r) > 13 and r[13]]
+    status["mogelijk oude prijzen"] = f"{sum(1 for v in vlag if v != 3)} producten; {vlag.count(3)} van Lidl zijn ongeveer goed"
     eigen = {s for s, c in cat.items() if time.time() - c["laatst"] < 40 * 3600} | ({"aldi"} if any(s["id"] == "aldi" for s in stores) else set())
     try:
         n, anders, gezakt = historie.bijwerken(stores, rows, lambda s, r: kwaliteit.sleutel(key_of, s, r), bewaard, bewaar, eigen)

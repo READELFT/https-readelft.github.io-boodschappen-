@@ -17,7 +17,7 @@ import urllib.request
 SITE = os.environ.get("SITE_MAP") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 LIVE = (os.environ.get("SITE_URL") or "https://spaarmand.nl https://spaarmand.pages.dev").replace(",", " ").split()
 VAST = ["prices.json", "status.json", "top100.json", "deals.json", "ah_bonus.json", "kruidvat.json", "trekpleister.json", "winkels.json",
-        "prijswacht.json", "oud.json", "bron.json", "ah_prijzen.json"]
+        "prijswacht.json", "oud.json", "bron.json", "ah_prijzen.json", "lidl_sinds.json"]
 CATALOGUS = ["jumbo", "plus", "dirk", "dekamarkt", "hoogvliet", "spar", "vomar", "poiesz", "ekoplaza", "lidl", "action"]
 
 

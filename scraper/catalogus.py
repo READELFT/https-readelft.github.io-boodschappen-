@@ -347,11 +347,36 @@ def _kaarten(page, url, cfg, tempo):
 # Teksten die geen productnaam zijn: knoppen, menu's en actieteksten
 SLECHT = re.compile(r"^((home|terug|menu|diepvries|nieuw|aanbiedingen?|filters?|sorteer|bekijk)$|filter en |sorteer op|bekijk |prijs:|gratis bezorging|"
                     r"\d+[.,]\d+ korting|\d+\s*%\s*korting|(\d+\s*)?(kilo|gram|liter|stuks?|per \w+)?\s*van \d|"
-                    r"per (stuk|kilo|pak|zak|fles|krat|bak|doos|kuipje|\d+ \w+)\b)|\bvan \d+[.,]\d{2}$|^\W*[\d.,]*\W*$", re.I)
+                    r"per (stuk|kilo|pak|zak|fles|krat|bak|doos|kuipje|\d+ \w+)\b)|\b(van|elders) \d+[.,]\d{2}\b|^\W*[\d.,]*\W*$|"
+                    r"^\d+ (pak|zak|fles|emmer|blister|bak|doos|pot|blik|rol|krat|net|tray|bos|set|stuk)\w* \d+[.,]\d{2}$", re.I)
+# Actieteksten die sommige winkels vóór of achter de naam zetten: "Per Blik 1.79 Unox Kalfsragout", "Bananen voor 1.29 EUR"
+ACTIE_VOOR = re.compile(r"^((\d+ voor|per [a-z]+|per \d+ [a-z]+) \d+[.,]\d{2}|\d ?\+ ?\d gratis|op ?= ?op|\d+% korting)\s+(?=\S*[a-z])", re.I)
+ACTIE_NA = re.compile(r"\s+voor (€ ?)?\d+[.,]\d{2}( ?(eur|euro|€))?$", re.I)
+VOOR_SAMEN = re.compile(r"^(\d) voor (?=[a-z])", re.I)
 
 
 def goede_naam(n):
     return bool(n) and len(n) > 1 and not SLECHT.search(n)
+
+
+def schone_naam(n):
+    """De naam zonder actietekst, en hoeveel stuks je voor die prijs krijgt: '3 Voor Gourmet mini's' -> ('Gourmet mini's', 3)."""
+    n, stuks = re.sub(r"\s+", " ", n or "").strip(), 0
+    for _ in range(2):
+        n = ACTIE_VOOR.sub("", n, count=1).strip()
+    n = ACTIE_NA.sub("", n).strip()
+    m = VOOR_SAMEN.match(n)
+    if m and int(m.group(1)) > 1:
+        n, stuks = n[m.end():].strip(), int(m.group(1))
+    return n[:1].upper() + n[1:] if stuks else n, stuks
+
+
+def netjes(it):
+    """Een product met een schone naam. Is de prijs voor een paar stuks samen, dan staat dat bij de inhoud."""
+    n, stuks = schone_naam(it.get("n"))
+    if n == it.get("n"):
+        return it
+    return dict(it, n=n, **({"z": f"{stuks} stuks"} if stuks and not it.get("z") else {}))
 
 
 def to_item(card, page_url):

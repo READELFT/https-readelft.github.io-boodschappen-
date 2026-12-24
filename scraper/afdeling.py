@@ -22,7 +22,7 @@ THEMA = re.compile(r"^(kerst|pasen|sint|sint-maarten|halloween|feestdagen|feestw
 # De eerste regel die past, wint
 REGELS = [(re.compile(r), c) for r, c in [
     (r"diepvriesdier|dierenvoeding|diervoeding|^huisdier|^hond|^kat(ten)?(-|$)|knaagdier|^vogels?(-|$)|dierbenodigd|^vissen$|kattenbak|^dieren", "r"),
-    (r"diepvries|^ijs$|^ijsblokjes$|^ijsjes", "i"),
+    (r"diepvries(?!-?zak)|^ijs$|^ijsblokjes$|^ijsjes", "i"),
     (r"chocolademelk", "z"),
     (r"biologisch-kind-drogist", "py"),
     (r"toilet(?!artikel)|keukenpapier", "h"),
@@ -93,10 +93,15 @@ def van_pad(url):
         return ""
     if re.match(r"(huisdier|dieren)", p[0]):
         return "r"
+    # "folie, boterham- en diepvrieszakken" ligt bij het huishouden, niet in de vriezer
+    if not p[0].startswith("diepvries") and any(re.search(r"diepvries", x) and re.search(r"folie|zak|papier|bewaren", x) for x in p):
+        return "h"
     if p[0].startswith("diepvries") or any("diepvries" in x for x in p):
         return "r" if any(re.search(r"dierenvoeding|dieren$(?<!schaaldieren)|hond|kat($|-)", x) for x in p[1:]) else "i"
-    if p[0].startswith("baby"):
-        return "y"
+    if p[0].startswith("baby"):   # Aldi zet baby en verzorging bij elkaar: dan zegt de laag eronder welke van de twee
+        if not re.search(r"verzorg|drogist|persoonlijk|hygi", p[0]) or any(re.search(r"baby|luier|kind", x) for x in p[1:]):
+            return "y"
+        return "p" if p[1:] else "py"
     if any(re.search(r"sappen|smoothie", x) for x in p[1:]):
         return "d"
     # de tweede laag zegt het meest ("thee" boven "kruidenthee"), daarna de diepere lagen en als laatste de hoofdafdeling

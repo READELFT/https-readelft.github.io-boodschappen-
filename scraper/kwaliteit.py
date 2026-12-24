@@ -10,6 +10,8 @@
 
 De tussenstand staat in prijswacht.json en oud.json op de site, zodat de volgende ronde ermee verder kan.
 """
+import json
+import os
 import zlib
 from datetime import date
 
@@ -60,6 +62,40 @@ def bron_stand(stores, rows, stand, vandaag=None):
         anders = sum(1 for k, x in proef.items() if k in toen and abs(toen[k] - x) > 0.004)
         nieuw[s] = {"d": vandaag if anders >= 3 else oud.get("d") or STIL[s], "v": proef}
     return nieuw
+
+
+LIDL_VERS = 200                     # zoveel dagen na de laatste verandering vertrouwen we een prijs uit de open data van Lidl
+LIDL_BEGIN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lidl_sinds.json")
+DAG0 = date(2026, 1, 1)
+
+
+def lidl_begin():
+    """Wanneer de prijzen van Lidl voor het laatst veranderden, volgens de geschiedenis van de open data: {artikelnummer: dag}."""
+    with open(LIDL_BEGIN, encoding="utf-8") as f:
+        return {str(k): int(d) for d, nrs in json.load(f)["dagen"].items() for k in nrs}
+
+
+def lidl_sinds(stores, rows, stand, vandaag=None, begin=None):
+    """De open data van Lidl gooit nooit een product weg: tussen de prijzen van nu staan er ook van jaren geleden, en die zijn bijna altijd te laag.
+    Daarom onthouden we per product wanneer de prijs voor het laatst veranderde: {artikelnummer: [prijs, dag]}.
+    Geeft (nieuwe stand, de regels waarvan de prijs pas nog veranderd is). Die kloppen meestal, de rest niet."""
+    si = next((i for i, s in enumerate(stores) if s["id"] == "lidl"), None)
+    if si is None:
+        return stand or {}, []
+    t = ((vandaag or date.today()) - DAG0).days
+    eerste = not stand
+    begin = (lidl_begin() if begin is None else begin) if eerste else {}
+    nieuw, vers = {}, []
+    for r in rows:
+        if r[0] != si or not str(r[4]).isdigit():
+            continue
+        k = str(r[4])
+        oud = (stand or {}).get(k)
+        dag = begin.get(k, -LIDL_VERS) if eerste else t if not oud or abs(oud[0] - r[2]) > 0.004 else oud[1]
+        nieuw[k] = [r[2], dag]
+        if t - dag <= LIDL_VERS:
+            vers.append(r)
+    return nieuw, vers
 
 
 def vorige_prijzen(key_of):

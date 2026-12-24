@@ -497,7 +497,10 @@ def test_afdeling_van_de_winkel():
     for url, c in ((b + "koffie-thee/thee/kruidenthee", "d"), (b + "zuivel-eieren-boter/boter-margarine/kruidenboter", "z"), (b + "aanbiedingen/zuivel", ""),
                    ("https://www.vomar.nl/producten/diepvries/diepvries-vis-schaaldieren", "i"), ("https://www.vomar.nl/producten/huisdieren/diepvries-dierenvoeding", "r"),
                    ("https://www.dirk.nl/boodschappen/huishoud-huisdieren/toilet-keukenpapier-tissues", "h"), ("https://www.dirk.nl/boodschappen/kind-drogisterij/luiers", "y"),
-                   ("https://www.plus.nl/producten/koken-non-food-service/elektronica", "n"), ("https://www.aldi.nl/producten/kaas.html", "z")):
+                   ("https://www.plus.nl/producten/koken-non-food-service/elektronica", "n"), ("https://www.aldi.nl/producten/kaas.html", "z"),
+                   (b + "huishoud/diepvries-en-boterhamzakken", "h"), (b + "huishoudelijk/folie-diepvrieszakken", "h"), (b + "diepvries/diepvriesgroente", "i"),
+                   ("https://www.aldi.nl/producten/baby-persoonlijke-verzorging.html", "py"), ("https://www.aldi.nl/producten/baby-persoonlijke-verzorging/luiers-baby.html", "y"),
+                   ("https://www.aldi.nl/producten/baby-persoonlijke-verzorging/haarverzorging.html", "p"), ("https://www.dirk.nl/boodschappen/baby/voeding", "y")):
         assert van_pad(url) == c, url
     assert van_naam("Koffie en thee") == "d" and van_naam("Non-food en HEMA") == "n" and van_naam("Huishouden en dieren") == "hr"
     vb = [(f"Merk{i} koffiebonen espresso", "d") for i in range(300)] + [(f"Merk{i} vloeibaar wasmiddel kleur", "h") for i in range(300)]
@@ -1258,3 +1261,60 @@ def test_publiceren_neemt_de_functie_mee():
             assert "git checkout FETCH_HEAD -- site functions wrangler.toml\n" in s, p
     app = open(os.path.join(hier, ".github", "workflows", "app-publiceren.yml"), encoding="utf-8").read()
     assert "branches: [main]" in app and '"functions/**"' in app   # een proeftak mag nooit op spaarmand.nl komen
+
+
+def test_namen_zonder_actietekst():
+    """Hoogvliet en Lidl zetten soms de prijs in de naam. Die hoort daar niet."""
+    from scraper.catalogus import goede_naam, netjes, schone_naam
+    for n, goed in (("Bananen voor 1.29 EUR", "Bananen"), ("Per Blik 1.79 Unox Kalfsragout", "Unox Kalfsragout"), ("3 Voor 5.00 Snack tomaten", "Snack tomaten"),
+                    ("1 + 1 Gratis Robijn Quickwash spring blossom", "Robijn Quickwash spring blossom"), ("Op=Op Bolsius Theelichten 8-uur doos 30 Wit", "Bolsius Theelichten 8-uur doos 30 Wit"),
+                    ("Champagne premium cuvée voor 22.99 EUR", "Champagne premium cuvée"), ("Zoete aardappels voor 2,78 EUR", "Zoete aardappels")):
+        assert schone_naam(n) == (goed, 0), n
+        assert goede_naam(goed), goed
+    # deze namen horen zo
+    for n in ("Aardappelschijfjes voor 1 persoon", "Liga Kinder Biscuits vanaf 12-36 Maanden", "Bic Tipp-Ex Mini Pocket Mouse 2+1", "Lowlander 0.00% Wit", "1 de Beste Uien", "Honig Mix voor Macaroni",
+              "8.6 Extreme", "Dr Pepper blik 330 ml", "7-Up regular", "Peijnenburg ontbijtkoek dubbel lekker per stuk verpakt", "Pils 0.0% 0.33", "Sum&Sam kokosmelk 0.17"):
+        assert schone_naam(n) == (n, 0), n
+        assert goede_naam(n), n
+    it = netjes({"n": "3 Voor Gourmet mini's", "p": 5.99})
+    assert (it["n"], it["z"]) == ("Gourmet mini's", "3 stuks")       # de prijs is voor drie
+    assert netjes({"n": "2 Voor Druiven wit", "z": "500 gram"})["z"] == "500 gram"
+    for n in ("Extreem Goedkoop elders 7,99", "Prijsdoorbraak elders 21,99 - 24,19", "2 zakken 3.00", "1 pak 5.00", "3 blisters 5.00", "Kerstkraker van 3.25", "2 Kilo van 2.69"):
+        assert not goede_naam(schone_naam(n)[0]), n                   # hier staat helemaal geen productnaam in
+
+
+def test_lidl_prijzen_die_nog_leven():
+    """De open data van Lidl bewaart ook prijzen van jaren geleden. Alleen wat pas nog veranderde, vertrouwen we."""
+    from datetime import date
+    from scraper import kwaliteit as K
+    st = [{"id": "ah"}, {"id": "lidl"}]
+    rij = lambda k, p, si=1: [si, f"product {k}", p, "", k, 0, 0, "", "", "", "", "", ""]
+    rows = [rij("11", 1.0), rij("12", 0.49), rij("13", 2.0), rij("wi5", 1.0, 0), rij("https://www.lidl.nl/p/x", 3.0)]
+    stand, vers = K.lidl_sinds(st, rows, None, date(2026, 12, 24), {"11": 357, "13": 100})
+    assert [r[4] for r in vers] == ["11"]                          # 12 is onbekend, 13 veranderde al lang niet meer
+    assert stand == {"11": [1.0, 357], "12": [0.49, -200], "13": [2.0, 100]}
+    rows = [rij("11", 1.0), rij("12", 0.59), rij("13", 2.0), rij("14", 5.0)]
+    stand, vers = K.lidl_sinds(st, rows, stand, date(2026, 12, 25))
+    assert [r[4] for r in vers] == ["11", "12", "14"]              # 12 kreeg een nieuwe prijs, 14 is nieuw
+    assert stand["12"] == [0.59, 358] and stand["14"] == [5.0, 358]
+    stand, vers = K.lidl_sinds(st, rows, stand, date(2027, 8, 1))
+    assert vers == []                                               # een half jaar niets veranderd: niet meer zeker
+    begin = K.lidl_begin()
+    assert len(begin) > 5000 and all(k.isdigit() for k in begin) and max(begin.values()) < 366
+    assert K.lidl_sinds([{"id": "ah"}], rows, None) == ({}, [])
+
+
+def test_merkjes_oud_en_ongeveer():
+    from scraper import run
+    st = [{"id": "lidl", "n": "Lidl"}]
+    rij = lambda n: [0, n, 1.0, "500 g", n, 0, 2.0, "kg", "", "", "", "", ""]
+    a, b, c = rij("Rijst wit"), rij("Macaroni kort"), rij("Zout fijn")
+    c[8] = "f0.80"                                                  # staat in de aanbiedingen: die prijs is van nu
+    rows = [a, b, c]
+    oud = run.bewaard, run.bewaar, run.kwaliteit.vorige_prijzen
+    run.bewaard, run.bewaar, run.kwaliteit.vorige_prijzen = (lambda n: None), (lambda n, d: None), (lambda k: {})
+    try:
+        run.laatste_controle(st, rows, [], {}, {}, twijfel=[a, b, c], ongeveer=[b, c])
+    finally:
+        run.bewaard, run.bewaar, run.kwaliteit.vorige_prijzen = oud
+    assert a[13] == 1 and b[13] == 3 and (len(c) == 13 or not c[13])
