@@ -27,5 +27,6 @@ goed(wint({s:1,c:5.49,h:350},{s:2,c:5.65,h:500},{s:3,c:5.99,h:400})===2,"500 gra
 goed(wint({s:1,c:7.99,h:900})===null,"nooit als je er meer dan een kwart meer voor betaalt");
 goed(wint({s:1,c:5.6,h:400})===null,"nooit als het per kilo minder dan tien procent scheelt");
 goed(wint({s:1,c:5.65,h:450,ong:1})===null&&wint({s:1,c:5.65,h:500,ong:1})===1,"bij een prijs die ongeveer is, moet het verschil groter zijn");
+goed(mw([{s:1,c:1.59,h:1000}],{s:0,c:1.19,h:500},1.6,.85)?.s===1&&mw([{s:1,c:1.59,h:1000}],{s:0,c:1.19,h:500})===null&&mw([{s:1,c:2,h:1000}],{s:0,c:1.19,h:500},1.6,.85)===null,"in dezelfde winkel mag het grote pak iets duurder zijn, maar niet meer dan 60%");
 goed(mw([{s:1,c:5,h:500}],{s:0,c:5})===null,"zegt niets als we de inhoud niet weten");
 if(fout){console.log(fout+" fout");process.exit(1)}console.log("Alles goed");

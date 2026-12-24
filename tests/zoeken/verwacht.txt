@@ -246,9 +246,9 @@ croissants
   lidl: Rb.croissants 4 st. 1.44
   aldi: De Afbakker Croissants 1.45
   hoogvliet: Schoof Croissants 1.29
-  dekamarkt: Vers afbak Roomboter croissant groot 0.79
+  dekamarkt: Danerolles Supercroissants 6 stuks 3.15
   vomar: Schoof Croissants 1.28
-  spar: Spar croissant roomboter 0.89
+  spar: g'woon roomboter croissants 1.55
   poiesz: Danerolles croissants original 2.19
 kipfilet
   ah: AH Scharrel kipfilet 3 stuks 7.99
@@ -468,7 +468,7 @@ citroenen
   poiesz: Citroenen 1.69
 mango
   ah: AH Mango 1.99
-  jumbo: Jumbo Mango Eetrijp 2 Stuks 3.69
+  jumbo: Jumbo Mango 1.99
   plus: PLUS Mango 1.99
   dirk: Mango 1.79
   lidl: Ready to Eat mango's 2.99
@@ -492,10 +492,10 @@ aardbeien
   poiesz: Aardbeien 3.99
 avocado
   ah: AH Avocado 1.49
-  jumbo: Jumbo Biologische Avocado 650 g 3.19
+  jumbo: Jumbo Avocado 1.39
   plus: PLUS Avocado 1.49
   dirk: Avocado 1.29
-  lidl: Avocado in net 2.79
+  lidl: Avocado extra groot 0.79
   aldi: Eetrijpe avocado's 2.49
   hoogvliet: Avocado 1.35
   dekamarkt: Avocado 1.45
@@ -607,7 +607,7 @@ sla
   aldi: Botersla op kluit 0.65
   hoogvliet: Kropsla 0.69
   dekamarkt: Kropsla 0.69
-  vomar: Mini Romaine Sla 1.29
+  vomar: Kropsla 0.69
   spar: ijsbergsla 1.25
   poiesz: Kropsla 0.79
 champignons
@@ -655,12 +655,12 @@ prei
   aldi: Prei 0.55
   hoogvliet: Prei 0.59
   dekamarkt: Prei 0.59
-  vomar: Prei Fijn 0.99
+  vomar: Prei 0.55
   spar: prei stuk 0.75
   poiesz: Prei 1.49
 bloemkool
   ah: AH Mini Bloemkool 1.69
-  jumbo: Jumbo Kleine Bloemkool 2 Personen 1.85
+  jumbo: Jumbo Bloemkool 1.95
   plus: PLUS Bloemkool 1.99
   dirk: Bloemkool 1.89
   lidl: Bloemkool 1.99
@@ -1843,7 +1843,7 @@ gesneden prei
   aldi: Daylicious Gesneden prei 0.99
   hoogvliet: ~Prei 0.59
   dekamarkt: ~Prei 0.59
-  vomar: ~Prei Fijn 0.99
+  vomar: ~Prei 0.55
   spar: ~prei stuk 0.75
   poiesz: Fijn gesneden prei 1.2
 kant en klare salade
@@ -2187,7 +2187,7 @@ kattenbak korrels
   jumbo: Jumbo Kattenbakvulling Comfort 10 L 5.79
   plus: Agriselect Kattenbakvulling absorbent 7 liter 1.49
   dirk: Agriselect Kattenbakkorrels basic grey 1.49
-  lidl: Coshida Kattenbakvulling 3.79
+  lidl: Kattenbakvulling 3.79
   aldi: Cachet Kattenbakvulling 2.29
   hoogvliet: Agriselect Kattenbakkorrels basic 1.53
   dekamarkt: Agriselect Kattenbakkorrels basic grey 1.49
@@ -2199,7 +2199,7 @@ kattengrit klontvormend
   jumbo: Jumbo's Kattenbakvulling Ultra 10 L 6.65
   plus: PLUS Kattenbakvulling ultra klontvormend 6l 4.39
   dirk: 1 de Beste Kattenbakvulling ultra klontvulling 3.89
-  lidl: ~Coshida Kattenbakvulling 3.79
+  lidl: ~Kattenbakvulling 3.79
   aldi: ~Cachet Kattenbakvulling 2.29
   hoogvliet: G'woon Kattenbakvulling klontvormend 3.9
   dekamarkt: G'woon Kattenbakvulling ultra klontvormend 4.19
