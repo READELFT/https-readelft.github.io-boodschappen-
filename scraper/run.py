@@ -24,7 +24,7 @@ from .apify_ah import ah_bonus, ah_geheugen
 from . import locations
 from .kruidvat import kruidvat
 from .catalog import aldi_catalog
-from . import historie, huismerk, kwaliteit, zelfde
+from . import historie, huismerk, kwaliteit, verschil, zelfde
 from .afdeling import Rader, van_pad
 from .common import Blocked, Onbereikbaar, actie_tekst, barcode, log, maat_uit_naam, prijs_en_actie, unit_price, previous
 from .catalogus import STORES as CAT_STORES, goede_naam, netjes as nette_naam, run_store
@@ -574,12 +574,15 @@ def fotos_terug(rijen, sid):
     return rijen
 
 
-def write_split(stores, rows, today, out=None, part_max=PART_MAX, datum=None):
+def write_split(stores, rows, today, out=None, part_max=PART_MAX, datum=None, lees=None):
     """Schrijft de prijzen per winkel weg in site/prijzen/. Een te grote winkel wordt in delen geknipt.
     De app leest eerst index.json en haalt daarna alleen de winkels op die iemand aan heeft staan.
     De datum staat alleen in index.json: zo blijft een winkel zonder wijzigingen exact gelijk en
-    hoeft de telefoon die niet opnieuw te downloaden."""
+    hoeft de telefoon die niet opnieuw te downloaden.
+    Daarnaast schrijft verschil.py elke winkel als een basisbestand met alleen de wijzigingen sindsdien. lees = functie(naam) die een bestand
+    van de vorige versie van de site geeft; zonder lees beginnen we met een nieuwe basis."""
     folder = os.path.join(out or OUT, "prijzen")
+    vorig = {x["id"]: x for x in ((lees("prijzen/index.json") if lees else None) or {}).get("stores", [])}
     shutil.rmtree(folder, ignore_errors=True)
     os.makedirs(folder)
     per, rijen = {}, compact(stores, rows)
@@ -593,6 +596,12 @@ def write_split(stores, rows, today, out=None, part_max=PART_MAX, datum=None):
     index = []
     for si, st in enumerate(stores):
         name = re.sub(r"[^a-z0-9]+", "-", st["id"].lower())
+        basis = {}
+        try:   # moet vóór schrijf_fotos: daarna staat er een nummer in plaats van het adres van de foto
+            if per.get(si):
+                basis = verschil.schrijf(folder, name, [[0] + r[1:] for r in per[si]], verschil.vorige_basis(vorig.get(st["id"]), lees) if lees else None, today)
+        except (OSError, ValueError, KeyError, TypeError, IndexError) as e:   # dan gebruikt de app de gewone bestanden
+            log(f"basisbestand {st['id']}: fout {type(e).__name__}: {e}")
         baks = schrijf_fotos(per.get(si, []), folder, name)
         lines = [json.dumps([0] + r[1:], ensure_ascii=False, separators=(",", ":")) for r in per.get(si, [])]
         parts, cur, size = [], [], 0
@@ -613,7 +622,7 @@ def write_split(stores, rows, today, out=None, part_max=PART_MAX, datum=None):
                 fh.write(data)
             files.append(f)
             total += len(data)
-        index.append({"id": st["id"], "n": st["n"], "u": st.get("u") or "", "c": len(lines), "b": total, "f": files, "fo": baks})
+        index.append({"id": st["id"], "n": st["n"], "u": st.get("u") or "", "c": len(lines), "b": total, "f": files, "fo": baks, **basis})
         d = (datum or {}).get(st["id"])   # van wanneer zijn de gewone prijzen?
         if d and d != today:
             index[-1]["d"] = d
@@ -789,7 +798,8 @@ def main(argv):
     datum = {s: time.strftime("%Y-%m-%d", time.localtime(c["laatst"])) for s, c in cat.items() if c["laatst"]}
     datum.update(van_eerder)
     datum["ah"] = ah_datum
-    index = write_split(stores, rows, today, datum=datum)
+    index = write_split(stores, rows, today, datum=datum, lees=previous)
+    status["basisbestanden"] = "wijzigingen sinds de basis: " + ", ".join(f"{x['id']} {x['vb'] // 1024} kB" if x.get("v") else f"{x['id']} geen" for x in index)
     # Het oude, grote bestand blijft als reserve, zolang het onder de grens van Cloudflare past.
     big = os.path.join(OUT, "prices.json")
     with open(big, "w", encoding="utf-8") as f:

@@ -91,6 +91,8 @@ def prijzen():
             # voor de scanner, en de adressen van de foto's; mist er een, dan werkt de app ook (alleen zonder die foto's)
             klein = [f"prijzen/codes/{n:02d}.json" for n in range(100)] if json.loads(idx).get("codes") else []
             klein += [f"{f.rsplit('-', 1)[0].replace('prijzen/', 'prijzen/foto/')}-{k}.json" for s in json.loads(idx)["stores"] for f in s.get("f", [])[:1] for k in range(s.get("fo", 0))]
+            for s in json.loads(idx)["stores"]:   # het basisbestand met de wijzigingen (verschil.py)
+                klein += s.get("v", []) + [s["v"][0].replace(".json", f"-f{k}.json") for k in range(s.get("vf", 0)) if s.get("v")]
             with ThreadPoolExecutor(8) as bak:
                 for f, data in zip(klein, bak.map(lambda f: get(base, f), klein)):
                     if data:

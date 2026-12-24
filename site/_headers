@@ -24,3 +24,10 @@
 
 /sw.js
   Cache-Control: no-cache
+
+# De naam van deze bestanden verandert als de inhoud verandert, dus een telefoon mag ze lang bewaren
+/prijzen/basis/*
+  Cache-Control: public, max-age=2592000
+
+/prijzen/nieuw/*
+  Cache-Control: public, max-age=2592000

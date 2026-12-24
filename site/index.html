@@ -141,7 +141,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body data-v="zoek">
-<noscript><p style="padding:2rem;font-size:1.2rem">Spaarmand werkt alleen met JavaScript. Zet JavaScript aan in de instellingen van je browser en laad de pagina opnieuw.<br><a href="supermarktprijzen">Bekijk de prijzen van vandaag zonder JavaScript</a></p></noscript>
+<noscript><style>#ft{visibility:visible!important}</style><p style="padding:2rem;font-size:1.2rem">Spaarmand werkt alleen met JavaScript. Zet JavaScript aan in de instellingen van je browser en laad de pagina opnieuw.<br><a href="supermarktprijzen">Bekijk de prijzen van vandaag zonder JavaScript</a></p></noscript>
 
 <style>
 header{background:var(--hero);color:#fff;padding:1rem 0 1.1rem}
@@ -150,8 +150,8 @@ header h1{font-size:clamp(1.6rem,5vw,2.2rem)}
 .brand{display:flex;align-items:center;gap:.45rem;font:800 1.15rem/1 "Sofia Sans Condensed",sans-serif;letter-spacing:.02em;margin-bottom:.35rem;opacity:.95}
 .brand img{border-radius:8px;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
 .hb{flex:none;background:rgba(255,255,255,.1);border:2px solid #fff;color:#fff;border-radius:12px;min-height:2.8rem;min-width:2.8rem;padding:0 .7rem;font-weight:700}
-#load{font-size:.85rem;margin-top:.35rem}
-#load .t{height:6px;background:rgba(255,255,255,.3);border-radius:3px;margin-top:4px;max-width:320px;overflow:hidden}
+#load{font-size:.85rem;margin-top:.35rem;position:relative;padding-bottom:10px}#where{margin-top:-2px}body:not(.op) #ft{visibility:hidden}
+#load .t{position:absolute;left:0;bottom:0;width:100%;height:6px;background:rgba(255,255,255,.3);border-radius:3px;max-width:320px;overflow:hidden}
 #load i{display:block;height:100%;width:0;background:#fff;transition:width .2s}
 </style>
 <div id="rol">
@@ -477,7 +477,7 @@ const SYN={puur:["pure","donker","dark","noir","70","72","85","90"],pure:["puur"
  sinaasappel:["sinaasappelen","sinaasappels","orange","jus"],appel:["appels","apple"],appels:["appel","elstar","jonagold","goudreinet"],sinaasappels:["sinaasappelen","sinaasappel"],wortels:["wortel","wortelen","worteltjes","winterpeen","bospeen","peen"],peren:["peer"],jonge:["jong"],citroenen:["citroen"],mandarijnen:["mandarijn"],ui:["uien"],friet:["frites","patat"],patat:["friet","frites"],luiers:["luierbroekjes"],tomaat:["tomaten"],ei:["eieren"],koffie:["snelfilter","snelfiltermaling","snelfilterkoffie"],eieren:["ei"],
  rode:["rood"],rood:["rode"],gele:["geel"],geel:["gele"],groene:["groen"],groen:["groene"],bietjes:["bieten"],bieten:["bietjes"],spruitjes:["spruiten"],spruiten:["spruitjes"],peultjes:["peulen"],peulen:["peultjes"],halal:["helal"],helal:["halal"],vega:["vegetarisch","vegan","plantaardig"],vegan:["plantaardig","vega"]};
 // Woorden die laten zien dat het zoekwoord alleen een smaak of ingrediënt is ("AH Kaas smaak flips" is geen kaas)
-const AFW=/\b(?:(?:\w*(?:chips|flips|koek|koeken|koekjes|wafels?|crackers?|biscuits?|salade|saus|dressing|soep|bouillon|bouillonblokjes|pudding|snoep|snoepjes|repen|reep|bonbons?|worst|worstjes|worsten|ragout|kroketten?|snacks?|sticks?|sap|limonade|siroop|pizza|lasagne|quiche|broodjes?|taart|taartjes?|cakes?|cakejes?|gebakjes?|flap|flappen|pastei|pasteitjes?|slaatjes?|salades|soesjes|soezen|muffins?|donuts?|popcorn|ijs|ijsjes|vla|toetje|zeep|shampoo|puree|ketchup|kruiden|kruidenmix|pasteitjes?|drink|likeur|noodles|bitterballen|pannenkoek(?:en|jes)?|hagelslag|spread|servetten))|smaak|ijsthee|ice tea|icetea|bar|croissants?|kruidenboter|knoflookboter|borek|sterren|krakelingen|mousse|creamer|poffertjes|pate|catisfactions|delicups|\w*apparaat|\w*apparaten|\w*machine|\w*molen|\w*maker|\w*zetter|\w*snijder|\w*schiller|\w*pers|\w*houder|\w*dispenser|\w*trommel|\w*bakje|\w*beker|\w*mok|\w*pan|\w*mand|\w*rek|speelgoed|creations|perle|knuffel|kussen|adult|toilet\w*|luchtverfrisser|\w*reiniger\w*|tafellaken|gummies|gedemineraliseerd|marmelade|knijp\w*|pouch|lays?|lay s|pringles|doritos|salvos|dumbbells|katreepjes|\w*brokken|brokjes|nuggets?|schnitzels?|burgers?|cordon\w*|kauw\w*|katten\w*|honden\w*|kat|hond|kitten|puppy|whiskas|felix|pedigree|sheba|purina|red band|haribo|katja|venco|suikerbruintjes|toffees?|zoutjes|borrel\w*|kant en klaar|maaltijd\w*|vulling|gevuld\w*|mix|geur\w*|douche\w*|plantaardig\w*|vegan\w*|vega\w*|lacto\w*|gluten\w*|zonder|0 suiker)\b/;
+const AFW=/\b(?:\w*(?:chips|flips|koek|koeken|koekjes|wafels?|crackers?|biscuits?|salade|saus|dressing|soep|bouillon|bouillonblokjes|pudding|snoep|snoepjes|repen|reep|bonbons?|worst|worstjes|worsten|ragout|kroketten?|snacks?|sticks?|sap|limonade|siroop|pizza|lasagne|quiche|broodjes?|taart|taartjes?|cakes?|cakejes?|gebakjes?|flap|flappen|pastei|pasteitjes?|slaatjes?|salades|soesjes|soezen|muffins?|donuts?|popcorn|ijs|ijsjes|vla|toetje|zeep|shampoo|puree|ketchup|kruiden|kruidenmix|pasteitjes?|drink|likeur|noodles|bitterballen|pannenkoek(?:en|jes)?|hagelslag|spread|servetten)|smaak|ijsthee|ice tea|icetea|bar|croissants?|kruidenboter|knoflookboter|borek|sterren|krakelingen|mousse|creamer|poffertjes|pate|catisfactions|delicups|\w*apparaat|\w*apparaten|\w*machine|\w*molen|\w*maker|\w*zetter|\w*snijder|\w*schiller|\w*pers|\w*houder|\w*dispenser|\w*trommel|\w*bakje|\w*beker|\w*mok|\w*pan|\w*mand|\w*rek|speelgoed|creations|perle|knuffel|kussen|adult|toilet\w*|luchtverfrisser|\w*reiniger\w*|tafellaken|gummies|gedemineraliseerd|marmelade|knijp\w*|pouch|lays?|lay s|pringles|doritos|salvos|dumbbells|katreepjes|\w*brokken|brokjes|nuggets?|schnitzels?|burgers?|cordon\w*|kauw\w*|katten\w*|honden\w*|kat|hond|kitten|puppy|whiskas|felix|pedigree|sheba|purina|red band|haribo|katja|venco|suikerbruintjes|toffees?|zoutjes|borrel\w*|kant en klaar|maaltijd\w*|vulling|gevuld\w*|mix|geur\w*|douche\w*|plantaardig\w*|vegan\w*|vega\w*|lacto\w*|gluten\w*|zonder|0 suiker)\b/;
 // Gewone boodschappen: [woorden die goed passen, normale verpakking in kg of liter, woorden die niet passen, 1 = moet echt goed passen]
 const BAS={melk:[/halfvol|volle|mager/,1,/choco|koffie|kokos|amandel|haver|soja|condens|poeder|karne|cacao|geit|fles/],brood:[/heel/,.8,/robuust|protein|eiwit|mais|pita|haverkorn|koopmans|uit de pan|libanees|meel|turks|knoflook|stok|rozijn|krent|suiker|knack|crisp|kruid|mix|roggebrood|paneer/],
  kaas:[/gouds|gouda|jong|belegen|\b(?:48|40|30|20) (?:plak|stuk)|(?:plak\w*|stuk) \d|milner|maaslander|beemster|leerdammer/,.45,/panini|pretzel|croissant|kaasbol|breekbrood|kruier|poeder|souffle|loempia|gratin|smeer|geraspt|rasp|smelt|geiten|schape|fondue|witte kaas|kaas \w*mosterd|saucijs|tosti|pinda|bladerdeeg|salade/,1],koffie:[/snelfilter|filterkoffie|filterkaffee|gemalen|maling|roodmerk|aroma/,.5,/decaf|cafeine|bonen|pads|koffiefilter|apparaat|oplos|gekoeld|ijskoffie|melk|creamer|cups|capsule|voor in de koffie|becel|room\b|koek|likeur|drink|drank/],
@@ -824,6 +824,16 @@ const MEDI=/ (?:bisolvon|natterman|dampo|strepsils|rennie|gaviscon|paracetamol|i
 
 // Deze woorden maken er een bijzonder product van: dat zetten we niet zomaar op de plek van het gewone
 const APART=/^(excellent|kerst|paas|pasen|mini|bio|biologisch|gesuikerd|halal|gluten|lactose|vegan|plantaardig|light|zero|vers|diepvries|houdbaar|gevuld|gekruid|gemarineerd|gebakken|gegrild|gerookt|zonder|kleintje|navul)/;
+// ---- Lange woordenlijsten sneller doorzoeken ----
+// "\w*saus" laat een telefoon bij elk woord steeds opnieuw beginnen. Deze functie maakt er één keer iets van wat hetzelfde vindt, maar veel sneller:
+// eindigt er een woord op "saus"? Alleen voor tekst zoals norm() die maakt: kleine letters, cijfers en losse spaties.
+function snel(l){const d=[[],[],[],[]];   // het hele woord, het begin, het eind, of ergens in een woord
+ for(const re of[].concat(l)){const m=re.source.match(/^(?: |\\b)(?:\(\?:(.*)\)|([\w ]+))(?:\(\?= \)|\\b)$/);if(!m)throw Error("snel: "+re);
+  let n=0,x="";const zet=a=>{const v=a.startsWith("\\w*"),e=a.endsWith("\\w*");d[(e?1:0)+(v?2:0)].push(a.slice(v?3:0,e?-3:undefined))};
+  for(const c of m[1]||m[2]){if(c=="|"&&!n){zet(x);x="";continue}if(c=="(")n++;if(c==")")n--;x+=c}zet(x)}
+ const g=a=>"(?:"+a.join("|")+")";
+ return RegExp([d[2].length&&g(d[2])+"\\b",d[0].length&&"\\b"+g(d[0])+"\\b",d[1].length&&"\\b"+g(d[1]),d[3].length&&g(d[3])].filter(Boolean).join("|"))}
+const AFWs=snel(AFW),MAALs=snel(MAAL),eindC=new Map(),eindR=l=>{if(!l.length)return null;const k=l.map(x=>EIND.indexOf(x)).join();let r=eindC.get(k);if(!r)eindC.set(k,r=snel(l.map(x=>x[1])));return r};
 // ---- Gewone zinnen: "een pak melk", "kip voor de soep", "iets om de wc schoon te maken", "goedkope pizza" ----
 const GETAL={een:"1",twee:"2",drie:"3",vier:"4",vijf:"5",zes:"6",zeven:"7",acht:"8",negen:"9",tien:"10",twaalf:"12",vijftien:"15",twintig:"20",dertig:"30",vijftig:"50",honderd:"100",halve:"0.5",anderhalf:"1.5",anderhalve:"1.5"},
  VPAK="pak(?:ken|jes?)?|zak(?:ken|jes?)?|bak(?:ken|jes?)?|do(?:os|zen|osjes?)|fles(?:sen|jes?)?|tros(?:sen|jes?)?|net(?:ten|jes?)?|kilo|schaal(?:tjes?)?|beker(?:s|tjes?)?|kuip(?:jes?)?|tube(?:s|tjes?)?|krop(?:pen|jes?)?|bos(?:sen|jes?)?|kist(?:jes?)?|pot(?:ten|jes?)?|blik(?:ken|jes?)?|rol(?:len|letjes?)?",
@@ -907,14 +917,14 @@ function search(q,zeker){const laatste=zeker==2;if(!zeker&&!cache.has(q)){const 
  for(ruim=0;ruim<2&&!hoe.size;ruim++)kijk(V);ruim=0;
  // Bij weinig winkels gevonden: verkleinwoorden en samengestelde woorden ook anders proberen
  if(!merkq){const g=new Set();for(const[i,b]of hoe)if(!b.miss&&b.m+b.e<2)g.add(R(i)[0]);if(g.size<stores.length){const X=anderswoord(w);if(X.length){for(const v of X){v.k=v.l.map(zoek);if(v.klein)for(const k of v.k)for(const x of k)if(x.a.length<5)x.h=1;if(v.dicht){const[a,c]=v.dicht.map(x=>"(?:"+buig(x).join("|")+")");v.dicht=RegExp(" "+a+" (?:\\S+ ){0,2}"+c+" | "+c+" (?:\\S+ ){0,2}"+a+" ")}}X.extra=g.size<Math.min(6,stores.length*.6)?1:g;kijk(X);V.push(...X)}}}
- const af=!AFW.test(nq)&&!(merkq&&mr.split(" ").every(x=>!x||NEU.has(x))),bk=[nq,wq,...(w.length==1?buig(wq):[])].find(x=>BAS[x])||(mr?[mr,...buig(mr)].find(x=>BAS[x]&&!/[gvi]/.test(AFD[x]||"g")&&!BAS[x][2].test(" "+merkq+" ")):w.length==2&&BIJVW.test(w[0])&&!HARD.test(w[0])&&BAS[w[1]]&&AFD[w[1]]=="g"?w[1]:null),bs=bk&&(!waar||waar=="v"||(AFD[bk]||"").includes(waar))?BAS[bk]:null,mis=res.mis,bn=bk?AFD[bk]?bk:Object.keys(AFD).find(k=>BAS[k]===bs)||bk:w[0],ps=PSTK[bk]||PSTK[wq]||PSTK[w[w.length-1]]||(vr.mt?40:0),vg=!bs&&(!waar||waar=="v")&&(GROEN.has(wq)||GROEN.has(nq)||w.length==2&&nq!="rode bieten"&&GROEN.has(w[1])&&BIJVW.test(w[0])||w.length==1&&hq!=" "+w[0]+" "&&GROEN.has(w[0]));
+ const af=!AFWs.test(nq)&&!(merkq&&mr.split(" ").every(x=>!x||NEU.has(x))),bk=[nq,wq,...(w.length==1?buig(wq):[])].find(x=>BAS[x])||(mr?[mr,...buig(mr)].find(x=>BAS[x]&&!/[gvi]/.test(AFD[x]||"g")&&!BAS[x][2].test(" "+merkq+" ")):w.length==2&&BIJVW.test(w[0])&&!HARD.test(w[0])&&BAS[w[1]]&&AFD[w[1]]=="g"?w[1]:null),bs=bk&&(!waar||waar=="v"||(AFD[bk]||"").includes(waar))?BAS[bk]:null,mis=res.mis,bn=bk?AFD[bk]?bk:Object.keys(AFD).find(k=>BAS[k]===bs)||bk:w[0],ps=PSTK[bk]||PSTK[wq]||PSTK[w[w.length-1]]||(vr.mt?40:0),vg=!bs&&(!waar||waar=="v")&&(GROEN.has(wq)||GROEN.has(nq)||w.length==2&&nq!="rode bieten"&&GROEN.has(w[1])&&BIJVW.test(w[0])||w.length==1&&hq!=" "+w[0]+" "&&GROEN.has(w[0]));
  // Woorden in de naam die we niet kennen: na het zoekwoord (2) maken ze er vaak iets anders van, ervoor (1) is het meestal een merk of soort
  const kmC=new Map(),kaalM=i=>{let u=kmC.get(i);if(u)return u;let t=zonderBij(T[i].replace(" half om half "," "));for(const x of [...(HOUSE[stores[R(i)[0]].id]||[]),...COMMON_HOUSE])if(t.startsWith(" "+x+" ")){t=t.slice(x.length+1);break}kmC.set(i,t);return t},   // zonder het huismerk vooraan
   onbC=new Map(),onb=i=>{let u=onbC.get(i);if(u!==undefined)return u;let v=0,n=0,l=-1;const h=hoe.get(i),a=kaalM(i).trim().split(" "),eig=a.map(x=>h.v.k.some(k=>fit(" "+x+" ",k)<2));eig.forEach((x,k)=>{if(x)l=k});
   a.forEach((x,k)=>{if(eig[k]||x.length<2||/^\d/.test(x)||STOP.has(x)||NEU.has(x)||MERKW.has(x)&&k<=l||!k&&D.mk?.has(x)||bs&&bs[0].test(" "+x+" "))return;k<l?v++:n++});onbC.set(i,u=n?2:v?1:0);return u};
  const plant=/soja|haver|amandel|kokos|tofu|falafel|hummus|vega|plant|margarine|halvarine/.test(hq),PLANT=/ (?:plantaardige?|vegan|vega|vegetarische?)(?= )/g,kaalT=i=>plant?zonderBij(T[i]).replace(PLANT,""):zonderBij(T[i]),soort=SOORTEN.filter((x,k)=>!x.test(hq)&&!(k==3&&plant)),zacht=ZACHT.filter(z=>z.slice(1).some(x=>hq.includes(" "+x+" "))),apart=i=>soort.some(x=>x.test(T[i]));
  // Geen eigen regel voor dit woord? Dan kijken we wat de winkels samen laten zien: namen met alleen dit woord erin wijzen de afdeling, de verpakking en de prijs aan.
- const alle=by.map(b=>b[0].length?b[0]:b[1]),schoon=i=>{const h=hoe.get(i);return !h.miss&&(!vg||!/[ikdr]/i.test(R(i)[14]||""))&&h.m+h.e<2&&!(af&&AFW.test(kaalT(i)))&&!onb(i)&&!apart(i)};
+ const alle=by.map(b=>b[0].length?b[0]:b[1]),schoon=i=>{const h=hoe.get(i);return !h.miss&&(!vg||!/[ikdr]/i.test(R(i)[14]||""))&&h.m+h.e<2&&!(af&&AFWs.test(kaalT(i)))&&!onb(i)&&!apart(i)};
  let dep=null,cons=0,dim=ps?"s":bs?(bs[1]?(NAT.has(bn)||NAT.has(w[0])||NAT.has(nq)?"m":"g"):""):null;const med=l=>l.sort((a,b)=>a-b)[l.length>>1];
  const precies=alle.filter(a=>a.some(i=>!hoe.get(i).m&&schoon(i))).length>=Math.max(3,alle.filter(a=>a.length).length*.5),schoonP=i=>(!precies||!hoe.get(i).m)&&schoon(i);
  if(!bs){const sch=alle.map(a=>a.filter(schoonP)),n=sch.filter(a=>a.length).length,veel=alle.filter(a=>a.length).length;if(n>=(veel>3?3:veel>1?2:1)){cons=1;dep=new Map();const e={g:0,m:0,s:0,"":0};
@@ -930,16 +940,16 @@ function search(q,zeker){const laatste=zeker==2;if(!zeker&&!cache.has(q)){const 
  const wel=WEL[nq]||WEL[wq],dier=/kat|hond|puppy|kitten|dier|vogel|knaag|voer|brok|snack|gourmet (?:gold|perle|mon petit|soup)|felix|whiskas|pedigree|sheba/.test(hq);
  // Bij vlees, vis, zuivel en groente: het zoekwoord zit in een gerecht ("penne met zalm")
  const baby=/baby|hapje|olvarit|knijp|pampers|hipp|nutrilon|bambix|luier|billen|fles|peuter|kinder|kids|junior|opvolg|snoet|zwitsal|wattenst|watten|hydrofiel/.test(hq),deeg=/penne|fusilli|tagliatelle|lasagne|noedel|noodle|\bmie\b|macaroni|spaghetti|pasta/.test(hq),maal=merkq&&merkq==wq?0:bs?/[vzgi]/.test(AFD[bn]||""):1,rC=new Map(),rest=i=>{let u=rC.get(i);if(u)return u;const h=hoe.get(i);u=" "+kaalM(i).trim().split(" ").filter(x=>!h.v.k.some(k=>fit(" "+x+" ",k)<2)&&!(deeg&&/pasta/.test(x))&&!(bs&&bs[0].test(" "+x+" "))&&!(wel&&wel.test(x))).join(" ")+" ";rC.set(i,u);return u};
- const kopEind=(x=>AFW.test(x)||MAAL.test(x)||EIND.some(e=>e[1].test(x)))(" "+w[w.length-1]+" "),rkC=new Map(),restK=i=>{if(!kopEind)return rest(i);let u=rkC.get(i);if(u)return u;const h=hoe.get(i),a=kaalM(i).trim().split(" ");let l=-1;a.forEach((x,k)=>{if(h.v.k.some(k=>fit(" "+x+" ",k)<2))l=k});u=rest(i);for(let k=0;k<l;k++)if(VOORW.test(a[k]))u=u.replace(" "+a[k]+" "," ");rkC.set(i,u);return u};
+ const kopEind=(x=>AFWs.test(x)||MAALs.test(x)||EIND.some(e=>e[1].test(x)))(" "+w[w.length-1]+" "),rkC=new Map(),restK=i=>{if(!kopEind)return rest(i);let u=rkC.get(i);if(u)return u;const h=hoe.get(i),a=kaalM(i).trim().split(" ");let l=-1;a.forEach((x,k)=>{if(h.v.k.some(k=>fit(" "+x+" ",k)<2))l=k});u=rest(i);for(let k=0;k<l;k++)if(VOORW.test(a[k]))u=u.replace(" "+a[k]+" "," ");rkC.set(i,u);return u};
  // Een andere soort product met dit woord alleen als smaak of geur ("Mango sorbet"-kaars), of volgens de naam uit een heel andere afdeling
  const bakQ=/koek|cake|taart|brownie|muffin|beignet|oliebol|flap|poffer/.test(hq)&&!/mix|meel|bloem|deeg|koopmans|bak/.test(hq);
- const eindT=EIND.filter(x=>!x[0].test(hq)).map(x=>x[1]),verw=bs||vg?AFD[bn]||(vg?"gik":""):dep?[...dep.keys()].join(""):"",eten=/[gvzbkidsa]/.test(verw),
+ const eindT=eindR(EIND.filter(x=>!x[0].test(hq))),verw=bs||vg?AFD[bn]||(vg?"gik":""):dep?[...dep.keys()].join(""):"",eten=/[gvzbkidsa]/.test(verw),
   vreemd=i=>/ [a-z]{3,}/.test(rest(i).replace(/ \S+/g,x=>{const y=x.slice(1);return STOP.has(y)||NEU.has(y)?"":x})),
-  anders2=i=>{const mk=merkq&&merkq==wq,x=mk?"":restK(i).replace(/ (?:met|with) .*/," ");if(!mk&&eindT.some(e=>e.test(x)))return 1;if(!mk&&eten&&NIETETEN.test(T[i])&&!NIETETEN.test(hq))return 2;if(bakQ&&/ (?:koopmans|homemade|home made) /.test(T[i])||/^[gvi]+$/.test(verw)&&MIXMERK.test(T[i])&&!MIXMERK.test(hq))return 1;const c=R(i)[14]||"",l=c.toLowerCase();
+  anders2=i=>{const mk=merkq&&merkq==wq,x=mk?"":restK(i).replace(/ (?:met|with) .*/," ");if(!mk&&eindT?.test(x))return 1;if(!mk&&eten&&NIETETEN.test(T[i])&&!NIETETEN.test(hq))return 2;if(bakQ&&/ (?:koopmans|homemade|home made) /.test(T[i])||/^[gvi]+$/.test(verw)&&MIXMERK.test(T[i])&&!MIXMERK.test(hq))return 1;const c=R(i)[14]||"",l=c.toLowerCase();
    return verw&&c!=l&&c!="E"&&!verw.includes(l)&&(/[hpnyr]/.test(l)?eten:"das".includes(l)&&!/[das]/.test(verw)||l=="i"&&!/[iv]/.test(verw))&&vreemd(i)?3:0},soort2=new Set(),bijzaak=new Set();
  const merkdier=merkq&&(merkq==wq||DIER.test(" "+merkq+" "));   // "frolic": dan mag het dierenvoer zijn
  const niet=NIET[nq]||NIET[wq],geenPrik=/ koolzuurvrij /.test(hq);
- const ander=i=>af&&AFW.test(plant?rest(i).replace(PLANT,""):rest(i)),afn=af?alle.filter(a=>a.length).length:0,afs=af&&!merkq&&alle.filter(a=>a.some(i=>!ander(i))).length*3>=afn;
+ const ander=i=>af&&AFWs.test(plant?rest(i).replace(PLANT,""):rest(i)),afn=af?alle.filter(a=>a.length).length:0,afs=af&&!merkq&&alle.filter(a=>a.some(i=>!ander(i))).length*3>=afn;
  // Hoe goed past de naam? 0 = precies goed, elk punt is een reden om te twijfelen. mis = dit is echt iets anders
  const dames=/ (?:dames|vrouwen|vrouw) /.test(hq),heren=/ (?:heren|mannen|man) /.test(hq);
  const straf=i=>{const h=hoe.get(i),k=h.m,t=T[i],c=R(i)[14]||"",vast=c&&c!="e"&&c==c.toLowerCase();let p=h.e+(bs?[0,0,1,2][k]:vg?[0,1,1,2][k]:k);
@@ -961,7 +971,7 @@ function search(q,zeker){const laatste=zeker==2;if(!zeker&&!cache.has(q)){const 
   if(niet&&niet.test(t)||geenPrik&&/ (?:sparkling|bruis\w*|koolzuurhoudend|koolzuur) /.test(t)||waar=="i"&&(GROEN.has(wq)||GROEN.has(nq))&&(IJSJE.test(t)||FRUITW.test(hq)&&/ [a-z]{3,}/.test(rest(i).replace(/ \S+/g,x=>{const y=x.slice(1);return STOP.has(y)||NEU.has(y)||VERSW.has(y)||VORM.test(x+" ")||/^(?:vriesvers|vriesverse|diepvries|diepgevroren|bevroren|gehakt|gehakte|fijn|deelblokjes|roosjes|verpakt|diepvriesfruit|stukken|stukjes|blokjes|schijfjes)$/.test(y)||MERKW.has(y)&&!/pirulo|fruuji|goodoo|ola|hertog/.test(y)?"":x})))){p+=4;mis.add(i)}
   if(waar=="v"){if(/^[ik]$/.test(c)&&!/ verse? /.test(t))p+=2}else if(waar&&vast&&!c.includes(waar)){p+=4;mis.add(i)}else if(waar=="i"&&!vast&&!/^i$/i.test(c)&&!/vries|bevroren/.test(t))p+=2;
   if(/^ (?:alle|diverse) /.test(t)||R(i)[9]&&!R(i)[3]&&/ of |producten|soorten|m\.?u\.?v|^[^\d]*(?:,|&)[^\d]*$/.test(R(i)[1])){p+=2;mis.add(i)}   // een actie voor een hele groep is geen product
-  if(!dier&&!merkdier&&(/^r$/i.test(c)||DIER.test(t))||!baby&&(/^y$/i.test(c)&&(!VERZORG.test(t)||/ (?:baby|kids|kinder\w*|junior|zwitsal) /.test(t))||/ (?:olvarit|\w*knijpfruit|maanden|mnd|zwitsal|1?\d ?m) /.test(t)&&!/ (?:folie|papier|\w*folie|\w*papier|toiletpapier|floss|tape|draad) /.test(t))){p+=2;if(vast||cons||bs)mis.add(i)}if(maal&&(eten||!verw)&&MAAL.test(restK(i))){p+=2;soort2.add(i);if(bs||vg||cons)mis.add(i)}
+  if(!dier&&!merkdier&&(/^r$/i.test(c)||DIER.test(t))||!baby&&(/^y$/i.test(c)&&(!VERZORG.test(t)||/ (?:baby|kids|kinder\w*|junior|zwitsal) /.test(t))||/ (?:olvarit|\w*knijpfruit|maanden|mnd|zwitsal|1?\d ?m) /.test(t)&&!/ (?:folie|papier|\w*folie|\w*papier|toiletpapier|floss|tape|draad) /.test(t))){p+=2;if(vast||cons||bs)mis.add(i)}if(maal&&(eten||!verw)&&MAALs.test(restK(i))){p+=2;soort2.add(i);if(bs||vg||cons)mis.add(i)}
   if(/ hema /.test(t)&&!/ hema /.test(hq))p+=2;   // servies en spullen tussen de boodschappen
   for(const x of soort)if(x.test(t))p+=x===SOORTEN[3]||x===SOORTEN[5]?2:1;for(const z of zacht)if(/^(?:wit|bruin)$/.test(z[1])&&!z.slice(1).some(x=>t.includes(" "+x)))soort2.add(i);for(const z of zacht)if(!(z[1]=="wit"&&bs&&bs===BAS.rijst&&!/zilvervlies|bruin|volkoren|wild|rode|zwart/.test(t))&&!z.slice(1).some(x=>t.includes(" "+x+(x=="vers"?" ":"")))){p+=z[0];if(!bs&&/^(?:wit|bruin)$/.test(z[1])&&(k==1||onb(i))||/^(?:wit|bruin)$/.test(z[1])&&/ (?:rode?|rood|wit|witte|bruin|bruine|zwart|zwarte|groen|groene|blauw|blauwe|gele|geel|zilvervlies\w*)(?= )/.test(t))mis.add(i)}
   if(MEDI.test(t)&&!MEDI.test(hq)&&!MEDIQ.test(hq)&&!merkq){p+=4;mis.add(i)}
@@ -1114,7 +1124,7 @@ function emo(name){const t=norm(name).split(" ");for(const[ws,e]of PICS)for(cons
 // Foto's. In de rij van een product staat alleen een nummer: de adressen staan per 512 bij elkaar in een klein bestand.
 // Dat halen we pas op als de foto in beeld komt. Zo kost de app veel minder data.
 const FU=new Map(),FB=new Map(),fotoT=r=>typeof r[11]=="number"?"~"+stores[r[0]].id+"/"+r[11]:r[11]||"";
-function fotoUrl(t){if(t[0]!="~")return Promise.resolve(t);if(FU.has(t))return Promise.resolve(FU.get(t));const[id,n]=t.slice(1).split("/"),b=`prijzen/foto/${id.replace(/[^a-z0-9]+/g,"-")}-${n-1>>9}.json`;
+function fotoUrl(t){if(t[0]!="~")return Promise.resolve(t);if(FU.has(t))return Promise.resolve(FU.get(t));const[id,n]=t.slice(1).split("/"),v=D?.files?.[id]?.v,b=v?`${v[0].slice(0,-5)}-f${n-1>>9}.json`:`prijzen/foto/${winkelNaam(id)}-${n-1>>9}.json`;
  if(!FB.has(b))FB.set(b,fetch(b).then(r=>r.ok?r.json():Promise.reject()).catch(()=>{FB.delete(b);return[]}));
  return FB.get(b).then(l=>{const x=l[(n-1)%512+1],u=x===undefined?"":l[0]+x;if(l.length)FU.set(t,u);return u})}
 // Tot de foto er is, en als hij niet laadt, staat er een plaatje van een emoji
@@ -1338,7 +1348,7 @@ function overTekst(){const o=$("ovt");if(!D)return;const f=D.files?Object.values
  o.innerHTML=`<span>${Math.floor(n/1000).toLocaleString("nl-NL")}.000 producten van ${k} winkels.</span> <span>We kijken elke dag naar nieuwe prijzen.</span> <span>Laatste keer: ${d.toLocaleDateString("nl-NL",{day:"numeric",month:"long"})}.</span>`;o.hidden=false}
 function renderAll(){overTekst();renderBuurt();$("bq").hidden=!!(st.loc||st.bv);ensure();if(view=="folders"){if(D)renderFolders();else $("fl").innerHTML='<p class="empty">Even geduld…</p>'}$("where").textContent=st.loc?`${st.loc.label=="Mijn locatie"?"Bij mijn locatie":"In de buurt van "+st.loc.label.split(",").pop().trim()} · ${st.rad} km`:"Stel je buurt in";if(view=="zoek")renderZoek();if(view=="lijst"||(view=="zoek"&&DESK.matches))renderLijst();if(view=="winkel")renderWinkel();if(view=="acties")renderActies();
  $("cnt").hidden=!st.items.length;$("cnt").textContent=st.items.length;
- if(D&&st.items.length&&!todo().length&&view!="winkel"){const tt=totals();$("nw").textContent=tt.length?fm(tt[0].t):"Goedkoopst";if(tt.length)vkZet(tt[0],tt)}else if(!st.items.length)$("nw").textContent="Goedkoopst";if(st.mw||!$("mw").hidden)renderMW()}
+ if(D&&st.items.length&&!todo().length&&view!="winkel"){const tt=totals();$("nw").textContent=tt.length?fm(tt[0].t):"Goedkoopst";if(tt.length)vkZet(tt[0],tt)}else if(!st.items.length)$("nw").textContent="Goedkoopst";if(st.mw||!$("mw").hidden)renderMW();document.body.classList.add("op")}
 
 function add(q,t,pk){t=t.trim();if(!t)return;if(!pk&&D&&!todo().length){const t0=t,z=naarZoek(t0,()=>{const it=itemOf(t),y=naarZoek(t0).t;if(it&&norm(y)!=norm(t)&&!itemOf(y)){it.t=y;it.pick={};save();renderAll()}});t=z.t}ev("op-lijstje",{product:norm(t).slice(0,40)});const ex=itemOf(t);
  if(ex){ex.q=Math.min(99,ex.q+q);if(pk)ex.pick={...ex.pick,...pk}}else st.items.push({q,t,pick:pk||{},done:false});save();renderAll()}
@@ -1452,9 +1462,9 @@ async function bonZoek(b){const s=stores.findIndex(x=>x.id==b.winkel);b.s=s;if(s
  const rij=[];for(let i=0;i<D.rows.length;i++)if(D.rows[i][0]==s)rij.push([i,T[i].trim().split(" ")]);
  const afk=(a,w)=>{let i=0;for(const c of w)if(c==a[i])i++;return i==a.length};
  for(const r of b.regels){const a=norm(r.n).split(" ").filter(x=>x.length>1&&!/^\d+$/.test(x)&&!["st","stuks","gr","gram","kg","ml","cl","ltr","liter"].includes(x)),len=a.reduce((n,x)=>n+x.length,0);if(!len)continue;
-  const vreemd=!AFW.test(norm(r.n)),K=[];for(const[i,w]of rij){let p=0,raak=0;const op=new Set();for(const x of a){let m=0,z=-1;for(let k=0;k<w.length;k++){const y=w[k];let v=0;if(y==x)v=1;else if(x.length>2&&y.startsWith(x))v=.93;else if(y.length>4&&y.length>x.length*.6&&x.startsWith(y))v=.75;else if(x.length>2&&x[0]==y[0]&&afk(x,y))v=.6;if(v>m){m=v;z=k;if(v==1)break}}if(m){raak++;op.add(z)}p+=m*x.length}
+  const vreemd=!AFWs.test(norm(r.n)),K=[];for(const[i,w]of rij){let p=0,raak=0;const op=new Set();for(const x of a){let m=0,z=-1;for(let k=0;k<w.length;k++){const y=w[k];let v=0;if(y==x)v=1;else if(x.length>2&&y.startsWith(x))v=.93;else if(y.length>4&&y.length>x.length*.6&&x.startsWith(y))v=.75;else if(x.length>2&&x[0]==y[0]&&afk(x,y))v=.6;if(v>m){m=v;z=k;if(v==1)break}}if(m){raak++;op.add(z)}p+=m*x.length}
    if(!raak)continue;p/=len;if(p<.55)continue;const extra=w.filter((y,k)=>!op.has(k)&&y.length>2&&!STOP.has(y)&&!/\d/.test(y)&&!["voordeelverpakking","per","pak","helal"].includes(y)).length;
-   p-=.04*extra;if(vreemd&&AFW.test(T[i]))p-=.3;K.push({i,p,extra,alles:raak==a.length,q:D.rows[i][2]})}
+   p-=.04*extra;if(vreemd&&AFWs.test(T[i]))p-=.3;K.push({i,p,extra,alles:raak==a.length,q:D.rows[i][2]})}
   if(!K.length)continue;const gelijk=k=>Math.abs(k.q-r.p)<.005,sc=k=>k.p+(gelijk(k)&&k.extra<3?.2:0)+(eigen.has(k.i)?.05:0)-(r.p/k.q>1.8||r.p/k.q<.55?.3:0);K.sort((x,y)=>sc(y)-sc(x));const b1=K[0];if(sc(b1)<.7)continue;r.i=b1.i;
   // Zeker: alle woorden kloppen, bijna niets extra in de naam, en geen ander product dat er net zo op lijkt (zoals een ander formaat)
   r.zeker=b1.alles&&(gelijk(b1)?b1.extra<=2:b1.extra==0&&r.p/b1.q>.8&&r.p/b1.q<1.25&&!K.some(k=>k!==b1&&k.alles&&k.extra<=b1.extra&&k.p>b1.p-.05&&Math.abs(k.q-b1.q)>.004))}}
@@ -1476,7 +1486,7 @@ function toonBon(){const b=bon;if(!b)return;sheet={type:"bon"};const gedaan=!!b.
  $("sh").scrollTop=0;$("ov").classList.add("on")}
 // Korte naam voor op het lijstje: "AH Houdbare halfvolle melk 1 l" wordt "halfvolle melk", zodat andere winkels het ook vinden
 const bonWoord=r=>r.zeker?bonKort(R(r.i)[1]):bonKort(r.n,1)||(r.i!==undefined?bonKort(R(r.i)[1],1):"");
-function bonKort(n,streng){const t=norm(n),w=t.split(" ");if(!AFW.test(t)){for(const k of ["halfvolle melk","volle melk","volkoren brood","bruin brood","wit brood","bruine bonen"])if(t.includes(k))return k;
+function bonKort(n,streng){const t=norm(n),w=t.split(" ");if(!AFWs.test(t)){for(const k of ["halfvolle melk","volle melk","volkoren brood","bruin brood","wit brood","bruine bonen"])if(t.includes(k))return k;
   for(const x of w)if(BAS[x]&&!BAS[x][2].test(t))return x;for(const x of w)if(x.length>2&&GANG.some(g=>g.includes(x)))return x}
  if(streng)return "";return w.filter(x=>!STOP.has(x)&&!/^\d/.test(x)).slice(0,3).join(" ")||t.slice(0,40)}
 $("sh").addEventListener("click",async e=>{if(!sheet||sheet.type!="bon")return;const t=e.target;
@@ -1555,7 +1565,7 @@ function zoekNaam(p,hoeveel=8){const N=T.length,{df,voor,heel}=wtel();
  const merkOk=K.size>0;if(!merkOk){const sterk=[...W].map(([w,v])=>[Math.min(...v.map(df)),v]).sort((a,b)=>a[0]-b[0]).slice(0,3).flatMap(x=>x[1]);for(let i=0;i<N;i++)if(sterk.some(x=>T[i].includes(" "+x)))erin(i)}
  const maat=p.namen.some(n=>/\d ?-? ?pack\b|multipack/i.test(n))?0:inhoudVan(p.maat,...p.namen),uit=new Map(),   // bij "6-pack" weten we niet of de inhoud van één of van zes is: dan laten we kiezen
   past=(t,x)=>t==x||t.length>3&&x.length>3&&stamW(t)==stamW(x)?1:(x.length>3&&t.startsWith(x))||(t.length>3&&x.startsWith(t))||(x.length>3&&t.length>x.length+2&&t.endsWith(x))?.7:0;   // "amandel" is "amandelen", maar "amandelboompje" maar half
- const taalW=talen.map(a=>a.filter(w=>W.has(w)).map(w=>[W.get(w),idf(Math.min(...W.get(w).map(df)))])).filter(a=>a.length),eis=EIS.map(f=>p.namen.some(n=>f(" "+schoon(n)+" "))),pasC=new Map(),raak=t=>{let v=pasC.get(t);if(v===undefined)pasC.set(t,v=Math.max(0,...alle.map(x=>past(t,x))));return v},gewoon=![...p.namen.map(norm),...alle].some(n=>AFW.test(n)),
+ const taalW=talen.map(a=>a.filter(w=>W.has(w)).map(w=>[W.get(w),idf(Math.min(...W.get(w).map(df)))])).filter(a=>a.length),eis=EIS.map(f=>p.namen.some(n=>f(" "+schoon(n)+" "))),pasC=new Map(),raak=t=>{let v=pasC.get(t);if(v===undefined)pasC.set(t,v=Math.max(0,...alle.map(x=>past(t,x))));return v},gewoon=![...p.namen.map(norm),...alle].some(n=>AFWs.test(n)),
   smaken=[...new Set(namen.flat().filter(w=>!inMerk(w)))].map(w=>smaakVan(w,VERT[w]||[])).filter(x=>x.length),nr=t=>[...String(t).matchAll(/(?:\bn[°ºor.]{0,2}\.?|№)\s*=?\s*(\d{1,3})\b(?!\s*%)/gi)].map(x=>+x[1]),nrs=[...new Set(p.namen.flatMap(nr))];
  for(const i of K){const ts=T[i].trim().split(" ").filter(t=>t.length>1&&!STOPW.has(t)&&!VULW.has(t)&&!/^\d/.test(t)&&!inMerk(t));
   let a=0,b=0;for(const t of ts){const g=idf(df(t));b+=g;a+=g*raak(t)}
@@ -1564,7 +1574,7 @@ function zoekNaam(p,hoeveel=8){const N=T.length,{df,voor,heel}=wtel();
    smaak=smaken.every(v=>ts.some(t=>v.some(z=>past(t,z))||smaakVan(t,VERT[t]||[]).some(z=>v.includes(z))))&&ts.every(t=>raak(t)>=.7||!smaakVan(t,VERT[t]||[]).length&&![...SMAAKW].some(z=>z.length>4&&t.length>z.length+2&&(t.startsWith(z)||t.endsWith(z)))),
    perc=[...R(i)[1].matchAll(/(\d+)\s*%/g)].map(x=>+x[1]);
   let s=.5*rc+.5*c;if(pct.length){const q=perc.filter(x=>x>0);if(q.length)s=q.some(x=>pct.includes(x))?Math.min(1,s+.12):s*.6}
-  s*=f*(merkOk?1:.8)*(anders||ander2?.8:1)*(smaak?1:.85)*(gewoon&&si>=0&&AFW.test(T[i])?.6:1)*(si>=0&&!mw.length&&brandOf(R(i)[1],eigen).k=="a"?.6:1);if(merkOk&&f==1&&s<.3)s=.3+s/10;if(s<.25)continue;
+  s*=f*(merkOk?1:.8)*(anders||ander2?.8:1)*(smaak?1:.85)*(gewoon&&si>=0&&AFWs.test(T[i])?.6:1)*(si>=0&&!mw.length&&brandOf(R(i)[1],eigen).k=="a"?.6:1);if(merkOk&&f==1&&s<.3)s=.3+s/10;if(s<.25)continue;
   const n=merkOk&&!anders&&!ander2&&smaak&&c>=.7&&rc>=.75&&(pct.some(x=>x>=30)?perc.some(x=>pct.includes(x)):pct.length>0||!perc.some(x=>x>=30)),g=nrG(i)||R(i)[0]+T[i],o=uit.get(g);if(!o||s>o.s)uit.set(g,{i,g:nrG(i),s,f,m:!merkOk?0:mw.length?2:1,z:n&&f==1,n,e:n&&ts.every(t=>raak(t)>=.7)})}
  return[...uit.values()].sort((x,y)=>y.s-x.s||(y.g?winkelsG(y.g).length:1)-(x.g?winkelsG(x.g).length:1)).slice(0,hoeveel)}
 // Weten we het zeker? Huismerken lijken vaak op elkaar, daar zijn we strenger.
@@ -1924,6 +1934,7 @@ const TX=[
 ["Spaarmand werkt ook zonder internet. Je ziet dan de laatste prijzen die je hebt opgehaald.","Spaarmand also works without internet. You then see the last prices you loaded.","Spaarmand internetsiz de çalışır. O zaman en son yüklediğin fiyatları görürsün.","يعمل Spaarmand أيضًا بدون إنترنت. سترى عندها آخر الأسعار التي حمّلتها.","Spaarmand działa też bez internetu. Zobaczysz wtedy ostatnie pobrane ceny.","Spaarmand працює і без інтернету. Тоді ти бачиш останні завантажені ціни."],
 ["Zonder lijstje kijken?","Just want to look?","Listesiz bakmak ister misin?","تريد أن تتصفح بدون قائمة؟","Chcesz tylko zobaczyć?","Хочете просто подивитися?"],
 ["Prijzen van vandaag →","Today's prices →","Bugünün fiyatları →","أسعار اليوم ←","Dzisiejsze ceny →","Ціни на сьогодні →"],
+["slecht bereik","poor signal","zayıf sinyal","إشارة ضعيفة","słaby zasięg","поганий сигнал"],
 ["Buurt en winkels aanpassen", "Change area and shops", "Bölgeyi ve mağazaları değiştir", "تغيير المنطقة والمتاجر", "Zmień okolicę i sklepy", "Змінити район і магазини"],
 ["Dan zie je alleen winkels bij jou in de buurt.", "Then you only see shops near you.", "Böylece yalnızca yakınındaki mağazaları görürsün.", "عندها ترى فقط المتاجر القريبة منك.", "Wtedy widzisz tylko sklepy w pobliżu.", "Тоді ти бачиш лише магазини поруч."],
 ["Dan staan winkels bij jou in de buurt bovenaan.", "Then shops near you are at the top.", "Böylece yakınındaki mağazalar üstte görünür.", "عندها تظهر المتاجر القريبة منك في الأعلى.", "Wtedy sklepy w pobliżu są na górze.", "Тоді магазини поруч будуть угорі."],
@@ -2662,16 +2673,33 @@ function loadText(){if(!D)return;const want=stores.filter((s,i)=>on(i)&&(!D.file
  if(left){$("load").innerHTML=`<span>Prijzen laden: ${ok} van ${want.length} winkels</span><div class="t"><i style="width:${Math.max(6,ok/want.length*100)}%"></i></div>`;return}
  if(want.length&&!ok){$("load").textContent="De prijzen konden niet laden. Herlaad de pagina.";return}
  const dt=new Date(D.date+"T12:00:00").toLocaleDateString("nl-NL",{day:"numeric",month:"long"});
- $("load").textContent=`Prijzen van ${dt} · ${navigator.onLine===false?"geen internet":ok===1?"1 winkel":ok+" winkels"}`}
+ $("load").textContent=`Prijzen van ${dt} · ${navigator.onLine===false?"geen internet":D.vorig?"slecht bereik":ok===1?"1 winkel":ok+" winkels"}`}
 addEventListener("online",()=>{if(D)for(const k in D.fail)delete D.fail[k];renderAll()});addEventListener("offline",loadText);
 if("serviceWorker"in navigator&&location.protocol=="https:"&&!window.claude)addEventListener("load",()=>{if(navigator.serviceWorker.controller&&$("ovn"))$("ovn").hidden=false;setTimeout(()=>navigator.serviceWorker.register("sw.js").catch(()=>{}),1500)});
 function ensure(){if(!D||!D.files||hold)return;
  const w=todo().filter(s=>!D.busy.has(s.id)).sort((a,b)=>D.files[a.id].b-D.files[b.id].b);
  while(w.length&&D.busy.size<3)loadStore(w.shift().id);loadText()}
+// Zie scraper/verschil.py: v[0] = alle producten van een paar dagen geleden, v[1] = wat er sindsdien anders is. Lukt dat niet, dan de gewone bestanden.
+const samenV=(b,v)=>{for(const[i,r]of v.w)b[i]=r;const x=new Set(v.x);return(x.size?b.filter((r,i)=>!x.has(i)):b).concat(v.n)};
+const haalJ=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw 0;return r.json()},winkelNaam=id=>id.replace(/[^a-z0-9]+/g,"-");
+// Slecht bereik in de winkel: dan de nieuwste prijzen die nog op de telefoon staan. Geeft [rijen, bestanden, datum]
+async function bewaard(s){try{const c=await caches.open("prijzen-1"),n="/prijzen/nieuw/"+winkelNaam(s.id)+"-";let m=null,b;for(const q of await c.keys()){const p=new URL(q.url).pathname;if(!p.startsWith(n)||p.length!=n.length+15)continue;
+  const v=await(await c.match(p)).json(),u="prijzen/basis/"+v.b+".json",x=(!m||v.d>m.v.d)&&await c.match("/"+u);if(x){m={v,u,p};b=x}}
+  return m&&[samenV(await b.json(),m.v),[m.u,m.p.slice(1)],m.v.d]}catch(e){return null}}
+async function rijenVan(s){if(s.v){let klaar=0,l;const net=Promise.all(s.v.map(u=>haalJ(u).catch(()=>haalJ(u,{cache:"reload"})))).then(([b,v])=>{klaar=1;return[samenV(b,v)]});
+  try{l=await Promise.race([net,new Promise(k=>setTimeout(k,D.vorig?1500:9000)).then(()=>klaar?net:bewaard(s)).then(x=>x||net)])}catch(e){l=await bewaard(s)}
+  if(l){if(l[1]){s.v=l[1];D.vorig=1;if(l[2]&&l[2]<D.date)D.date=l[2]}return l[0]}s.v=0}
+ return(await Promise.all(s.f.map(u=>haalJ(u)))).flat()}
+// Rekenen in kleine stukjes, met steeds een korte pauze. Zo reageert een langzame telefoon tussendoor gewoon op een tik.
+async function rustig(){const pauze=()=>new Promise(k=>setTimeout(k));try{await pauze();ix();if(todo().length<2)for(const it of[...st.items]){await pauze();search(it.t)}await pauze()}catch(e){}}
 async function loadStore(id){D.busy.add(id);
- try{const parts=await Promise.all(D.files[id].f.map(async f=>{const r=await fetch(f);if(!r.ok)throw 0;return r.json()}));
-  const s=stores.findIndex(x=>x.id==id);for(const p of parts)addRows(p,s);D.rdy.add(id);D.busy.delete(id);renderAll()}
+ try{const rij=await rijenVan(D.files[id]);
+  addRows(rij,stores.findIndex(x=>x.id==id));await rustig();D.rdy.add(id);D.busy.delete(id);renderAll();if(!todo().length&&!D.op){D.op=1;setTimeout(()=>ruimOp(D.files).catch(()=>{}),5000)}}
  catch(e){D.fail[id]=(D.fail[id]||0)+1;setTimeout(()=>{D.busy.delete(id);renderAll()},D.fail[id]<3?1500*D.fail[id]:0)}}
+// Alles is binnen: dan hoeven de prijzen van vorige dagen niet op de telefoon te blijven staan
+async function ruimOp(l){if(D.vorig||!("caches"in window)||!navigator.serviceWorker?.controller)return;const ok=["prijzen/index.json","prijzen/codes/"];
+ for(const id in l){const s=l[id];ok.push(...s.v?[s.v[0].slice(0,-5),s.v[1]]:[...s.f,`prijzen/foto/${winkelNaam(id)}-`])}
+ const c=await caches.open("prijzen-1");for(const r of await c.keys()){const p=new URL(r.url).pathname.slice(1);if(!ok.some(x=>p.startsWith(x)))await c.delete(r)}}
 function setStores(list){stores=list.map(s=>({id:s.id,n:s.n,u:s.u}));if(!stores.some(s=>s.id=="aldi"))stores.push({id:"aldi",n:"Aldi",u:""});
  stores.sort((a,b)=>a.n.localeCompare(b.n));ALDI=stores.findIndex(s=>s.id=="aldi");
  // Nieuwe bezoeker: alleen de grote winkels aan. Komt er later een winkel bij, dan staat die eerst uit.
