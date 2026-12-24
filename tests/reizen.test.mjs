@@ -1,0 +1,24 @@
+// Zegt de app alleen "verder reizen loont" als dat ook echt zo is?   node tests/reizen.test.mjs
+import fs from "node:fs";
+import path from "node:path";
+import {fileURLToPath} from "node:url";
+const h=fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)),"..","site","index.html"),"utf8"),L=h.split("\n"),van=L.findIndex(x=>x.startsWith("const REISKM=")),tot=L.findIndex(x=>x.startsWith("const verderLijst="));
+let fout=0;const goed=(x,t)=>{console.log((x?"goed  ":"FOUT  ")+t);if(!x)fout++};
+const wereld=(km,aan)=>{const stores=Object.keys(km).map(id=>({id})),nb=Object.fromEntries(stores.map(s=>[s.id,{d:km[s.id]}])),D={files:Object.fromEntries(stores.map(s=>[s.id,{}]))};
+ const f=Function("stores","nearest","st","on","ready","D",L.slice(van,tot).join("\n")+"\nreturn{verder,veilig,buitenBuurt}")(stores,()=>nb,{rad:3},s=>aan.includes(stores[s].id),()=>true,D);
+ return{...f,nr:id=>stores.findIndex(s=>s.id==id),naam:s=>stores[s].id}};
+const w=wereld({ah:.2,jumbo:.4,dirk:2.5,vomar:5,plus:9,action:.1},["ah","jumbo","dirk","action"]),p=(id,c,ong)=>({s:w.nr(id),vt:c,vr:c,nt:c,nr:c,ong}),naar=(l,m=1)=>{const v=w.verder(l,m);return v&&w.naam(v.van.s)+">"+w.naam(v.naar.s)};
+goed(naar([p("ah",30),p("jumbo",28),p("dirk",22)])=="jumbo>dirk","vergelijkt met de goedkoopste winkel om de hoek");
+goed(naar([p("ah",30),p("jumbo",22),p("dirk",22)])===null,"geen melding als het niets scheelt");
+goed(naar([p("ah",30),p("jumbo",22),p("dirk",20.5)])===null,"geen melding als de brandstof bijna alles opeet");
+goed(naar([p("ah",20),p("jumbo",28),p("dirk",22)])===null,"geen melding als de winkel dichtbij al goedkoper is");
+goed(naar([p("jumbo",28),p("dirk",22),p("vomar",21.5)])=="jumbo>dirk","nog verder reizen moet ook weer echt schelen");
+goed(naar([p("jumbo",28),p("dirk",27.5),p("vomar",20)])=="jumbo>vomar"&&w.verder([p("jumbo",28),p("vomar",20)],1).buiten,"ziet ook een winkel net buiten de buurt");
+goed(naar([p("jumbo",28,1),p("dirk",25.5)])===null&&naar([p("jumbo",28),p("dirk",25.5)])=="jumbo>dirk","bij een prijs die ongeveer is, moet het verschil groter zijn");
+goed(naar([p("action",50),p("jumbo",28),p("dirk",27.9)])===null,"een winkel als Action telt niet als supermarkt om de hoek");
+goed(w.verder([{...p("jumbo",28)},{...p("dirk",20),nr:27.8}],1)===null,"een kleiner pak is geen besparing");
+goed(w.verder([p("jumbo",28),p("dirk",20)],1,()=>false)===null,"raadt nooit een winkel aan die de app zelf niet bovenaan zet");
+goed(w.naam(w.verder([p("jumbo",28),p("dirk",22),p("vomar",19)],1,()=>true,w.nr("dirk")).van.s)=="dirk","een winkel buiten de buurt moet het winnen van de winkel die de app nu aanraadt");
+goed(w.buitenBuurt().map(w.naam).join()=="vomar","buiten de buurt: hooguit vijf kilometer verder");
+goed(w.veilig({c:9,o:{ong:1}},[2,3,4])[0]==3*1.15&&w.veilig({c:1,o:{ong:1}},[2,3,4])[1]==2&&w.veilig({c:9,o:{}},[2,3,4])[0]==9,"rekent voorzichtig met prijzen die ongeveer zijn");
+if(fout){console.log(fout+" fout");process.exit(1)}console.log("Alles goed");

@@ -279,7 +279,7 @@ button.bar{width:100%;min-height:2.9rem;margin:0;padding:.6rem 1.5rem .35rem .3r
 .bar .s{display:flex;align-items:center;font-size:.95rem}
 .bar.w .s{font-weight:800}
 .bar small{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 .35rem;margin-top:-.45rem;padding-inline-start:1.2rem;font-size:.8rem;color:var(--acc);font-weight:700;line-height:1.3}
-.box{margin-top:1rem;border-radius:16px;border:2px solid var(--line);padding:1rem 1.1rem}
+.box.reis{border-inline-start:6px solid var(--pri)}.box{margin-top:1rem;border-radius:16px;border:2px solid var(--line);padding:1rem 1.1rem}
 .box p{margin:.2rem 0 .7rem}
 .sc{display:flex;gap:.5rem;flex-wrap:wrap}
 .prow{display:flex;gap:.5rem}
@@ -1215,7 +1215,8 @@ function tekenZoek(){const v=$("q").value.trim();$("qx").hidden=!v;$("mf").hidde
  const kaarten=l=>`<div class="cards">${l.map(x=>cardHTML(p.t,x.s,q,!x.l&&!oud(x)&&Math.abs(x.r-m)<.005,x.m)).join("")}`,eg=os.filter(x=>x.o.x==1),rest=os.filter(x=>x.o.x!=1),split=eg.length>0;
  const naast=eg.map(x=>({s:x.s,t:x.c,oud:x.o.oud,ong:x.o.ong,nt:oud(x)})),foto=(eg.find(x=>x.o.img)||eg[0])?.o,box=eg.length>2?`<div class="box naast"><div>${picHTML(foto.img,foto.n)}<b data-nt>${E(foto.n)} <span class="mut">${E(String(foto.z).replace(/^per /i,""))}</span></b></div>${strepen(naast,naast[0],"Deze prijs is mogelijk oud. De echte prijs kan hoger of lager zijn.")}</div>`:"";
  const aldi=ss.includes(ALDI)&&!os.some(x=>x.s==ALDI)?cardHTML(p.t,ALDI,q,false):"";
- RS.innerHTML=`${norm(getypt)!=norm(p.t)?`<p class="mut" style="margin:1rem 0 -.4rem"><span>We zoeken op</span> <b data-nt>${E(p.t)}</b></p>`:""}${nz?.tip?`<p class="mut" style="margin:1rem 0 0">Bedoel je misschien:</p>${zwKnop([nz.tip])}`:""}<div class="rh"><h2>${E(p.t)}</h2>${it?`<div class="onlist"><span class="tag t-good" style="font-size:.95rem">✓ Op je lijstje</span><div class="qty"><button type="button" data-qa="-" aria-label="Minder">−</button><span>${it.q}</span><button type="button" data-qa="+" aria-label="Meer">+</button></div></div>`:`<button class="btn acc" type="button" id="addq">+ Op mijn lijstje</button>`}</div>
+ const reis=!st.loc?"":(()=>{const S=[...sel(),...buitenKlaar()],K=rij({t:p.t,q},S),Z=zeker(K),l=K.map((x,k)=>{if(!x||x.l||x.o.oud)return null;const[v,n]=veilig(x,Z);return{s:S[k],vt:v,vr:x.r+v-x.c,nt:n,nr:x.r+n-x.c,ong:x.o.ong,x:x.o.x}}).filter(Boolean),zelfde=l.some(x=>x.x==1);return verderHTML(verder(zelfde?l.filter(x=>x.x==1):l,.5),"dit product")})();
+ RS.innerHTML=`${norm(getypt)!=norm(p.t)?`<p class="mut" style="margin:1rem 0 -.4rem"><span>We zoeken op</span> <b data-nt>${E(p.t)}</b></p>`:""}${nz?.tip?`<p class="mut" style="margin:1rem 0 0">Bedoel je misschien:</p>${zwKnop([nz.tip])}`:""}<div class="rh"><h2>${E(p.t)}</h2>${it?`<div class="onlist"><span class="tag t-good" style="font-size:.95rem">✓ Op je lijstje</span><div class="qty"><button type="button" data-qa="-" aria-label="Minder">−</button><span>${it.q}</span><button type="button" data-qa="+" aria-label="Meer">+</button></div></div>`:`<button class="btn acc" type="button" id="addq">+ Op mijn lijstje</button>`}</div>${reis}
  ${split?`<h3 class="ah zh"><span>Precies hetzelfde product</span>${pickOf(p.t)?`<button class="link" type="button" id="alle">Toon alle producten</button>`:""}</h3>${box}${kaarten(eg)}${rest.length?"":aldi}</div>${rest.length?`<h3 class="ah">Lijkt erop, maar is niet precies hetzelfde</h3>${kaarten(rest)}${aldi}</div>`:""}`:(()=>{const nu=os.filter(x=>!oud(x)),oude=os.filter(oud);const zo=nu.filter(x=>!x.l),lijk=nu.filter(x=>x.l),a=zo.length?zo:nu;return nu.length?`${!zo.length?'<h3 class="ah">Dit vonden we niet precies. Dit lijkt erop:</h3>':""}${kaarten(a)}${aldi}</div>${zo.length&&lijk.length?`<h3 class="ah">Lijkt erop, maar is niet precies hetzelfde</h3>${kaarten(lijk)}</div>`:""}${oude.length?`<h3 class="ah">Oude prijzen</h3><p class="mut" style="margin:-.3rem 0 .7rem">Deze prijzen zijn mogelijk oud. Daarom tellen ze niet mee.</p>${kaarten(oude)}</div>`:""}`:`${kaarten(os)}${aldi}</div>`})()}${todo().length?'<p class="empty" style="padding:.8rem 0">Nog winkels aan het laden…</p>':""}`}
 
 function itemBest(it){if(it.w){const s=stores.findIndex(x=>x.id==it.w);if(s>=0&&sel().includes(s)){const o=offer(it.t,s);if(o)return{c:cost(o.p,o.d,it.q),s,o,w:1}}}let best=null;const S=sel();rij(it,S).forEach((x,k)=>{if(!x)return;const u=x.o.oud?1:0;if(!best||(x.l-best.l||u-best.u||x.r-best.r)<0)best={c:x.c,s:S[k],o:x.o,l:x.l,u,r:x.r}});return best}
@@ -1238,10 +1239,38 @@ function rij(it,S){const z=search(it.t),O=S.map(s=>offer(it.t,s)),C=O.map(o=>o?c
 // Hoeveel scheelt het echt met de duurste winkel? Voorzichtig: zowel aan de kassa als voor evenveel boodschappen moet het verschil er zijn.
 const scheelt=(b,l)=>Math.max(0,...l.map(x=>Math.min(x.r-b.r,x.t-b.t)));
 // Alle winkels, de goedkoopste vooraan. Zijn te veel prijzen van een winkel oud, dan telt die niet mee (nt) en staat hij achteraan.
-function totals(L=st.items){const S=sel(),U=S.map(s=>({s,t:0,r:0,v:0,miss:0,deal:0,oud:0,ong:0,ot:0,plus:0,an:0,g:[]}));
+function totals(L=st.items,S=sel()){const U=S.map(s=>({s,t:0,r:0,v:0,miss:0,deal:0,oud:0,ong:0,ot:0,plus:0,an:0,g:[]}));
  for(const it of L)rij(it,S).forEach((x,k)=>{const u=U[k];u.g.push({it,...x});if(!x){u.miss++;return}const o=x.o;u.t+=x.c;u.r+=x.r;u.v+=x.v-x.c;u.an+=x.l;if(o.d)u.deal+=o.p*it.q-x.c;if(o.was)u.deal+=(o.was-o.p)*it.q;if(o.oud){u.oud++;u.ot+=x.c}if(o.ong)u.ong++;if(/lidl plus/i.test(o.txt||""))u.plus=1});
  for(const u of U)u.nt=u.ot>u.t*.25?1:0;
  return U.sort((a,b)=>a.nt-b.nt||a.miss-b.miss||a.r+a.an-b.r-b.an||a.t-b.t)}   // bij een klein verschil gaat de winkel voor die precies alles heeft
+// ---- Loont het om iets verder te reizen? ----
+// We vergelijken de dichtstbijzijnde winkel met een winkel die verder weg is. Alleen als het na aftrek van de brandstof echt scheelt, zeggen we het.
+// Afstanden zijn hemelsbreed; over de weg is het ongeveer 1,3 keer zo ver. Brandstof: ongeveer 15 cent per kilometer, heen en terug.
+const REISKM=5,REIS=k=>k*1.3*2*.15,GEENREIS=["gall","amazing","action"],reisWinkel=s=>!GEENREIS.includes(stores[s].id);
+// Winkels net buiten de buurt: hooguit drie, en hooguit vijf kilometer verder dan je zelf hebt ingesteld
+function buitenBuurt(){const nb=nearest();if(!nb)return[];return stores.map((x,s)=>({s,d:nb[x.id]?.d})).filter(x=>x.d>st.rad&&x.d<=st.rad+REISKM&&!on(x.s)&&reisWinkel(x.s)&&D?.files?.[stores[x.s].id]).sort((a,b)=>a.d-b.d).slice(0,3).map(x=>x.s)}
+const buitenKlaar=()=>buitenBuurt().filter(ready);
+// Weten we een prijs maar ongeveer, dan rekenen we voorzichtig. Anders beloven we een besparing die er misschien niet is.
+// De winkel dichtbij (vt, vr): hooguit 15% duurder dan gemiddeld bij winkels met een zekere prijs. De winkel verderop (nt, nr): niet goedkoper dan de goedkoopste zekere prijs.
+const veilig=(x,z)=>{if(!x.o.ong||!z.length)return[x.c,x.c];return[Math.min(x.c,z[z.length>>1]*1.15),Math.max(x.c,z[0])]};
+const zeker=l=>l.filter(x=>x&&!x.l&&!x.o.ong&&!x.o.oud).map(x=>x.c).sort((a,b)=>a-b);
+// nu = de winkel die de app nu aanraadt: een winkel buiten de buurt moet het daarvan winnen. mag = welke winkels we mogen aanraden. l = [{s, vt, vr, nt, nr: aan de kassa en voor evenveel boodschappen, ong}]
+function verder(l,min,mag=()=>true,nu){const nb=nearest();if(!nb)return null;l=l.filter(x=>nb[stores[x.s].id]&&reisWinkel(x.s)).map(x=>({...x,d:nb[stores[x.s].id].d})).sort((a,b)=>a.d-b.d);
+ const dicht=l.find(x=>on(x.s));if(!dicht)return null;
+ // Zitten er meer winkels om de hoek, dan vergelijken we met de goedkoopste daarvan. Nog verder reizen moet ook weer echt schelen.
+ const van=l.filter(x=>on(x.s)&&x.d<=dicht.d+.5).sort((a,b)=>Math.max(a.vt,a.vr)-Math.max(b.vt,b.vr))[0];let best=null;
+ const kort=van,keus=nu===undefined?null:l.find(x=>x.s===nu);
+ for(const x of l){const van=!on(x.s)&&keus||kort,extra=x.d-van.d;if(x===van||extra<.5||!mag(x.s))continue;const winst=Math.min(van.vt-x.nt,van.vr-x.nr),reis=REIS(extra),over=winst-reis,ong=x.ong||van.ong,buiten=!on(x.s);
+  if(over<min*(ong?2:1)||(best&&van===kort&&over<best.over+min))continue;best={van,naar:x,extra,winst,reis,over,ong,buiten}}
+ return best}
+const verderLijst=()=>{const T=totals(st.items,[...sel(),...buitenKlaar()]).filter(x=>!x.nt&&reisWinkel(x.s)),m=Math.min(...T.filter(x=>on(x.s)).map(x=>x.miss)),nu=totals()[0]?.s,Z=st.items.map((it,k)=>zeker(T.map(x=>x.g[k]).map(x=>x.o?x:null)));
+ return verder(T.filter(x=>x.miss<=m&&x.miss<st.items.length).map(x=>{let a=0,b=0;x.g.forEach((g,k)=>{if(!g.o)return;const[v,n]=veilig(g,Z[k]);a+=v-g.c;b+=n-g.c});return{s:x.s,vt:x.t+a,vr:x.r+a,nt:x.t+b,nr:x.r+b,ong:x.ong||x.oud}}),1,s=>on(s)?s===nu:totals(st.items,[...sel(),s])[0]?.s===s,nu)};   // alleen een winkel die de app zelf ook bovenaan zet
+const verderHTML=(v,wat)=>v?`<div class="box reis"><p style="margin:0" data-say><b>Iets verder reizen loont</b><br><span>${E(stores[v.naar.s].n)} is ${fkm(v.extra)} verder dan ${E(stores[v.van.s].n)}.</span> <span>Je bespaart ${v.ong?"ongeveer ":""}${fm(v.winst)} op ${wat}.</span></p><p class="mut" style="margin:.4rem 0 0;font-size:.95rem">Ga je met de auto? Dan gaat er ongeveer ${fm(Math.max(.1,Math.round(v.reis*10)/10))} aan brandstof af.</p>${v.buiten?`<p style="margin:.4rem 0 .7rem">Deze winkel ligt buiten je buurt.</p><button class="btn line" type="button" data-reis="${stores[v.naar.s].id}">Neem deze winkel mee</button>`:""}</div>`:"";
+document.addEventListener("click",e=>{const b=e.target.closest("[data-reis]");if(!b)return;st.off=st.off.filter(x=>x!=b.dataset.reis);ev("verder-reizen",{winkel:b.dataset.reis});release();save();renderAll()});
+// Pas als alles klaar is, halen we rustig ook de winkels net buiten de buurt op. Niet als iemand data wil sparen.
+let reisT=0;
+function haalBuiten(){if(reisT||!st.loc||navigator.onLine===false||navigator.connection?.saveData||D.busy.size||todo().length||!(st.items.length||cur))return;
+ if(!buitenBuurt().some(s=>!ready(s)&&!D.fail[stores[s].id]))return;reisT=setTimeout(()=>{reisT=0;if(D.busy.size||todo().length)return;const s=buitenBuurt().find(s=>!ready(s)&&!D.fail[stores[s].id]);if(s!==undefined)loadStore(stores[s].id)},1200)}
 // Welke twee winkels zijn samen het goedkoopst?
 function tweeHTML(b){const S=totals().filter(x=>!x.nt).map(x=>x.s),I=st.items;if(S.length<2||I.length<3)return"";const P=I.map(it=>rij(it,S)),eerst=(a,c)=>a&&(!c||(a.l-c.l||a.r-c.r)<=0);let best=null;
  for(let x=0;x<S.length;x++)for(let y=x+1;y<S.length;y++){let t=0,r=0,v=0,miss=0,nx=0,ny=0;for(const p of P){const a=p[x],c=p[y];if(!a&&!c){miss++;continue}if(eerst(a,c)){t+=a.c;r+=a.r;v+=a.l;nx++}else{t+=c.c;r+=c.r;v+=c.l;ny++}}if(nx&&ny&&(!best||miss<best.miss||(miss==best.miss&&r+v<best.r+best.v)))best={x,y,t,r,v,miss}}
@@ -1273,6 +1302,7 @@ function renderWinkel(){const W=$("win");
  W.innerHTML=`<div class="ans"><div class="mut" style="font-weight:700">Ga naar</div><div class="big">${E(stores[b.s].n)} <em class="eur">${fm(b.t)}</em></div>
  ${st.merk?`<p class="mut" style="margin:.4rem 0 0;font-weight:600">Je vergelijkt nu ${st.merk=="h"?"alleen huismerken":"alleen A-merken"}. Dit verander je bij Zoeken.</p>`:""}<p class="sub">${b.miss?`<span>Let op: ${b.miss} ding${b.miss>1?"en":""} van je lijstje ${b.miss>1?"hebben":"heeft"} ze niet.</span> `:"<span>Dat is het goedkoopst voor je hele lijstje.</span> "}${tt.some(x=>!x.nt&&!x.miss&&x.t<b.t-.005)?"<span>Een andere winkel kan goedkoper lijken. Daar krijg je minder, of een ander product.</span> ":""}${wint>.005?`<span>Je bespaart ${fm(wint)} vergeleken met de duurste winkel.</span>${b.deal>.005?` <span>Daarvan ${fm(Math.min(wint,b.deal))} door aanbiedingen.</span>`:""}`:""}${b.deal>.005&&kaartNodig(stores[b.s].id)?" <span>Voor de aanbiedingen heb je een gratis Bonuskaart nodig.</span>":""}${b.plus?" <span>Voor sommige aanbiedingen heb je de gratis app Lidl Plus nodig.</span>":""}${b.an?` <span>${andersTekst(b.an)}</span>`:""}${b.oud?` <span>${b.nt?"Let op: de prijzen van deze winkel zijn oud. We weten niet zeker of dit de goedkoopste is.":oudTekst(b.oud)}</span>`:b.ong?" <span>Let op: deze prijs is ongeveer. De echte prijs kan hoger of lager zijn.</span>":""}</p>
  ${strepen(tt.filter(x=>x.t>0),b)}</div>
+ ${st.loc?verderHTML(verderLijst(),"je lijstje"):`<div class="box reis"><p style="margin:0 0 .7rem"><b>Loont verder reizen?</b><br><span>Vul je buurt in. Dan rekenen we het uit.</span></p><button class="btn line" type="button" data-buurt="">Stel je buurt in</button></div>`}
  ${tweeHTML(b)}
  ${al&&al.miss?`<div class="box"><p><b>Aldi doen?</b><br>Van ${al.miss} ding${al.miss>1?"en":""} weten we de Aldi-prijs nog niet. Vul ze in, dan rekent de app Aldi ook mee.</p><button class="btn line" type="button" id="aldiall">Aldi-prijzen invullen</button></div>`:""}`}
 
@@ -1935,6 +1965,11 @@ const TX=[
 ["Zonder lijstje kijken?","Just want to look?","Listesiz bakmak ister misin?","تريد أن تتصفح بدون قائمة؟","Chcesz tylko zobaczyć?","Хочете просто подивитися?"],
 ["Prijzen van vandaag →","Today's prices →","Bugünün fiyatları →","أسعار اليوم ←","Dzisiejsze ceny →","Ціни на сьогодні →"],
 ["slecht bereik","poor signal","zayıf sinyal","إشارة ضعيفة","słaby zasięg","поганий сигнал"],
+["Iets verder reizen loont","Travelling a bit further pays off","Biraz daha uzağa gitmeye değer","الذهاب أبعد قليلًا يستحق","Opłaca się pojechać trochę dalej","Варто поїхати трохи далі"],
+["Deze winkel ligt buiten je buurt.","This shop is outside your area.","Bu market senin bölgenin dışında.","هذا المتجر خارج منطقتك.","Ten sklep jest poza Twoją okolicą.","Цей магазин за межами твого району."],
+["Neem deze winkel mee","Include this shop","Bu marketi de ekle","أضف هذا المتجر","Uwzględnij ten sklep","Додати цей магазин"],
+["Loont verder reizen?","Is it worth travelling further?","Daha uzağa gitmeye değer mi?","هل يستحق الذهاب أبعد؟","Czy opłaca się jechać dalej?","Чи варто їхати далі?"],
+["Vul je buurt in. Dan rekenen we het uit.","Enter your area. Then we work it out.","Bölgeni gir. Biz hesaplayalım.","أدخل منطقتك وسنحسب ذلك.","Podaj swoją okolicę. Wtedy to policzymy.","Вкажи свій район. Тоді ми порахуємо."],
 ["Buurt en winkels aanpassen", "Change area and shops", "Bölgeyi ve mağazaları değiştir", "تغيير المنطقة والمتاجر", "Zmień okolicę i sklepy", "Змінити район і магазини"],
 ["Dan zie je alleen winkels bij jou in de buurt.", "Then you only see shops near you.", "Böylece yalnızca yakınındaki mağazaları görürsün.", "عندها ترى فقط المتاجر القريبة منك.", "Wtedy widzisz tylko sklepy w pobliżu.", "Тоді ти бачиш лише магазини поруч."],
 ["Dan staan winkels bij jou in de buurt bovenaan.", "Then shops near you are at the top.", "Böylece yakınındaki mağazalar üstte görünür.", "عندها تظهر المتاجر القريبة منك في الأعلى.", "Wtedy sklepy w pobliżu są na górze.", "Тоді магазини поруч будуть угорі."],
@@ -2400,6 +2435,12 @@ const TP=[
 [/^(.+) (\d+) stuks$/,"$1, $2 pieces","$1, $2 adet","$1، $2 قطعة","$1, $2 szt.","$1, $2 шт."],
 [/^(.+) (\d+(?:[.,]\d+)?) (gram|kilo|liter)$/,"$1 $2 $3","$1 $2 $3","$1 $2 $3","$1 $2 $3","$1 $2 $3"],
 [/^Met de prijzen van (.+)\.$/,"With the prices of $1.","$1 fiyatlarıyla.","بأسعار $1.","Z cenami z $1.","За цінами від $1."],
+[/^(.+) is ([\d,]+ k?m) verder dan (.+)\.$/,"$1 is $2 further than $3.","$1, $3 marketinden $2 daha uzakta.","$1 أبعد من $3 بمقدار $2.","$1 jest o $2 dalej niż $3.","$1 на $2 далі, ніж $3."],
+[/^Je bespaart (€\s?[\d.,]+) op je lijstje\.$/,"You save $1 on your list.","Listende $1 tasarruf edersin.","توفّر $1 على قائمتك.","Oszczędzasz $1 na swojej liście.","Ти заощадиш $1 на своєму списку."],
+[/^Je bespaart ongeveer (€\s?[\d.,]+) op je lijstje\.$/,"You save about $1 on your list.","Listende yaklaşık $1 tasarruf edersin.","توفّر حوالي $1 على قائمتك.","Oszczędzasz około $1 na swojej liście.","Ти заощадиш приблизно $1 на своєму списку."],
+[/^Je bespaart (€\s?[\d.,]+) op dit product\.$/,"You save $1 on this product.","Bu üründe $1 tasarruf edersin.","توفّر $1 على هذا المنتج.","Oszczędzasz $1 na tym produkcie.","Ти заощадиш $1 на цьому товарі."],
+[/^Je bespaart ongeveer (€\s?[\d.,]+) op dit product\.$/,"You save about $1 on this product.","Bu üründe yaklaşık $1 tasarruf edersin.","توفّر حوالي $1 على هذا المنتج.","Oszczędzasz około $1 na tym produkcie.","Ти заощадиш приблизно $1 на цьому товарі."],
+[/^Ga je met de auto\? Dan gaat er ongeveer (€\s?[\d.,]+) aan brandstof af\.$/,"Going by car? Then about $1 goes to fuel.","Arabayla mı gidiyorsun? O zaman yaklaşık $1 yakıta gider.","هل تذهب بالسيارة؟ إذن يذهب حوالي $1 للوقود.","Jedziesz samochodem? Wtedy około $1 pójdzie na paliwo.","Їдеш машиною? Тоді приблизно $1 піде на пальне."],
 [/^([2-4]) winkels$/,"$1 shops","$1 mağaza","$1 متاجر","$1 sklepy","$1 магазини"],
 [/^([5-9]|10) winkels$/,"$1 shops","$1 mağaza","$1 متاجر","$1 sklepów","$1 магазинів"],
 [/^Lezer ophalen… (\d+)%$/,"Getting the reader… $1%","Okuyucu indiriliyor… %$1","جارٍ تنزيل القارئ… $1%","Pobieranie czytnika… $1%","Завантаження читача… $1%"],
@@ -2678,7 +2719,7 @@ addEventListener("online",()=>{if(D)for(const k in D.fail)delete D.fail[k];rende
 if("serviceWorker"in navigator&&location.protocol=="https:"&&!window.claude)addEventListener("load",()=>{if(navigator.serviceWorker.controller&&$("ovn"))$("ovn").hidden=false;setTimeout(()=>navigator.serviceWorker.register("sw.js").catch(()=>{}),1500)});
 function ensure(){if(!D||!D.files||hold)return;
  const w=todo().filter(s=>!D.busy.has(s.id)).sort((a,b)=>D.files[a.id].b-D.files[b.id].b);
- while(w.length&&D.busy.size<3)loadStore(w.shift().id);loadText()}
+ while(w.length&&D.busy.size<3)loadStore(w.shift().id);loadText();haalBuiten()}
 // Zie scraper/verschil.py: v[0] = alle producten van een paar dagen geleden, v[1] = wat er sindsdien anders is. Lukt dat niet, dan de gewone bestanden.
 const samenV=(b,v)=>{for(const[i,r]of v.w)b[i]=r;const x=new Set(v.x);return(x.size?b.filter((r,i)=>!x.has(i)):b).concat(v.n)};
 const haalJ=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw 0;return r.json()},winkelNaam=id=>id.replace(/[^a-z0-9]+/g,"-");
@@ -2802,7 +2843,7 @@ function renderMW(){const M=$("mw"),aan=!!st.mw;M.hidden=!aan;for(const q of ["h
   else h=`<div class="hero${te?" te":""}">${kop}<p data-say style="margin:1rem 0 0;font-size:1.15rem">Ga deze week naar</p><h2 class="win" data-say data-nt>${E(stores[w.s].n)}</h2>${distOf(stores[w.s].id)?`<span data-nt>${distOf(stores[w.s].id)}</span>`:""}
    <div class="row" style="margin-top:1rem"><span data-say>Je lijstje kost</span><span class="num" data-say style="font-size:2rem">${fm(w.t)}</span></div>
    ${st.wk?`<div class="balk" aria-hidden="true"><i style="width:${Math.min(100,(w.t+geldUit())/st.wk.b*100)}%"></i></div><div class="row"><b data-say>${geldRegel(w.t)}</b><button type="button" class="txt" data-m1="geld">van ${euro(st.wk.b)}</button></div>${geldUit()>0?`<p style="margin:.2rem 0 0" data-say>Al uitgegeven: ${fm(geldUit())}</p>`:""}${st.wk.dag!==""&&st.wk.dag!==undefined?`<p style="margin:.2rem 0 0"><span>Weer geld op</span> <b data-nt>${geldDag()}</b></p>`:""}`:`<button type="button" class="txt" data-m1="geld">Vul je weekgeld in</button>`}</div>
-  <div class="pad">${te?`<button type="button" class="go" data-m1="ruil">Help me kiezen</button><button type="button" class="alt" data-m1="start">Toch winkelen</button>`:`<button type="button" class="go" data-m1="start">Start met winkelen</button>`}
+  <div class="pad">${te?`<button type="button" class="go" data-m1="ruil">Help me kiezen</button><button type="button" class="alt" data-m1="start">Toch winkelen</button>`:`<button type="button" class="go" data-m1="start">Start met winkelen</button>`}${st.loc?verderHTML(verderLijst(),"je lijstje"):""}
    <div class="row" style="margin-top:.9rem"><b>${st.items.length==1?"1 product":st.items.length+" producten"}</b><button type="button" class="txt" data-m1="lijst">Lijstje aanpassen</button></div>
    <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem" aria-hidden="true">${w.g.slice(0,10).map(x=>picHTML(x.o.img,x.it.t,"mws").replace('class="mws"','class="mws" style="width:100%"')).join("")}</div>
    ${w.mist.length?`<p style="margin:.9rem 0 0"><b>Deze winkel heeft niet:</b> <span data-nt>${w.mist.map(x=>E(x.t)).join(", ")}</span></p>`:""}

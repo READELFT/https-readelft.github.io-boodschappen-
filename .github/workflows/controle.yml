@@ -35,6 +35,9 @@ jobs:
       - name: De pagina met de prijzen van vandaag
         run: node tests/pagina.test.mjs
 
+      - name: Zegt de app alleen dat verder reizen loont als het echt zo is?
+        run: node tests/reizen.test.mjs
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
