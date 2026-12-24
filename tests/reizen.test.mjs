@@ -15,7 +15,7 @@ goed(dicht([{...p("ah",36,1),vt:27,vr:27},p("jumbo",28),p("dirk",22)],"dirk")=="
 goed(dicht([p("ah",30),p("jumbo",22),p("dirk",25)],"jumbo")===null,"zegt niets als de beste winkel al om de hoek zit");
 goed(dicht([p("jumbo",28,1),p("dirk",25.5)],"dirk")=="jumbo 28"&&dicht([p("jumbo",28),p("dirk",25.5)],"dirk")=="jumbo 28 loont","bij een prijs die ongeveer is, moet het verschil groter zijn");
 goed(dicht([p("action",50),p("jumbo",22),p("dirk",22)],"dirk")===null,"een winkel als Action telt niet als supermarkt om de hoek");
-goed(dicht([p("jumbo",28),{...p("dirk",20),nr:27.8}],"dirk")=="jumbo 28","een kleiner pak is geen besparing");
+goed(ver([p("jumbo",28),{...p("vomar",20),nr:27.8}],"jumbo")===null,"een kleiner pak is geen besparing");
 goed(ver([p("jumbo",28),p("dirk",22),p("vomar",19)],"dirk")=="dirk>vomar","een winkel buiten de buurt moet het winnen van de winkel die de app nu aanraadt");
 goed(ver([p("jumbo",28),p("dirk",22),p("vomar",21.5)],"dirk")===null,"geen tip als de brandstof bijna alles opeet");
 goed(ver([p("jumbo",28),p("vomar",15)],"jumbo",()=>false)===null,"raadt nooit een winkel aan die de app zelf niet bovenaan zet");
