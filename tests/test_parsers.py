@@ -808,6 +808,29 @@ def test_prijsgeschiedenis_aanbiedingen():
     assert [round(H.per_stuk(3, c), 2) for c in ("", "1+1", "2+1", "2e", "p20", "f2.5", "v5", "n3:6.00", "raar")] == [3, 1.5, 2, 2.25, 2.4, 2.5, 2.5, 2, 3]
 
 
+def test_slot(monkeypatch):
+    import pytest
+    from scraper import historie as H, slot as S
+    d = {"p": {"1": [[356, 2.0]]}, "a": {"1": [[357, 358, "1+1", 2.0]]}}
+    monkeypatch.delenv("HISTORIE_SLEUTEL", raising=False)
+    assert S.dicht(d) == d and S.los(d) == d and S.los(None) is None      # zonder wachtwoord verandert er niets
+    monkeypatch.setenv("HISTORIE_SLEUTEL", "kort")
+    assert S.dicht(d) == d and S.te_kort()
+    monkeypatch.setenv("HISTORIE_SLEUTEL", " een-lang-geheim-wachtwoord\n")   # een spatie te veel bij het plakken geeft niets
+    x = S.dicht(d)
+    assert set(x) == {"slot", "x"} and "356" not in json.dumps(x)[:40] and json.loads(json.dumps(x)) == x and S.los(x) == d and S.dicht(d) != x
+    monkeypatch.setenv("HISTORIE_SLEUTEL", "een-ander-wachtwoord")
+    with pytest.raises(S.OpSlot):
+        S.los(x)
+    # fout of geen wachtwoord: dan blijven we van de bestanden af
+    for w in ("een-ander-wachtwoord", ""):
+        monkeypatch.setenv("HISTORIE_SLEUTEL", w)
+        bak = {"historie/dirk.json": x}
+        with pytest.raises(S.OpSlot):
+            H.bijwerken([{"id": "dirk", "n": "Dirk"}], [_rij(0, "Uien", 1.5, "", "1")], lambda s, r: r[4], lambda f: S.los(bak.get(f)), bak.__setitem__, {"dirk"}, date(2027, 1, 3))
+        assert bak == {"historie/dirk.json": x}
+
+
 def test_ophalen_stopt_als_de_site_niet_antwoordt(monkeypatch, tmp_path):
     """Bij het publiceren van de app mogen we nooit gegevens kwijtraken."""
     from scraper import ophalen as O

@@ -44,5 +44,5 @@ jobs:
 
       - name: Prijzen ophalen (winkels lezen, prijzen en maten herkennen)
         run: |
-          python -m pip install --quiet requests pytest playwright
+          python -m pip install --quiet requests pytest playwright cryptography
           python -m pytest -q

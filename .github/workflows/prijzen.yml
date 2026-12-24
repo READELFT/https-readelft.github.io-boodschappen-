@@ -43,6 +43,7 @@ jobs:
           APIFY_MAX_ITEMS: "1200"
           AH_FORCE: ${{ inputs.ah_nu && '1' || '0' }}
           KRUIDVAT_MAX: "1000"
+          HISTORIE_SLEUTEL: ${{ secrets.HISTORIE_SLEUTEL }}   # hiermee gaat de prijsgeschiedenis op slot (scraper/slot.py)
           # waar de vorige versie staat (eerste die werkt wordt gebruikt)
           SITE_URL: https://spaarmand.nl/ https://spaarmand.pages.dev/ https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python -m scraper.run

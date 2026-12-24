@@ -24,7 +24,7 @@ from .apify_ah import ah_bonus, ah_geheugen
 from . import locations
 from .kruidvat import kruidvat
 from .catalog import aldi_catalog
-from . import historie, huismerk, kwaliteit, verschil, zelfde
+from . import historie, huismerk, kwaliteit, slot, verschil, zelfde
 from .afdeling import Rader, van_pad
 from .common import Blocked, Onbereikbaar, actie_tekst, barcode, log, maat_uit_naam, prijs_en_actie, unit_price, previous
 from .catalogus import STORES as CAT_STORES, goede_naam, netjes as nette_naam, run_store
@@ -765,8 +765,9 @@ def main(argv):
     status["mogelijk oude prijzen"] = f"{sum(1 for v in vlag if v != 3)} producten; {vlag.count(3)} van Lidl zijn ongeveer goed"
     eigen = {s for s, c in cat.items() if time.time() - c["laatst"] < 40 * 3600} | ({"aldi"} if any(s["id"] == "aldi" for s in stores) else set())
     try:
-        n, anders, gezakt, acties = historie.bijwerken(stores, rows, lambda s, r: kwaliteit.sleutel(key_of, s, r), bewaard, bewaar, eigen)
-        status["prijsgeschiedenis"] = f"{n} producten gevolgd, {anders} prijzen veranderd, {gezakt} de laatste twee weken gezakt, {acties} aanbiedingen onthouden"
+        n, anders, gezakt, acties = historie.bijwerken(stores, rows, lambda s, r: kwaliteit.sleutel(key_of, s, r), lambda f: slot.los(bewaard(f)),
+                                                         lambda f, d: bewaar(f, slot.dicht(d) if f.startswith("historie/") else d), eigen)
+        status["prijsgeschiedenis"] = f"{n} producten gevolgd, {anders} prijzen veranderd, {gezakt} de laatste twee weken gezakt, {acties} aanbiedingen onthouden" + (", op slot" if slot.wachtwoord() else ", wachtwoord te kort: niet op slot" if slot.te_kort() else "")
     except Onbereikbaar:   # liever stoppen dan de geschiedenis kwijtraken; de site houdt dan de vorige versie
         raise
     except Exception as e:
@@ -774,6 +775,8 @@ def main(argv):
     for s in set(CAT_STORES) | {"aldi"} | {x["id"] for x in stores}:   # ook winkels die vandaag niet gelezen zijn, houden hun geschiedenis
         if not os.path.exists(os.path.join(OUT, f"historie/{s}.json")):
             bewaard(f"historie/{s}.json")
+    if not os.path.exists(os.path.join(OUT, "laag.json")):
+        bewaard("laag.json")
     try:
         status["barcodes"] = barcodes_erbij(rows)
     except Exception as e:
