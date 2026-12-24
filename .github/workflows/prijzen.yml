@@ -50,6 +50,16 @@ jobs:
       - name: Resultaat
         run: cat site/status.json
 
+      - name: Reservekopie van de prijsgeschiedenis
+        # Deze gegevens kan niemand later nog ophalen. Gaat er iets mis met de site, dan staat hier 90 dagen lang elke versie.
+        if: hashFiles('site/historie/*.json') != ''
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: prijsgeschiedenis
+          path: site/historie/
+          retention-days: 90
+
       - name: Controle (mail bij nieuwe problemen)
         continue-on-error: true
         env:

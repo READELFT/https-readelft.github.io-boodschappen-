@@ -774,12 +774,38 @@ def test_prijsgeschiedenis():
     def dag(d, prijs, code=""):
         rows = [_rij(0, "Uien", prijs, "", "1", code), _rij(1, "Kaas", prijs, "", "2")]
         return rows, H.bijwerken(st, rows, lambda s, r: r[4], bak.get, bak.__setitem__, {"dirk"}, d)
-    assert dag(date(2026, 12, 23), 2.0)[1] == (1, 0, 0) and list(bak) == ["historie/dirk.json"]
+    assert dag(date(2026, 12, 23), 2.0)[1] == (1, 0, 0, 0) and list(bak) == ["historie/dirk.json", "laag.json"]
     r, uit = dag(date(2026, 12, 24), 1.7)
-    assert uit == (1, 1, 1) and r[0][5] == 2.0 and r[1][5] == 0
+    assert uit == (1, 1, 1, 0) and r[0][5] == 2.0 and r[1][5] == 0
     assert dag(date(2027, 1, 3), 1.7)[0][0][5] == 2.0 and dag(date(2027, 1, 20), 1.7)[0][0][5] == 0   # na twee weken is het geen nieuws meer
     assert dag(date(2027, 1, 21), 1.65)[0][0][5] == 0                                                   # te klein verschil
     assert [x[1] for x in bak["historie/dirk.json"]["p"]["1"]] == [2.0, 1.7, 1.65]
+
+
+def test_prijsgeschiedenis_aanbiedingen():
+    from scraper import historie as H
+    st, bak = [{"id": "lidl", "n": "Lidl"}, {"id": "ah", "n": "AH"}], {}
+    def dag(d, prijs, code="", link="https://l/p1#spoor=1"):
+        ah = _rij(1, "Kaas", 5.0, "", "2", "1+1") + [2]
+        while len(ah) < 14:
+            ah.insert(-1, "")
+        rows = [_rij(0, "Uien", prijs, "", link, code), ah]
+        H.bijwerken(st, rows, lambda s, r: r[4], bak.get, bak.__setitem__, {"lidl"}, d)
+        return bak["laag.json"].get("lidl")
+    assert dag(date(2026, 12, 23), 2.0) is None
+    dag(date(2026, 12, 24), 2.0, "1+1", "https://l/p1#spoor=2")   # zelfde product, ander adres
+    dag(date(2026, 12, 25), 2.0, "1+1")
+    dag(date(2026, 12, 26), 1.9)
+    dag(date(2026, 12, 26), 2.0)                                  # tweede run: toch weer de oude prijs
+    h = bak["historie/lidl.json"]
+    assert h == {"p": {"https://l/p1": [[356, 2.0]]}, "a": {"https://l/p1": [[357, 358, "1+1", 2.0]]}}
+    assert bak["historie/ah.json"] == {"p": {}, "a": {"2": [[356, 359, "1+1", 0]]}}   # de gewone prijs weten we daar niet zeker
+    assert dag(date(2027, 1, 4), 2.0) is None                                          # pas na twee weken zeggen we iets
+    assert dag(date(2027, 1, 20), 2.0, "f1.10") is None                                # was al eens goedkoper
+    assert dag(date(2027, 1, 21), 2.0) == {"l": {}, "v": {"https://l/p1#spoor=1": 1.1}}
+    assert dag(date(2027, 1, 22), 0.9)["l"] == {"https://l/p1#spoor=1": 4}
+    assert H._netjes({"1": [[356, 3.99], [357, 3.99]]}) == {"1": [[356, 3.99]]}
+    assert [round(H.per_stuk(3, c), 2) for c in ("", "1+1", "2+1", "2e", "p20", "f2.5", "v5", "n3:6.00", "raar")] == [3, 1.5, 2, 2.25, 2.4, 2.5, 2.5, 2, 3]
 
 
 def test_ophalen_stopt_als_de_site_niet_antwoordt(monkeypatch, tmp_path):

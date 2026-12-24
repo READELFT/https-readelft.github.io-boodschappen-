@@ -765,14 +765,15 @@ def main(argv):
     status["mogelijk oude prijzen"] = f"{sum(1 for v in vlag if v != 3)} producten; {vlag.count(3)} van Lidl zijn ongeveer goed"
     eigen = {s for s, c in cat.items() if time.time() - c["laatst"] < 40 * 3600} | ({"aldi"} if any(s["id"] == "aldi" for s in stores) else set())
     try:
-        n, anders, gezakt = historie.bijwerken(stores, rows, lambda s, r: kwaliteit.sleutel(key_of, s, r), bewaard, bewaar, eigen)
-        status["prijsgeschiedenis"] = f"{n} producten gevolgd, {anders} prijzen veranderd, {gezakt} de laatste twee weken gezakt"
+        n, anders, gezakt, acties = historie.bijwerken(stores, rows, lambda s, r: kwaliteit.sleutel(key_of, s, r), bewaard, bewaar, eigen)
+        status["prijsgeschiedenis"] = f"{n} producten gevolgd, {anders} prijzen veranderd, {gezakt} de laatste twee weken gezakt, {acties} aanbiedingen onthouden"
     except Onbereikbaar:   # liever stoppen dan de geschiedenis kwijtraken; de site houdt dan de vorige versie
         raise
     except Exception as e:
         status["prijsgeschiedenis"] = f"fout: {type(e).__name__}: {e}"
-    for s in (set(CAT_STORES) | {"aldi"}) - eigen:   # andere winkels houden hun geschiedenis ook als ze vandaag niet gelezen zijn
-        bewaard(f"historie/{s}.json")
+    for s in set(CAT_STORES) | {"aldi"} | {x["id"] for x in stores}:   # ook winkels die vandaag niet gelezen zijn, houden hun geschiedenis
+        if not os.path.exists(os.path.join(OUT, f"historie/{s}.json")):
+            bewaard(f"historie/{s}.json")
     try:
         status["barcodes"] = barcodes_erbij(rows)
     except Exception as e:

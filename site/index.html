@@ -1156,6 +1156,8 @@ function cardHTML(t,s,q,best,m,nabij,waard){const o=offer(t,s),sid=stores[s].id,
  if(o.los)tags.push('<span class="tag t-own">Los, per kilo</span>');if(m)tags.push(`<span class="tag t-oud">${m>0?"Kleiner pak":"Groter pak"}</span>`);if(o.oud||o.ong)tags.push(`<span class="tag t-oud">${o.oud?"Prijs mogelijk oud":"Prijs ongeveer"}</span>`);
  if(o.own)tags.push('<span class="tag t-own">Door jou ingevuld</span>');
  if(o.x==2&&!o.own)tags.push('<span class="tag t-own">Door jou gekozen</span>');
+ const lg=o.own||o.los||o.oud||o.ong||o.i===undefined?null:LG[sid],lk=lg&&R(o.i)[4],lw=lk&&lg.l?.[lk],lv=lk&&lg.v?.[lk];
+ if(lw)tags.push(`<span class="tag t-good">Laagste prijs in ${lw} weken</span>`);else if(lv)tags.push(`<span class="mut" style="font-size:.9rem;font-weight:700"><span>Vaak in de aanbieding.</span> <span>Dan betaal je ongeveer ${fm(lv)}.</span></span>`);
  const ng=o.x==1?0:winkelsG(nrG(o.i)).length;
  const g=grp(o.d);if(g>1&&q%g)tags.push(`<span class="mut" style="font-size:.9rem;font-weight:700;color:var(--acc)">Tip: neem er ${q+g-q%g}, dan betaal je ${fm(cost(o.p,o.d,q+g-q%g))}</span>`);
  const it=itemOf(t);
@@ -2019,6 +2021,7 @@ const TX=[
 ["Meer voor je geld","More for your money","Paranın karşılığı daha fazla","أكثر مقابل مالك","Więcej za te pieniądze","Більше за ті ж гроші"],
 ["Gedaan. Je neemt het grotere pak.","Done. You take the bigger pack.","Tamam. Büyük paketi alıyorsun.","تم. ستأخذ العبوة الأكبر.","Gotowe. Bierzesz większe opakowanie.","Готово. Ти береш більшу упаковку."],
 ["Gedaan. Je neemt het gewone pak.","Done. You take the normal pack.","Tamam. Normal paketi alıyorsun.","تم. ستأخذ العبوة العادية.","Gotowe. Bierzesz zwykłe opakowanie.","Готово. Ти береш звичайну упаковку."],
+["Vaak in de aanbieding.","Often on offer.","Sık sık indirimde.","غالبًا ما يكون في العرض.","Często w promocji.","Часто буває в акції."],
 ["Buurt en winkels aanpassen", "Change area and shops", "Bölgeyi ve mağazaları değiştir", "تغيير المنطقة والمتاجر", "Zmień okolicę i sklepy", "Змінити район і магазини"],
 ["Dan zie je alleen winkels bij jou in de buurt.", "Then you only see shops near you.", "Böylece yalnızca yakınındaki mağazaları görürsün.", "عندها ترى فقط المتاجر القريبة منك.", "Wtedy widzisz tylko sklepy w pobliżu.", "Тоді ти бачиш лише магазини поруч."],
 ["Dan staan winkels bij jou in de buurt bovenaan.", "Then shops near you are at the top.", "Böylece yakınındaki mağazalar üstte görünür.", "عندها تظهر المتاجر القريبة منك في الأعلى.", "Wtedy sklepy w pobliżu są na górze.", "Тоді магазини поруч будуть угорі."],
@@ -2508,7 +2511,9 @@ const TP=[
 [/^([\d.,]+) kilo meer$/,"$1 kilos more","$1 kilo fazla","$1 كيلو أكثر","$1 kg więcej","на $1 кг більше"],
 [/^([\d.,]+) ml meer$/,"$1 ml more","$1 ml fazla","$1 مل أكثر","$1 ml więcej","на $1 мл більше"],
 [/^([\d.,]+) liter meer$/,"$1 litres more","$1 litre fazla","$1 لتر أكثر","$1 l więcej","на $1 л більше"],
-[/^([\d.,]+) stuks? meer$/,"$1 pieces more","$1 adet fazla","$1 قطع أكثر","$1 szt. więcej","на $1 шт. більше"],[/^([2-4]) winkels$/,"$1 shops","$1 mağaza","$1 متاجر","$1 sklepy","$1 магазини"],
+[/^([\d.,]+) stuks? meer$/,"$1 pieces more","$1 adet fazla","$1 قطع أكثر","$1 szt. więcej","на $1 шт. більше"],
+[/^Laagste prijs in (\d+) weken$/,"Lowest price in $1 weeks","$1 haftanın en düşük fiyatı","أقل سعر منذ $1 أسابيع","Najniższa cena od $1 tyg.","Найнижча ціна за $1 тиж."],
+[/^Dan betaal je ongeveer (€\s?[\d.,]+)\.$/,"Then you pay about $1.","O zaman yaklaşık $1 ödersin.","عندها تدفع حوالي $1.","Wtedy płacisz około $1.","Тоді ти платиш приблизно $1."],[/^([2-4]) winkels$/,"$1 shops","$1 mağaza","$1 متاجر","$1 sklepy","$1 магазини"],
 [/^([5-9]|10) winkels$/,"$1 shops","$1 mağaza","$1 متاجر","$1 sklepów","$1 магазинів"],
 [/^Lezer ophalen… (\d+)%$/,"Getting the reader… $1%","Okuyucu indiriliyor… %$1","جارٍ تنزيل القارئ… $1%","Pobieranie czytnika… $1%","Завантаження читача… $1%"],
 [/^([\d.]+) producten van (\d+) winkels\.$/,"$1 products from $2 shops.","$2 mağazadan $1 ürün.","$1 منتج من $2 متجرًا.","$1 produktów z $2 sklepów.","$1 товарів із $2 магазинів."],
@@ -2784,8 +2789,9 @@ function loadText(){if(!D)return;const want=stores.filter((s,i)=>on(i)&&(!D.file
  $("load").textContent=`Prijzen van ${dt} · ${navigator.onLine===false?"geen internet":D.vorig?"slecht bereik":ok===1?"1 winkel":ok+" winkels"}`}
 addEventListener("online",()=>{if(D)for(const k in D.fail)delete D.fail[k];renderAll()});addEventListener("offline",loadText);
 if("serviceWorker"in navigator&&location.protocol=="https:"&&!window.claude)addEventListener("load",()=>{if(navigator.serviceWorker.controller&&$("ovn"))$("ovn").hidden=false;setTimeout(()=>navigator.serviceWorker.register("sw.js").catch(()=>{}),1500)});
+let LG={},lgB=0;const haalLG=()=>{if(lgB)return;lgB=1;haalJ("laag.json").then(x=>{if(x&&typeof x=="object"&&Object.keys(x).length){LG=x;renderAll()}}).catch(()=>{})};
 let offK="";
-function ensure(){if(!D||!D.files||hold)return;const k=st.off.join();if(k!==offK){offK=k;cache.clear()}
+function ensure(){if(!D||!D.files||hold)return;haalLG();const k=st.off.join();if(k!==offK){offK=k;cache.clear()}
  const w=todo().filter(s=>!D.busy.has(s.id)).sort((a,b)=>D.files[a.id].b-D.files[b.id].b);
  while(w.length&&D.busy.size<3)loadStore(w.shift().id);loadText();haalBuiten()}
 // Zie scraper/verschil.py: v[0] = alle producten van een paar dagen geleden, v[1] = wat er sindsdien anders is. Lukt dat niet, dan de gewone bestanden.
