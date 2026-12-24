@@ -4,7 +4,7 @@ De code achter [spaarmand.nl](https://spaarmand.nl): zie meteen in welke superma
 
 ## Hoe het werkt
 
-1. **Prijzen ophalen.** Twee keer per dag haalt GitHub de prijzen op van de websites van de winkels en uit openbare bronnen (06:17 en 16:17). Elke nacht wordt het hele assortiment nagelopen (01:07). In de zomer is dat een uur later.
+1. **Prijzen ophalen.** Twee keer per dag haalt GitHub de prijzen op van de websites van de winkels en uit openbare bronnen (gepland om 06:17 en 16:17). Elke nacht wordt het hele assortiment nagelopen (gepland om 01:07). GitHub begint vaak een half uur tot een uur later. In de zomer is alles een uur later.
 2. **Controleren.** Rare prijzen, dubbele producten en oude prijzen worden eruit gehaald of krijgen een teken. Per winkel wordt een steekproef vergeleken met de echte website.
 3. **Online zetten.** De app en de prijzen gaan als losse bestanden naar Cloudflare Pages. Er is geen eigen server.
 4. **Vergelijken.** Zoeken en rekenen gebeurt op de telefoon van de bezoeker. Het boodschappenlijstje blijft daar ook staan.
