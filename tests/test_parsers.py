@@ -1318,3 +1318,32 @@ def test_merkjes_oud_en_ongeveer():
     finally:
         run.bewaard, run.bewaar, run.kwaliteit.vorige_prijzen = oud
     assert a[13] == 1 and b[13] == 3 and (len(c) == 13 or not c[13])
+
+
+def test_fotos_apart(tmp_path, monkeypatch):
+    """De adressen van de foto's staan in kleine bestanden; in de rij staat alleen een nummer. En ze zijn terug te halen."""
+    st = [{"id": "jumbo", "n": "Jumbo", "u": ""}, {"id": "dirk", "n": "Dirk", "u": ""}]
+    rows = [[0, f"Product {i}", 1.0, "", f"p{i}", 0, 0, "", "", "", "", f"https://foto.nl/x/{i}.png" if i % 3 else "", ""] for i in range(1700)]
+    rows += [[1, "Zonder foto", 1.0, "", "z", 0, 0, "", "", "", "", "", ""]]
+    idx = R.write_split(st, rows, "2026-12-24", str(tmp_path))
+    assert [s["fo"] for s in idx] == [3, 0]
+    uit = json.loads((tmp_path / "prijzen/jumbo-1.json").read_text())
+    assert [r[11] if len(r) > 11 else "" for r in uit[:4]] == ["", 1, 2, ""] and "foto.nl" not in (tmp_path / "prijzen/jumbo-1.json").read_text()
+    bak = json.loads((tmp_path / "prijzen/foto/jumbo-0.json").read_text())
+    assert len(bak) == 513 and bak[0] + bak[1] == "https://foto.nl/x/1.png"
+    monkeypatch.setattr(R, "previous", lambda n, streng=False: json.loads((tmp_path / n).read_text()) if (tmp_path / n).exists() else None)
+    terug = R.fotos_terug(uit, "jumbo")
+    assert all((r[11] if len(r) > 11 else "") == rows[i][11] for i, r in enumerate(terug))
+
+
+def test_ah_schatten():
+    """Een oude prijs van Albert Heijn wordt de prijs van hetzelfde merkproduct bij Jumbo of Plus; huismerken en rare verschillen blijven."""
+    from scraper import kwaliteit as K
+    st = [{"id": "ah"}, {"id": "jumbo"}, {"id": "plus"}, {"id": "dirk"}]
+    rij = lambda w, naam, prijs, vlag, groep: [w, naam, prijs, "500 g", "x", 0, prijs * 2, "kg", "", "", "", "", "", vlag, "k", groep]
+    rows = [rij(0, "Calvé Pindakaas", 4.00, 2, 1), rij(1, "Calvé Pindakaas", 4.59, "", 1), rij(2, "Calvé Pindakaas", 4.49, "", 1), rij(3, "Calvé Pindakaas", 3.99, "", 1),
+            rij(0, "AH Pindakaas", 2.00, 2, 2), rij(1, "Pindakaas", 2.50, "", 2), rij(0, "Heinz Ketchup", 3.00, 2, 3), rij(1, "Heinz Ketchup 3x", 9.00, "", 3),
+            rij(0, "Unox Soep", 2.00, "", 4), rij(1, "Unox Soep", 2.50, "", 4), rij(0, "Lay's", 2.00, 2, 5), rij(1, "Lay's", 2.30, 1, 5)]
+    assert K.ah_schatten(st, rows) == 1
+    assert (rows[0][2], rows[0][6], rows[0][13]) == (4.49, 8.98, 3)
+    assert [rows[i][2] for i in (4, 6, 8, 10)] == [2.00, 3.00, 2.00, 2.00] and rows[10][13] == 2

@@ -6,7 +6,9 @@ const WINKELS=[["ah",/albert\s?hei[jy]?n|ah to go|\bah\s(?:xl|\d{4})|bonus\s?box
 const NAMEN={ah:"Albert Heijn",jumbo:"Jumbo",lidl:"Lidl",aldi:"Aldi",plus:"Plus",dirk:"Dirk",dekamarkt:"DekaMarkt",hoogvliet:"Hoogvliet",vomar:"Vomar",spar:"Spar",poiesz:"Poiesz",ekoplaza:"Ekoplaza",kruidvat:"Kruidvat",trekpleister:"Trekpleister",gall:"Gall & Gall"};
 const cijfer=s=>s.replace(/[OoQD]/g,"0").replace(/[lI|!]/g,"1").replace(/[S]/g,"5").replace(/[B]/g,"8").replace(/[Z]/g,"2");
 const C="[\\dOoQDlI|!SBZ]";
-const BEDRAG=new RegExp("([-–—]\\s?)?€?\\s?(?<![\\dA-Za-z.,])("+C+"{1,3})\\s?[.,]\\s?("+C+"{2})(?![\\dA-Za-z]*[.,]?\\d)(\\s?[-–—])?","g");
+const bedragRE=voor=>new RegExp("([-–—]\\s?)?€?\\s?"+voor+"("+C+"{1,3})\\s?[.,]\\s?("+C+"{2})(?![\\dA-Za-z]*[.,]?\\d)(\\s?[-–—])?","g");
+// iPhones met iOS 16.3 of ouder kennen de eerste schrijfwijze niet; de tweede is iets minder precies
+const BEDRAG=(()=>{try{return bedragRE("(?<![\\dA-Za-z.,])")}catch(e){return bedragRE("\\b")}})();
 const r2=x=>Math.round(x*100)/100;
 function bedragen(l){const uit=[];for(const m of l.matchAll(BEDRAG)){if(!/\d/.test(m[2]+m[3]))continue;uit.push({v:r2((m[1]||m[4]?-1:1)*(+cijfer(m[2])+ +cijfer(m[3])/100)),i:m.index,e:m.index+m[0].length})}return uit}
 
@@ -25,8 +27,8 @@ function ontleed(tekst){
  let klaar=false,wacht="",kop=0;
  regels.forEach((l,k)=>{if(!b.winkel&&k<14)for(const[id,re]of WINKELS)if(re.test(l)){b.winkel=id;b.naam=NAMEN[id];break}});
  if(!b.winkel){const alles=regels.join(" ");for(const[id,re]of WINKELS)if(re.test(alles)){b.winkel=id;b.naam=NAMEN[id];break}}
- for(const l of regels){const m=l.match(/(?<!\d)(\d{1,2})\s?[-\/.]\s?(\d{1,2})\s?[-\/.]\s?(20\d{2}|\d{2})(?!\d)/);if(m&&+m[1]>0&&+m[1]<32&&+m[2]>0&&+m[2]<13){const j=m[3].length==2?"20"+m[3]:m[3];if(j>="2024"&&j<="2099"){b.datum=`${j}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;break}}}
- for(const l of regels){const am=bedragen(l),laag=l.toLowerCase().replace(/(?<=[a-z])0|0(?=[a-z])/g,"o").replace(/(?<=[a-z])1|1(?=[a-z])/g,"l");
+ for(const l of regels){const m=l.match(/(?:^|\D)(\d{1,2})\s?[-\/.]\s?(\d{1,2})\s?[-\/.]\s?(20\d{2}|\d{2})(?!\d)/);if(m&&+m[1]>0&&+m[1]<32&&+m[2]>0&&+m[2]<13){const j=m[3].length==2?"20"+m[3]:m[3];if(j>="2024"&&j<="2099"){b.datum=`${j}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;break}}}
+ for(const l of regels){const am=bedragen(l),laag=l.toLowerCase().replace(/([a-z])0/g,"$1o").replace(/0(?=[a-z])/g,"o").replace(/([a-z])1/g,"$1l").replace(/1(?=[a-z])/g,"l");
   const tot=/\bt[o0]t[a4]{1,2}[l1i|]?\b|\btotaal|te\s?betalen|\btotal\b/.test(laag),sub=/sub\s?-?t|subt/.test(laag);
   if(/pinnen|pin\s?betaling|betaald|bankpas|maestro|v\s?pay|visa|mastercard|debit|contant|\bpin\b/.test(laag)){if(am.length&&am.at(-1).v>0&&!b.betaald)b.betaald=am.at(-1).v;if(b.regels.length&&am.length)klaar=true;continue}
   if(sub)continue;

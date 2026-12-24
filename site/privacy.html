@@ -2,19 +2,21 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+<link rel="canonical" href="https://spaarmand.nl/privacy.html">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacyverklaring – Spaarmand</title>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <style>
 :root{color-scheme:light dark}
-body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:light-dark(#16243a,#eef3fa);background:light-dark(#fff,#0e1624)}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#16243a;background:#fff}
 header{background:#1f5fbf;color:#fff;padding:1.2rem 0}
 .w{max-width:720px;margin:0 auto;padding:0 1.2rem}
 header a{color:#fff;text-decoration:none;font-weight:800;font-size:1.3rem;display:flex;align-items:center;gap:.5rem}
 h1{font-size:1.9rem;line-height:1.15;margin:1.6rem 0 .4rem}
 h2{font-size:1.25rem;margin:1.8rem 0 .3rem}
 a{color:#1f5fbf}
-.mut{color:light-dark(#4f5d72,#a9b6c8)}
+.mut{color:#4f5d72}
+@media (prefers-color-scheme:dark){body{color:#eef3fa;background:#0e1624}.mut{color:#a9b6c8}}
 </style>
 </head>
 <body>
@@ -39,6 +41,8 @@ a{color:#1f5fbf}
 <li><b>"Klopt deze prijs niet?":</b> als je dit meldt, tellen we de winkel, het product, de prijs en je zoekwoord. We weten niet wie het heeft gemeld.</li>
 <li><b>Voorlezen:</b> dit doet je telefoon zelf. Bij sommige telefoons en browsers gaat de tekst daarvoor naar de maker, zoals Google of Microsoft.</li>
 <li><b>Je locatie:</b> alleen als je zelf op "Gebruik mijn locatie" tikt en toestemming geeft. Die blijft in je browser.</li>
+<li><b>Foto's van producten in de app:</b> die komen rechtstreeks van de websites van de winkels. Je telefoon haalt ze daar op. Zo'n winkel kan dan je IP-adres zien, net als bij elk plaatje op internet, maar niet dat je Spaarmand gebruikt of wat er op je lijstje staat.</li>
+<li><b>Zonder internet:</b> je telefoon bewaart de app en de laatste prijzen, zodat Spaarmand ook werkt als je in de winkel geen bereik hebt. Wis je de gegevens van je browser, dan is dat ook weg.</li>
 <li><b>Barcode scannen:</b> je telefoon leest de streepjescode zelf. Er wordt geen beeld van je camera verstuurd of bewaard. Kennen wij de barcode niet, dan zoeken we het nummer op bij Open Food Facts. Alleen het barcodenummer wordt verstuurd. We tellen welke barcodes we nog niet kennen en welk product iemand er dan bij kiest. We weten niet wie dat was.</li>
 <li><b>Foto van een product:</b> dit gebeurt alleen als je zelf op “Maak een foto” tikt, en we vragen het de eerste keer. Je foto gaat dan naar een slimme computer (AI) van Cloudflare, het bedrijf dat ook onze website levert. Die zegt welk product het is. Je foto wordt daar niet bewaard en niet gebruikt om de AI slimmer te maken. Je naam en je lijstje gaan niet mee. De computer kan buiten Europa staan. Zet geen mensen op de foto. Wil je dit niet? Kies dan “Liever niet versturen”. Je telefoon leest dan zelf de tekst op de verpakking en de foto blijft op je telefoon. We tellen alleen of het herkennen lukte.</li>
 </ul>
@@ -76,7 +80,7 @@ a{color:#1f5fbf}
 
 <h2>Prijzen</h2>
 <p>De prijzen in Spaarmand komen uit de webshops en aanbiedingenpagina's van de supermarkten. In de winkel kan het anders zijn. Kijk bij twijfel altijd op het schap of op je bon.</p>
-<p>Bron van de prijzen: de websites van de winkels zelf. Voor Albert Heijn en een deel van Lidl gebruiken we ook <a href="https://www.checkjebon.nl/">Checkjebon.nl</a> (open data). <span id="stat"></span></p>
+<p>Bron van de prijzen: de websites van de winkels zelf. Voor Albert Heijn en een deel van Lidl gebruiken we ook <a href="https://www.checkjebon.nl/">Checkjebon.nl</a> (open data). Weten we de prijs van een merkproduct bij Albert Heijn niet precies, dan nemen we de prijs van hetzelfde product bij Jumbo of Plus. Er staat dan "ongeveer" bij. <span id="stat"></span></p>
 <script>
 fetch("status.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{if(!d.date)return;const t=new Date(d.date+"T12:00:00");
 document.getElementById("stat").textContent="Laatst bijgewerkt: "+t.toLocaleDateString("nl-NL",{day:"numeric",month:"long",year:"numeric"})+".";}).catch(()=>{});

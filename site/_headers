@@ -1,0 +1,26 @@
+# Regels die Cloudflare Pages bij elk bestand meestuurt.
+# Alleen onze eigen site en deze adressen mogen iets doen: accounts (Supabase), postcodes (PDOK), onbekende streepjescodes
+# (Open Food Facts) en de statistieken zonder cookies (Umami en Cloudflare). Foto's van producten komen van de winkels zelf.
+# 'unsafe-eval' is nodig voor de scanner op iPhones met iOS 15 of ouder.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: https://cloud.umami.is https://static.cloudflareinsights.com; connect-src 'self' blob: data: https://*.umami.is https://cloudflareinsights.com https://uvucjpvsrgwmxnhprivc.supabase.co wss://uvucjpvsrgwmxnhprivc.supabase.co https://api.pdok.nl https://world.openfoodfacts.org; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://uvucjpvsrgwmxnhprivc.supabase.co; frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), geolocation=(self), microphone=(), payment=(), usb=(), bluetooth=(), serial=(), midi=(), display-capture=()
+  Strict-Transport-Security: max-age=31536000
+
+/letters/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/bon/*
+  Cache-Control: public, max-age=2592000
+
+/foto/*
+  Cache-Control: public, max-age=2592000
+
+/lib/*
+  Cache-Control: public, max-age=2592000
+
+/sw.js
+  Cache-Control: no-cache

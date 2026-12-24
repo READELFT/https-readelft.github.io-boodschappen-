@@ -12,6 +12,7 @@ De tussenstand staat in prijswacht.json en oud.json op de site, zodat de volgend
 """
 import json
 import os
+import re
 import zlib
 from datetime import date
 
@@ -207,3 +208,34 @@ def afdelingen(rows, code):
         r.append("e" if c == "E" and code.get(id(r)) else c)   # kleine e = eten, soort onbekend
     log(f"afdelingen: {zeker} van de winkel, {geschat} geschat, {len(rows) - zeker - geschat} onbekend")
     return zeker, geschat
+
+
+AH_EIGEN = re.compile(r"^(?:ah|albert heijn|de zaanse hoeve|perla|streeckgenoten|care|etos|brouwers|delicata)\b", re.I)
+
+
+def ah_schatten(stores, rows):
+    """Van de meeste producten van Albert Heijn kennen we alleen een oude prijs: de winkel weert automatische bezoekers en de open
+    data staat stil. Verkopen Jumbo of Plus precies hetzelfde merkproduct (zelfde groep), dan is hun gewone prijs van vandaag een veel
+    betere schatting. Zo'n prijs krijgt het merkje 3: ongeveer.
+
+    Nagemeten op 24 december 2026 met 149 producten waarvan we de echte schapprijs van Albert Heijn kennen: de laagste van Jumbo en Plus
+    was bij 90% precies goed en zat bij 96% minder dan 5% ernaast. Van de oude prijzen klopte nog maar 20%."""
+    nr = {s["id"]: i for i, s in enumerate(stores)}
+    bron, ah, n = {nr.get("jumbo"), nr.get("plus")} - {None}, nr.get("ah"), 0
+    if ah is None or not bron:
+        return 0
+    prijs = {}
+    for r in rows:
+        if r[0] in bron and len(r) > 15 and r[15] and not r[13]:
+            prijs[r[15]] = min(r[2], prijs.get(r[15], r[2]))
+    for r in rows:
+        if r[0] != ah or len(r) < 16 or r[13] != 2 or r[15] not in prijs or AH_EIGEN.match(r[1]):
+            continue
+        nieuw = prijs[r[15]]
+        if not 0.75 <= nieuw / r[2] <= 1.6:   # dan is het waarschijnlijk een ander pak
+            continue
+        if r[6]:
+            r[6] = round(r[6] * nieuw / r[2], 2)
+        r[2], r[13] = nieuw, 3
+        n += 1
+    return n

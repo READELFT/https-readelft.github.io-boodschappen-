@@ -408,7 +408,7 @@ def vasthouden(stores, rows, afd, status, vandaag=None):
         dagen = (vandaag - date.fromisoformat(d)).days
         if nu >= 0.6 * s["c"] or dagen > 7:
             continue
-        oud = [r for f in s.get("f") or [] for r in previous(f) or []]
+        oud = fotos_terug([r for f in s.get("f") or [] for r in previous(f) or []], w)
         if len(oud) <= nu:
             continue
         if si is None:
@@ -540,6 +540,38 @@ def schrijf_codes(stores, rijen, folder):
 
 
 PART_MAX = 20 * 1048576    # zo groot mag één bestand worden; Cloudflare weigert boven 25 MiB
+FOTO_BAK = 512             # zoveel foto-adressen staan er in één klein bestand
+
+
+def schrijf_fotos(rijen, folder, name):
+    """De adressen van de foto's zijn een derde van alles wat een telefoon moet ophalen, terwijl je er maar een paar ziet.
+    Daarom staan ze apart, per 512 bij elkaar, en staat in de rij alleen nog het nummer. Het eerste veld van zo'n bestand is het
+    begin dat alle adressen gemeen hebben. Geeft het aantal bestanden."""
+    fotos = []
+    for r in rijen:
+        if len(r) > 11 and r[11]:
+            fotos.append(r[11])
+            r[11] = len(fotos)
+    if fotos:
+        os.makedirs(os.path.join(folder, "foto"), exist_ok=True)
+    for k in range(0, len(fotos), FOTO_BAK):
+        deel = fotos[k:k + FOTO_BAK]
+        begin = os.path.commonprefix(deel)
+        with open(os.path.join(folder, "foto", f"{name}-{k // FOTO_BAK}.json"), "w", encoding="utf-8") as f:
+            json.dump([begin] + [x[len(begin):] for x in deel], f, ensure_ascii=False, separators=(",", ":"))
+    return -(-len(fotos) // FOTO_BAK)
+
+
+def fotos_terug(rijen, sid):
+    """De nummers uit schrijf_fotos weer omzetten naar adressen (voor producten van de vorige keer)."""
+    name, bak = re.sub(r"[^a-z0-9]+", "-", sid.lower()), {}
+    for r in rijen:
+        if len(r) > 11 and isinstance(r[11], int):
+            k, n = divmod(r[11] - 1, FOTO_BAK)
+            if k not in bak:
+                bak[k] = previous(f"prijzen/foto/{name}-{k}.json") or []
+            r[11] = bak[k][0] + bak[k][n + 1] if len(bak[k]) > n + 1 else ""
+    return rijen
 
 
 def write_split(stores, rows, today, out=None, part_max=PART_MAX, datum=None):
@@ -557,10 +589,13 @@ def write_split(stores, rows, today, out=None, part_max=PART_MAX, datum=None):
         log(f"codes voor de scanner: fout {type(e).__name__}: {e}")
         codes = 0
     for r in rijen:
-        per.setdefault(r[0], []).append(json.dumps([0] + r[1:], ensure_ascii=False, separators=(",", ":")))
+        per.setdefault(r[0], []).append(r)
     index = []
     for si, st in enumerate(stores):
-        lines, parts, cur, size = per.get(si, []), [], [], 0
+        name = re.sub(r"[^a-z0-9]+", "-", st["id"].lower())
+        baks = schrijf_fotos(per.get(si, []), folder, name)
+        lines = [json.dumps([0] + r[1:], ensure_ascii=False, separators=(",", ":")) for r in per.get(si, [])]
+        parts, cur, size = [], [], 0
         for x in lines:
             n = len(x.encode()) + 2
             if cur and size + n > part_max:
@@ -570,7 +605,6 @@ def write_split(stores, rows, today, out=None, part_max=PART_MAX, datum=None):
             size += n
         if cur:
             parts.append(cur)
-        name = re.sub(r"[^a-z0-9]+", "-", st["id"].lower())
         files, total = [], 0
         for k, part in enumerate(parts, 1):
             f = f"prijzen/{name}-{k}.json"
@@ -579,7 +613,7 @@ def write_split(stores, rows, today, out=None, part_max=PART_MAX, datum=None):
                 fh.write(data)
             files.append(f)
             total += len(data)
-        index.append({"id": st["id"], "n": st["n"], "u": st.get("u") or "", "c": len(lines), "b": total, "f": files})
+        index.append({"id": st["id"], "n": st["n"], "u": st.get("u") or "", "c": len(lines), "b": total, "f": files, "fo": baks})
         d = (datum or {}).get(st["id"])   # van wanneer zijn de gewone prijzen?
         if d and d != today:
             index[-1]["d"] = d
@@ -743,6 +777,11 @@ def main(argv):
     except Exception as e:   # dan zoekt de app op woorden, zoals vroeger
         status["zelfde product"] = f"fout: {type(e).__name__}: {e}"
     log(f"zelfde product: {status['zelfde product']}")
+    try:
+        n = kwaliteit.ah_schatten(stores, rows)
+        status["prijzen ah geschat"] = f"{n} merkproducten hebben nu de prijs van hetzelfde product bij Jumbo of Plus (ongeveer)"
+    except (ValueError, KeyError, TypeError, IndexError, ZeroDivisionError) as e:
+        status["prijzen ah geschat"] = f"fout: {type(e).__name__}: {e}"
     try:
         status["winkels"] = locations.update(OUT)
     except Exception as e:

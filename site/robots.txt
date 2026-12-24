@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /prijzen/
+Disallow: /historie/
+Disallow: /catalogus/
+
+Sitemap: https://spaarmand.nl/sitemap.xml
