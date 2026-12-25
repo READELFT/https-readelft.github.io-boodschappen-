@@ -38,7 +38,7 @@ a{color:#1f5fbf}
 <li><b>Bon scannen:</b> je telefoon leest de bon zelf. De foto en de tekst van de bon worden niet naar ons gestuurd en niet bewaard. We tellen alleen dat er een bon is gescand, bij welke winkel, hoeveel regels erop stonden en of het lukte.</li>
 <li><b>Prijzen van je bon delen:</b> dit gebeurt alleen als je op "Ja, deel de prijzen" tikt. We vragen het elke keer opnieuw, en je ziet eerst welke prijzen het zijn. Dan sturen we de winkel, de dag, het product en de prijs. Niet je naam, je account, de foto, de tijd of je totaalbedrag. Elke prijs staat los in onze database (bij Supabase), zodat niemand kan zien wat er samen op één bon stond. Om te weten of twee verschillende mensen dezelfde prijs zagen, maken we van je IP-adres een code die voor elk product anders is. Het IP-adres zelf bewaren we niet. Na ongeveer 8 dagen gooien we alles weg. Omdat we niet weten welke prijs van wie is, kunnen we een gedeelde prijs daarna niet meer voor je opzoeken of weghalen.</li>
 <li><b>Budget en uitgaven:</b> je budget en je bedragen blijven op je eigen telefoon. Prijzen die de app van een bon overneemt, zijn eigen prijzen. Heb je een account, dan worden eigen prijzen daar ook bewaard.</li>
-<li><b>Budgetboekje voor begeleiders:</b> bonnen, bedragen en afspraken die een begeleider hier invoert, staan alleen in de browser van dat toestel, versleuteld met een code die alleen de begeleider kent. De begeleider kan zelf een versleuteld bestand maken voor een collega. Ze gaan niet naar ons en niet mee met een account. De foto van een bon wordt niet bewaard. Bonnen ouder dan acht weken worden gewist zodra het budgetboekje weer wordt geopend. De organisatie van de begeleider is zelf verantwoordelijk voor wat er wordt ingevoerd.</li>
+<li><b>Budgetboekje voor begeleiders:</b> de begeleider kiest zelf waar bonnen, bedragen en afspraken staan. <b>Zonder account</b> blijven ze op het toestel, versleuteld met een eigen code, en krijgen wij niets. <b>Met een account</b> bewaren we ze versleuteld in onze database, zodat de begeleider er op elk toestel bij kan en een nieuw wachtwoord kan kiezen. De beheerder van Spaarmand kan er dan technisch gezien bij, maar kijkt er niet in. Er horen geen namen van bewoners in. De foto van een bon wordt niet bewaard. Bonnen ouder dan acht weken worden gewist zodra het boekje weer wordt geopend. Een boekje in een account dat een half jaar niet is gebruikt, gooien we weg. De organisatie van de begeleider is zelf verantwoordelijk voor wat er wordt ingevoerd.</li>
 <li><b>Lijstje delen:</b> het lijstje zit in de link zelf. Wij krijgen het niet te zien. Je weekgeld en je buurt staan niet in de link. Iedereen die de link heeft, kan het lijstje lezen. Kies je "Stuur via WhatsApp", dan geef je het lijstje aan WhatsApp en gelden hun regels.</li>
 <li><b>"Klopt deze prijs niet?":</b> als je dit meldt, tellen we de winkel, het product, de prijs en je zoekwoord. We weten niet wie het heeft gemeld.</li>
 <li><b>Voorlezen:</b> dit doet je telefoon zelf. Bij sommige telefoons en browsers gaat de tekst daarvoor naar de maker, zoals Google of Microsoft.</li>
@@ -57,7 +57,8 @@ a{color:#1f5fbf}
 <ul>
 <li>je <b>voornaam</b> en <b>e-mailadres</b>, om je account te kunnen maken en je mail te sturen (zoals de welkomstmail en een link als je je wachtwoord vergeten bent);</li>
 <li>je <b>wachtwoord</b>, alleen versleuteld: niemand kan het lezen, ook wij niet;</li>
-<li>je <b>boodschappenlijstje</b> en de <b>prijzen die je zelf invult</b>, zodat je die op al je apparaten ziet.</li>
+<li>je <b>boodschappenlijstje</b> en de <b>prijzen die je zelf invult</b>, zodat je die op al je apparaten ziet;</li>
+<li>je <b>Budgetboekje</b>, alleen als je begeleider bent en ervoor kiest om het in je account te bewaren.</li>
 </ul>
 <p>We gebruiken deze gegevens alleen voor Spaarmand. We sturen je geen reclame zonder dat je daar eerst zelf om vraagt.</p>
 
@@ -75,7 +76,7 @@ a{color:#1f5fbf}
 <p>Deze bedrijven verwerken gegevens alleen in opdracht van Spaarmand.</p>
 
 <h2>Hoe lang bewaren we je gegevens?</h2>
-<p>Zolang je een account hebt. Verwijder je je account (in de app: tik op het poppetje bovenin → <b>Account verwijderen</b>), dan worden je naam, e-mailadres, lijstje en eigen prijzen direct gewist.</p>
+<p>Zolang je een account hebt. Verwijder je je account (in de app: tik op het poppetje bovenin → <b>Account verwijderen</b>), dan worden je naam, e-mailadres, lijstje, eigen prijzen en Budgetboekje direct gewist.</p>
 
 <h2>Jouw rechten</h2>
 <p>Je mag altijd vragen welke gegevens we van je hebben, ze laten aanpassen of laten verwijderen. Stuur daarvoor een mail naar <a href="mailto:info@spaarmand.nl">info@spaarmand.nl</a>. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens.</p>
