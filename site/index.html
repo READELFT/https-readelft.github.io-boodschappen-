@@ -1111,13 +1111,21 @@ let W8=null,w8busy=false;
 const rad=x=>x*Math.PI/180;
 const km=(a,b,c,d)=>{const R=6371,x=Math.sin(rad(c-a)/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(rad(d-b)/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 const fkm=d=>d<1?Math.round(d*1000/50)*50+" m":(d<10?d.toFixed(1).replace(".",","):Math.round(d))+" km";
+// Winkels uit de buurt vullen zelf hun prijzen in. We halen de hele (korte) lijst op en kijken hier wat dichtbij is: waar iemand woont, gaat dus niet mee.
+let BB=null,bbB=null;
+const buMaat=(p,z)=>{const m=String(z).toLowerCase().replace(",",".").match(/^(?:(\d+)\s*x\s*)?(\d+(?:\.\d+)?)\s*(kg|kilo|g|gr|gram|l|liter|ml|cl)$/);if(!m)return[0,""];const e=m[3],q=(+m[1]||1)*m[2]*(e[0]=="k"||e[0]=="l"?1:e=="cl"?.01:.001);return q>0?[Math.round(p/q*100)/100,e[0]=="k"||e[0]=="g"?"kg":"l"]:[0,""]};
+async function buurtErbij(){if(!D||!D.files||!st.loc)return;if(!BB){bbB=bbB||fetch("api/buurt").then(r=>r.ok?r.json():null).catch(()=>null).then(x=>{if(Array.isArray(x))BB=x;bbB=null});await bbB}if(!BB||!D)return;let n=0;
+ for(const b of BB){const id="w:"+b.i,d=km(st.loc.lat,st.loc.lon,b.la,b.lo);if(d>25||!Array.isArray(b.p)||stores.some(s=>s.id==id))continue;
+  stores.push({id,n:b.n,u:"",b});COL[id]="#127a3f";n++;if(d>st.rad&&!st.off.includes(id))st.off.push(id);
+  addRows(b.p.map(([naam,p,z,a,ac,tot])=>[0,naam,+p,z||"",norm(naam+" "+z).replace(/ /g,"-"),0,...buMaat(+p,z),ac?"f"+(+ac).toFixed(2):"",ac?"Nu "+fm(+ac):"",ac?"t/m "+new Date(tot+"T12:00").toLocaleDateString("nl-NL",{day:"numeric",month:"short"}).replace(".",""):"","","","",a||""]),stores.length-1)}
+ if(n){await rustig();renderAll()}}
 async function loadW8(){if(W8||w8busy)return W8;w8busy=true;try{const r=await fetch("winkels.json");if(r.ok)W8=await r.json()}catch(e){}w8busy=false;return W8}
-function nearest(){if(!st.loc||!W8)return null;const best={};for(const w of W8.w){const d=km(st.loc.lat,st.loc.lon,w[1],w[2]);if(!best[w[0]]||d<best[w[0]].d)best[w[0]]={d,w}}return best}
+function nearest(){if(!st.loc||!W8)return null;const best={};for(const w of W8.w){const d=km(st.loc.lat,st.loc.lon,w[1],w[2]);if(!best[w[0]]||d<best[w[0]].d)best[w[0]]={d,w}}for(const s of stores)if(s.b)best[s.id]={d:km(st.loc.lat,st.loc.lon,s.b.la,s.b.lo),w:[s.id,s.b.la,s.b.lo,"",s.b.a]};return best}
 function nearMsg(h){$("near").innerHTML=h;const m=$("mwm");if(m)m.innerHTML=h}
 function applyNear(){const nb=nearest();if(!nb)return;st.off=stores.filter(s=>!(nb[s.id]&&nb[s.id].d<=st.rad)).map(s=>s.id);save()}
-async function setLoc(loc){ev("buurt-ingesteld",{straal:st.rad||5});st.loc=loc;st.rad=st.rad||5;await loadW8();if(!W8){nearMsg('<p class="mut">De lijst met filialen is er nog niet. Die komt bij de volgende run van de scraper.</p>');release();save();renderAll();return}await idxReady;
+async function setLoc(loc){ev("buurt-ingesteld",{straal:st.rad||5});st.loc=loc;st.rad=st.rad||5;await loadW8();if(!W8){nearMsg('<p class="mut">De lijst met filialen is er nog niet. Die komt bij de volgende run van de scraper.</p>');release();save();renderAll();return}await idxReady;await Promise.race([buurtErbij(),new Promise(k=>setTimeout(k,2500))]);
  // Weinig winkels dichtbij (dorp)? Dan zoeken we vanzelf wat verder.
- const nb=nearest(),cnt=()=>stores.filter(s=>!["gall","amazing","action"].includes(s.id)&&nb[s.id]&&nb[s.id].d<=st.rad).length;
+ const nb=nearest(),cnt=()=>stores.filter(s=>!["gall","amazing","action"].includes(s.id)&&!s.b&&nb[s.id]&&nb[s.id].d<=st.rad).length;
  while(cnt()<3&&st.rad<25)st.rad++;
  if(cnt())applyNear();release();save();renderAll()}
 async function findPlace(q){q=q.trim();if(!q)return;nearMsg('<p class="mut">Zoeken…</p>');
@@ -1648,6 +1656,7 @@ function openBk(){bkC=0;bkB=null;bkPlak="";toonBk()}
 const bkKop=(t,terug)=>`<h3 id="sht">${terug?`<button class="link" type="button" data-bk="${terug}" aria-label="Terug" style="font-size:1.4rem;text-decoration:none">←</button> `:""}${t}</h3>`,bkUit=h=>{sheet={type:"bk"};$("sh").innerHTML=`<div data-nt lang="nl">${h}</div>`;$("sh").scrollTop=0;$("ov").classList.add("on");bkWakker()};
 // Eén formulier voor alles met een code: maken, openen, wijzigen, bestand maken (uit) en bestand openen (in)
 const BKCODE={nieuw:["Kies eerst een code","Met deze code gaat het Budgetboekje op slot. Zonder de code kan niemand erin, ook wij niet. <b>Ben je de code kwijt, dan ben je de gegevens kwijt.</b>","Op slot zetten",1],open:["Budgetboekje","Vul je code in.","Openen",0],wijzig:["Nieuwe code","Kies een nieuwe code voor dit toestel.","Code wijzigen",1],mee:["Gegevens van dit toestel","Vul de code in waarmee het boekje op dit toestel op slot staat. We zetten alles in je account en halen het van dit toestel.","In mijn account zetten",0],uit:["Kies een code voor het bestand","Je collega heeft deze code nodig om het te openen. Geef de code zelf door, niet in hetzelfde bericht als het bestand.","Bestand maken",1],in:["Bestand openen","Vul de code in die je collega bij dit bestand heeft gekozen.","Toevoegen",0]};
+const mwnTerug=()=>{try{const t=+localStorage.getItem("mwna");localStorage.removeItem("mwna");if(Date.now()-t<864e5){setTimeout(()=>{location.href="mijn-winkel"},1200);return true}}catch(e){}return false};
 const bkLogin=mail=>bkUit(`${bkKop("Inloggen voor hulpverleners")}<p class="mut" style="margin:0 0 .6rem">Houd samen met een bewoner bij waar het eigen budget heen gaat, in het Budgetboekje. Log in met je Spaarmand-account.</p><form id="bkl"><label for="bkm1">E-mailadres</label><input id="bkm1" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" value="${E(mail||user?.email||"")}"><label for="bkm2">Wachtwoord</label><input id="bkm2" type="password" autocomplete="current-password"><p id="bke" role="alert" style="color:var(--acc);font-weight:700"></p><div class="shb"><button class="btn" type="submit">Inloggen</button><button class="btn line" type="button" id="ecan">Sluiten</button></div></form>
  <div style="display:grid;justify-items:start;margin-top:.8rem"><button class="link" type="button" data-bk="vergeten" style="min-height:2.8rem">Wachtwoord vergeten?</button><button class="link" type="button" data-bk="account" style="min-height:2.8rem">Nog geen account? Maak er een</button>${bkRuw()?.v==2?'<button class="link" type="button" data-bk="zonder" style="min-height:2.8rem">Openen met de oude code van dit toestel</button>':""}</div>
  <p class="mut" style="margin:.8rem 0 0;font-size:.92rem">Je boekje staat dan versleuteld in je account, in een datacenter in Duitsland. Zo kun je er op elk toestel bij. De beheerder van Spaarmand kan er technisch gezien ook bij. Gebruik daarom nooit echte namen en overleg eerst met je organisatie.</p>`);
@@ -2903,7 +2912,7 @@ async function authChanged(ev,ses){const was=user;user=ses?.user||null;$("acct")
  if(ev=="PASSWORD_RECOVERY"){openAccount("nieuw");return}
  if(user&&!was){try{const{data}=await sb.from("profiles").select("naam,plan").eq("id",user.id).maybeSingle();prof=data||{naam:user.user_metadata?.naam||"",plan:"gratis"}}catch(e){prof={naam:"",plan:"gratis"}}
   await pullList();
-  if(/type=signup|type=email/.test(authChanged.hash||"")){toast(`Welkom bij Spaarmand! Je account is bevestigd.`);if(bkTerug())openBk()}}
+  if(/type=signup|type=email/.test(authChanged.hash||"")){toast(`Welkom bij Spaarmand! Je account is bevestigd.`);if(mwnTerug())return;if(bkTerug())openBk()}}
  if(!user){prof=null}
  if(sheet&&sheet.type=="acct"&&sheet.mode!="nieuw")openAccount()}
 // Lijstje en eigen prijzen bewaren in het account
@@ -2964,7 +2973,7 @@ $("sh").addEventListener("click",async e=>{if(!sheet||sheet.type!="acct")return;
   busy(t);const{error}=await sb.auth.resetPasswordForEmail(mail,{redirectTo:location.origin+"/"});if(error)return aErr(authErr(error));
   sheet.msg="Kijk in je mail voor een link om een nieuw wachtwoord te kiezen.";openAccount("verstuurd");return}
  if(t.closest("#anieuw")){const pw=$("apw").value;if(pw.length<8)return aErr("Je wachtwoord moet minstens 8 tekens hebben.");
-  busy(t);const{error}=await sb.auth.updateUser({password:pw});if(error)return aErr(authErr(error));closeSheet();toast("Je nieuwe wachtwoord is opgeslagen.");if(bkTerug())openBk();return}
+  busy(t);const{error}=await sb.auth.updateUser({password:pw});if(error)return aErr(authErr(error));closeSheet();toast("Je nieuwe wachtwoord is opgeslagen.");if(mwnTerug())return;if(bkTerug())openBk();return}
  if(t.closest("#auit")){if(bkAcc){await bkRij;bkOpSlot()}await pushList();await sb.auth.signOut();user=null;prof=null;$("acct").classList.remove("in");closeSheet();toast("Je bent uitgelogd.");return}
  if(t.closest("#adel")){$("adelw").innerHTML=`<p style="margin:.8rem 0 .4rem">Weet je het zeker? Je account en je bewaarde lijstje worden voorgoed verwijderd.</p><button class="btn" type="button" id="adelja" style="background:var(--acc);color:var(--onacc)">Ja, verwijder mijn account</button>`;return}
  if(t.closest("#adelja")){busy(t);const{error}=await sb.rpc("verwijder_mijn_account");if(error){$("adelw").innerHTML=`<p class="aerr">Er ging iets mis. Probeer het later nog eens.</p>`;return}
@@ -3040,7 +3049,7 @@ async function load(){const leeg={rows:[],byLink:new Map(),byEan:new Map(),nL:0,
   try{hold=false;const x=await (await fetch("prices.json")).json();setStores(x.stores);D={...leeg,date:x.date,files:null};
    const m=x.stores.map(s=>stores.findIndex(y=>y.id==s.id));for(const r of x.rows)r[0]=m[r[0]];addRows(x.rows)}
   catch(e){$("load").textContent="De prijzen konden niet laden. Herlaad de pagina.";return}}
- idxOk();loadText();renderAll()}
+ idxOk();loadText();renderAll();buurtErbij()}
 
 // ---- Makkelijke modus: Mijn week en winkelstand ----
 // mw.s = scherm: buurt, geld, lijst, week, ruil, winkel, niet, klaar. De stand in de winkel (st.shop) blijft bewaard.
