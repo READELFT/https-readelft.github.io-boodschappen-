@@ -1112,12 +1112,14 @@ const rad=x=>x*Math.PI/180;
 const km=(a,b,c,d)=>{const R=6371,x=Math.sin(rad(c-a)/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(rad(d-b)/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 const fkm=d=>d<1?Math.round(d*1000/50)*50+" m":(d<10?d.toFixed(1).replace(".",","):Math.round(d))+" km";
 // Winkels uit de buurt vullen zelf hun prijzen in. We halen de hele (korte) lijst op en kijken hier wat dichtbij is: waar iemand woont, gaat dus niet mee.
-let BB=null,bbB=null;
+let BB=null,bbB=null;const BUM={ui:"uien",tomaat:"tomaten",appel:"appels",banaan:"bananen",aardappel:"aardappelen",wortel:"wortels",ei:"eieren",sinaasappel:"sinaasappels",peer:"peren",citroen:"citroenen",mandarijn:"mandarijnen",druif:"druiven",dadel:"dadels",olijf:"olijven",champignon:"champignons",boon:"bonen"};
 const buMaat=(p,z)=>{const m=String(z).toLowerCase().replace(",",".").match(/^(?:(\d+)\s*x\s*)?(\d+(?:\.\d+)?)\s*(kg|kilo|g|gr|gram|l|liter|ml|cl)$/);if(!m)return[0,""];const e=m[3],q=(+m[1]||1)*m[2]*(e[0]=="k"||e[0]=="l"?1:e=="cl"?.01:.001);return q>0?[Math.round(p/q*100)/100,e[0]=="k"||e[0]=="g"?"kg":"l"]:[0,""]};
 async function buurtErbij(){if(!D||!D.files||!st.loc)return;if(!BB){bbB=bbB||fetch("api/buurt").then(r=>r.ok?r.json():null).catch(()=>null).then(x=>{if(Array.isArray(x))BB=x;bbB=null});await bbB}if(!BB||!D)return;let n=0;
  for(const b of BB){const id="w:"+b.i,d=km(st.loc.lat,st.loc.lon,b.la,b.lo);if(d>25||!Array.isArray(b.p)||stores.some(s=>s.id==id))continue;
   stores.push({id,n:b.n,u:"",b});COL[id]="#127a3f";n++;if(d>st.rad&&!st.off.includes(id))st.off.push(id);
-  addRows(b.p.map(([naam,p,z,a,ac,tot])=>[0,naam,+p,z||"",norm(naam+" "+z).replace(/ /g,"-"),0,...buMaat(+p,z),ac?"f"+(+ac).toFixed(2):"",ac?"Nu "+fm(+ac):"",ac?"t/m "+new Date(tot+"T12:00").toLocaleDateString("nl-NL",{day:"numeric",month:"short"}).replace(".",""):"","","","",a||""]),stores.length-1)}
+  const van=D.rows.length;addRows(b.p.map(([naam,p,z,a,ac,tot,ean])=>[0,naam,+p,z||"",norm(naam+" "+z).replace(/ /g,"-"),0,...buMaat(+p,z),ac?"f"+(+ac).toFixed(2):"",ac?"Nu "+fm(+ac):"",ac?"t/m "+new Date(tot+"T12:00").toLocaleDateString("nl-NL",{day:"numeric",month:"short"}).replace(".",""):"","",ean||"","",a||""]),stores.length-1);
+  // Een naam als "Kuru fasulye" vind je ook met het Nederlandse woord ("witte bonen")
+  const nl=new Map(b.p.map(x=>[norm(x[0]+" "+x[2]).replace(/ /g,"-"),norm(x[7]||"").split(" ").map(w=>w+(BUM[w]?" "+BUM[w]:"")).join(" ").trim()]));for(let i=van;i<D.rows.length;i++){const w=nl.get(D.rows[i][4]);if(w)T[i]=" "+w+T[i]}}
  if(n){await rustig();renderAll()}}
 async function loadW8(){if(W8||w8busy)return W8;w8busy=true;try{const r=await fetch("winkels.json");if(r.ok)W8=await r.json()}catch(e){}w8busy=false;return W8}
 function nearest(){if(!st.loc||!W8)return null;const best={};for(const w of W8.w){const d=km(st.loc.lat,st.loc.lon,w[1],w[2]);if(!best[w[0]]||d<best[w[0]].d)best[w[0]]={d,w}}for(const s of stores)if(s.b)best[s.id]={d:km(st.loc.lat,st.loc.lon,s.b.la,s.b.lo),w:[s.id,s.b.la,s.b.lo,"",s.b.a]};return best}
