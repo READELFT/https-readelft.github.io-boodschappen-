@@ -16,7 +16,7 @@ barcode = the 8 to 14 digit barcode if printed. Otherwise empty.
 dutch = the plain Dutch word people would type to find this product, one to three words, such as: witte bonen, rode linzen, yoghurt, zonnebloemolie. Use the plural for loose fruit and vegetables: uien, tomaten, bananen. Empty if you do not know what it is.
 Skip totals, VAT, discounts, payments, dates, shop names and headings. If there are no products with prices, write only: GEEN`;
 
-const WOORD = l => `These are product names from a small food shop in the Netherlands, often Turkish, Arabic, Polish or shortened. For each one, give the plain Dutch word people would type to find it, one to three words, such as: witte bonen, rode linzen, yoghurt, zonnebloemolie. Use the plural for loose fruit and vegetables: uien, tomaten, bananen. Write one line per product as number|word and nothing else. Leave the word empty if you do not know what it is.
+const WOORD = l => `These are product names from a small food shop in the Netherlands, often Turkish, Arabic, Polish or shortened. For each one, give the plain Dutch word people would type to find it, one to three words, such as: witte bonen, rode linzen, yoghurt, zonnebloemolie. Use the plural for loose fruit and vegetables: uien, tomaten, bananen. The answer must be Dutch, never Turkish, Polish or English. Write one line per product as number|word and nothing else. Leave the word empty if you do not know what it is.
 ${l.map((x, i) => `${i + 1}|${x}`).join("\n")}`;
 
 const antwoord = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
