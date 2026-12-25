@@ -82,6 +82,9 @@ vergeten:["Wachtwoord vergeten?","Şifrenizi mi unuttunuz?","هل نسيت كل�
 stuur:["Stuur mij een mail","Bana e-posta gönder","أرسل لي بريدًا","Send me an email"],
 terug:["Terug","Geri","رجوع","Back"],
 kijkmail:["Kijk in uw mail en tik op de link. Kom daarna terug naar spaarmand.nl/mijn-winkel. Niets gekregen? Kijk ook bij spam.","E-postanıza bakın ve bağlantıya dokunun. Sonra spaarmand.nl/mijn-winkel sayfasına dönün. Gelmediyse spam klasörüne de bakın.","تحقق من بريدك واضغط على الرابط. ثم عد إلى spaarmand.nl/mijn-winkel. لم يصلك شيء؟ تحقق من البريد المزعج.","Check your email and tap the link. Then come back to spaarmand.nl/mijn-winkel. Nothing received? Check your spam folder."],
+bestaat:["U heeft al een Spaarmand-account met dit e-mailadres. Log in met uw wachtwoord, of kies Wachtwoord vergeten.","Bu e-posta ile zaten bir Spaarmand hesabınız var. Şifrenizle giriş yapın veya Şifrenizi mi unuttunuz seçeneğine dokunun.","لديك حساب Spaarmand بهذا البريد بالفعل. سجّل الدخول بكلمة المرور أو اختر هل نسيت كلمة المرور.","You already have a Spaarmand account with this email. Log in with your password, or choose Forgot your password."],
+opnieuw:["Stuur de mail opnieuw","E-postayı tekrar gönder","أرسل البريد مرة أخرى","Send the email again"],
+verstuurd:["De mail is opnieuw verstuurd.","E-posta tekrar gönderildi.","تم إرسال البريد مرة أخرى.","The email has been sent again."],
 akkoord:["Met een account gaat u akkoord met de <a href=\"privacy\" target=\"_blank\" rel=\"noopener\">privacyverklaring</a>.","Hesap açarak <a href=\"privacy\" target=\"_blank\" rel=\"noopener\">gizlilik bildirimini</a> kabul edersiniz.","بإنشاء حساب فإنك توافق على <a href=\"privacy\" target=\"_blank\" rel=\"noopener\">بيان الخصوصية</a>.","By creating an account you accept the <a href=\"privacy\" target=\"_blank\" rel=\"noopener\">privacy statement</a>."],
 fmail:["Vul een geldig e-mailadres in.","Geçerli bir e-posta adresi girin.","أدخل بريدًا إلكترونيًا صحيحًا.","Enter a valid email address."],
 fww:["Kies een langer of moeilijker wachtwoord.","Daha uzun veya zor bir şifre seçin.","اختر كلمة مرور أطول أو أصعب.","Choose a longer or stronger password."],
@@ -207,7 +210,7 @@ Dadels|500 g|k|Hurma|تمر|4
 Walnoten|500 g|k|Ceviz|جوز|6
 Zwarte thee|500 g|k|Siyah çay|شاي أسود|5`.split("\n").map(x=>{const[n,m,a,tr,ar,r]=x.split("|");return{n,m,a,tr,ar,r:+r}});
 const MATEN=["1 kg","500 g","250 g","1 l","500 ml","per stuk","per bos"];
-let sb=null,user=null,zaak=null,lijst=[],scherm="",open=null,alles=false,q="",hernieuw=false;
+let sb=null,user=null,zaak=null,lijst=[],scherm="",open=null,alles=false,q="",soort="nieuw";
 const eur=p=>"€ "+(+p).toFixed(2).replace(".",","),klein=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").trim();
 const maatT=m=>m=="per stuk"?L("stuk"):m=="per bos"?L("bos"):m;
 const vert=(n)=>{const x=(taal==1||taal==2)&&P.find(p=>p.n.toLowerCase()==n.toLowerCase());return x?(taal==1?x.tr:x.ar):""};
@@ -223,11 +226,11 @@ function teken(s,h){const nieuw=scherm!=s;scherm=s;M.innerHTML=h;if(nieuw){scrol
 function toon(){document.documentElement.lang=TAL[taal];document.documentElement.dir=taal==2?"rtl":"ltr";$("taal").value=TAL[taal];document.title=L("titel")+" – Spaarmand";
  if(scherm=="laden"||!sb)return teken("laden",`${kop(L("titel"))}<p class="mut" role="status">${L("bezig")}</p>`);
  if(!user)return toonIn(["in","nieuw","vergeten","mail"].includes(scherm)?scherm:"start");if(!zaak||scherm=="zaak")return toonZaak();toonLijst()}
-function toonIn(s){const mail=$("e1")?.value||bak("mwm")||"";
+function toonIn(s,melding){const mail=$("e1")?.value.trim()||bak("mwm")||"";
  if(s=="start")return teken("start",`${kop(L("titel"))}<p>${L("uitleg")}</p><button class="btn" data-g="nieuw">${L("nieuw")}</button><button class="btn lijn" data-g="in">${L("in")}</button><div class="box">${L("foto")}</div>`);
- if(s=="mail")return teken("mail",`${kop("✉️")}<p class="box ok">${L("kijkmail")}</p><button class="btn lijn" data-g="in">${L("in")}</button>`);
+ if(s=="mail")return teken("mail",`${kop("✉️")}<p class="box ok">${L("kijkmail")}</p><p dir="ltr"><b>${E(mail)}</b></p><button class="btn" data-g="opnieuw">${L("opnieuw")}</button><button class="btn lijn" data-g="in">${L("in")}</button>`);
  teken(s,`${kop(L(s=="vergeten"?"vergeten":s))}<form id="fin" data-s="${s}" novalidate>${veld("e1","mail","email",'autocomplete="email" autocapitalize="off" spellcheck="false" dir="ltr"')}${s=="vergeten"?"":veld("e2",s=="nieuw"?"ww8":"ww","password",`autocomplete="${s=="nieuw"?"new-password":"current-password"}" dir="ltr"`)}${s=="nieuw"?`<p class="mut">${L("akkoord")}</p>`:""}<p class="fout" id="f" role="alert"></p><button class="btn">${L(s=="nieuw"?"verder":s=="vergeten"?"stuur":"in")}</button></form>
- <p>${s=="in"?`<button class="link" data-g="vergeten">${L("vergeten")}</button><br><button class="link" data-g="nieuw">${L("nieuw")}</button>`:s=="nieuw"?`<button class="link" data-g="in">${L("heb")}</button>`:`<button class="link" data-g="in">${L("terug")}</button>`}</p>`);$("e1").value=mail}
+ <p>${s=="in"?`<button class="link" data-g="vergeten">${L("vergeten")}</button><br><button class="link" data-g="nieuw">${L("nieuw")}</button>`:s=="nieuw"?`<button class="link" data-g="in">${L("heb")}</button>`:`<button class="link" data-g="in">${L("terug")}</button>`}</p>`);$("e1").value=mail;if(melding)$("f").textContent=L(melding)}
 function toonZaak(){const z=zaak||{};teken("zaak",`${kop(L("zaak"))}<form id="fz" novalidate>${veld("z1","znaam","text",`maxlength="40" autocomplete="organization" value="${E(z.naam||"")}"`)}${veld("z2","pc","text",`maxlength="7" autocomplete="postal-code" autocapitalize="characters" dir="ltr" value="${E(z.postcode||"")}"`)}${veld("z3","nr","text",`maxlength="10" dir="ltr" value="${E(z.huisnr||"")}"`)}${veld("z4","tel","tel",`maxlength="20" autocomplete="tel" dir="ltr" value="${E(z.telefoon||"")}"`)}${zaak?`<p class="mut">${L("wijzigu")}</p>`:""}<p class="fout" id="f" role="alert"></p><button class="btn">${L(zaak?"opslaan":"verder")}</button></form>${zaak?`<p><button class="link" data-g="lijst">${L("terug")}</button></p>`:`<p><button class="link" data-g="uitlog">${L("uitlog")}</button></p>`}`)}
 const invoer=(id,n,v)=>`<div class="pr"><input inputmode="decimal" enterkeyhint="next" autocomplete="off" maxlength="7" data-p="${id}" aria-label="${E(L("prijs"))} ${E(n)}" value="${v}"></div>`;
 function rij(x){const o=open==x.id;return`<li class="r${x.vers?" ok":""}" data-id="${x.id}"><div class="k"><div>${naamT(x.naam)}<small> ${E(maatT(x.maat))}</small></div>${invoer(x.id,x.naam,(+x.prijs).toFixed(2).replace(".",","))}</div>
@@ -261,13 +264,17 @@ M.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.dataset?.p){e.preve
 M.addEventListener("submit",async e=>{e.preventDefault();const F=e.target,b=F.querySelector(".btn"),fout=k=>{const f=$("f");if(f)f.textContent=k?L(k):"";b.disabled=false};b.disabled=true;$("f").textContent="";
  if(F.id=="fin"){const s=F.dataset.s,mail=$("e1").value.trim(),ww=$("e2")?.value||"";if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail))return fout("fmail");if(s=="nieuw"&&ww.length<8)return fout("fww");bak("mwm",mail);
   try{let r;if(s=="in")r=await sb.auth.signInWithPassword({email:mail,password:ww});else{bak("mwna",String(Date.now()));r=s=="nieuw"?await sb.auth.signUp({email:mail,password:ww,options:{emailRedirectTo:location.origin+"/"}}):await sb.auth.resetPasswordForEmail(mail,{redirectTo:location.origin+"/"})}
-   const x=r.error,c=x?.code||"";if(x)return fout(c=="invalid_credentials"?"fin":c=="email_not_confirmed"?"fbev":c=="weak_password"?"fww":/rate/.test(c)||x.status==429?"fvaak":"fnet");
-   if(s=="vergeten"||!r.data.session)return toonIn("mail");user=r.data.user;await start()}catch(x){fout("fnet")}return}
+   const x=r.error,c=x?.code||"";if(c=="email_not_confirmed"){soort="nieuw";toonIn("mail");zeg(L("fbev"));return}if(x)return fout(c=="invalid_credentials"?"fin":c=="email_not_confirmed"?"fbev":c=="weak_password"?"fww":/rate/.test(c)||x.status==429?"fvaak":"fnet");
+   // Bestaat het account al, dan stuurt de database geen mail. Klopt het wachtwoord, dan gaan we meteen door; anders zeggen we het.
+   if(s=="nieuw"&&r.data.user&&!r.data.user.identities?.length){const i=await sb.auth.signInWithPassword({email:mail,password:ww});if(i.error)return toonIn("in","bestaat");r=i}
+   soort=s;if(s=="vergeten"||!r.data.session)return toonIn("mail");user=r.data.user;await start()}catch(x){fout("fnet")}return}
  if(F.id=="fz"){const n=$("z1").value.trim(),pc=$("z2").value.replace(/\s/g,"").toUpperCase(),nr=$("z3").value.trim();if(n.length<2||!/^[1-9]\d{3}[A-Z]{2}$/.test(pc)||!/^\d/.test(nr))return fout("fzaak");
   try{const r=await fetch("https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?rows=1&fl=centroide_ll,weergavenaam,postcode,huisnummer&fq=type:adres&q="+encodeURIComponent(`postcode:${pc} and huisnummer:${parseInt(nr,10)}`)),d=(await r.json()).response?.docs?.[0],m=d?.centroide_ll?.match(/POINT\(([\d.]+) ([\d.]+)\)/);
    if(!m||d.postcode!=pc)return fout("fadres");await rpc("winkel_zaak",{p_naam:n,p_adres:d.weergavenaam,p_postcode:pc,p_huisnr:nr,p_telefoon:$("z4").value.trim(),p_lat:+m[2],p_lon:+m[1]});await haal();scherm="";toon()}catch(x){fout("fnet")}}});
 M.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const g=b.dataset.g;
  if(["in","nieuw","vergeten"].includes(g))return toonIn(g);
+ if(g=="opnieuw"){const m=bak("mwm")||"";b.disabled=true;bak("mwna",String(Date.now()));let x;try{x=(soort=="vergeten"?await sb.auth.resetPasswordForEmail(m,{redirectTo:location.origin+"/"}):await sb.auth.resend({type:"signup",email:m,options:{emailRedirectTo:location.origin+"/"}})).error}catch(y){x=y}
+  zeg(L(!x?"verstuurd":/rate/.test(x.code||"")||x.status==429?"fvaak":"fnet"));setTimeout(()=>{b.disabled=false},x?3000:60000);return}
  if(g=="alles"){alles=true;$("sn").innerHTML=snelHTML();return}
  if(g=="zaak")return toonZaak();if(g=="lijst"){scherm="";return toonLijst()}
  if(g=="uitlog"){await sb.auth.signOut({scope:"local"}).catch(()=>{});user=zaak=null;lijst=[];q="";scherm="";return toon()}
