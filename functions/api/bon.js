@@ -37,11 +37,15 @@ export function lees(t) {
     const d = x.replace(/^[\s\-*`]+/, "").split("|").map(y => y.trim()), w = d[0].toUpperCase();
     if (w == "SHOP") b.winkel = kort(d[1], 40);
     else if (w == "DATE") { const m = (d[1] || "").match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](20\d\d)$/); if (m) b.datum = `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`; }
-    else if (w == "TOTAL") b.totaal = Math.max(0, geld(d[1]) || 0);
-    else if (w == "DEPOSIT") b.statiegeld = +(b.statiegeld + (geld(d[1]) || 0)).toFixed(2);
+    else if (w == "TOTAL") b.totaal = Math.max(0, geld(d.at(-1)) || 0);
+    else if (w == "DEPOSIT") b.statiegeld = +(b.statiegeld + (geld(d.at(-1)) || 0)).toFixed(2);
     else if (w == "DISCOUNT") { const v = Math.abs(geld(d.at(-1)) || 0); if (v) b.korting.push([kort(d[1], 60), v]); }
-    else if (w == "ITEM" && d.length >= 3 && b.regels.length < 120) { const n = kort(d[1], 60).replace(/\d{9,}/g, ""), v = geld(d.at(-1)), q = d.length > 3 ? parseInt(d[2], 10) : 1; if (n.length > 1) b.regels.push([n, q > 0 && q < 100 ? q : 1, v === null ? 0 : v]); }
+    else if (w == "ITEM" && d.length >= 3 && b.regels.length < 120) { const n = kort(d[1], 60).replace(/\d{9,}/g, ""), v = geld(d.at(-1)), q = d.length > 3 ? parseInt(d[2], 10) : 1; if (/^\W*(retour\s*)?(statiegeld|emballage)/i.test(n)) b.statiegeld = +(b.statiegeld + (v || 0)).toFixed(2); // soms staat statiegeld tussen de producten
+      else if (v < 0) b.korting.push([n, -v]);
+      else if (n.length > 1) b.regels.push([n, q > 0 && q < 100 ? q : 1, v === null ? 0 : v]); }
   }
+  // "UW VOORDEEL 3,57" is de optelling van de kortingen erboven, geen extra korting
+  b.korting = b.korting.filter(([n, v], i) => { const o = b.korting.filter((x, k) => k != i).reduce((a, x) => a + x[1], 0); return !(/voordeel|bespaar|totaal/i.test(n) && Math.abs(o - v) < .006); });
   return b;
 }
 
