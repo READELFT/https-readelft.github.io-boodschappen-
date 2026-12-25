@@ -20,18 +20,28 @@ function herstel(b){const doel=r2(b.totaal-b.som);if(!b.zeker||!b.regels.length|
  let een=K.filter(k=>Math.abs(k[2]-doel)<.005).map(k=>[k]);if(!een.length)for(let i=0;i<K.length;i++)for(let j=i+1;j<K.length;j++)if(K[i][0]!=K[j][0]&&Math.abs(K[i][2]+K[j][2]-doel)<.005)een.push([K[i],K[j]]);
  if(een.length!=1)return false;for(const[i,v]of een[0]){if(i<0)b.korting=v;else{const x=b.regels[i];x.t=v;x.p=x.kg?x.p:r2(v/x.q)}}b.som=b.totaal;return true}
 
+// Bij welk product hoort een korting? "BONUS KIPFILET -1,37" hoort bij de kipfilet, ook als hij onderaan de bon staat.
+const woorden=n=>n.toLowerCase().normalize("NFD").replace(/[^a-z ]+/g," ").split(" ").filter(x=>x.length>2&&!/^(korting|bonus|actie|voordeel|gratis|prijs|halve|hamster\w*|stuks?|voor|euro?|uw|jouw|per|met|van|lidl|plus|box|bbox)$/.test(x));
+function kortingBij(l,regels){const a=woorden(l);if(!a.length)return null;let best=null,m=0,gelijk=0;for(const x of regels){const w=woorden(x.n),n=a.filter(y=>w.some(z=>z==y||y.length>3&&z.startsWith(y)||z.length>3&&y.startsWith(z))).length/a.length;if(n>m){m=n;best=x;gelijk=0}else if(n==m&&n&&x.n!=best.n)gelijk=1}return m>=.5&&!gelijk?best:null}
+// Twee foto's van dezelfde lange bon: de regels die op beide foto's staan, tellen we één keer.
+function lijktOp(a,b){if(a==b)return 1;const n=a.length,m=b.length;if(!n||!m)return 0;let v=Array.from({length:m+1},(_,i)=>i);for(let i=1;i<=n;i++){const u=[i];for(let j=1;j<=m;j++)u[j]=Math.min(v[j]+1,u[j-1]+1,v[j-1]+(a[i-1]==b[j-1]?0:1));v=u}return 1-v[m]/Math.max(n,m)}
+function plak(t1,t2){const R=t=>t.split("\n").map(x=>x.trim()).filter(x=>x.length>1),A=R(t1),B=R(t2),N=x=>x.toLowerCase().replace(/[^a-z0-9]/g,"");const a=A.map(N),b=B.map(N);
+ // Aan de rand van een foto is een regel vaak half te zien: die mag overgeslagen worden
+ for(let n=Math.min(40,a.length,b.length);n>1;n--)for(let ea=0;ea<3;ea++)for(let sb=0;sb<3;sb++){const s=a.length-ea-n;if(s<0||sb+n>b.length)continue;let som=0,min=1;for(let i=0;i<n;i++){const v=lijktOp(a[s+i],b[sb+i]);som+=v;if(v<min)min=v;if(v<.4)break}if(min>=.4&&som/n>=.75)return{t:[...A.slice(0,s+n),...B.slice(sb+n)].join("\n"),n}}
+ return{t:[...A,...B].join("\n"),n:0}}
+
 // Van losse tekst naar winkel, producten, korting en totaal
 function ontleed(tekst){
  const regels=tekst.split("\n").map(x=>x.replace(/[“”"'`´~_=*#<>{}\[\]\\]/g," ").replace(/\s+/g," ").trim().replace(/^(?:[^\d\s]\s)+(?=[\p{L}\d])/u,"").replace(/\s[^\d\sB€-]$/,"")).filter(x=>x.length>1);
  const b={winkel:"",naam:"",datum:"",regels:[],korting:0,statiegeld:0,totaal:0,betaald:0,klopt:false};
- let klaar=false,wacht="",kop=0;
+ let klaar=false,wacht="",kop=0,onder=0;
  regels.forEach((l,k)=>{if(!b.winkel&&k<14)for(const[id,re]of WINKELS)if(re.test(l)){b.winkel=id;b.naam=NAMEN[id];break}});
  if(!b.winkel){const alles=regels.join(" ");for(const[id,re]of WINKELS)if(re.test(alles)){b.winkel=id;b.naam=NAMEN[id];break}}
  for(const l of regels){const m=l.match(/(?:^|\D)(\d{1,2})\s?[-\/.]\s?(\d{1,2})\s?[-\/.]\s?(20\d{2}|\d{2})(?!\d)/);if(m&&+m[1]>0&&+m[1]<32&&+m[2]>0&&+m[2]<13){const j=m[3].length==2?"20"+m[3]:m[3];if(j>="2024"&&j<="2099"){b.datum=`${j}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;break}}}
  for(const l of regels){const am=bedragen(l),laag=l.toLowerCase().replace(/([a-z])0/g,"$1o").replace(/0(?=[a-z])/g,"o").replace(/([a-z])1/g,"$1l").replace(/1(?=[a-z])/g,"l");
   const tot=/\bt[o0]t[a4]{1,2}[l1i|]?\b|\btotaal|te\s?betalen|\btotal\b/.test(laag),sub=/sub\s?-?t|subt/.test(laag);
   if(/pinnen|pin\s?betaling|betaald|bankpas|maestro|v\s?pay|visa|mastercard|debit|contant|\bpin\b/.test(laag)){if(am.length&&am.at(-1).v>0&&!b.betaald)b.betaald=am.at(-1).v;if(b.regels.length&&am.length)klaar=true;continue}
-  if(sub)continue;
+  if(sub){onder=1;continue}
   if(tot&&!/korting|voordeel|btw|bonus|artikel|aantal|excl|netto|bruto|bespaard|punten|zegel/.test(laag)){if(am.length&&!b.totaal&&b.regels.length){b.totaal=Math.abs(am.at(-1).v);klaar=true}continue}
   if(klaar)continue;
   if(/btw|uw voordeel|jouw voordeel|je voordeel|waarvan|totale? (?:korting|voordeel|bonus)|totaal|bespaard|bonuskaart|kaartnummer|klantenkaart|airmiles|air miles|wisselgeld|terminal|transactie|kassa\b|bediend|filiaal|telefoon|\btel\b|www|\.nl\b|omschrijving|\bprijs\b.*\bbedrag|openingstijd|postcode|kvk/.test(laag)){wacht="";continue}
@@ -46,7 +56,7 @@ function ontleed(tekst){
   const voor=l.match(/^\s*(\d{1,2})\s?[xX×]?\s+(?=\S*[A-Za-z])/),letters=(naam.match(/\p{L}/gu)||[]).length,echt=letters>=3,laatste=b.regels.at(-1);
   if(!am.length){wacht=echt?naam:"";continue}
   const w=am.at(-1).v;if(Math.abs(w)>400){continue}
-  if(/korting|bonus|actie|voordeel|gratis|prijsverlag|lidl plus|hamster|halve prijs|\bbbox|\bafpr/.test(laag)||(w<0&&!/statieg|emball|retour/.test(laag))){if(Math.abs(w)>.004)b.korting=r2(b.korting-Math.abs(w));if(laatste)laatste.k=1;wacht="";continue}
+  if(/korting|bonus|actie|voordeel|gratis|prijsverlag|lidl plus|hamster|halve prijs|\bbbox|\bafpr/.test(laag)||(w<0&&!/statieg|emball|retour/.test(laag))){const k=Math.abs(w);if(k>.004){b.korting=r2(b.korting-k);const v=kortingBij(l,b.regels)||(!onder&&laatste);if(v&&r2((v.kb||0)+k)<=v.t+.001)v.kb=r2((v.kb||0)+k)}if(laatste)laatste.k=1;wacht="";continue}
   if(/statieg|emball|\+?stg\b|retour/.test(laag)){b.statiegeld=r2(b.statiegeld+w);wacht="";continue}
   if((aantal||andersom||kg)&&!echt){ // regel met alleen een aantal: hoort bij de naam erboven
    const t=am.length>1||kg?w:r2(q*p);
@@ -110,6 +120,6 @@ async function lees(file,voortgang){
   if(!best||punten(b)>punten(best))best=b;ronde++;if(best.klopt)break}
  img.close?.();return best}
 async function stop(){const w=werker;werker=null;try{(await w)?.terminate()}catch(e){}}
-const api={lees,ontleed,stop,NAMEN};
+const api={lees,ontleed,plak,stop,NAMEN};
 if(typeof window!="undefined")window.Bon=api;if(typeof module!="undefined")module.exports=api;
 })();

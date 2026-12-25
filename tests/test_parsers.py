@@ -264,6 +264,13 @@ def test_bonnen():
     a, j = json.loads(subprocess.run(["node", "-e", code], check=True, capture_output=True, text=True, timeout=30).stdout)
     assert (a["winkel"], a["totaal"], a["klopt"], len(a["regels"])) == ("ah", 8.10, True, 3)
     assert (j["winkel"], j["totaal"], j["klopt"], j["regels"][0]["t"], j["regels"][0]["q"]) == ("jumbo", 3.85, True, 2.5, 2)
+    # korting hoort bij het product dat erbij staat, en twee foto's van een lange bon worden één bon
+    assert [x.get("kb") for x in a["regels"]] == [None, 1.37, None]
+    een = "JUMBO\nKOMKOMMER 0,85\nBANANEN 1,69\nKIPFILET 5,49\nRIJST 1,39"
+    twee = "KIPFlLET 5,49\nRIJST 1,39\nVOLKOREN BROOD 1,89\nTOTAAL 11,31"
+    code = f"const B=require({json.dumps(bon)});const p=B.plak({json.dumps(een)},{json.dumps(twee)});console.log(JSON.stringify([p.n,B.ontleed(p.t)]))"
+    n, b = json.loads(subprocess.run(["node", "-e", code], check=True, capture_output=True, text=True, timeout=30).stdout)
+    assert (n, len(b["regels"]), b["totaal"], b["klopt"]) == (2, 5, 11.31, True)
 
 
 # ---------------- betere scrapers ----------------
