@@ -2,11 +2,11 @@
 // Alleen als iemand daar zelf ja op zegt. Met de gratis Workers AI van Cloudflare. De app vraagt het drie keer met een andere bewerking van de foto, en gelooft alleen wat twee keer hetzelfde is en optelt tot het totaal.
 // Privacy: we bewaren niets. Geen foto, geen antwoord, geen IP-adres.
 //
-// POST /api/bon     één tot drie regels "data:image/jpeg;base64,..." van dezelfde bon -> {b: {winkel, datum, totaal, regels: [[naam, aantal, bedrag], ...], korting: [[naam, bedrag], ...], statiegeld}}
+// POST /api/bon     één tot vier regels "data:image/jpeg;base64,..." van dezelfde bon -> {b: {winkel, datum, totaal, regels: [[naam, aantal, bedrag], ...], korting: [[naam, bedrag], ...], statiegeld}}
 // Mistral is getest en eruit gehaald: die verzon bij een vage foto een hele bon.
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 
-const VRAAG = `This is a receipt from a Dutch supermarket. If there is more than one photo, they show parts of the SAME receipt; combine them and list each product once. The paper can be crumpled.
+const VRAAG = `This is a receipt from a Dutch supermarket. If there is more than one photo, they all show the SAME receipt: parts of it, or close-ups. Combine them, use the sharpest photo for each line, and list each product once. A close-up can show only the names (left side) or only the amounts (right side): pair them line by line, from top to bottom. If you cannot tell which amount belongs to a product, write ? for it. The paper can be crumpled.
 Copy the receipt as lines, exactly in this form, with nothing before or after:
 SHOP|name of the shop
 DATE|dd-mm-yyyy
@@ -55,9 +55,9 @@ export async function onRequestPost({ request, env }) {
   try { van = new URL(request.headers.get("origin") || "").host; } catch (e) { /* geen herkomst */ }
   if (van !== u.host) return antwoord({ fout: "herkomst" }, 403);
   if (!env.AI) return antwoord({ fout: "ai" }, 503);
-  if (+(request.headers.get("content-length") || 0) > 3e6) return antwoord({ fout: "groot" }, 413);
+  if (+(request.headers.get("content-length") || 0) > 4e6) return antwoord({ fout: "groot" }, 413);
   if (teveel(request.headers.get("cf-connecting-ip") || "")) return antwoord({ fout: "druk" }, 429);
-  const f = (await request.text()).split("\n").slice(0, 3);
+  const f = (await request.text()).split("\n").slice(0, 4);
   if (!f.every(x => /^data:image\/jpeg;base64,[A-Za-z0-9+/]{100,}/.test(x.slice(0, 200)))) return antwoord({ fout: "foto" }, 400);
   const x = { messages: [{ role: "user", content: [{ type: "text", text: VRAAG }, ...f.map(url => ({ type: "image_url", image_url: { url } }))] }], max_tokens: 3000, temperature: 0, chat_template_kwargs: { enable_thinking: false } };
   try {
