@@ -1,9 +1,10 @@
 // Foto van een kassabon -> winkel, datum, producten, korting en totaal. Voor bonnen die de telefoon zelf niet goed kan lezen (gekreukt, vaag).
-// Alleen als iemand daar zelf ja op zegt. Met de gratis Workers AI van Cloudflare. De app vraagt het aan twee modellen (m=0 en m=1) en controleert of de regels optellen tot het totaal.
+// Alleen als iemand daar zelf ja op zegt. Met de gratis Workers AI van Cloudflare. De app vraagt het drie keer met een andere bewerking van de foto, en gelooft alleen wat twee keer hetzelfde is en optelt tot het totaal.
 // Privacy: we bewaren niets. Geen foto, geen antwoord, geen IP-adres.
 //
-// POST /api/bon?m=0   één tot drie regels "data:image/jpeg;base64,..." van dezelfde bon -> {b: {winkel, datum, totaal, regels: [[naam, aantal, bedrag], ...], korting: [[naam, bedrag], ...], statiegeld}}
-const MODELLEN = ["@cf/google/gemma-4-26b-a4b-it", "@cf/mistralai/mistral-small-3.1-24b-instruct"];
+// POST /api/bon     één tot drie regels "data:image/jpeg;base64,..." van dezelfde bon -> {b: {winkel, datum, totaal, regels: [[naam, aantal, bedrag], ...], korting: [[naam, bedrag], ...], statiegeld}}
+// Mistral is getest en eruit gehaald: die verzon bij een vage foto een hele bon.
+const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 
 const VRAAG = `This is a receipt from a Dutch supermarket. If there is more than one photo, they show parts of the SAME receipt; combine them and list each product once. The paper can be crumpled.
 Copy the receipt as lines, exactly in this form, with nothing before or after:
@@ -23,7 +24,7 @@ const geld = x => { const m = String(x ?? "").replace(/[€\s]|eur/gi, "").repla
 const teller = new Map();
 function teveel(ip, nu = Date.now()) {
   const l = (teller.get(ip) || []).filter(t => nu - t < 36e5);
-  if (l.length >= 120 || l.filter(t => nu - t < 6e4).length >= 20) return true;
+  if (l.length >= 150 || l.filter(t => nu - t < 6e4).length >= 24) return true;
   l.push(nu);
   teller.set(ip, l);
   if (teller.size > 2000) teller.delete(teller.keys().next().value);
@@ -54,11 +55,9 @@ export async function onRequestPost({ request, env }) {
   if (teveel(request.headers.get("cf-connecting-ip") || "")) return antwoord({ fout: "druk" }, 429);
   const f = (await request.text()).split("\n").slice(0, 3);
   if (!f.every(x => /^data:image\/jpeg;base64,[A-Za-z0-9+/]{100,}/.test(x.slice(0, 200)))) return antwoord({ fout: "foto" }, 400);
-  const model = MODELLEN[u.searchParams.get("m") == "1" ? 1 : 0];
-  const x = { messages: [{ role: "user", content: [{ type: "text", text: VRAAG }, ...f.map(url => ({ type: "image_url", image_url: { url } }))] }], max_tokens: 3000, temperature: 0 };
-  if (model.includes("gemma")) x.chat_template_kwargs = { enable_thinking: false };
+  const x = { messages: [{ role: "user", content: [{ type: "text", text: VRAAG }, ...f.map(url => ({ type: "image_url", image_url: { url } }))] }], max_tokens: 3000, temperature: 0, chat_template_kwargs: { enable_thinking: false } };
   try {
-    const r = await env.AI.run(model, x);
+    const r = await env.AI.run(MODEL, x);
     return antwoord({ b: lees(r?.choices?.[0]?.message?.content ?? r?.response ?? "") });
   } catch (e) {
     return /neuron|daily free|allocation|\b4006\b/i.test(String(e?.message || e)) ? antwoord({ fout: "op" }, 429) : antwoord({ fout: "ai" }, 502);

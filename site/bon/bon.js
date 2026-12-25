@@ -34,12 +34,14 @@ function plak(t1,t2){const R=t=>t.split("\n").map(x=>x.trim()).filter(x=>x.lengt
 function ontleed(tekst){
  const regels=tekst.split("\n").map(x=>x.replace(/[“”"'`´~_=*#<>{}\[\]\\]/g," ").replace(/\s+/g," ").trim().replace(/^(?:[^\d\s]\s)+(?=[\p{L}\d])/u,"").replace(/\s[^\d\sB€-]$/,"")).filter(x=>x.length>1);
  const b={winkel:"",naam:"",datum:"",regels:[],korting:0,statiegeld:0,totaal:0,betaald:0,klopt:false};
- let klaar=false,wacht="",kop=0,onder=0;
+ let klaar=false,wacht="",kop=0,onder=0;const keer={};
  regels.forEach((l,k)=>{if(!b.winkel&&k<14)for(const[id,re]of WINKELS)if(re.test(l)){b.winkel=id;b.naam=NAMEN[id];break}});
  if(!b.winkel){const alles=regels.join(" ");for(const[id,re]of WINKELS)if(re.test(alles)){b.winkel=id;b.naam=NAMEN[id];break}}
  for(const l of regels){const m=l.match(/(?:^|\D)(\d{1,2})\s?[-\/.]\s?(\d{1,2})\s?[-\/.]\s?(20\d{2}|\d{2})(?!\d)/);if(m&&+m[1]>0&&+m[1]<32&&+m[2]>0&&+m[2]<13){const j=m[3].length==2?"20"+m[3]:m[3];if(j>="2024"&&j<="2099"){b.datum=`${j}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`;break}}}
  for(const l of regels){const am=bedragen(l),laag=l.toLowerCase().replace(/([a-z])0/g,"$1o").replace(/0(?=[a-z])/g,"o").replace(/([a-z])1/g,"$1l").replace(/1(?=[a-z])/g,"l");
   const tot=/\bt[o0]t[a4]{1,2}[l1i|]?\b|\btotaal|te\s?betalen|\btotal\b/.test(laag),sub=/sub\s?-?t|subt/.test(laag);
+  if(am.length&&am.at(-1).v>0&&!/btw|excl|korting|voordeel|sub/.test(laag)&&(tot||/betaald|maestro|v\s?pay|visa|mastercard|debit|contant|\bpin|\beur\b/.test(laag))){const v=am.at(-1).v;keer[v]=(keer[v]||0)+1}
+  if(/auth\.?\s*[a-z]?\s*code|akkoord|kaarthouder|kaartnr|kaart:|contactl|periode:|merchant/.test(laag)){wacht="";continue}
   if(/pinnen|pin\s?betaling|betaald|bankpas|maestro|v\s?pay|visa|mastercard|debit|contant|\bpin\b/.test(laag)){if(am.length&&am.at(-1).v>0&&!b.betaald)b.betaald=am.at(-1).v;if(b.regels.length&&am.length)klaar=true;continue}
   if(sub){onder=1;continue}
   if(tot&&!/korting|voordeel|btw|bonus|artikel|aantal|excl|netto|bruto|bespaard|punten|zegel/.test(laag)){if(am.length&&!b.totaal&&b.regels.length){b.totaal=Math.abs(am.at(-1).v);klaar=true}continue}
@@ -71,6 +73,8 @@ function ontleed(tekst){
   else if(voor&&+voor[1]>1&&+voor[1]<25&&Math.abs(Math.round(w/+voor[1]*100)*+voor[1]-w*100)<.6){e.q=+voor[1];e.p=r2(w/e.q)}
   b.regels.push(e)}
  const som=r2(b.regels.reduce((a,x)=>a+x.t,0)+b.korting+b.statiegeld);b.som=som;
+ // Het bedrag dat het vaakst bij "totaal", "betaald" of "EUR" staat, is het totaal. Zo kiezen we niet het bedrag zonder btw.
+ const top=Object.entries(keer).sort((x,y)=>y[1]-x[1]);if(top[0]?.[1]>1&&top[0][1]>(top[1]?.[1]||0)&&Math.abs((b.totaal||0)-som)>.05)b.totaal=+top[0][0];
  if(!b.totaal)b.totaal=b.betaald||0;
  if(b.totaal&&b.betaald&&Math.abs(b.totaal-som)>.02&&Math.abs(b.betaald-som)<=.02)b.totaal=b.betaald;
  b.klopt=!!b.totaal&&b.regels.length>0&&Math.abs(som-b.totaal)<=.05;   // contant wordt afgerond op 5 cent
@@ -119,7 +123,11 @@ async function lees(file,voortgang){
   const{data}=await w.recognize(c);const b=ontleed(data.text);b.tekst=data.text;c.width=c.height=1;
   if(!best||punten(b)>punten(best))best=b;ronde++;if(best.klopt)break}
  img.close?.();return best}
+// soort 0 = zoals hij is, 1 = grijs met meer contrast, 2 = iets kleiner en scheef. Zo leest de AI drie keer echt opnieuw.
+// Voor de AI: knip de bon uit de foto en maak hem kleiner. Een lange bon gaat in twee stukken die elkaar overlappen, anders zijn de letters te klein.
+async function snij(file,delen=2,max=9e5,soort=0){const img=await beeld(file),W=img.width||img.naturalWidth,H=img.height||img.naturalHeight,[x,y,w,h]=uitsnede(img,W,H,0),n=delen>1&&h/w>1.7?2:1,uit=[];
+ for(let i=0;i<n;i++){const hh=n>1?h*.56:h,yy=y+(i?h-hh:0);let f=Math.min(1,(soort==2?1240:1540)/Math.max(w,hh)),k=.82,d;if(Math.max(w,hh)<900)f=Math.min(2,1200/Math.max(w,hh));for(let t=0;t<6;t++){const c=doek(w*f,hh*f),g=c.getContext("2d");g.imageSmoothingQuality="high";if(soort==2){g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.translate(c.width/2,c.height/2);g.rotate(.017);g.translate(-c.width/2,-c.height/2)}g.drawImage(img,x,yy,w,hh,0,0,c.width,c.height);if(soort==1){const q=g.getImageData(0,0,c.width,c.height),a=q.data;for(let j=0;j<a.length;j+=4){let v=.3*a[j]+.59*a[j+1]+.11*a[j+2];v=(v-128)*1.35+140;a[j]=a[j+1]=a[j+2]=v<0?0:v>255?255:v}g.putImageData(q,0,0)}d=c.toDataURL("image/jpeg",k);if(d.length<max)break;k-=.1;f*=.9}uit.push(d)}img.close?.();return uit}
 async function stop(){const w=werker;werker=null;try{(await w)?.terminate()}catch(e){}}
-const api={lees,ontleed,plak,stop,NAMEN};
+const api={snij,kortingBij,lees,ontleed,plak,stop,NAMEN};
 if(typeof window!="undefined")window.Bon=api;if(typeof module!="undefined")module.exports=api;
 })();
