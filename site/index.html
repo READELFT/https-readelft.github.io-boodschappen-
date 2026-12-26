@@ -1531,7 +1531,7 @@ async function bonVraag(d){const a=new AbortController(),t=setTimeout(()=>a.abor
 function bonVan(x){const k=Bon.ontleed(x.winkel+"\n"+x.winkel),b={winkel:k.winkel,naam:k.naam||x.winkel,datum:x.datum,regels:x.regels.map(([n,q,t])=>({n,q,t,p:r2(t/q)})),korting:0,statiegeld:x.statiegeld||0,totaal:x.totaal,betaald:0,tekst:"",ai:1};
  for(const[n,v]of x.korting){b.korting=r2(b.korting-v);const w=Bon.kortingBij(n,b.regels);if(w){w.k=1;if(r2((w.kb||0)+v)<=w.t)w.kb=r2((w.kb||0)+v)}}return bonTel(b)}
 const bonTel=b=>{b.som=r2(b.regels.reduce((a,x)=>a+x.t,0)+b.korting+b.statiegeld);b.zeker=b.totaal>0;b.klopt=b.zeker&&b.regels.length>0&&b.regels.every(x=>x.t>0)&&Math.abs(b.som-b.totaal)<.006;return b};
-// Drie keer lezen, telkens met een andere bewerking van de foto. Een AI kan iets verzinnen: winkel, datum en totaal gelden pas als twee keer hetzelfde is gelezen, en de regels moeten optellen tot dat totaal.
+// Twee tot vijf keer lezen, telkens met een andere bewerking van de foto. Een AI kan iets verzinnen: winkel, datum en totaal gelden pas als twee keer hetzelfde is gelezen, en de regels moeten optellen tot dat totaal.
 const bonMeest=l=>{const t={};for(const x of l)if(x)t[x]=(t[x]||0)+1;const k=Object.entries(t).sort((a,b)=>b[1]-a[1])[0];return k&&k[1]>1?k[0]:""};
 function bonKies(L,los){L=L.filter(x=>x&&x.regels.length);if(!L.length)return null;const tot=+bonMeest(L.map(x=>x.totaal))||0,w=bonMeest(L.map(x=>bonVan(x).winkel)),dat=bonMeest(L.map(x=>x.datum)),l=L.map(bonVan),af=b=>{if(!w)b.winkel="",b.naam="";else{const x=l.find(y=>y.winkel==w);b.winkel=w;b.naam=x.naam}b.datum=dat;b.zeker=!!tot;const op={};for(const y of L){const t={};for(const x of y.regels)t[x[2]]=(t[x[2]]||0)+1;for(const v in t)(op[v]=op[v]||[]).push(t[v])}
   b.regels.forEach((x,i)=>{if(los){x.tw=!x.t||L.filter(y=>y.regels.length==b.regels.length&&y.regels[i][2]==x.t).length<2?1:0;return}const hier=b.regels.filter(y=>y.t==x.t).length,o=(op[x.t]||[]).filter(k=>k>=hier).length;x.tw=!x.t||o<2?1:0});b.klopt=b.klopt&&!!tot&&!b.regels.some(x=>x.tw);return b};
@@ -1544,7 +1544,7 @@ function bonKies(L,los){L=L.filter(x=>x&&x.regels.length);if(!L.length)return nu
   if(tot&&!raak.length){op.forEach((o,i)=>{for(const y of g){const v=y.regels[i].t;if(v&&!o.includes(v))o.push(v)}});if(op.every(o=>o.length)&&op.reduce((a,o)=>a*o.length,1)<2e4)zoek(0,vast,[])}
   zet(raak.length==1?raak[0]:op.map(o=>o[0]))}
  if(tot)b.totaal=tot;return af(bonTel(b))}
-async function bonAI(fs){const lees=V=>Promise.all(V.map(async v=>{const d=[];for(const f of fs.slice(0,BFMAX))d.push(...await Bon.snij(f,v>2&&fs.length<3?3:2,fs.length>2?7e5:9e5,v));return bonVraag(d.slice(0,6).join("\n"))}));const L=await lees([0,1,2]),m=fs.length>1,b=bonKies(L,m);if(!L.some(Boolean)||b?.klopt)return b;return bonKies([...L,...await lees([3,4])],m)}
+async function bonAI(fs){const lees=V=>Promise.all(V.map(async v=>{const d=[];for(const f of fs.slice(0,BFMAX))d.push(...await Bon.snij(f,v>2&&fs.length<3?3:2,fs.length>2?7e5:9e5,v));return bonVraag(d.slice(0,6).join("\n"))}));const L=await lees([0,1]),m=fs.length>1,b=bonKies(L,m);if(!L.some(Boolean)||b?.klopt)return b;return bonKies([...L,...await lees([2,3,4])],m)}
 // Bakje met foto's van een bon. Zo kan iemand kijken of alles scherp is, en er een foto van dichtbij bij maken. T = {fs, kop, uit, lees}
 const BFMAX=4;
 function bonBak(T){bonT=T;T.fs=T.fs.slice(0,BFMAX);(bonBak.u||[]).forEach(u=>URL.revokeObjectURL(u));bonBak.u=T.fs.map(f=>URL.createObjectURL(f));

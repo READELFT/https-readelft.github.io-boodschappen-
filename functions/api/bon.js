@@ -62,7 +62,8 @@ export async function onRequestPost({ request, env }) {
   const x = { messages: [{ role: "user", content: [{ type: "text", text: VRAAG }, ...f.map(url => ({ type: "image_url", image_url: { url } }))] }], max_tokens: 3000, temperature: 0, chat_template_kwargs: { enable_thinking: false } };
   try {
     const r = await env.AI.run(MODEL, x);
-    return antwoord({ b: lees(r?.choices?.[0]?.message?.content ?? r?.response ?? "") });
+    const u = r?.usage || {}; // u = hoeveel de AI hiervoor nodig had (in, uit), om de kosten te kunnen meten
+    return antwoord({ b: lees(r?.choices?.[0]?.message?.content ?? r?.response ?? ""), u: [u.prompt_tokens || 0, u.completion_tokens || 0] });
   } catch (e) {
     return /neuron|daily free|allocation|\b4006\b/i.test(String(e?.message || e)) ? antwoord({ fout: "op" }, 429) : antwoord({ fout: "ai" }, 502);
   }
