@@ -21,10 +21,11 @@ const antwoord = (d, s = 200) => new Response(JSON.stringify(d), { status: s, he
 const kort = (x, n) => String(x ?? "").replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
 const geld = x => { const m = String(x ?? "").replace(/[€\s]|eur/gi, "").replace(",", ".").match(/^(-?)(\d{1,4}(?:\.\d{1,2})?)(-?)$/); return m ? +((m[1] || m[3] ? -1 : 1) * m[2]).toFixed(2) : null; };
 
+// Ruim genoeg voor een grote organisatie, waar alle teams vaak hetzelfde internetadres hebben
 const teller = new Map();
 function teveel(ip, nu = Date.now()) {
   const l = (teller.get(ip) || []).filter(t => nu - t < 36e5);
-  if (l.length >= 150 || l.filter(t => nu - t < 6e4).length >= 24) return true;
+  if (l.length >= 900 || l.filter(t => nu - t < 6e4).length >= 90) return true;
   l.push(nu);
   teller.set(ip, l);
   if (teller.size > 2000) teller.delete(teller.keys().next().value);
