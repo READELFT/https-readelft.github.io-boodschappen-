@@ -2,7 +2,7 @@
 // Alleen als iemand daar zelf ja op zegt. Met de gratis Workers AI van Cloudflare. De app vraagt het drie keer met een andere bewerking van de foto, en gelooft alleen wat twee keer hetzelfde is en optelt tot het totaal.
 // Privacy: we bewaren niets. Geen foto, geen antwoord, geen IP-adres.
 //
-// POST /api/bon     één tot vier regels "data:image/jpeg;base64,..." van dezelfde bon -> {b: {winkel, datum, totaal, regels: [[naam, aantal, bedrag], ...], korting: [[naam, bedrag], ...], statiegeld}}
+// POST /api/bon     één tot zes regels "data:image/jpeg;base64,..." van dezelfde bon -> {b: {winkel, datum, totaal, regels: [[naam, aantal, bedrag], ...], korting: [[naam, bedrag], ...], statiegeld}}
 // Mistral is getest en eruit gehaald: die verzon bij een vage foto een hele bon.
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 
@@ -55,9 +55,9 @@ export async function onRequestPost({ request, env }) {
   try { van = new URL(request.headers.get("origin") || "").host; } catch (e) { /* geen herkomst */ }
   if (van !== u.host) return antwoord({ fout: "herkomst" }, 403);
   if (!env.AI) return antwoord({ fout: "ai" }, 503);
-  if (+(request.headers.get("content-length") || 0) > 4e6) return antwoord({ fout: "groot" }, 413);
+  if (+(request.headers.get("content-length") || 0) > 5e6) return antwoord({ fout: "groot" }, 413);
   if (teveel(request.headers.get("cf-connecting-ip") || "")) return antwoord({ fout: "druk" }, 429);
-  const f = (await request.text()).split("\n").slice(0, 4);
+  const f = (await request.text()).split("\n").slice(0, 6);
   if (!f.every(x => /^data:image\/jpeg;base64,[A-Za-z0-9+/]{100,}/.test(x.slice(0, 200)))) return antwoord({ fout: "foto" }, 400);
   const x = { messages: [{ role: "user", content: [{ type: "text", text: VRAAG }, ...f.map(url => ({ type: "image_url", image_url: { url } }))] }], max_tokens: 3000, temperature: 0, chat_template_kwargs: { enable_thinking: false } };
   try {
