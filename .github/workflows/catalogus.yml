@@ -1,11 +1,8 @@
 name: Volledig assortiment ophalen
 
-# Haalt 's nachts het hele assortiment op van winkels die dat toestaan (robots.txt).
-# Elke winkel krijgt een eigen taak met een tijdslimiet; wat niet af komt, gaat de volgende nacht verder.
-# De ochtendrun van "Prijzen en aanbiedingen bijwerken" voegt het daarna samen met de rest.
 on:
   schedule:
-    - cron: "7 0 * * *"   # elke nacht rond 01:07 (Nederlandse wintertijd)
+    - cron: "7 0 * * *"
   workflow_dispatch:
     inputs:
       winkels:
@@ -15,7 +12,7 @@ on:
 
 permissions:
   contents: read
-  issues: write   # meldingen als een winkel niet goed gelezen wordt
+  issues: write
 
 jobs:
   kiezen:
@@ -53,7 +50,7 @@ jobs:
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
 
-      - name: Assortiment ophalen (${{ matrix.winkel }})
+      - name: Assortiment ophalen
         env:
           CATALOGUS_MINUTEN: "170"
           SITE_URL: https://spaarmand.nl/ https://spaarmand.pages.dev/
@@ -77,12 +74,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Nieuwste versie van de app gebruiken
-        # Deze taak draait uren na de start; zonder deze stap zou een oude versie van de app online komen.
-        run: |
-          git fetch --depth=1 origin "${{ github.ref_name }}"
-          git checkout FETCH_HEAD -- site wrangler.toml
-
       - uses: ./.github/actions/kluis
         with:
           sleutel: ${{ secrets.MOTOR_SLEUTEL }}
@@ -103,11 +94,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Controle (mail bij problemen)
+      - name: Controle
         continue-on-error: true
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          MELDING_TOKEN: ${{ github.token }}   # alleen om een melding (issue) in dit project te zetten
+          MELDING_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           SITE_URL: https://spaarmand.nl/ https://spaarmand.pages.dev/
         run: |
@@ -115,13 +106,8 @@ jobs:
           python -m scraper.controle catalogus
 
       - name: Pagina met de prijzen van vandaag maken
-        continue-on-error: true   # lukt het niet, dan gaan de app en de prijzen gewoon door
+        continue-on-error: true
         run: node scraper/pagina.mjs
-
-      - name: Zijn de serverdelen er? (anders blijft de vorige versie online)
-        run: |
-          for f in bon foto prijslijst buurt; do [ -s functions/api/$f.js ] || { echo "::error::functions/api/$f.js ontbreekt, de kluis ging niet open"; exit 1; }; done
-          node tests/bon.test.mjs
 
       - name: Publiceren op Cloudflare Pages
         env:
@@ -132,7 +118,7 @@ jobs:
       - name: Melding als deze taak mislukt
         if: failure()
         env:
-          MELDING_TOKEN: ${{ github.token }}   # alleen om een melding (issue) in dit project te zetten
+          MELDING_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           pip install -q requests

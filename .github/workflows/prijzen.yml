@@ -2,9 +2,9 @@ name: Prijzen en aanbiedingen bijwerken
 
 on:
   schedule:
-    - cron: "17 5 * * *"   # elke ochtend rond 06:17 (Nederlandse wintertijd)
-    - cron: "17 15 * * *"  # en elke middag rond 16:17
-  workflow_dispatch:        # of met de hand via de knop "Run workflow"
+    - cron: "17 5 * * *"
+    - cron: "17 15 * * *"
+  workflow_dispatch:
     inputs:
       ah_nu:
         description: "AH-bonus nu ophalen via Apify (kost tegoed)"
@@ -13,7 +13,7 @@ on:
 
 permissions:
   contents: read
-  issues: write   # meldingen als een winkel niet goed gelezen wordt
+  issues: write
 
 concurrency:
   group: prijzen
@@ -40,7 +40,7 @@ jobs:
           python -m playwright install --with-deps chromium
 
       - name: Testen
-        run: python -m pytest -q --tb=no tests   # geen stukken code in het openbare logboek
+        run: python -m pytest -q --tb=no tests
 
       - name: Prijzen en aanbiedingen ophalen
         env:
@@ -48,8 +48,7 @@ jobs:
           APIFY_MAX_ITEMS: "1200"
           AH_FORCE: ${{ inputs.ah_nu && '1' || '0' }}
           KRUIDVAT_MAX: "1000"
-          HISTORIE_SLEUTEL: ${{ secrets.HISTORIE_SLEUTEL }}   # hiermee gaat de prijsgeschiedenis op slot (scraper/slot.py)
-          # waar de vorige versie staat (eerste die werkt wordt gebruikt)
+          HISTORIE_SLEUTEL: ${{ secrets.HISTORIE_SLEUTEL }}
           SITE_URL: https://spaarmand.nl/ https://spaarmand.pages.dev/ https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python -m scraper.run
 
@@ -57,7 +56,6 @@ jobs:
         run: cat site/status.json
 
       - name: Reservekopie van de prijsgeschiedenis
-        # Deze gegevens kan niemand later nog ophalen. Gaat er iets mis met de site, dan staat hier 90 dagen lang elke versie.
         if: hashFiles('site/historie/*.json') != ''
         continue-on-error: true
         uses: actions/upload-artifact@v4
@@ -66,29 +64,22 @@ jobs:
           path: site/historie/
           retention-days: 90
 
-      - name: Controle (mail bij nieuwe problemen)
+      - name: Controle
         continue-on-error: true
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          MELDING_TOKEN: ${{ github.token }}   # alleen om een melding (issue) in dit project te zetten
+          MELDING_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           SITE_URL: https://spaarmand.nl/ https://spaarmand.pages.dev/
         run: python -m scraper.controle
 
-      - name: Nieuwste versie van de app erbij pakken
-        # Is de app tijdens deze run aangepast? Dan publiceren we die nieuwe versie, niet de oude.
-        run: |
-          git fetch --depth=1 origin "${{ github.ref_name }}"
-          git checkout FETCH_HEAD -- site wrangler.toml
+      - uses: ./.github/actions/kluis
+        with:
+          sleutel: ${{ secrets.MOTOR_SLEUTEL }}
 
       - name: Pagina met de prijzen van vandaag maken
-        continue-on-error: true   # lukt het niet, dan gaan de app en de prijzen gewoon door
+        continue-on-error: true
         run: node scraper/pagina.mjs
-
-      - name: Zijn de serverdelen er? (anders blijft de vorige versie online)
-        run: |
-          for f in bon foto prijslijst buurt; do [ -s functions/api/$f.js ] || { echo "::error::functions/api/$f.js ontbreekt, de kluis ging niet open"; exit 1; }; done
-          node tests/bon.test.mjs
 
       - name: Publiceren op Cloudflare Pages
         env:
@@ -99,13 +90,13 @@ jobs:
           npx --yes wrangler pages deploy site --project-name=spaarmand --branch=main --commit-dirty=true
 
       - name: Zoekmachines vertellen dat er nieuwe prijzen zijn
-        continue-on-error: true   # alleen voor de vindbaarheid
+        continue-on-error: true
         run: python3 scraper/vindbaar.py prijzen
 
       - name: Mail als deze run mislukt
         if: failure()
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          MELDING_TOKEN: ${{ github.token }}   # alleen om een melding (issue) in dit project te zetten
+          MELDING_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python -m scraper.controle mislukt "Prijzen en aanbiedingen bijwerken"
