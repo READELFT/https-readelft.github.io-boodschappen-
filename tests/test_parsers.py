@@ -1303,11 +1303,10 @@ def test_controle_foto_maken(monkeypatch):
 
 
 def test_publiceren_neemt_de_functie_mee():
-    """Elke taak die de site online zet, moet ook de map functions en wrangler.toml van de nieuwste versie pakken. Anders verdwijnt 'Maak een foto'."""
+    """De serverdelen (functions) komen uit de kluis. Elke taak die de site online zet, moet eerst kijken of ze er zijn. Anders verdwijnen bonnen lezen en 'Maak een foto'."""
     import glob
     import os
     hier = os.path.join(os.path.dirname(__file__), "..")
-    assert os.path.exists(os.path.join(hier, "functions", "api", "foto.js"))
     toml = open(os.path.join(hier, "wrangler.toml"), encoding="utf-8").read()
     assert 'pages_build_output_dir = "site"' in toml and 'binding = "AI"' in toml
     paden = glob.glob(os.path.join(hier, ".github", "workflows", "*.yml"))
@@ -1315,11 +1314,12 @@ def test_publiceren_neemt_de_functie_mee():
     for p in paden:
         s = open(p, encoding="utf-8").read()
         if "git checkout FETCH_HEAD" in s:
-            assert "git checkout FETCH_HEAD -- site functions wrangler.toml\n" in s, p
+            assert "git checkout FETCH_HEAD -- site wrangler.toml\n" in s, p
         if "pages deploy site" in s:   # en de pagina met de prijzen van vandaag maken, anders is die weg tot de volgende keer
             assert s.index("node scraper/pagina.mjs") < s.index("pages deploy site"), p
+            assert s.index("actions/kluis") < s.index("-s functions/api/$f.js") < s.index("pages deploy site"), p
     app = open(os.path.join(hier, ".github", "workflows", "app-publiceren.yml"), encoding="utf-8").read()
-    assert "branches: [main]" in app and '"functions/**"' in app   # een proeftak mag nooit op spaarmand.nl komen
+    assert "branches: [main]" in app   # een proeftak mag nooit op spaarmand.nl komen
 
 
 def test_namen_zonder_actietekst():
