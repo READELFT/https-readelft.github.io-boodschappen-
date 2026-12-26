@@ -98,5 +98,8 @@ jobs:
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           MELDING_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: python -m scraper.controle mislukt "Prijzen en aanbiedingen bijwerken"
+        run: |
+          python -m scraper.controle mislukt "Prijzen en aanbiedingen bijwerken" || { [ "$(gh issue list --state open --json title --jq '[.[]|select(.title=="Let op: een taak van Spaarmand is mislukt")]|length')" = 0 ] && gh issue create --title "Let op: een taak van Spaarmand is mislukt" --body "Prijzen en aanbiedingen bijwerken: $RUN_URL" --assignee "$GITHUB_REPOSITORY_OWNER"; }

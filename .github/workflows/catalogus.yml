@@ -99,6 +99,8 @@ jobs:
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           MELDING_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           SITE_URL: https://spaarmand.nl/ https://spaarmand.pages.dev/
         run: |
@@ -119,7 +121,9 @@ jobs:
         if: failure()
         env:
           MELDING_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           pip install -q requests
-          python -m scraper.controle mislukt "Volledig assortiment ophalen"
+          python -m scraper.controle mislukt "Volledig assortiment ophalen" || { [ "$(gh issue list --state open --json title --jq '[.[]|select(.title=="Let op: een taak van Spaarmand is mislukt")]|length')" = 0 ] && gh issue create --title "Let op: een taak van Spaarmand is mislukt" --body "Volledig assortiment ophalen: $RUN_URL" --assignee "$GITHUB_REPOSITORY_OWNER"; }
