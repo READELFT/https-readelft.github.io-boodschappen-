@@ -29,9 +29,6 @@ jobs:
       - name: De app zelf (leesbare code, oude telefoons, vertalingen, bestanden)
         run: node tests/app.test.mjs
 
-      - name: Kassabon lezen met AI
-        run: node tests/bon.test.mjs
-
       - name: Zoeken (kiest de app nog de goede producten?)
         run: node tests/zoeken/test.mjs
 

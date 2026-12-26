@@ -81,7 +81,7 @@ jobs:
         # Deze taak draait uren na de start; zonder deze stap zou een oude versie van de app online komen.
         run: |
           git fetch --depth=1 origin "${{ github.ref_name }}"
-          git checkout FETCH_HEAD -- site functions wrangler.toml
+          git checkout FETCH_HEAD -- site wrangler.toml
 
       - uses: ./.github/actions/kluis
         with:
@@ -117,6 +117,11 @@ jobs:
       - name: Pagina met de prijzen van vandaag maken
         continue-on-error: true   # lukt het niet, dan gaan de app en de prijzen gewoon door
         run: node scraper/pagina.mjs
+
+      - name: Zijn de serverdelen er? (anders blijft de vorige versie online)
+        run: |
+          for f in bon foto prijslijst buurt; do [ -s functions/api/$f.js ] || { echo "::error::functions/api/$f.js ontbreekt, de kluis ging niet open"; exit 1; }; done
+          node tests/bon.test.mjs
 
       - name: Publiceren op Cloudflare Pages
         env:
