@@ -1,0 +1,42 @@
+name: Beeld
+
+on:
+  workflow_dispatch:
+    inputs:
+      max:
+        default: "12"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: beeld
+
+jobs:
+  beeld:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/kluis
+        with:
+          sleutel: ${{ secrets.MOTOR_SLEUTEL }}
+
+      - name: Maken
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          MAX: ${{ inputs.max }}
+          GH: ${{ github.token }}
+        run: |
+          sudo apt-get install -y -qq webp > /dev/null
+          U="https://x-access-token:$GH@github.com/$GITHUB_REPOSITORY"
+          git clone -q --depth 1 --branch beeld "$U" /tmp/b 2>/dev/null || (mkdir /tmp/b && cd /tmp/b && git init -q -b beeld && git remote add origin "$U")
+          node beeld/maak.mjs beeld/lijst.json /tmp/b/foto "$MAX"
+          cd /tmp/b
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "update" || exit 0
+          git push -q origin beeld
