@@ -33,7 +33,7 @@ jobs:
           sudo apt-get install -y -qq webp > /dev/null
           U="https://x-access-token:$GH@github.com/$GITHUB_REPOSITORY"
           git clone -q --depth 1 --branch beeld "$U" /tmp/b 2>/dev/null || (mkdir /tmp/b && cd /tmp/b && git init -q -b beeld && git remote add origin "$U")
-          node beeld/maak.mjs beeld/lijst.json /tmp/b/foto "$MAX"
+          node scraper/beeld/maak.mjs scraper/beeld/lijst.json /tmp/b/foto "$MAX"
           cd /tmp/b
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
