@@ -3,6 +3,8 @@ name: Beeld
 on:
   schedule:
     - cron: "23 1 * * *"
+    - cron: "23 3 * * *"
+    - cron: "23 5 * * *"
   workflow_dispatch:
     inputs:
       max:
@@ -34,7 +36,8 @@ jobs:
         run: |
           sudo apt-get install -y -qq webp > /dev/null
           U="https://x-access-token:$GH@github.com/$GITHUB_REPOSITORY"
-          git clone -q --depth 1 --branch beeld "$U" /tmp/b 2>/dev/null || (mkdir /tmp/b && cd /tmp/b && git init -q -b beeld && git remote add origin "$U")
+          git clone -q --depth 10 --branch beeld "$U" /tmp/b 2>/dev/null || (mkdir /tmp/b && cd /tmp/b && git init -q -b beeld && git remote add origin "$U")
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$(git -C /tmp/b log -1 --author=github-actions --format=%cd --date=format-local:%F 2>/dev/null)" = "$(date -u +%F)" ]; then exit 0; fi
           node scraper/beeld/maak.mjs scraper/beeld/lijst.json /tmp/b/foto "$MAX"
           cd /tmp/b
           git config user.name "github-actions[bot]"
