@@ -23,7 +23,7 @@ jobs:
       - id: k
         run: |
           w="${{ inputs.winkels }}"
-          [ -z "$w" ] && w="jumbo plus dirk dekamarkt hoogvliet spar vomar poiesz ekoplaza lidl"
+          [ -z "$w" ] && w="jumbo plus dirk dekamarkt hoogvliet spar vomar poiesz ekoplaza lidl sahan"
           echo "lijst=$(printf '%s\n' $w | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
 
   ophalen:
